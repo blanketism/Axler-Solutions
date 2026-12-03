@@ -3,12 +3,12 @@
 \begin{exercise}{5c1}
     Prove or give a counterexample: If $T \in \lin{V}$ and $T^2$ has an upper-triangular matrix with respect to some basis of $V$, then $T$ has an upper-triangular matrix with respect to some basis of $V$.
 
-    \remark{The matrix in this exercise represents the $90^\circ$ counterclockwise rotation of $\rbb^2$.}
+    \remark{The matrix in this exercise represents the $90^\circ$ counterclockwise rotation of $\RR^2$.}
 \end{exercise}
 
 \begin{sol}
     We claim that the statement is false. 
-    Consider the linear operator $T \in \lin{\rbb^2}$ with matrix representation
+    Consider the linear operator $T \in \lin{\RR^2}$ with matrix representation
     \[
         A = 
         \begin{pmatrix}
@@ -29,8 +29,8 @@
             0 & -1
         \end{pmatrix},
     \]
-    which is an upper-triangular matrix with respect to the standard basis of $\rbb^2$. 
-    However, $T$ does not have an upper-triangular matrix with respect to any basis of $\rbb^2$, since it has no real eigenvalues and thus cannot be represented in upper-triangular form over $\rbb$.
+    which is an upper-triangular matrix with respect to the standard basis of $\RR^2$. 
+    However, $T$ does not have an upper-triangular matrix with respect to any basis of $\RR^2$, since it has no real eigenvalues and thus cannot be represented in upper-triangular form over $\RR$.
 \end{sol}
 
 \begin{exercise}{5c2}
@@ -85,11 +85,11 @@
 
 \begin{sol}
     Let $V_k=\spn(v_1, \dots, v_k)$ for each $k \in \{1, \dots, n\}$.
-    Because $\mcal(T,(v_1,\dots,v_n))$ is upper-triangular, $T(V_k) \subseteq V_k$ for every $k$; thus each $V_k$ is invariant under $T$.
+    Because $\MMM(T,(v_1,\dots,v_n))$ is upper-triangular, $T(V_k) \subseteq V_k$ for every $k$; thus each $V_k$ is invariant under $T$.
     Since $T$ is invertible, its restriction to the (finite-dimensional) $V_k$ is injective, hence surjective onto $V_k$.
-    Therefore, $T(V_k)=V_k$. Applying $T\inv$ yields $V_k=T\inv (V_k)$, meaning each $V_k$ is also invariant under $T\inv$. So, $\mcal(T\inv, (v_1, \dots, v_n))$ is upper-triangular. 
+    Therefore, $T(V_k)=V_k$. Applying $T\inv$ yields $V_k=T\inv (V_k)$, meaning each $V_k$ is also invariant under $T\inv$. So, $\MMM(T\inv, (v_1, \dots, v_n))$ is upper-triangular. 
 
-    Let $\mu_1$, $\dots$, $\mu_n$ be the diagonal entries of $\mcal(T\inv, (v_1, \dots, v_n))$.
+    Let $\mu_1$, $\dots$, $\mu_n$ be the diagonal entries of $\MMM(T\inv, (v_1, \dots, v_n))$.
     Since $TT\inv=I$ is upper-triangular, we have from \exref{5c2} (b) that $\lambda_k \mu_k=1$ for each $k$, giving $\mu_k=\frac{1}{\lambda_k}$.
 \end{sol}
 
@@ -100,7 +100,7 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the linear operator $T \in \lin{\rbb^2}$ with matrix representation
+    Consider the linear operator $T \in \lin{\RR^2}$ with matrix representation
     \[
         A = 
         \begin{pmatrix}
@@ -124,7 +124,7 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the linear operator $T \in \lin{\rbb^2}$ with matrix representation
+    Consider the linear operator $T \in \lin{\RR^2}$ with matrix representation
     \[
         A = 
         \begin{pmatrix}
@@ -137,7 +137,7 @@
 \end{sol}
 
 \begin{exercise}{5c6}
-    Suppose $\fbb = \cbb$, $V$ is finite-dimensional, and $T \in \lin{V}$.
+    Suppose $\FF = \CC$, $V$ is finite-dimensional, and $T \in \lin{V}$.
     Prove that if $k \in \{1, \ldots, \dim V\}$, then $V$ has a $k$-dimensional subspace invariant under $T$.
 \end{exercise}
 
@@ -197,8 +197,8 @@
 \begin{exercise}{5c8}
     Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and there exists a nonzero vector $v \in V$ such that $T^2v + 2Tv = -2v$.
     \begin{subexercises}
-        \item Prove that if $\fbb = \rbb$, then there does not exist a basis of $V$ with respect to which $T$ has an upper-triangular matrix.
-        \item Prove that if $\fbb = \cbb$ and $A$ is an upper-triangular matrix that equals the matrix of $T$ with respect to some basis of $V$, then $-1 + i$ or $-1 - i$ appears on the diagonal of $A$.
+        \item Prove that if $\FF = \RR$, then there does not exist a basis of $V$ with respect to which $T$ has an upper-triangular matrix.
+        \item Prove that if $\FF = \CC$ and $A$ is an upper-triangular matrix that equals the matrix of $T$ with respect to some basis of $V$, then $-1 + i$ or $-1 - i$ appears on the diagonal of $A$.
     \end{subexercises}
 \end{exercise}
 
@@ -208,7 +208,7 @@
     Let $p(z) = z^2 + 2z + 2$.
     Then $p(T)$ also has an upper-triangular matrix with respect to the same basis, and the diagonal entries of this matrix are $p(\lambda)$, where $\lambda$ is an eigenvalue of $T$.
     Since $p(T)v = 0$ for some nonzero vector $v$, $p(T)$ is not injective.
-    Then $p(T)$ is not invertible, so $p(\lambda) = 0$ for some eigenvalue $\lambda \in \rbb$ of $T$.
+    Then $p(T)$ is not invertible, so $p(\lambda) = 0$ for some eigenvalue $\lambda \in \RR$ of $T$.
     However, $p(z)$ has no real roots, contradicting that $p(\lambda) = 0$ for some real eigenvalue $\lambda$.
     \item Utilizing the same deductions as in part (a), we conclude that there exists an eigenvalue $\lambda$ of $T$ such that $p(\lambda) = 0$.
     The roots of $p(z)$ are $-1 + i$ and $-1 - i$, so either $-1 + i$ or $-1 - i$ must be an eigenvalue of $T$.
@@ -221,7 +221,7 @@
 \end{exercise}
 
 \begin{sol}
-    Since $B$ represents a linear operator on a finite-dimensional complex vector space, let $T$ be the linear operator corresponding to $B$, i.e., $B = \mcal(T, (e_1, \ldots, e_n))$, where $(e_1, \ldots, e_n)$ is the standard basis of $\cbb^n$.
+    Since $B$ represents a linear operator on a finite-dimensional complex vector space, let $T$ be the linear operator corresponding to $B$, i.e., $B = \MMM(T, (e_1, \ldots, e_n))$, where $(e_1, \ldots, e_n)$ is the standard basis of $\CC^n$.
     Since $T$ has an upper-triangular matrix with respect to some basis of the vector space, let $A$ be the change of basis matrix from the new basis to the standard basis.
     Then $A\inv BA$ is the matrix representation of $T$ with respect to this new basis, which is upper-triangular.
 \end{sol}
@@ -259,7 +259,7 @@
 \end{solitem}
 
 \begin{exercise}{5c11}
-    Suppose $\fbb = \cbb$ and $V$ is finite-dimensional.
+    Suppose $\FF = \CC$ and $V$ is finite-dimensional.
     Prove that if $T \in \lin{V}$, then there exists a basis of $V$ with respect to which $T$ has a lower-triangular matrix.
 \end{exercise}
 
@@ -326,7 +326,7 @@
     Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
     Prove that $T$ has an upper-triangular matrix with respect to some basis of $V$ if and only if the dual operator $T'$ has an upper-triangular matrix with respect to some basis of the dual space $V'$.
 
-    \remark{This can be argued by noting that $\mcal(T\trans) = \mcal(T)\trans$, so the matrix of $T'$ with respect to the dual basis is lower-triangular. Then the reversed dual basis gives an upper-triangular matrix for $T'$.}
+    \remark{This can be argued by noting that $\MMM(T\trans) = \MMM(T)\trans$, so the matrix of $T'$ with respect to the dual basis is lower-triangular. Then the reversed dual basis gives an upper-triangular matrix for $T'$.}
 \end{exercise}
 
 \begin{sol}

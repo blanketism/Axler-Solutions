@@ -3,17 +3,17 @@
 \subsection{Span and Linear Independence}
 
 \begin{exercise}{2a1}
-    Find a list of four distinct vectors in $\fbb^3$ whose span equals
+    Find a list of four distinct vectors in $\FF^3$ whose span equals
     \[
-    	\set{(x, y, z) \in \fbb^3 : x + y + z = 0}
+    	\set{(x, y, z) \in \FF^3 : x + y + z = 0}
     \]
 \end{exercise}
 
 \begin{sol}
-    Let $U = \set{(x, y, z) \in \fbb^3 : x + y + z = 0}$.
+    Let $U = \set{(x, y, z) \in \FF^3 : x + y + z = 0}$.
     Rewriting $z = -x - y$, we have
     \[
-        U = \set{(x, y, -x - y) : x, y \in \fbb}.
+        U = \set{(x, y, -x - y) : x, y \in \FF}.
     \]
     Consider the list of vectors
     \[
@@ -100,7 +100,7 @@
     \[
     	(3, 1, 4), (2, -3, 5), (5, 9, t)
     \]
-    is not linearly independent in $\rbb^3$.
+    is not linearly independent in $\RR^3$.
 \end{exercise}
 
 \begin{sol}
@@ -133,7 +133,7 @@
 \end{sol}
  
 \begin{exercise}{2a6}
-    Show that the list $(2, 3, 1), (1, -1, 2), (7, 3, c)$ is linearly dependent in $\fbb^3$ if and only if $c = 8$.
+    Show that the list $(2, 3, 1), (1, -1, 2), (7, 3, c)$ is linearly dependent in $\FF^3$ if and only if $c = 8$.
 \end{exercise}
 
 \begin{sol}
@@ -167,13 +167,13 @@
  
 \begin{exercise}{2a7}
     \begin{subexercises}
-        \item Show that if we think of $\cbb$ as a vector space over $\rbb$, then the list $1 + i, 1 - i$ is linearly independent.
-        \item Show that if we think of $\cbb$ as a vector space over $\cbb$, then the list $1 + i, 1 - i$ is linearly dependent.
+        \item Show that if we think of $\CC$ as a vector space over $\RR$, then the list $1 + i, 1 - i$ is linearly independent.
+        \item Show that if we think of $\CC$ as a vector space over $\CC$, then the list $1 + i, 1 - i$ is linearly dependent.
     \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item Suppose $\alpha, \beta \in \rbb$ such that
+    \item Suppose $\alpha, \beta \in \RR$ such that
     \[
     	\alpha(1 + i) + \beta(1 - i) = 0.
     \]
@@ -184,7 +184,7 @@
     Since $0 = 0 + 0i$, we must have $\alpha + \beta = 0$ and $\alpha - \beta = 0$.
 	Solving this system of equations, we find that $\alpha = \beta = 0$.
 	Thus, the list is linearly independent.
-    \item Suppose $a + bi, c + di \in \cbb$ such that
+    \item Suppose $a + bi, c + di \in \CC$ such that
     \[
     	(a + bi)(1 + i) + (c + di)(1 - i) = 0.
     \]
@@ -211,7 +211,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $\alpha, \beta, \gamma, \delta \in \fbb$ such that
+    Let $\alpha, \beta, \gamma, \delta \in \FF$ such that
     \[
     	\alpha(v_1 - v_2) + \beta(v_2 - v_3) + \gamma(v_3 - v_4) + \delta v_4 = 0.
     \]
@@ -240,7 +240,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $\alpha_1, \ldots, \alpha_m \in \fbb$ such that
+    Let $\alpha_1, \ldots, \alpha_m \in \FF$ such that
     \[
     	\alpha_1(5v_1 - 4v_2) + \alpha_2 v_2 + \cdots + \alpha_m v_m = 0.
     \]
@@ -263,11 +263,11 @@
 \end{sol}
 
 \begin{exercise}{2a10}
-    Prove or give a counterexample: If $v_1, v_2, \ldots, v_m$ is a linearly independent list of vectors in $V$ and $\lambda \in \fbb$ with $\lambda \neq 0$, then $\lambda v_1, \lambda v_2, \ldots, \lambda v_m$ is linearly independent.
+    Prove or give a counterexample: If $v_1, v_2, \ldots, v_m$ is a linearly independent list of vectors in $V$ and $\lambda \in \FF$ with $\lambda \neq 0$, then $\lambda v_1, \lambda v_2, \ldots, \lambda v_m$ is linearly independent.
 \end{exercise}
 
 \begin{sol}
-    Let $\alpha_1, \ldots, \alpha_m \in \fbb$ such that
+    Let $\alpha_1, \ldots, \alpha_m \in \FF$ such that
     \[
     	\alpha_1(\lambda v_1) + \cdots + \alpha_m(\lambda v_m) = 0.
     \]
@@ -288,11 +288,11 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the following counterexample in $\rbb^2$:
+    Consider the following counterexample in $\RR^2$:
     \[
     	v_1 = (1, 0), \quad v_2 = (0, 1), \quad w_1 = (0, 1), \quad w_2 = (1, 0).
     \]
-    Then $v_1, v_2$ and $w_1, w_2$ are linearly independent lists of vectors in $\rbb^2$.
+    Then $v_1, v_2$ and $w_1, w_2$ are linearly independent lists of vectors in $\RR^2$.
 	However,
     \[
     	v_1 + w_1 = (1, 1), \quad v_2 + w_2 = (1, 1),
@@ -308,7 +308,7 @@
 
 \begin{sol}
     If $w = 0$, then $w \in \spn(v_1, \ldots, v_m)$ and we are done.
-    Otherwise, assume $w \neq 0$, and let $\alpha_1, \ldots, \alpha_m \in \fbb$, not all zero, such that
+    Otherwise, assume $w \neq 0$, and let $\alpha_1, \ldots, \alpha_m \in \FF$, not all zero, such that
     \[
     	\alpha_1(v_1 + w) + \cdots + \alpha_m(v_m + w) = 0.
     \]
@@ -361,7 +361,7 @@
 
 \begin{sol}
     Suppose $v_1, \ldots, v_m$ is linearly independent.
-	Let $\alpha_1, \ldots, \alpha_m \in \fbb$ such that
+	Let $\alpha_1, \ldots, \alpha_m \in \FF$ such that
     \[
     	\alpha_1 w_1 + \cdots + \alpha_m w_m = 0.
     \]
@@ -377,7 +377,7 @@
 	Hence, $w_1, \ldots, w_m$ is linearly independent.
 
     Conversely, suppose $w_1, \ldots, w_m$ is linearly independent.
-	Let $\beta_1, \ldots, \beta_m \in \fbb$ such that
+	Let $\beta_1, \ldots, \beta_m \in \FF$ such that
     \[
     	\beta_1 v_1 + \cdots + \beta_m v_m = 0.
     \]
@@ -399,19 +399,19 @@
 \end{sol}
  
 \begin{exercise}{2a15}
-    Explain why there does not exist a list of six polynomials that is linearly independent in $\pcal_4(\fbb)$.
+    Explain why there does not exist a list of six polynomials that is linearly independent in $\PPP_4(\FF)$.
 \end{exercise}
 
 \begin{sol}
-    Since $\pcal_4(\fbb)$ can be spanned by the list $1, x, x^2, x^3, x^4$, and the length of a linearly independent list cannot exceed the length of a spanning list, there does not exist a list of six polynomials that is linearly independent in $\pcal_4(\fbb)$.
+    Since $\PPP_4(\FF)$ can be spanned by the list $1, x, x^2, x^3, x^4$, and the length of a linearly independent list cannot exceed the length of a spanning list, there does not exist a list of six polynomials that is linearly independent in $\PPP_4(\FF)$.
 \end{sol}
  
 \begin{exercise}{2a16}
-    Explain why no list of four polynomials spans $\pcal_4(\fbb)$.
+    Explain why no list of four polynomials spans $\PPP_4(\FF)$.
 \end{exercise}
 
 \begin{sol}
-    Since the list $1, x, x^2, x^3, x^4$ is a linearly independent list in $\pcal_4(\fbb)$ and has length 5, and the length of a spanning list cannot be less than the length of a linearly independent list, no list of four polynomials can span $\pcal_4(\fbb)$.
+    Since the list $1, x, x^2, x^3, x^4$ is a linearly independent list in $\PPP_4(\FF)$ and has length 5, and the length of a spanning list cannot be less than the length of a linearly independent list, no list of four polynomials can span $\PPP_4(\FF)$.
 \end{sol}
  
 \begin{exercise}{2a17}
@@ -435,18 +435,18 @@
 \end{sol}
  
 \begin{exercise}{2a18}
-    Prove that $\fbb^\infty$ is infinite-dimensional.
+    Prove that $\FF^\infty$ is infinite-dimensional.
 \end{exercise}
 
 \begin{sol}
-    By \exref{2a17}, it suffices to construct a sequence of vectors $v_1, v_2, \ldots$ in $\fbb^\infty$ such that $v_1, \ldots, v_m$ is linearly independent for every positive integer $m$.
-	Let $v_k$ be the vector in $\fbb^\infty$ whose $k$-th coordinate is $1$ and all other coordinates are $0$.
+    By \exref{2a17}, it suffices to construct a sequence of vectors $v_1, v_2, \ldots$ in $\FF^\infty$ such that $v_1, \ldots, v_m$ is linearly independent for every positive integer $m$.
+	Let $v_k$ be the vector in $\FF^\infty$ whose $k$-th coordinate is $1$ and all other coordinates are $0$.
 	Explicitly, we have
     \[
     	v_1 = (1, 0, 0, \ldots), \quad v_2 = (0, 1, 0, \ldots), \quad v_3 = (0, 0, 1, \ldots), \quad \ldots
     \]
     Then for any positive integer $m$, the list $v_1, \ldots, v_m$ is linearly independent, since the only way to write the zero vector as a linear combination of $v_1, \ldots, v_m$ is to take all coefficients to be zero.
-	Thus, by \exref{2a17}, $\fbb^\infty$ is infinite-dimensional.
+	Thus, by \exref{2a17}, $\FF^\infty$ is infinite-dimensional.
 \end{sol}
  
 \begin{exercise}{2a19}
@@ -456,7 +456,7 @@
 \begin{sol}
     By \exref{2a17}, it suffices to construct a sequence of continuous real-valued functions $f_1, f_2, \ldots$ on the interval $[0, 1]$ such that $f_1, \ldots, f_m$ is linearly independent for every positive integer $m$.
 	Let $f_k(x) = x^{k-1}$ for each positive integer $k$.
-	Then for any positive integer $m$, let $\alpha_1, \ldots, \alpha_m \in \rbb$ such that
+	Then for any positive integer $m$, let $\alpha_1, \ldots, \alpha_m \in \RR$ such that
     \[
     	\alpha_1 f_1(x) + \cdots + \alpha_m f_m(x) = 0
     \]
@@ -472,18 +472,18 @@
 \end{sol}
  
 \begin{exercise}*{2a20}
-    Suppose $p_0, p_1, \ldots, p_m$ are polynomials in $\pcal_m(\fbb)$ such that $p_k(2) = 0$ for each $k \in \set{0, \ldots, m}$.
-	Prove that $p_0, p_1, \ldots, p_m$ is not linearly independent in $\pcal_m(\fbb)$.
+    Suppose $p_0, p_1, \ldots, p_m$ are polynomials in $\PPP_m(\FF)$ such that $p_k(2) = 0$ for each $k \in \set{0, \ldots, m}$.
+	Prove that $p_0, p_1, \ldots, p_m$ is not linearly independent in $\PPP_m(\FF)$.
 \end{exercise}
 
 \begin{sol}
-    Note that $\pcal_m(\fbb)$ is spanned by the list $1, z, \ldots, z^m$ of $m + 1$ vectors, so there cannot be a list of $m + 2$ linearly independent vectors in $\pcal_m(\fbb)$. 
-    Suppose $p_0, \ldots, p_m$ is linearly independent in $\pcal_m(\fbb)$.
+    Note that $\PPP_m(\FF)$ is spanned by the list $1, z, \ldots, z^m$ of $m + 1$ vectors, so there cannot be a list of $m + 2$ linearly independent vectors in $\PPP_m(\FF)$. 
+    Suppose $p_0, \ldots, p_m$ is linearly independent in $\PPP_m(\FF)$.
     Moreover, notice that every linear combination of $p_0, \ldots, p_m$ is a polynomial such that
     \[
         \sum_{i = 0}^m \alpha_i p_i(2) = 0.
     \]
-    Since $q = 1 \in \pcal_m(\fbb)$ is a polynomial where $q(2) \neq 0$, $q \notin \spn(p_0, \ldots, p_n)$.
+    Since $q = 1 \in \PPP_m(\FF)$ is a polynomial where $q(2) \neq 0$, $q \notin \spn(p_0, \ldots, p_n)$.
     By \exref{2a13}, the list $p_0, \ldots, p_m, q$ is of length $m + 2$ that is linearly independent, which is a contradiction.
-    Hence, $p_0, \ldots, p_m$ cannot be linearly independent in $\pcal_m(\fbb)$.
+    Hence, $p_0, \ldots, p_m$ cannot be linearly independent in $\PPP_m(\FF)$.
 \end{sol}

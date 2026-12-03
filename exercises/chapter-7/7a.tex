@@ -4,7 +4,7 @@
 
 \begin{exercise}{7a1}
     Suppose $n$ is a positive integer.
-    Define $T \in \lin{\fbb^n}$ by
+    Define $T \in \lin{\FF^n}$ by
     \[
         T(z_1, \ldots, z_n) = (0, z_1, \ldots, z_{n-1}).
     \]
@@ -14,7 +14,7 @@
 \begin{sol}
     If $n = 1$, then $T(z_1) = 0$, so $T^\ast(z_1) = 0$.
     Let $n > 1$.
-    Then for all $(z_1, \ldots, z_n), (w_1, \ldots, w_n) \in \fbb^n$, we have
+    Then for all $(z_1, \ldots, z_n), (w_1, \ldots, w_n) \in \FF^n$, we have
     \[
         \ip{T(z_1, \ldots, z_n), (w_1, \ldots, w_n)} = \ip{(0, z_1, \ldots, z_{n-1}), (w_1, \ldots, w_n)} = z_1\bar{w_2} + \cdots + z_{n-1}\bar{w_n}.
     \]
@@ -22,7 +22,7 @@
     \[
         \ip{(z_1, \ldots, z_n), T^\ast(w_1, \ldots, w_n)} = z_1\bar{w_2} + \cdots + z_{n-1}\bar{w_n}.
     \]
-    By comparison, we see that $T^\ast(w_1, \ldots, w_n) = (w_2, \ldots, w_n, 0)$, so $T^\ast(z_1, \ldots, z_n) = (z_2, \ldots, z_n, 0)$ for all $(z_1, \ldots, z_n) \in \fbb^n$.
+    By comparison, we see that $T^\ast(w_1, \ldots, w_n) = (w_2, \ldots, w_n, 0)$, so $T^\ast(z_1, \ldots, z_n) = (z_2, \ldots, z_n, 0)$ for all $(z_1, \ldots, z_n) \in \FF^n$.
 \end{sol}
 
 \begin{exercise}{7a2}
@@ -53,7 +53,7 @@
 \end{sol}
 
 \begin{exercise}{7a3}
-    Suppose $T \in \lin{V}$ and $\lambda \in \fbb$.
+    Suppose $T \in \lin{V}$ and $\lambda \in \FF$.
     Prove that
     \[
         \lambda \text{ is an eigenvalue of } T \iff \bar{\lambda} \text{ is an eigenvalue of } T^\ast.
@@ -163,15 +163,15 @@
 \end{solenum}
 
 \begin{exercise}{7a8}
-    Suppose $A$ is an $m$-by-$n$ matrix with entries in $\fbb$.
+    Suppose $A$ is an $m$-by-$n$ matrix with entries in $\FF$.
     Use (b) in Exercise 7 to prove that the row rank of $A$ equals the column rank of $A$.
 
     \note{This exercise asks for yet another alternative proof of a result that was previously proved in 3.57 and 3.133.}
 \end{exercise}
 
 \begin{sol}
-    Let $T \in \lin{\fbb^n, \fbb^m}$ have the matrix $A = \mcal(T)$ with respect to the standard bases of $\fbb^n$ and $\fbb^m$.
-    Since the standard bases of $\fbb^n$ and $\fbb^m$ are orthonormal, $A^\ast = \mcal(T^\ast)$ are the conjugate-transposed rows of $A$.
+    Let $T \in \lin{\FF^n, \FF^m}$ have the matrix $A = \MMM(T)$ with respect to the standard bases of $\FF^n$ and $\FF^m$.
+    Since the standard bases of $\FF^n$ and $\FF^m$ are orthonormal, $A^\ast = \MMM(T^\ast)$ are the conjugate-transposed rows of $A$.
     Since complex conjugation preserves linear independence, the column rank of $A^\ast$ equals the row rank of $A$.
     By \exref{7a7}(b), $\dim \range T^\ast = \dim \range T$, so the column rank of $A^\ast$ equals the column rank of $A$, and the result follows.
 \end{sol}
@@ -190,7 +190,7 @@
 \end{sol}
 
 \begin{exercise}{7a10}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
     Prove that $T$ is self-adjoint if and only if
     \[
         \ip{Tv, v} = \ip{T^\ast v, v}
@@ -204,7 +204,7 @@
     \[
         \ip{(T - T^\ast)v, v} = 0.
     \]
-    Since $\fbb = \cbb$, we may use 7.13 with $T - T^\ast$ in place of $T$ to conclude that $T - T^\ast = 0$, so $T = T^\ast$, i.e., $T$ is self-adjoint.
+    Since $\FF = \CC$, we may use 7.13 with $T - T^\ast$ in place of $T$ to conclude that $T - T^\ast = 0$, so $T = T^\ast$, i.e., $T$ is self-adjoint.
 
     \leftimp If $T$ is self-adjoint, then $T = T^\ast$, so for all $v \in V$,
     \[
@@ -213,17 +213,17 @@
 \end{soliff}
 
 \begin{exercise}{7a11}
-    Define an operator $S : \fbb^2 \to \fbb^2$ by $S(w, z) = (-z, w)$.
+    Define an operator $S : \FF^2 \to \FF^2$ by $S(w, z) = (-z, w)$.
     \begin{subexercises}
         \item Find a formula for $S^\ast$.
         \item Show that $S$ is normal but not self-adjoint.
         \item Find all eigenvalues of $S$.
     \end{subexercises}
-    \note{If $\fbb = \rbb$, then $S$ is the operator on $\rbb^2$ of counterclockwise rotation by $90^\circ$.}
+    \note{If $\FF = \RR$, then $S$ is the operator on $\RR^2$ of counterclockwise rotation by $90^\circ$.}
 \end{exercise}
 
 \begin{solenum}
-    \item For any $(w, z), (x, y) \in \fbb^2$,
+    \item For any $(w, z), (x, y) \in \FF^2$,
     \[
         \ip{S(w, z), (x, y)} = \ip{(-z, w), (x, y)} = -z\bar x + w\bar y.
     \]
@@ -231,7 +231,7 @@
     \[
         \ip{S(w, z), (x, y)} = \ip{(w, z), S^\ast(x, y)} = \ip{(w, z), (u, v)} = w\bar u + z\bar v.
     \]
-    Comparing with $-z\bar x + w\bar y$, we get $w\bar u + z\bar v = -z\bar x + w\bar y$ for all $w, z \in \fbb$.
+    Comparing with $-z\bar x + w\bar y$, we get $w\bar u + z\bar v = -z\bar x + w\bar y$ for all $w, z \in \FF$.
     Hence, $u = y$ and $v = -x$, so $S^\ast(x, y) = (y, -x)$.
     \item Observe that
     \[
@@ -247,10 +247,10 @@
         S(1, 0) = (0, 1) \neq (0, -1) = S^\ast(1, 0).
     \]
     Hence, $S$ is not self-adjoint.
-    \item If $S(w, z) = \lambda (w, z)$ for some $\lambda \in \fbb$ and $(w, z) \neq (0, 0)$, then $-z = \lambda w$ and $w = \lambda z$.
+    \item If $S(w, z) = \lambda (w, z)$ for some $\lambda \in \FF$ and $(w, z) \neq (0, 0)$, then $-z = \lambda w$ and $w = \lambda z$.
     From this, we get $w = -\lambda^2 w$, so $\lambda^2 = -1$.
-    If $\fbb = \rbb$, then $S$ has no real eigenvalues.
-    If $\fbb = \cbb$, then the eigenvalues of $S$ are $\lambda = i$ and $\lambda = -i$.
+    If $\FF = \RR$, then $S$ has no real eigenvalues.
+    If $\FF = \CC$, then the eigenvalues of $S$ are $\lambda = i$ and $\lambda = -i$.
 \end{solenum}
 
 \begin{exercise}{7a12}
@@ -295,43 +295,43 @@
 \end{soliff}
 
 \begin{exercise}{7a13}
-    Suppose $\fbb = \rbb$.
-    Define $\acal \in \lin{\lin{V}}$ by $\acal T = T^\ast$ for all $T \in \lin{V}$.
+    Suppose $\FF = \RR$.
+    Define $\AAA \in \lin{\lin{V}}$ by $\AAA T = T^\ast$ for all $T \in \lin{V}$.
     \begin{subexercises}
-        \item Find all eigenvalues of $\acal$.
-        \item Find the minimal polynomial of $\acal$.
+        \item Find all eigenvalues of $\AAA$.
+        \item Find the minimal polynomial of $\AAA$.
     \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item If $V = \set 0$, then $\lin{V} = \set 0$ and $\acal$ has no eigenvalues.
+    \item If $V = \set 0$, then $\lin{V} = \set 0$ and $\AAA$ has no eigenvalues.
     Otherwise, assume $\dim V \geq 1$.
-    If $\acal T = \lambda T$ for some nonzero $T \in \lin{V}$ and $\lambda \in \rbb$, then $T^\ast = \lambda T$.
+    If $\AAA T = \lambda T$ for some nonzero $T \in \lin{V}$ and $\lambda \in \RR$, then $T^\ast = \lambda T$.
     Taking the adjoint of both sides gives
     \[
         T = \lambda T^\ast = \lambda (\lambda T) = \lambda^2 T.
     \]
     Hence, $\lambda^2 = 1$, so $\lambda = 1$ or $\lambda = -1$.
-    To see that $\lambda = 1$ always occurs as an eigenvalue for $\dim V \geq 1$, note that $I^\ast = I$, so $\acal I = I = 1 \cdot I$.
-    If $\dim V = 1$, then $T = \mu I$ for some $\mu \in \rbb$.
-    In this case, $T^\ast = T$, so $\acal T = T = 1 \cdot T$, and the only eigenvalue of $\acal$ is $1$.
+    To see that $\lambda = 1$ always occurs as an eigenvalue for $\dim V \geq 1$, note that $I^\ast = I$, so $\AAA I = I = 1 \cdot I$.
+    If $\dim V = 1$, then $T = \mu I$ for some $\mu \in \RR$.
+    In this case, $T^\ast = T$, so $\AAA T = T = 1 \cdot T$, and the only eigenvalue of $\AAA$ is $1$.
 
     If $\dim V \geq 2$, let $e_1, \ldots, e_n$ be an orthonormal basis of $V$ with $n = \dim V$.
     Define $S \in \lin{V}$ by $S e_1 = e_2$, $S e_2 = -e_1$, and $S e_j = 0$ for $j \geq 3$.
     Then $S^\ast e_1 = -e_2$, $S^\ast e_2 = e_1$, and $S^\ast e_j = 0$ for $j \geq 3$, so $S^\ast = -S$.
-    Hence, $-1$ is also an eigenvalue of $\acal$.
-    Therefore, the eigenvalues of $\acal$ are $1$ and $-1$ when $\dim V \geq 2$.
+    Hence, $-1$ is also an eigenvalue of $\AAA$.
+    Therefore, the eigenvalues of $\AAA$ are $1$ and $-1$ when $\dim V \geq 2$.
 
-    \item Observe that $\acal(\acal T) = \acal T^\ast = (T^\ast)^\ast = T$ for all $T \in \lin{V}$.
-    Hence, $\acal^2 - I = 0$, so the minimal polynomial of $\acal$ must divide $z^2 - 1$.
-    If $V = \set 0$, then $\lin{V} = \set 0$, and the minimal polynomial of $\acal$ is $1$.
-    If $\dim V = 1$, then $\acal$ has only one eigenvalue, $1$, so the minimal polynomial of $\acal$ is $z - 1$.
-    Otherwise, both eigenvalues $1$ and $-1$ occur when $\dim V \geq 2$, so the minimal polynomial of $\acal$ is $z^2 - 1$.
+    \item Observe that $\AAA(\AAA T) = \AAA T^\ast = (T^\ast)^\ast = T$ for all $T \in \lin{V}$.
+    Hence, $\AAA^2 - I = 0$, so the minimal polynomial of $\AAA$ must divide $z^2 - 1$.
+    If $V = \set 0$, then $\lin{V} = \set 0$, and the minimal polynomial of $\AAA$ is $1$.
+    If $\dim V = 1$, then $\AAA$ has only one eigenvalue, $1$, so the minimal polynomial of $\AAA$ is $z - 1$.
+    Otherwise, both eigenvalues $1$ and $-1$ occur when $\dim V \geq 2$, so the minimal polynomial of $\AAA$ is $z^2 - 1$.
 \end{solenum}
 
 \begin{exercise}{7a14}
-    Define an inner product on $\pcal_2(\rbb)$ by $\ip{p, q} = \int_0^1 pq$.
-    Define an operator $T \in \lin{\pcal_2(\rbb)}$ by
+    Define an inner product on $\PPP_2(\RR)$ by $\ip{p, q} = \int_0^1 pq$.
+    Define an operator $T \in \lin{\PPP_2(\RR)}$ by
     \[
         T(ax^2 + bx + c) = bx.
     \]
@@ -402,7 +402,7 @@
 \end{sol}
 
 \begin{exercise}{7a16}
-    Suppose $\fbb = \rbb$.
+    Suppose $\FF = \RR$.
     \begin{subexercises}
         \item Show that the set of self-adjoint operators on $V$ is a subspace of $\lin{V}$.
         \item What is the dimension of the subspace of $\lin{V}$ in (a) [in terms of $\dim V$]?
@@ -410,19 +410,19 @@
 \end{exercise}
 
 \begin{solenum}
-    \item Let $\scal$ be the set of self-adjoint operators on $V$.
-    Since $0^\ast = 0$, we have $0 \in \scal$.
-    For $S, T \in \scal$ and $\lambda \in \rbb$, we have
+    \item Let $\SSS$ be the set of self-adjoint operators on $V$.
+    Since $0^\ast = 0$, we have $0 \in \SSS$.
+    For $S, T \in \SSS$ and $\lambda \in \RR$, we have
     \[
-        (S + T)^\ast = S^\ast + T^\ast = S + T \in \scal,
+        (S + T)^\ast = S^\ast + T^\ast = S + T \in \SSS,
     \]
     and
     \[
-        (\lambda T)^\ast = \bar{\lambda} T^\ast = \lambda T \in \scal.
+        (\lambda T)^\ast = \bar{\lambda} T^\ast = \lambda T \in \SSS.
     \]
-    Therefore, $\scal$ is closed under addition and scalar multiplication, and contains the zero operator, so it is a subspace of $\lin{V}$.
+    Therefore, $\SSS$ is closed under addition and scalar multiplication, and contains the zero operator, so it is a subspace of $\lin{V}$.
     \item Let $n = \dim V$, and let $e_1, \dots, e_n$ be an orthonormal basis of $V$.
-    By 7.9, it follows that $T$ is self-adjoint if and only if $\mcal(T)$ is a symmetric matrix, i.e., $\mcal(T) = \mcal(T)\trans$.
+    By 7.9, it follows that $T$ is self-adjoint if and only if $\MMM(T)$ is a symmetric matrix, i.e., $\MMM(T) = \MMM(T)\trans$.
     Since a symmetric $n \times n$ matrix is determined by the entries on and above the main diagonal, the dimension of the subspace of symmetric matrices is
     \[
         \frac{n(n+1)}{2}. \qedhere
@@ -430,14 +430,14 @@
 \end{solenum}
 
 \begin{exercise}{7a17}
-    Suppose $\fbb = \cbb$.
+    Suppose $\FF = \CC$.
     Show that the set of self-adjoint operators on $V$ is not a subspace of $\lin{V}$.
 \end{exercise}
 
 \begin{sol}
     Note the result is not true when $V = \set 0$, since the only operator on $V$ is the zero operator, which is self-adjoint.
-    Let $\scal$ be the set of self-adjoint operators on $V$.
-    If $\scal$ were a subspace of $\lin{V}$, consider $iI$, where $I \in \scal$ is the identity operator on $V$.
+    Let $\SSS$ be the set of self-adjoint operators on $V$.
+    If $\SSS$ were a subspace of $\lin{V}$, consider $iI$, where $I \in \SSS$ is the identity operator on $V$.
     Then
     \[
         (iI)^\ast = \bar\imath I = -iI \neq iI.
@@ -459,7 +459,7 @@
     \]
     Then
     \[
-        \mcal(S) = 
+        \MMM(S) = 
         \begin{pmatrix}
             0 & 1 & \cdots & 0 \\
             1 & 0 & \cdots & 0 \\
@@ -467,10 +467,10 @@
             0 & 0 & \cdots & 0
         \end{pmatrix}.
     \]
-    From this, we see that $\mcal(S) = \mcal(S)\trans$, so $S$ is normal.
+    From this, we see that $\MMM(S) = \MMM(S)\trans$, so $S$ is normal.
     Moreover,
     \[
-        \mcal(T) = 
+        \MMM(T) = 
         \begin{pmatrix}
             0 & 1 & \cdots & 0 \\
             -1 & 0 & \cdots & 0 \\
@@ -478,17 +478,17 @@
             0 & 0 & \cdots & 0
         \end{pmatrix}.
     \]
-    Direct computation yields $\mcal(T)\mcal(T)^\ast = \mcal(T)^\ast\mcal(T)$, so $T$ is normal.
+    Direct computation yields $\MMM(T)\MMM(T)^\ast = \MMM(T)^\ast\MMM(T)$, so $T$ is normal.
     However, $S + T$ is not normal, as can be seen by computing
     \[
-        \mcal(S + T) = 
+        \MMM(S + T) = 
         \begin{pmatrix}
             0 & 2 & \cdots & 0 \\
             0 & 0 & \cdots & 0 \\
             \vdots & \vdots & \ddots & \vdots \\
             0 & 0 & \cdots & 0
         \end{pmatrix}, \quad
-        \mcal(S + T)^\ast = 
+        \MMM(S + T)^\ast = 
         \begin{pmatrix}
             0 & 0 & \cdots & 0 \\
             2 & 0 & \cdots & 0 \\
@@ -496,7 +496,7 @@
             0 & 0 & \cdots & 0
         \end{pmatrix}.
     \]
-    Direct computation shows that $\mcal(S + T)\mcal(S + T)^\ast \neq \mcal(S + T)^\ast\mcal(S + T)$, so $S + T$ is not normal.
+    Direct computation shows that $\MMM(S + T)\MMM(S + T)^\ast \neq \MMM(S + T)^\ast\MMM(S + T)$, so $S + T$ is not normal.
 \end{sol}
 
 \begin{exercise}{7a19}
@@ -584,12 +584,12 @@
 \end{sol}
 
 \begin{exercise}{7a21}
-    Suppose $D : \pcal_8(\rbb) \to \pcal_8(\rbb)$ is the differentiation operator defined by $Dp = p'$.
-    Prove that there does not exist an inner product on $\pcal_8(\rbb)$ that makes $D$ a normal operator.
+    Suppose $D : \PPP_8(\RR) \to \PPP_8(\RR)$ is the differentiation operator defined by $Dp = p'$.
+    Prove that there does not exist an inner product on $\PPP_8(\RR)$ that makes $D$ a normal operator.
 \end{exercise}
 
 \begin{sol}
-    If there did exist an inner product on $\pcal_8(\rbb)$ that makes $D$ a normal operator, then $\norm{Dp} = \norm{D^\ast p}$ for all $p \in \pcal_8(\rbb)$, by 7.20.
+    If there did exist an inner product on $\PPP_8(\RR)$ that makes $D$ a normal operator, then $\norm{Dp} = \norm{D^\ast p}$ for all $p \in \PPP_8(\RR)$, by 7.20.
     Consider $p = x$ so that $Dp = 1 \neq 0$, but $D^2 p = 0$.
     Then applying 7.20 to $Dp$, we get
     \[
@@ -605,7 +605,7 @@
 \end{sol}
 
 \begin{exercise}{7a22}
-    Give an example of an operator $T \in \lin{\rbb^3}$ such that $T$ is normal but not self-adjoint.
+    Give an example of an operator $T \in \lin{\RR^3}$ such that $T$ is normal but not self-adjoint.
 \end{exercise}
 
 \begin{sol}
@@ -617,16 +617,16 @@
             0 & 0 & 1
         \end{pmatrix}
     \]
-    with respect to the standard basis of $\rbb^3$, which is orthonormal.
+    with respect to the standard basis of $\RR^3$, which is orthonormal.
     Then $T$ is normal because
     \[
-        \mcal(T^\ast) = 
+        \MMM(T^\ast) = 
         \begin{pmatrix}
             0 & 1 & 0 \\
             -1 & 0 & 0 \\
             0 & 0 & 1
         \end{pmatrix}
-        = \mcal(T)^\ast.
+        = \MMM(T)^\ast.
     \]
     By direct computation, we have
     \[
@@ -670,7 +670,7 @@
     \[
         \bar{a_0} + \bar{a_1} z + \bar{a_2} z^2 + \cdots + \bar{a_{m-1}} z^{m-1} + z^m.
     \]
-    \note{This exercise shows that the minimal polynomial of $T^\ast$ equals the minimal polynomial of $T$ if $\fbb = \rbb$.}
+    \note{This exercise shows that the minimal polynomial of $T^\ast$ equals the minimal polynomial of $T$ if $\FF = \RR$.}
 \end{exercise}
 
 \begin{sol}
@@ -731,7 +731,7 @@
         Hence, $x$ and $u$ are linearly dependent.
 
         \leftimp Conversely, suppose one of $u$ or $x$ is zero. Then $T = 0 = T^\ast$, so $T$ is self-adjoint.
-        If both are nonzero and linearly dependent, let $x = \lambda u$ for some $\lambda \in \rbb$. Then for all $v \in V$,
+        If both are nonzero and linearly dependent, let $x = \lambda u$ for some $\lambda \in \RR$. Then for all $v \in V$,
         \[
             Tv = \ip{v, u}x = \ip{v, u} \lambda u = \lambda \ip{v, u} u = T^\ast v,
         \]
@@ -755,7 +755,7 @@
         so $u$ and $x$ are linearly dependent.
 
         \leftimp If one of $u$ or $x$ is zero, then $T = 0 = T^\ast$, so $T$ is normal.
-        If both are nonzero and linearly dependent, let $u = \mu x$ for some $\mu \in \fbb$.
+        If both are nonzero and linearly dependent, let $u = \mu x$ for some $\mu \in \FF$.
         Then for all $y \in V$,
         \[
             TT^\ast y = \norm{u}^2 \ip{y, x}x = \norm{\mu x}^2 \ip{y, x}x = \abs{\mu}^2 \norm{x}^2 \ip{y, x}x,
@@ -805,7 +805,7 @@
 
 \begin{exercise}{7a28}
     Suppose $T \in \lin{V}$ is normal.
-    Prove that if $\lambda \in \fbb$, then the minimal polynomial of $T$ is not a polynomial multiple of $(x - \lambda)^2$.
+    Prove that if $\lambda \in \FF$, then the minimal polynomial of $T$ is not a polynomial multiple of $(x - \lambda)^2$.
 \end{exercise}
 
 \begin{sol}
@@ -825,16 +825,16 @@
 \end{exercise}
 
 \begin{sol}
-    Let $V = \fbb^2$, and consider the standard orthonormal basis $e_1, e_2$.
+    Let $V = \FF^2$, and consider the standard orthonormal basis $e_1, e_2$.
     Define $T \in \lin{V}$ by $T(e_1) = e_1 - e_2$ and $T(e_2) = e_1$.
     Then
     \[
-        \mcal(T) = 
+        \MMM(T) = 
         \begin{pmatrix}
             1 & 1 \\
             -1 & 0 \\
         \end{pmatrix}, \quad
-        \mcal(T^\ast) = 
+        \MMM(T^\ast) = 
         \begin{pmatrix}
             1 & -1 \\
             1 & 0 \\
@@ -852,12 +852,12 @@
     Hence, $\norm{Te_k} = \norm{T^\ast e_k}$ for each $k = 1, 2$.
     However, $T$ is not normal because
     \[
-        \mcal(TT^\ast) =
+        \MMM(TT^\ast) =
         \begin{pmatrix}
             2 & -1 \\
             -1 & 1 \\
         \end{pmatrix}, \quad
-        \mcal(T^\ast T) =
+        \MMM(T^\ast T) =
         \begin{pmatrix}
             2 & 1 \\
             1 & 1
@@ -867,7 +867,7 @@
 \end{sol}
 
 \begin{exercise}{7a30}
-    Suppose that $T \in \lin{\fbb^3}$ is normal and $T(1, 1, 1) = (2, 2, 2)$.
+    Suppose that $T \in \lin{\FF^3}$ is normal and $T(1, 1, 1) = (2, 2, 2)$.
     Suppose $(z_1, z_2, z_3) \in \nul T$.
     Prove that $z_1 + z_2 + z_3 = 0$.
 \end{exercise}

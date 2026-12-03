@@ -26,7 +26,7 @@
 \end{soliff}
 
 \begin{exercise}{9d2}
-    Give an example of six distinct vectors $v_1, v_2, v_3, w_1, w_2, w_3$ in $\rbb^3$ such that
+    Give an example of six distinct vectors $v_1, v_2, v_3, w_1, w_2, w_3$ in $\RR^3$ such that
     \[
         v_1 \otimes w_1 + v_2 \otimes w_2 + v_3 \otimes w_3 = 0
     \]
@@ -34,7 +34,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, e_2, e_3$ be the standard basis of $\rbb^3$.
+    Let $e_1, e_2, e_3$ be the standard basis of $\RR^3$.
     Define the vectors
     \begin{align*}
         v_1 &= e_1, & v_2 &= e_2, & v_3 &= e_1 + 2 e_2, \\
@@ -43,7 +43,7 @@
     Let $x = e_1 \otimes e_3$ and $y = e_2 \otimes e_3$.
     By 9.73, $v_1 \otimes w_1 = x$, $v_2 \otimes w_2 = 2y$, and $v_3 \otimes w_3 = -x - 2y$, which sum to $0$.
     By 9.74(a), the list $x, y$ is linearly independent.
-    Note that $\lambda x + \mu(-x - 2y) = (\lambda - \mu)x - 2\mu y$, and $\lambda (2y) + \mu(-x - 2y) = -\mu x + (2\lambda - 2\mu)y$ for $\lambda, \mu \in \rbb$.
+    Note that $\lambda x + \mu(-x - 2y) = (\lambda - \mu)x - 2\mu y$, and $\lambda (2y) + \mu(-x - 2y) = -\mu x + (2\lambda - 2\mu)y$ for $\lambda, \mu \in \RR$.
     Since $x$ and $y$ are linearly independent, these expressions can only be zero if $\lambda = \mu = 0$.
     Therefore, no two of $x, 2y, -x - 2y$ are scalar multiples of each other.
 \end{sol}
@@ -59,7 +59,7 @@
 
 \begin{sol}
     Let $n = \dim W$ and let $u_1, \ldots, u_n$ be a basis of $W$.
-    Write $w_k = \sum_{j=1}^n \lambda_{j, k} u_j$ for $\lambda_{j, k} \in \fbb$.
+    Write $w_k = \sum_{j=1}^n \lambda_{j, k} u_j$ for $\lambda_{j, k} \in \FF$.
     By 9.73, we have
     \[
         0 = \sum_{k=1}^m v_k \otimes w_k = \sum_{k=1}^m v_k \otimes \sum_{j=1}^n \lambda_{j, k} u_j = \sum_{k=1}^m \sum_{j=1}^n \lambda_{j, k} (v_k \otimes u_j).
@@ -103,12 +103,12 @@
 
 \begin{exercise}{9d5}
     Suppose $m$ and $n$ are positive integers.
-    For $v \in \fbb^m$ and $w \in \fbb^n$, identify $v \otimes w$ with an $m$-by-$n$ matrix as in Example 9.76.
+    For $v \in \FF^m$ and $w \in \FF^n$, identify $v \otimes w$ with an $m$-by-$n$ matrix as in Example 9.76.
     With that identification, show that the set
     \[
-        \set{v \otimes w : v \in \fbb^m \text{ and } w \in \fbb^n}
+        \set{v \otimes w : v \in \FF^m \text{ and } w \in \FF^n}
     \]
-    is the set of $m$-by-$n$ matrices (with entries in $\fbb$) that have rank at most one.
+    is the set of $m$-by-$n$ matrices (with entries in $\FF$) that have rank at most one.
 \end{exercise}
 
 \begin{soliff}
@@ -118,22 +118,22 @@
 
     \leftset Suppose $A$ is an $m$-by-$n$ matrix of rank at most one.
     If $A = 0$, then $A = 0 \otimes 0$.
-    Otherwise, $\rank A = 1$, so by 3.56, $A = BC$ for $B \in \fbb^{m, 1}$ and $C \in \fbb^{1, n}$.
+    Otherwise, $\rank A = 1$, so by 3.56, $A = BC$ for $B \in \FF^{m, 1}$ and $C \in \FF^{1, n}$.
     Let $x = (B_{1,1}, \ldots, B_{m,1})$ and $y = (C_{1,1}, \ldots, C_{1,n})$.
     By 3.46, $A_{j,k} = B_{j,1} C_{1,k}$ for all $j$ and $k$, so $A = x \otimes y$ by 9.76.
 \end{soliff}
 
 \begin{exercise}{9d6}
     Suppose $m$ and $n$ are positive integers.
-    Give a description, analogous to \exref{9d5}, of the set of $m$-by-$n$ matrices (with entries in $\fbb$) that have rank at most two.
+    Give a description, analogous to \exref{9d5}, of the set of $m$-by-$n$ matrices (with entries in $\FF$) that have rank at most two.
 \end{exercise}
 
 \begin{sol}
-    Identify each element of $\fbb^m \otimes \fbb^n$ with its coefficient matrix with respect to the basis of 9.74(b).
+    Identify each element of $\FF^m \otimes \FF^n$ with its coefficient matrix with respect to the basis of 9.74(b).
     Note that this identification is linear and extends 9.76.
     We claim that the set
     \[
-        \set{v_1 \otimes w_1 + v_2 \otimes w_2 : v_1, v_2 \in \fbb^m, w_1, w_2 \in \fbb^n}
+        \set{v_1 \otimes w_1 + v_2 \otimes w_2 : v_1, v_2 \in \FF^m, w_1, w_2 \in \FF^n}
     \]
     is the set of $m$-by-$n$ matrices that have rank at most two.
     
@@ -143,8 +143,8 @@
     Since $\dim \spn(v_1, v_2) \leq 2$ by 2.30, the rank of $u$ is at most two.
 
     \leftset Suppose $A$ is an $m$-by-$n$ matrix of rank at most two.
-    If $A$ has rank at most one, then \exref{9d5} and \exref{9d1} imply that $A = v \otimes w + 0 \otimes 0$ for some $v \in \fbb^m$ and $w \in \fbb^n$.
-    If $A$ has rank two, then by 3.56, $A = BC$ for some $B \in \fbb^{m, 2}$ and $C \in \fbb^{2, n}$.
+    If $A$ has rank at most one, then \exref{9d5} and \exref{9d1} imply that $A = v \otimes w + 0 \otimes 0$ for some $v \in \FF^m$ and $w \in \FF^n$.
+    If $A$ has rank two, then by 3.56, $A = BC$ for some $B \in \FF^{m, 2}$ and $C \in \FF^{2, n}$.
     Let $x_\ell$ be the $\ell$th column of $B$ and $y_\ell$ be the $\ell$th row of $C$ for $\ell = 1, 2$.
     By 3.46, $A_{j,k} = B_{j,1} C_{1,k} + B_{j,2} C_{2,k}$ for all $j$ and $k$, so $A = x_1 \otimes y_1 + x_2 \otimes y_2$.
 \end{sol}
@@ -272,9 +272,9 @@
 \begin{sol}
     By 6.35, there exists an orthonormal basis $e_1^k, \ldots, e_{n_k}^k$ of $V_k$ for each $k = 1, \ldots, m$.
     For each $J = (j_1, \ldots, j_m) \in \set{1, \ldots, n_1} \times \cdots \times \set{1, \ldots, n_m}$, define $E_J = e_{j_1}^1 \otimes \cdots \otimes e_{j_m}^m$.
-    By 9.90, $\ecal = \set{E_J}_J$ is a basis of $V_1 \otimes \cdots \otimes V_m$.
-    By the lemma proved in \exref{7b24}, there exists an inner product on $V_1 \otimes \cdots \otimes V_m$ such that $\ecal$ is an orthonormal basis.
-    Then for any $w \in V_1 \otimes \cdots \otimes V_m$, $\ip{w, E_J}$ is the coefficient of $E_J$ in the expansion of $w$ in the basis $\ecal$ by 6.30(a) and 2.28.
+    By 9.90, $\EEE = \set{E_J}_J$ is a basis of $V_1 \otimes \cdots \otimes V_m$.
+    By the lemma proved in \exref{7b24}, there exists an inner product on $V_1 \otimes \cdots \otimes V_m$ such that $\EEE$ is an orthonormal basis.
+    Then for any $w \in V_1 \otimes \cdots \otimes V_m$, $\ip{w, E_J}$ is the coefficient of $E_J$ in the expansion of $w$ in the basis $\EEE$ by 6.30(a) and 2.28.
     For any $(v_1, \ldots, v_m), (u_1, \ldots, u_m) \in V_1 \times \cdots \times V_m$, fix $x = v_1 \otimes \cdots \otimes v_m$ and $y = u_1 \otimes \cdots \otimes u_m$.
     Define
     \[

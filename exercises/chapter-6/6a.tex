@@ -32,7 +32,7 @@
     \begin{itemize}
         \item $\ip{u, v}_1 = \ip{Su, Sv} = \bar{\ip{Sv, Su}} = \bar{\ip{v, u}_1}$ for all $u, v \in V$.
         \item $\ip{u + w, v}_1 = \ip{S(u + w), Sv} = \ip{Su + Sw, Sv} = \ip{Su, Sv} + \ip{Sw, Sv} = \ip{u, v}_1 + \ip{w, v}_1$ for all $u, v, w \in V$.
-        \item $\ip{\alpha u, v}_1 = \ip{S(\alpha u), Sv} = \ip{\alpha Su, Sv} = \alpha \ip{Su, Sv} = \alpha \ip{u, v}_1$ for all $u, v \in V$ and $\alpha \in \fbb$.
+        \item $\ip{\alpha u, v}_1 = \ip{S(\alpha u), Sv} = \ip{\alpha Su, Sv} = \alpha \ip{Su, Sv} = \alpha \ip{u, v}_1$ for all $u, v \in V$ and $\alpha \in \FF$.
         \item $\ip{u, u}_1 = \ip{Su, Su} = \norm{Su}^2 \geq 0$ for all $u \in V$.
     \end{itemize}
     The only property that may not hold is definiteness.
@@ -43,8 +43,8 @@
 
 \begin{exercise}{6a3}
     \begin{subexercises}
-        \item Show that the function taking an ordered pair $((x_1, x_2), (y_1, y_2))$ of elements of $\rbb^2$ to $|x_1 y_1| + |x_2 y_2|$ is not an inner product on $\rbb^2$.
-        \item Show that the function taking an ordered pair $((x_1, x_2, x_3), (y_1, y_2, y_3))$ of elements of $\rbb^3$ to $x_1 y_1 + x_3 y_3$ is not an inner product on $\rbb^3$.
+        \item Show that the function taking an ordered pair $((x_1, x_2), (y_1, y_2))$ of elements of $\RR^2$ to $|x_1 y_1| + |x_2 y_2|$ is not an inner product on $\RR^2$.
+        \item Show that the function taking an ordered pair $((x_1, x_2, x_3), (y_1, y_2, y_3))$ of elements of $\RR^3$ to $x_1 y_1 + x_3 y_3$ is not an inner product on $\RR^3$.
     \end{subexercises}
 \end{exercise}
 
@@ -98,17 +98,17 @@
 
 \begin{exercise}{6a6}
     Suppose $u, v \in V$.
-    Prove that $\ip{u, v} = 0 \iff \norm{u} \leq \norm{u + av}$ for all $a \in \fbb$.
+    Prove that $\ip{u, v} = 0 \iff \norm{u} \leq \norm{u + av}$ for all $a \in \FF$.
 \end{exercise}
 
 \begin{sol}
     Suppose $\ip{u, v} = 0$.
-    Then for all $a \in \fbb$, we have $\ip{u, av} = 0$.
+    Then for all $a \in \FF$, we have $\ip{u, av} = 0$.
     By the Pythagorean theorem, we have
     \[
         \norm{u + av}^2 = \norm{u}^2 + \norm{av}^2 \geq \norm{u}^2,
     \]
-    Conversely, suppose that $\norm{u} \leq \norm{u + av}$ for all $a \in \fbb$.
+    Conversely, suppose that $\norm{u} \leq \norm{u + av}$ for all $a \in \FF$.
     If $v = 0$, then $\ip{u, v} = 0$.
     Otherwise, consider $v \neq 0$, and let $a = -\frac{\ip{u, v}}{\norm{v}^2}$.
     We have $\ip{u + av, v} = 0$, so $\ip{u + av, av} = 0$.
@@ -122,21 +122,21 @@
 
 \begin{exercise}{6a7}
     Suppose $u, v \in V$.
-    Prove that $\norm{au + bv} = \norm{bu + av}$ for all $a, b \in \rbb$ if and only if $\norm{u} = \norm{v}$.
+    Prove that $\norm{au + bv} = \norm{bu + av}$ for all $a, b \in \RR$ if and only if $\norm{u} = \norm{v}$.
 \end{exercise}
 
 \begin{sol}
-    For all $a, b \in \rbb$, we have
+    For all $a, b \in \RR$, we have
     \begin{align*}
         \norm{au + bv}^2 = \norm{bu + av}^2 &\iff \ip{au + bv, au + bv} = \ip{bu + av, bu + av} \\
         &\iff a^2\norm{u}^2 + 2ab\Re\ip{u, v} + b^2\norm{v}^2 = b^2\norm{u}^2 + 2ab\Re\ip{u, v} + a^2\norm{v}^2 \\
         &\iff (a^2 - b^2)(\norm{u}^2 - \norm{v}^2) = 0.
     \end{align*}
-    Since there exist $a, b \in \rbb$ such that $a^2 - b^2 \neq 0$, we have $\norm{au + bv} = \norm{bu + av}$ for all $a, b \in \rbb$ if and only if $\norm{u}^2 - \norm{v}^2 = 0$, which is equivalent to $\norm{u} = \norm{v}$.
+    Since there exist $a, b \in \RR$ such that $a^2 - b^2 \neq 0$, we have $\norm{au + bv} = \norm{bu + av}$ for all $a, b \in \RR$ if and only if $\norm{u}^2 - \norm{v}^2 = 0$, which is equivalent to $\norm{u} = \norm{v}$.
 \end{sol}
 
 \begin{exercise}{6a8}
-    Suppose $a, b, c, x, y \in \rbb$ and $a^2 + b^2 + c^2 + x^2 + y^2 \leq 1$.
+    Suppose $a, b, c, x, y \in \RR$ and $a^2 + b^2 + c^2 + x^2 + y^2 \leq 1$.
     Prove that $a + b + c + 4x + 9y \leq 10$.
 \end{exercise}
 
@@ -172,7 +172,7 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the vectors $(\norm{u}, \sqrt{1 - \norm{u}^2})$ and $(\norm{v}, \sqrt{1 - \norm{v}^2})$ in $\rbb^2$.
+    Consider the vectors $(\norm{u}, \sqrt{1 - \norm{u}^2})$ and $(\norm{v}, \sqrt{1 - \norm{v}^2})$ in $\RR^2$.
     By the Cauchy--Schwarz inequality, we have
     \[
         \norm{u}\,\norm{v} + \sqrt{1 - \norm{u}^2}\sqrt{1 - \norm{v}^2} \leq \sqrt{\norm{u}^2 + 1 - \norm{u}^2}\sqrt{\norm{v}^2 + 1 - \norm{v}^2} = 1.
@@ -185,11 +185,11 @@
 \end{sol}
 
 \begin{exercise}{6a11}
-    Find vectors $u, v \in \rbb^2$ such that $u$ is a scalar multiple of $(1, 3)$, $v$ is orthogonal to $(1, 3)$, and $(1, 2) = u + v$.
+    Find vectors $u, v \in \RR^2$ such that $u$ is a scalar multiple of $(1, 3)$, $v$ is orthogonal to $(1, 3)$, and $(1, 2) = u + v$.
 \end{exercise}
 
 \begin{sol}
-    Let $u = a(1, 3) = (a, 3a)$ for some $a \in \rbb$.
+    Let $u = a(1, 3) = (a, 3a)$ for some $a \in \RR$.
     Then $v = (1, 2) - u = (1 - a, 2 - 3a)$.
     Since $v$ is orthogonal to $(1, 3)$, we have
     \[
@@ -208,7 +208,7 @@
 \end{exercise}
 
 \begin{solenum}
-    \item Consider the vectors in $\rbb^4$:
+    \item Consider the vectors in $\RR^4$:
     \begin{align*}
         u &= \left(\sqrt{a}, \sqrt{b}, \sqrt{c}, \sqrt{d}\right) \implies \norm{u}^2 = a + b + c + d, \\
         v &= \left(\frac{1}{\sqrt{a}}, \frac{1}{\sqrt{b}}, \frac{1}{\sqrt{c}}, \frac{1}{\sqrt{d}}\right) \implies \norm{v}^2 = \frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}.
@@ -222,7 +222,7 @@
         16 = |\ip{u, v}|^2 \leq \norm{u}^2\,\norm{v}^2 = (a + b + c + d)\left(\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}\right).
     \]
     \item By the equality condition of the Cauchy--Schwarz inequality, we have equality if and only if $u$ is a scalar multiple of $v$.
-    If $u = \alpha v$ for some $\alpha \in \rbb$, then
+    If $u = \alpha v$ for some $\alpha \in \RR$, then
     \[
         \begin{cases}
             \sqrt{a} = \alpha\frac{1}{\sqrt{a}} \implies a = \alpha, \\
@@ -236,13 +236,13 @@
 
 \begin{exercise}{6a13}
     Show that the square of an average is less than or equal to the average of the squares.
-    More precisely, show that if $a_1, \ldots, a_n \in \rbb$, then the square of the average of $a_1, \ldots, a_n$ is less than or equal to the average of $a_1^2, \ldots, a_n^2$.
+    More precisely, show that if $a_1, \ldots, a_n \in \RR$, then the square of the average of $a_1, \ldots, a_n$ is less than or equal to the average of $a_1^2, \ldots, a_n^2$.
 
     \remark{This is known as the QM--AM inequality, which is a special case of the power mean inequality.}
 \end{exercise}
 
 \begin{sol}
-    Let $u = (a_1, \ldots, a_n)$ and $v = (1, \ldots, 1) \in \rbb^n$.
+    Let $u = (a_1, \ldots, a_n)$ and $v = (1, \ldots, 1) \in \RR^n$.
     Then $\norm{u}^2 = a_1^2 + \cdots + a_n^2$ and $\norm{v}^2 = n$.
     By the Cauchy--Schwarz inequality, we have
     \[
@@ -276,13 +276,13 @@
     \end{align*}
 
     Equality holds if and only if $\Re\ip{v, u} = |\ip{v, u}| = \norm{v}$.
-    The second equality implies $v = \alpha u$ for some $\alpha \in \fbb$.
+    The second equality implies $v = \alpha u$ for some $\alpha \in \FF$.
     Since $\alpha = \ip{v, u}$ and $\Re\ip{v, u} = |\ip{v, u}|$, we have $\alpha = \norm{v} > 0$.
     Therefore, $u = v/\norm{v}$.
 \end{sol}
 
 \begin{exercise}{6a15}
-    Suppose $u, v$ are nonzero vectors in $\rbb^2$.
+    Suppose $u, v$ are nonzero vectors in $\RR^2$.
     Prove that
     \[
         \ip{u, v} = \norm{u}\, \norm{v} \cos\theta,
@@ -310,9 +310,9 @@
 \end{sol}
 
 \begin{exercise}{6a16}
-    The angle between two vectors (thought of as arrows with initial point at the origin) in $\rbb^2$ or $\rbb^3$ can be defined geometrically.
-    However, geometry is not as clear in $\rbb^n$ for $n > 3$.
-    Thus, the angle between two nonzero vectors $x, y \in \rbb^n$ is defined to be
+    The angle between two vectors (thought of as arrows with initial point at the origin) in $\RR^2$ or $\RR^3$ can be defined geometrically.
+    However, geometry is not as clear in $\RR^n$ for $n > 3$.
+    Thus, the angle between two nonzero vectors $x, y \in \RR^n$ is defined to be
     \[
         \arccos \frac{\ip{x, y}}{\norm{x}\, \norm{y}},
     \]
@@ -321,8 +321,8 @@
 \end{exercise}
 
 \begin{sol}
-    The Cauchy--Schwarz inequality states that $|\ip{x, y}| \leq \norm{x}\,\norm{y}$ for all $x, y \in \rbb^n$.
-    Therefore, if $x$ and $y$ are nonzero vectors in $\rbb^n$, then
+    The Cauchy--Schwarz inequality states that $|\ip{x, y}| \leq \norm{x}\,\norm{y}$ for all $x, y \in \RR^n$.
+    Therefore, if $x$ and $y$ are nonzero vectors in $\RR^n$, then
     \[
         -1 \leq -\frac{|\ip{x, y}|}{\norm{x}\,\norm{y}} \leq \frac{\ip{x, y}}{\norm{x}\,\norm{y}} \leq \frac{|\ip{x, y}|}{\norm{x}\,\norm{y}} \leq 1.
     \]
@@ -341,7 +341,7 @@
 \begin{sol}
     Define the vectors
     \[
-        u = \left(\sqrt{1}a_1, \sqrt{2}a_2, \ldots, \sqrt{n}a_n\right), \quad v = \left(\frac{b_1}{\sqrt{1}}, \frac{b_2}{\sqrt{2}}, \ldots, \frac{b_n}{\sqrt{n}}\right) \in \rbb^n.
+        u = \left(\sqrt{1}a_1, \sqrt{2}a_2, \ldots, \sqrt{n}a_n\right), \quad v = \left(\frac{b_1}{\sqrt{1}}, \frac{b_2}{\sqrt{2}}, \ldots, \frac{b_n}{\sqrt{n}}\right) \in \RR^n.
     \]
     Then
     \[
@@ -390,15 +390,15 @@
     Suppose $v_1, \ldots, v_n$ is a basis of $V$ and $T \in \lin{V}$.
     Prove that if $\lambda$ is an eigenvalue of $T$, then
     \[
-        |\lambda|^2 \leq \sum_{j=1}^{n} \sum_{k=1}^{n} |\mcal(T)_{j,k}|^2,
+        |\lambda|^2 \leq \sum_{j=1}^{n} \sum_{k=1}^{n} |\MMM(T)_{j,k}|^2,
     \]
-    where $\mcal(T)_{j,k}$ denotes the entry in row $j$, column $k$ of the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
+    where $\MMM(T)_{j,k}$ denotes the entry in row $j$, column $k$ of the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
 \end{exercise}
 
 \begin{sol}
     Let $u \in V$ be an eigenvector of $T$ corresponding to the eigenvalue $\lambda$, so $Tu = \lambda u$.
-    Let $A = \mcal(T)$ be the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
-    From $Tu = \lambda u$, the coordinate vector $x \in \fbb^n$ of $u$ with respect to the basis $v_1, \ldots, v_n$ satisfies $Ax = \lambda x$.
+    Let $A = \MMM(T)$ be the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
+    From $Tu = \lambda u$, the coordinate vector $x \in \FF^n$ of $u$ with respect to the basis $v_1, \ldots, v_n$ satisfies $Ax = \lambda x$.
     Note that $x \neq 0$ since $u \neq 0$.
 
     Applying the Cauchy--Schwarz inequality to the rows of $A$, we have
@@ -412,7 +412,7 @@
     Prove that if $u, v \in V$, then $\bigl|\, \norm{u} - \norm{v}\, \bigr| \leq \norm{u - v}$.
     
     \hint{The inequality above is called the \term{reverse triangle inequality}.
-    For the reverse triangle inequality when $V = \cbb$, see \exref{4-2}.}
+    For the reverse triangle inequality when $V = \CC$, see \exref{4-2}.}
 \end{exercise}
 
 \begin{sol}
@@ -519,11 +519,11 @@
 \end{sol}
 
 \begin{exercise}{6a24}
-    Prove or give a counterexample: If $\norm{\cdot}$ is the norm associated with an inner product on $\rbb^2$, then there exists $(x, y) \in \rbb^2$ such that $\norm{(x, y)} \neq \max\set{|x|, |y|}$.
+    Prove or give a counterexample: If $\norm{\cdot}$ is the norm associated with an inner product on $\RR^2$, then there exists $(x, y) \in \RR^2$ such that $\norm{(x, y)} \neq \max\set{|x|, |y|}$.
 \end{exercise}
 
 \begin{sol}
-    If we define the norm as $\norm{(x, y)} = \max\set{|x|, |y|}$ for all $(x, y) \in \rbb^2$, then take $u = (1, 0)$ and $v = (0, 1)$.
+    If we define the norm as $\norm{(x, y)} = \max\set{|x|, |y|}$ for all $(x, y) \in \RR^2$, then take $u = (1, 0)$ and $v = (0, 1)$.
     Then
     \[
         \norm{u + v}^2 + \norm{u - v}^2 = 1 + 1 = 2,
@@ -537,24 +537,24 @@
 
 \begin{exercise}{6a25}
     Suppose $p > 0$.
-    Prove that there is an inner product on $\rbb^2$ such that the associated norm is given by
+    Prove that there is an inner product on $\RR^2$ such that the associated norm is given by
     \[
         \norm{(x, y)} = (|x|^p + |y|^p)^{1/p}
     \]
-    for all $(x, y) \in \rbb^2$ if and only if $p = 2$.
+    for all $(x, y) \in \RR^2$ if and only if $p = 2$.
 \end{exercise}
 
 \begin{sol}
-    If $p = 2$, then the standard inner product on $\rbb^2$ gives the associated norm
+    If $p = 2$, then the standard inner product on $\RR^2$ gives the associated norm
     \[
         \norm{(x, y)} = (|x|^2 + |y|^2)^{1/2}.
     \]
 
-    Now suppose there is an inner product on $\rbb^2$ such that the associated norm is given by
+    Now suppose there is an inner product on $\RR^2$ such that the associated norm is given by
     \[
         \norm{(x, y)} = (|x|^p + |y|^p)^{1/p}
     \]
-    for all $(x, y) \in \rbb^2$.
+    for all $(x, y) \in \RR^2$.
     Then the parallelogram equality must hold for this norm.
     Let $u = (1, 0)$ and $v = (0, 1)$.
     Then
@@ -614,7 +614,7 @@
         &= 4\Re\ip{u, iv}.
     \end{align*}
 
-    Let $\ip{u, v} = a + bi$ for some $a, b \in \rbb$.
+    Let $\ip{u, v} = a + bi$ for some $a, b \in \RR$.
     Then
     \[
         \ip{u, iv} = \bar \imath\ip{u, v} = -i(a + bi) = b - ai,
@@ -632,16 +632,16 @@
     \[
         \norm{\cdot} : U \to [0, \infty)
     \]
-    such that $\norm{u} = 0$ if and only if $u = 0$, $\norm{\alpha u} = |\alpha|\,\norm{u}$ for all $\alpha \in \fbb$ and all $u \in U$, and $\norm{u + v} \leq \norm{u} + \norm{v}$ for all $u, v \in U$.
+    such that $\norm{u} = 0$ if and only if $u = 0$, $\norm{\alpha u} = |\alpha|\,\norm{u}$ for all $\alpha \in \FF$ and all $u \in U$, and $\norm{u + v} \leq \norm{u} + \norm{v}$ for all $u, v \in U$.
     Prove that a norm satisfying the parallelogram equality comes from an inner product (in other words, show that if $\norm{\cdot}$ is a norm on $U$ satisfying the parallelogram equality, then there is an inner product $\ip{\cdot, \cdot}$ on $U$ such that $\norm{u} = \ip{u, u}^{1/2}$ for all $u \in U$).
 
     \remark{This is a highly non-trivial result known as the \term{Jordan--von Neumann theorem}.
-    The proof is not easy since it requires density of $\qbb$ in $\rbb$ to ensure homogeneity from the rational numbers extends to the real numbers via continuity.}
+    The proof is not easy since it requires density of $\QQ$ in $\RR$ to ensure homogeneity from the rational numbers extends to the real numbers via continuity.}
 \end{exercise}
 
 \begin{sol}
     Suppose $\norm{\cdot}$ is a norm on $U$ satisfying the parallelogram equality.
-    We first work in the case that $\fbb = \rbb$.
+    We first work in the case that $\FF = \RR$.
     Define
     \[
         \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2}{4}
@@ -685,8 +685,8 @@
         \[
             \ip{u + v, w} = \ip{2x, w} = 2\ip{x, w} = \ip{x + y, w} + \ip{x - y, w} = \ip{u, w} + \ip{v, w}.
         \]
-        \item \textbf{Homogeneity in the First Slot}: Let $u, v \in U$ and $\alpha \in \rbb$.
-        We show that $\ip{\alpha u, v} = \alpha \ip{u, v}$ for all $\alpha \in \rbb$.
+        \item \textbf{Homogeneity in the First Slot}: Let $u, v \in U$ and $\alpha \in \RR$.
+        We show that $\ip{\alpha u, v} = \alpha \ip{u, v}$ for all $\alpha \in \RR$.
         If $\alpha = 0$, then
         \[
             \ip{0, v} = \frac{\norm{0 + v}^2 - \norm{0 - v}^2}{4} = \frac{\norm{v}^2 - \norm{v}^2}{4} = 0 = 0\ip{u, v}.
@@ -730,7 +730,7 @@
         Then $\ip{\alpha_n u, v} \to \ip{\alpha u, v}$ as $n \to \infty$.
         It follows that $\ip{\alpha_n u, v} = \alpha_n\ip{u, v} \to \alpha\ip{u, v}$ as $n \to \infty$, so $\ip{\alpha u, v} = \alpha\ip{u, v}$.
     \end{itemize}
-    Now suppose $\fbb = \cbb$.
+    Now suppose $\FF = \CC$.
     Define
     \[
         \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2}{4} + \frac{\norm{u + iv}^2 - \norm{u - iv}^2}{4}i
@@ -771,7 +771,7 @@
             &= (\Re\ip{u, w} + \Im\ip{u, w}i) + (\Re\ip{v, w} + \Im\ip{v, w}i) \\
             &= \ip{u, w} + \ip{v, w}.
         \end{align*}
-        \item \textbf{Homogeneity in the First Slot}: Let $u, v \in U$ and $\alpha \in \cbb$.
+        \item \textbf{Homogeneity in the First Slot}: Let $u, v \in U$ and $\alpha \in \CC$.
         We first consider $\alpha = i$.
         Then
         \begin{align*}
@@ -779,7 +779,7 @@
             &= \frac{\norm{v - iu}^2 - \norm{v + iu}^2}{4} + \frac{\norm{i(u + v)}^2 - \norm{i(u - v)}^2}{4}i \\
             &= -\Im\ip{v, u} + \Re\ip{u, v}i = i\ip{u, v}.
         \end{align*}
-        Now let $\alpha = a + bi$ for some $a, b \in \rbb$.
+        Now let $\alpha = a + bi$ for some $a, b \in \RR$.
         From the real case, we have
         \[
             \ip{au, v} = a\ip{u, v} \quad \text{and} \quad \ip{ibu, v} = b\ip{iu, v} = bi\ip{u, v}.
@@ -819,71 +819,71 @@
     Suppose $V$ is a real inner product space.
     For $u, v, w, x \in V$, define
     \[
-        \ip{u + iv, w + ix}_{\cbb} = \ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i.
+        \ip{u + iv, w + ix}_{\CC} = \ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i.
     \]
     \begin{subexercises}
-        \item Show that $\ip{\cdot, \cdot}_{\cbb}$ makes $V_{\cbb}$ into a complex inner product space.
+        \item Show that $\ip{\cdot, \cdot}_{\CC}$ makes $V_{\CC}$ into a complex inner product space.
         \item Show that if $u, v \in V$, then
         \[
-            \ip{u, v}_{\cbb} = \ip{u, v} \quad \text{and} \quad \norm{u + iv}_{\cbb}^2 = \norm{u}^2 + \norm{v}^2.
+            \ip{u, v}_{\CC} = \ip{u, v} \quad \text{and} \quad \norm{u + iv}_{\CC}^2 = \norm{u}^2 + \norm{v}^2.
         \]
     \end{subexercises}
-    \hint{See \exref{1b8} for the definition of the complexification $V_{\cbb}$.}
+    \hint{See \exref{1b8} for the definition of the complexification $V_{\CC}$.}
 \end{exercise}
 
 \begin{solenum}
-    \item We first check that $\ip{\cdot, \cdot}_{\cbb}$ is an inner product on $V_{\cbb}$.
+    \item We first check that $\ip{\cdot, \cdot}_{\CC}$ is an inner product on $V_{\CC}$.
     \begin{itemize}
-        \item \textbf{Positive-Definiteness}: For any $u + iv \in V_{\cbb}$, we have
+        \item \textbf{Positive-Definiteness}: For any $u + iv \in V_{\CC}$, we have
         \[
-            \ip{u + iv, u + iv}_{\cbb} = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i = \norm{u}^2 + \norm{v}^2 \geq 0,
+            \ip{u + iv, u + iv}_{\CC} = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i = \norm{u}^2 + \norm{v}^2 \geq 0,
         \]
         since $\norm{u}, \norm{v} \geq 0$.
-        Moreover, $\ip{u + iv, u + iv}_{\cbb} = 0$ if and only if $\norm{u}^2 + \norm{v}^2 = 0$, which is equivalent to $u = v = 0$, so $u + iv = 0$.
-        \item \textbf{Conjugate Symmetry}: For any $u + iv, w + ix \in V_{\cbb}$, we have
+        Moreover, $\ip{u + iv, u + iv}_{\CC} = 0$ if and only if $\norm{u}^2 + \norm{v}^2 = 0$, which is equivalent to $u = v = 0$, so $u + iv = 0$.
+        \item \textbf{Conjugate Symmetry}: For any $u + iv, w + ix \in V_{\CC}$, we have
         \begin{align*}
-            \ip{w + ix, u + iv}_{\cbb} &= \ip{w, u} + \ip{x, v} + (\ip{x, u} - \ip{w, v})i \\
+            \ip{w + ix, u + iv}_{\CC} &= \ip{w, u} + \ip{x, v} + (\ip{x, u} - \ip{w, v})i \\
             &= \bar{\ip{u, w}} + \bar{\ip{v, x}} + (\bar{\ip{u, x}} - \bar{\ip{v, w}})i \\
-            &= \bar{\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i} = \bar{\ip{u + iv, w + ix}_{\cbb}}.
+            &= \bar{\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i} = \bar{\ip{u + iv, w + ix}_{\CC}}.
         \end{align*}
-        \item \textbf{Additivity in the First Slot}: Let $u + iv, w + ix, y + iz \in V_{\cbb}$.
+        \item \textbf{Additivity in the First Slot}: Let $u + iv, w + ix, y + iz \in V_{\CC}$.
         Then
         \begin{align*}
-            \ip{(u + iv) + (y + iz), w + ix}_{\cbb} &= \ip{(u + y) + i(v + z), w + ix}_{\cbb} \\
+            \ip{(u + iv) + (y + iz), w + ix}_{\CC} &= \ip{(u + y) + i(v + z), w + ix}_{\CC} \\
             &= \ip{u + y, w} + \ip{v + z, x} + (\ip{v + z, w} - \ip{u + y, x})i
         \end{align*}
         Expanding the inner products gives
         \begin{align*}
             &\phantom{==} (\ip{u, w} + \ip{y, w}) + (\ip{v, x} + \ip{z, x}) + ((\ip{v, w} + \ip{z, w}) - (\ip{u, x} + \ip{y, x}))i \\
             &= (\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) + (\ip{y, w} + \ip{z, x} + (\ip{z, w} - \ip{y, x})i) \\
-            &= \ip{u + iv, w + ix}_{\cbb} + \ip{y + iz, w + ix}_{\cbb}.
+            &= \ip{u + iv, w + ix}_{\CC} + \ip{y + iz, w + ix}_{\CC}.
         \end{align*}
-        \item \textbf{Homogeneity in the First Slot}: Let $u + iv, w + ix \in V_{\cbb}$ and $\lambda \in \rbb$.
+        \item \textbf{Homogeneity in the First Slot}: Let $u + iv, w + ix \in V_{\CC}$ and $\lambda \in \RR$.
         Then
         \begin{align*}
-            \ip{\lambda(u + iv), w + ix}_{\cbb} &= \ip{(\lambda u) + i(\lambda v), w + ix}_{\cbb} \\
+            \ip{\lambda(u + iv), w + ix}_{\CC} &= \ip{(\lambda u) + i(\lambda v), w + ix}_{\CC} \\
             &= \ip{\lambda u, w} + \ip{\lambda v, x} + (\ip{\lambda v, w} - \ip{\lambda u, x})i \\
             &= \lambda\ip{u, w} + \lambda\ip{v, x} + (\lambda\ip{v, w} - \lambda\ip{u, x})i \\
-            &= \lambda(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) = \lambda\ip{u + iv, w + ix}_{\cbb}.
+            &= \lambda(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) = \lambda\ip{u + iv, w + ix}_{\CC}.
         \end{align*}
         Moreover, note that $i(u + iv) = -v + iu$.
         Then
         \begin{align*}
-            \ip{i(u + iv), w + ix}_{\cbb} &= \ip{-v + iu, w + ix}_{\cbb} \\
+            \ip{i(u + iv), w + ix}_{\CC} &= \ip{-v + iu, w + ix}_{\CC} \\
             &= \ip{-v, w} + \ip{u, x} + (\ip{u, w} - \ip{-v, x})i \\
             &= -\ip{v, w} + \ip{u, x} + (\ip{u, w} + \ip{v, x})i \\
-            &= i(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) = i\ip{u + iv, w + ix}_{\cbb}.
+            &= i(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) = i\ip{u + iv, w + ix}_{\CC}.
         \end{align*}
-        Hence, homogeneity in the first slot holds for all $\alpha \in \cbb$ by using additivity in the first slot and the fact that $\alpha = a + bi$ for some $a, b \in \rbb$.
+        Hence, homogeneity in the first slot holds for all $\alpha \in \CC$ by using additivity in the first slot and the fact that $\alpha = a + bi$ for some $a, b \in \RR$.
     \end{itemize}
-    Hence, $\ip{\cdot, \cdot}_{\cbb}$ is an inner product on $V_{\cbb}$, so $V_{\cbb}$ is a complex inner product space.
+    Hence, $\ip{\cdot, \cdot}_{\CC}$ is an inner product on $V_{\CC}$, so $V_{\CC}$ is a complex inner product space.
     \item We have
     \[
-        \ip{u, v}_{\cbb} = \ip{u + i0, v + i0}_{\cbb} = \ip{u, v} + \ip{0, 0} + (\ip{0, v} - \ip{u, 0})i = \ip{u, v},
+        \ip{u, v}_{\CC} = \ip{u + i0, v + i0}_{\CC} = \ip{u, v} + \ip{0, 0} + (\ip{0, v} - \ip{u, 0})i = \ip{u, v},
     \]
     and
     \[
-        \norm{u + iv}_{\cbb}^2 = \ip{u + iv, u + iv}_{\cbb} = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i = \norm{u}^2 + \norm{v}^2. \qedhere
+        \norm{u + iv}_{\CC}^2 = \ip{u + iv, u + iv}_{\CC} = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i = \norm{u}^2 + \norm{v}^2. \qedhere
     \]
 \end{solenum}
 
@@ -939,15 +939,15 @@
 \end{sol}
 
 \begin{exercise}{6a33}
-    Suppose $f, g$ are differentiable functions from $\rbb$ to $\rbb^n$.
+    Suppose $f, g$ are differentiable functions from $\RR$ to $\RR^n$.
     \begin{subexercises}
         \item Show that $\ip{f(t), g(t)}' = \ip{f'(t), g(t)} + \ip{f(t), g'(t)}$.
-        \item Suppose $c$ is a positive number and $\norm{f(t)} = c$ for every $t \in \rbb$.
-        Show that $\ip{f'(t), f(t)} = 0$ for every $t \in \rbb$.
-        \item Interpret the result in (b) geometrically in terms of the tangent vector to a curve lying on a sphere in $\rbb^n$ centered at the origin.
+        \item Suppose $c$ is a positive number and $\norm{f(t)} = c$ for every $t \in \RR$.
+        Show that $\ip{f'(t), f(t)} = 0$ for every $t \in \RR$.
+        \item Interpret the result in (b) geometrically in terms of the tangent vector to a curve lying on a sphere in $\RR^n$ centered at the origin.
     \end{subexercises}
-    \note{A function $f: \rbb \to \rbb^n$ is called differentiable if there exist differentiable functions $f_1, \ldots, f_n$ from $\rbb$ to $\rbb$ such that $f(t) = (f_1(t), \ldots, f_n(t))$ for each $t \in \rbb$.
-    Furthermore, for each $t \in \rbb$, the derivative $f'(t) \in \rbb^n$ is defined by $f'(t) = (f_1'(t), \ldots, f_n'(t))$.}
+    \note{A function $f: \RR \to \RR^n$ is called differentiable if there exist differentiable functions $f_1, \ldots, f_n$ from $\RR$ to $\RR$ such that $f(t) = (f_1(t), \ldots, f_n(t))$ for each $t \in \RR$.
+    Furthermore, for each $t \in \RR$, the derivative $f'(t) \in \RR^n$ is defined by $f'(t) = (f_1'(t), \ldots, f_n'(t))$.}
 \end{exercise}
 
 \begin{solenum}
@@ -955,14 +955,14 @@
     \[
         \ip{f(t), g(t)}' = \left(\sum_{k=1}^n f_k(t)g_k(t)\right)' = \sum_{k=1}^n \bigl(f_k'(t)g_k(t) + f_k(t)g_k'(t)\bigr) = \ip{f'(t), g(t)} + \ip{f(t), g'(t)}.
     \]
-    \item Suppose $\norm{f(t)} = c$ for every $t \in \rbb$.
-    Then $\ip{f(t), f(t)} = c^2$ for every $t \in \rbb$.
+    \item Suppose $\norm{f(t)} = c$ for every $t \in \RR$.
+    Then $\ip{f(t), f(t)} = c^2$ for every $t \in \RR$.
     Differentiating both sides with respect to $t$, we get
     \[
         \ip{f'(t), f(t)} + \ip{f(t), f'(t)} = 2\ip{f'(t), f(t)} = 0,
     \]
-    so $\ip{f'(t), f(t)} = 0$ for every $t \in \rbb$.
-    \item Geometrically, the result in (b) says that the tangent vector to a curve lying on a sphere in $\rbb^n$ centered at the origin is orthogonal to the position vector of the point on the curve.
+    so $\ip{f'(t), f(t)} = 0$ for every $t \in \RR$.
+    \item Geometrically, the result in (b) says that the tangent vector to a curve lying on a sphere in $\RR^n$ centered at the origin is orthogonal to the position vector of the point on the curve.
 \end{solenum}
 
 \begin{exercise}{6a34}
@@ -999,21 +999,21 @@
 
 \begin{exercise}{6a35}
     Fix a positive integer $n$.
-    The \term{Laplacian} $\Delta p$ of a twice differentiable real-valued function $p$ on $\rbb^n$ is the function on $\rbb^n$ defined by
+    The \term{Laplacian} $\Delta p$ of a twice differentiable real-valued function $p$ on $\RR^n$ is the function on $\RR^n$ defined by
     \[
         \Delta p = \frac{\partial^2 p}{\partial x_1^2} + \cdots + \frac{\partial^2 p}{\partial x_n^2}.
     \]
     The function $p$ is called \term{harmonic} if $\Delta p = 0$.
 
-    A \term{polynomial} on $\rbb^n$ is a linear combination (with coefficients in $\rbb$) of functions of the form $x_1^{m_1} \cdots x_n^{m_n}$, where $m_1, \ldots, m_n$ are nonnegative integers.
+    A \term{polynomial} on $\RR^n$ is a linear combination (with coefficients in $\RR$) of functions of the form $x_1^{m_1} \cdots x_n^{m_n}$, where $m_1, \ldots, m_n$ are nonnegative integers.
 
-    Suppose $q$ is a polynomial on $\rbb^n$.
-    Prove that there exists a harmonic polynomial $p$ on $\rbb^n$ such that $p(x) = q(x)$ for every $x \in \rbb^n$ with $\norm{x} = 1$.
+    Suppose $q$ is a polynomial on $\RR^n$.
+    Prove that there exists a harmonic polynomial $p$ on $\RR^n$ such that $p(x) = q(x)$ for every $x \in \RR^n$ with $\norm{x} = 1$.
 
-    \note{The only fact about harmonic functions that you need for this exercise is that if $p$ is a harmonic function on $\rbb^n$ and $p(x) = 0$ for all $x \in \rbb^n$ with $\norm{x} = 1$, then $p = 0$.}
+    \note{The only fact about harmonic functions that you need for this exercise is that if $p$ is a harmonic function on $\RR^n$ and $p(x) = 0$ for all $x \in \RR^n$ with $\norm{x} = 1$, then $p = 0$.}
 
     \hint{A reasonable guess is that the desired harmonic polynomial $p$ is of the form $q + (1 - \norm{x}^2)r$ for some polynomial $r$.
-    Prove that there is a polynomial $r$ on $\rbb^n$ such that $q + (1 - \norm{x}^2)r$ is harmonic by defining an operator $T$ on a suitable vector space by
+    Prove that there is a polynomial $r$ on $\RR^n$ such that $q + (1 - \norm{x}^2)r$ is harmonic by defining an operator $T$ on a suitable vector space by
     \[
         Tr = \Delta((1 - \norm{x}^2)r)
     \]
@@ -1021,25 +1021,25 @@
 \end{exercise}
 
 \begin{sol}
-    Consider $T \in \lin{\pcal_m(\rbb^n)}$ defined by $Tr = \Delta((1 - \norm{x}^2)r)$, where $\deg q = m$.
+    Consider $T \in \lin{\PPP_m(\RR^n)}$ defined by $Tr = \Delta((1 - \norm{x}^2)r)$, where $\deg q = m$.
     Note that $T$ is well-defined, since multiplication by $1 - \norm{x}^2$ increases the degree of a polynomial by $2$, and $\Delta$ decreases the degree by at most $2$.
     Moreover, linearity of $T$ follows from both linearity of $\Delta$ and linearity of multiplication by $1 - \norm{x}^2$.
 
     We show that $T$ is injective.
-    Suppose $Tr = 0$ for some $r \in \pcal_m(\rbb^n)$.
+    Suppose $Tr = 0$ for some $r \in \PPP_m(\RR^n)$.
     Then $\Delta((1 - \norm{x}^2)r) = 0$, so $(1 - \norm{x}^2)r$ is harmonic.
-    Since $(1 - \norm{x}^2)r(x) = 0$ for all $x \in \rbb^n$ with $\norm{x} = 1$, we have $(1 - \norm{x}^2)r = 0$ by the fact about harmonic functions given in the exercise.
+    Since $(1 - \norm{x}^2)r(x) = 0$ for all $x \in \RR^n$ with $\norm{x} = 1$, we have $(1 - \norm{x}^2)r = 0$ by the fact about harmonic functions given in the exercise.
     
-    Now fix $y \in \rbb^n$.
-    Evaluating at $x = ty$ for $t \in \rbb$, we have $(1 - t^2\norm{y}^2)r(ty) = 0$ for all $t \in \rbb$.
-    If $y = 0$, then $r(ty) = r(0) = 0$ for all $t \in \rbb$.
+    Now fix $y \in \RR^n$.
+    Evaluating at $x = ty$ for $t \in \RR$, we have $(1 - t^2\norm{y}^2)r(ty) = 0$ for all $t \in \RR$.
+    If $y = 0$, then $r(ty) = r(0) = 0$ for all $t \in \RR$.
     Otherwise, assume $y \neq 0$.
     Since $1 - t^2\norm{y}^2$ is a polynomial in $t$ of degree at most $2$, it has at most two roots.
-    Therefore, $r(ty) = 0$ for all $t \in \rbb$ except for at most two values of $t$.
-    Since $r(ty)$ is a polynomial in $t$, it must be identically zero, so $r(ty) = 0$ for all $t \in \rbb$.
-    Since $y \in \rbb^n$ was arbitrary, we have $r = 0$, so $T$ is injective.
-    Moreover, finite-dimensionality of $\pcal_m(\rbb^n)$ implies that $T$ is surjective.
-    Therefore, there exists $r \in \pcal_m(\rbb^n)$ such that $Tr = \Delta((1 - \norm{x}^2)r) = -\Delta q$.
+    Therefore, $r(ty) = 0$ for all $t \in \RR$ except for at most two values of $t$.
+    Since $r(ty)$ is a polynomial in $t$, it must be identically zero, so $r(ty) = 0$ for all $t \in \RR$.
+    Since $y \in \RR^n$ was arbitrary, we have $r = 0$, so $T$ is injective.
+    Moreover, finite-dimensionality of $\PPP_m(\RR^n)$ implies that $T$ is surjective.
+    Therefore, there exists $r \in \PPP_m(\RR^n)$ such that $Tr = \Delta((1 - \norm{x}^2)r) = -\Delta q$.
     We then have
     \[
         \Delta(q + (1 - \norm{x}^2)r) = \Delta q + \Delta((1 - \norm{x}^2)r) = \Delta q - \Delta q = 0,

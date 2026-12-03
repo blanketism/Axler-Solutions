@@ -4,20 +4,20 @@
 For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ blocks, the second superdiagonal is empty, so claims involving the entries of these empty diagonals hold vacuously.}
 
 \begin{exercise}{8c1}
-    Suppose $T \in \lin{\cbb^3}$ is the operator defined by $T(z_1, z_2, z_3) = (z_2, z_3, 0)$.
+    Suppose $T \in \lin{\CC^3}$ is the operator defined by $T(z_1, z_2, z_3) = (z_2, z_3, 0)$.
     Prove that $T$ does not have a square root.
 \end{exercise}
 
 \begin{sol}
     Note that $T^2(z_1, z_2, z_3) = (z_3, 0, 0)$ and $T^3 = 0$.
-    Suppose $S \in \lin{\cbb^3}$ is such that $S^2 = T$.
+    Suppose $S \in \lin{\CC^3}$ is such that $S^2 = T$.
     Then $S^6 = (S^2)^3 = T^3 = 0$, so $S$ is nilpotent.
     By 8.16, $S^3 = 0$, but $T^2 = S^4 = SS^3 = 0$, which contradicts $T^2 \neq 0$.
     Therefore, $T$ does not have a square root.
 \end{sol}
 
 \begin{exercise}{8c2}
-    Define $T \in \lin{\fbb^5}$ by $T(x_1, x_2, x_3, x_4, x_5) = (2x_2, 3x_3, -x_4, 4x_5, 0)$.
+    Define $T \in \lin{\FF^5}$ by $T(x_1, x_2, x_3, x_4, x_5) = (2x_2, 3x_3, -x_4, 4x_5, 0)$.
     \begin{subexercises}
         \item Show that $T$ is nilpotent.
         \item Find a square root of $I + T$.
@@ -25,7 +25,7 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 \end{exercise}
 
 \begin{solenum}
-    \item With respect to the standard basis of $\fbb^5$, the matrix $\mcal(T)$ of $T$ on and below the diagonal is $0$, so $T$ is nilpotent by 8.18.
+    \item With respect to the standard basis of $\FF^5$, the matrix $\MMM(T)$ of $T$ on and below the diagonal is $0$, so $T$ is nilpotent by 8.18.
     \item By part (a) and 8.16, $T^5 = 0$.
     As in the proof of 8.39, we may construct the polynomial
     \[
@@ -35,7 +35,7 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
     \[
         p^2(z) = 1 + z + z^5 q(z)
     \]
-    for some $q \in \pcal(\fbb)$.
+    for some $q \in \PPP(\FF)$.
     Let $S = p(T)$, so $S^2 = I + T + T^5 q(T) = I + T$ by 5.17(a) and $T^5 = 0$.
 \end{solenum}
 
@@ -63,8 +63,8 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
     \[
         p(z) = 1 + a_1 z + \cdots + a_{n-1} z^{n-1}
     \]
-    such that $p^3(z) = 1 + z + z^n r(z)$ for some $r \in \pcal(\fbb)$.
-    By the fundamental theorem of algebra, the polynomial $z^3 - \lambda_k$ has a zero in $\cbb$ for each $k = 1, \ldots, m$, say $\mu_k$.
+    such that $p^3(z) = 1 + z + z^n r(z)$ for some $r \in \PPP(\FF)$.
+    By the fundamental theorem of algebra, the polynomial $z^3 - \lambda_k$ has a zero in $\CC$ for each $k = 1, \ldots, m$, say $\mu_k$.
     Define the operators $S_k = \mu_k p(\lambda_k\inv N_k)$ on $G_k$ for each $k$.
     By 5.17(a) and $N_k^n = 0$, it follows that $S_k^3 = (\mu_k p(\lambda_k\inv N_k))^3 = \lambda_k I + N_k = T|_{G_k}$.
     For each $v \in V$, by the generalized eigenspace decomposition, we may uniquely write $v = v_1 + \cdots + v_m$ with $v_k \in G_k$ for each $k = 1, \ldots, m$.
@@ -89,7 +89,7 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 \end{soliff}
 
 \begin{exercise}{8c5}
-    Suppose $T \in \lin{\cbb^2}$ is the operator defined by $T(w, z) = (-w - z, 9w + 5z)$.
+    Suppose $T \in \lin{\CC^2}$ is the operator defined by $T(w, z) = (-w - z, 9w + 5z)$.
     Find a Jordan basis for $T$.
 \end{exercise}
 
@@ -100,10 +100,10 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
         N^2(w, z) = (-3w - z) N(1, -3) = 0.
     \]
     Let $v = (0, -1)$.
-    Then $N v = (1, -3) \neq 0$, so by \exref{8a2}, $v, Nv$ is a linearly independent list of length 2, and thus is a basis of $\cbb^2$ by 2.38.
+    Then $N v = (1, -3) \neq 0$, so by \exref{8a2}, $v, Nv$ is a linearly independent list of length 2, and thus is a basis of $\CC^2$ by 2.38.
     We have $T N v = 2 N v$ and $T v = N v + 2 v$, so
     \[
-        \mcal(T, (Nv, v)) =
+        \MMM(T, (Nv, v)) =
         \begin{pmatrix}
             2 & 1 \\
             0 & 2
@@ -113,15 +113,15 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 \end{sol}
 
 \begin{exercise}{8c6}
-    Find a basis of $\pcal_4(\rbb)$ that is a Jordan basis for the differentiation operator $D$ on $\pcal_4(\rbb)$ defined by $Dp = p'$.
+    Find a basis of $\PPP_4(\RR)$ that is a Jordan basis for the differentiation operator $D$ on $\PPP_4(\RR)$ defined by $Dp = p'$.
 \end{exercise}
 
 \begin{sol}
     Define $v = \frac{x^4}{4!}$, so $D^4 v = 1$ and $D^5 v = 0$.
-    By \exref{8a2}, the list $v, Dv, D^2 v, D^3 v, D^4 v$ is a linearly independent list of length 5 and thus forms a basis of $\pcal_4(\rbb)$ by 2.38.
+    By \exref{8a2}, the list $v, Dv, D^2 v, D^3 v, D^4 v$ is a linearly independent list of length 5 and thus forms a basis of $\PPP_4(\RR)$ by 2.38.
     Then
     \[
-        \mcal(D, (D^4 v, D^3 v, D^2 v, Dv, v)) =
+        \MMM(D, (D^4 v, D^3 v, D^2 v, Dv, v)) =
         \begin{pmatrix}
             0 & 1 & 0 & 0 & 0 \\
             0 & 0 & 1 & 0 & 0 \\
@@ -175,8 +175,8 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 \end{exercise}
 
 \begin{sol}
-    Let $A_1, \ldots, A_p$ be the blocks of $\mcal(T)$ with respect to the basis $v_1, \ldots, v_n$ and let $\lambda_k$ be the eigenvalue corresponding to the block $A_k$.
-    By 3.43 and \exref{8b22}, $\mcal(T^2) = \mcal(T)^2$ is block diagonal with blocks $A_1^2, \ldots, A_p^2$.
+    Let $A_1, \ldots, A_p$ be the blocks of $\MMM(T)$ with respect to the basis $v_1, \ldots, v_n$ and let $\lambda_k$ be the eigenvalue corresponding to the block $A_k$.
+    By 3.43 and \exref{8b22}, $\MMM(T^2) = \MMM(T)^2$ is block diagonal with blocks $A_1^2, \ldots, A_p^2$.
     Write $A_k = \lambda_k I + N_k$, where $N_k$ is the matrix with $1$'s on the superdiagonal and $0$'s elsewhere.
     Then $A_k^2 = \lambda_k^2 I + 2 \lambda_k N_k + N_k^2$, and $N_k^2$ has $1$'s on the second superdiagonal and $0$'s elsewhere by 3.46.
     Therefore, each block $A_k^2$ has $\lambda_k^2$ on the diagonal, $2 \lambda_k$ on the superdiagonal, $1$'s on the second superdiagonal, and $0$'s elsewhere.
@@ -193,7 +193,7 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 
 \begin{sol}
     By 8.45, nilpotence of $T$ gives a Jordan basis $u_1, \ldots, u_{\dim V}$ for $T$.
-    Let $A_1, \ldots, A_n$ be the blocks of $\mcal(T, (u_1, \ldots, u_{\dim V}))$ with diagonal entries $\lambda_1, \ldots, \lambda_n$.
+    Let $A_1, \ldots, A_n$ be the blocks of $\MMM(T, (u_1, \ldots, u_{\dim V}))$ with diagonal entries $\lambda_1, \ldots, \lambda_n$.
     Let $u_{k, 1}, \ldots, u_{k, d_k}$ be the basis vectors corresponding to the $d_k$-by-$d_k$ block $A_k$.
     By 5.41 and 8.17(a), $\lambda_k = 0$, so $T u_{k, 1} = 0$ and $T u_{k, j} = u_{k, j-1}$ for $2 \leq j \leq d_k$ by 8.44.
     Let $v_k = u_{k, d_k}$ and $m_k = d_k - 1$ for $1 \leq k \leq n$.
@@ -209,12 +209,12 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 \end{exercise}
 
 \begin{sol}
-    Let $A_1, \ldots, A_p$ be the Jordan blocks of $\mcal(T, (v_1, \ldots, v_n))$ with diagonal entries $\lambda_1, \ldots, \lambda_p$.
+    Let $A_1, \ldots, A_p$ be the Jordan blocks of $\MMM(T, (v_1, \ldots, v_n))$ with diagonal entries $\lambda_1, \ldots, \lambda_p$.
     Let $v_{k, 1}, \ldots, v_{k, d_k}$ be the basis vectors among $v_1, \ldots, v_n$ corresponding to $A_k$ in order.
     By 8.44, $T v_{k, 1} = \lambda_k v_{k, 1}$ and $T v_{k, j} = v_{k, j-1} + \lambda_k v_{k, j}$ for $2 \leq j \leq d_k$.
     In the basis $v_n, \ldots, v_1$, the basis vectors corresponding to $A_k$ appear in the reverse order $v_{k, d_k}, \ldots, v_{k, 1}$, with the blocks appearing in the order $A_p, \ldots, A_1$.
     Writing $w_\ell = v_{k, d_k+1-\ell}$ for $1 \leq \ell \leq d_k$, we have $T w_\ell = \lambda_k w_\ell + w_{\ell+1}$ for $1 \leq \ell \leq d_k - 1$ and $T w_{d_k} = \lambda_k w_{d_k}$.
-    Therefore, $\mcal(T, (v_n, \ldots, v_1))$ is block diagonal with the blocks $A_p\trans, \ldots, A_1\trans$.
+    Therefore, $\MMM(T, (v_n, \ldots, v_1))$ is block diagonal with the blocks $A_p\trans, \ldots, A_1\trans$.
     Each block $A_k\trans$ has $\lambda_k$ on its diagonal, $1$'s on its subdiagonal, and $0$'s elsewhere.
 \end{sol}
 
@@ -225,7 +225,7 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 
 \begin{sol}
     Let $v_1, \ldots, v_n$ be a Jordan basis for $T$.
-    Let $A_1, \ldots, A_p$ be the blocks of $\mcal(T, (v_1, \ldots, v_n))$ with diagonal entries $\lambda_1, \ldots, \lambda_p$.
+    Let $A_1, \ldots, A_p$ be the blocks of $\MMM(T, (v_1, \ldots, v_n))$ with diagonal entries $\lambda_1, \ldots, \lambda_p$.
     Let $v_{k, 1}, \ldots, v_{k, d_k}$ be the basis vectors corresponding to $A_k$ in order.
     By 8.44, $(T - \lambda_k I) v_{k, 1} = 0$ and $(T - \lambda_k I) v_{k, j} = v_{k, j-1}$ for $2 \leq j \leq d_k$.
     Hence, $\lambda_k$ is an eigenvalue of $T$ and $(T - \lambda_k I)^j v_{k, j} = 0$ for $1 \leq j \leq d_k$.
@@ -234,18 +234,18 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 
 \begin{exercise}{8c12}
     Suppose $T \in \lin{V}$ is diagonalizable.
-    Show that $\mcal(T)$ is a diagonal matrix with respect to every Jordan basis for $T$.
+    Show that $\MMM(T)$ is a diagonal matrix with respect to every Jordan basis for $T$.
 \end{exercise}
 
 \begin{sol}
     Let $v_1, \ldots, v_n$ be a Jordan basis for $T$.
-    Let $A_1, \ldots, A_p$ be the blocks of $\mcal(T, (v_1, \ldots, v_n))$ with diagonal entries $\lambda_1, \ldots, \lambda_p$.
+    Let $A_1, \ldots, A_p$ be the blocks of $\MMM(T, (v_1, \ldots, v_n))$ with diagonal entries $\lambda_1, \ldots, \lambda_p$.
     Let $v_{k, 1}, \ldots, v_{k, d_k}$ be the basis vectors corresponding to the block $A_k$, and define $U_k = \spn(v_{k, 1}, \ldots, v_{k, d_k})$.
-    By 8.44, $T$ maps the vectors $v_{k, 1}, \ldots, v_{k, d_k}$ into $U_k$, so $U_k$ is invariant under $T$, and $\mcal(T|_{U_k}, (v_{k, 1}, \ldots, v_{k, d_k})) = A_k$.
+    By 8.44, $T$ maps the vectors $v_{k, 1}, \ldots, v_{k, d_k}$ into $U_k$, so $U_k$ is invariant under $T$, and $\MMM(T|_{U_k}, (v_{k, 1}, \ldots, v_{k, d_k})) = A_k$.
     By 5.65, $T|_{U_k}$ is diagonalizable for each $k$.
     Since $A_k$ is upper triangular with $\lambda_k$ on the diagonal, 5.41 yields that $\lambda_k$ is the only eigenvalue of $T|_{U_k}$.
     By 5.55, $U_k = E(\lambda_k, T|_{U_k})$, so $T|_{U_k} = \lambda_k I$, and hence $A_k = \lambda_k I$.
-    Since this holds for each block $A_k$, it follows that $\mcal(T, (v_1, \ldots, v_n))$ is diagonal.
+    Since this holds for each block $A_k$, it follows that $\MMM(T, (v_1, \ldots, v_n))$ is diagonal.
 \end{sol}
 
 \begin{exercise}{8c13}
@@ -277,8 +277,8 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
 \end{sol}
 
 \begin{exercise}{8c14}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
-    Prove that there does not exist a direct sum decomposition of $V$ into two nonzero subspaces invariant under $T$ if and only if the minimal polynomial of $T$ is of the form $(z - \lambda)^{\dim V}$ for some $\lambda \in \cbb$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
+    Prove that there does not exist a direct sum decomposition of $V$ into two nonzero subspaces invariant under $T$ if and only if the minimal polynomial of $T$ is of the form $(z - \lambda)^{\dim V}$ for some $\lambda \in \CC$.
 \end{exercise}
 
 \begin{sol}
@@ -290,14 +290,14 @@ For $1$-by-$1$ blocks, all three diagonals are empty, while for $2$-by-$2$ block
     By 8.44, $T$ maps the basis vectors corresponding to each block into their own span, so $U$ and $W$ are invariant under $T$.
     Since $U + W$ contains the basis vectors and $\dim U + \dim W = n$, it follows that $V = U \oplus W$ by 3.94.
     Since $U \neq \set{0}$, the hypothesis implies that $W = \set{0}$.
-    Hence, $\mcal(T, (v_1, \ldots, v_n)) = A_1$ is a single $n$-by-$n$ block.
+    Hence, $\MMM(T, (v_1, \ldots, v_n)) = A_1$ is a single $n$-by-$n$ block.
     Let $\lambda = \lambda_1$.
     By 8.44, $(T - \lambda I) v_1 = 0$ and $(T - \lambda I) v_j = v_{j-1}$ for $2 \leq j \leq n$, wherefore $(T - \lambda I)^n = 0$ and $(T - \lambda I)^{n-1} v_n = v_1 \neq 0$.
     By 5.29, $p$ divides $(z - \lambda)^n$, so $p = (z - \lambda)^r$ for some positive integer $r \leq n$.
     On the other hand, if $r \leq n-1$, then $(z - \lambda)^{n-1}$ is a multiple of $p$, so $(T - \lambda I)^{n-1} = 0$ by 5.29, contradicting $(T - \lambda I)^{n-1} v_n = v_1 \neq 0$.
     Hence, $r = n$, so $p = (z - \lambda)^n$.
 
-    \leftimp Suppose $p = (z - \lambda)^n$ for some $\lambda \in \cbb$.
+    \leftimp Suppose $p = (z - \lambda)^n$ for some $\lambda \in \CC$.
     Let $V = U \oplus W$ with $U$ and $W$ invariant under $T$.
     Since $(T - \lambda I)^n = 0$ and invariance of $U$ under $T$ gives invariance under $T - \lambda I$, it follows that $(T - \lambda I)^{\dim U} = 0$ on $U$ by 8.16.
     A similar argument shows that $(T - \lambda I)^{\dim W} = 0$ on $W$.

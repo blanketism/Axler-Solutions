@@ -45,7 +45,7 @@
 \end{sol}
 
 \begin{exercise}{6c3}
-    Suppose $U$ is the subspace of $\rbb^4$ defined by
+    Suppose $U$ is the subspace of $\RR^4$ defined by
     \[
         U = \spn((1, 2, 3, -4),\, (-5, 4, 3, 2)).
     \]
@@ -186,7 +186,7 @@
 
 \begin{exercise}{6c8}
     Suppose $U$ is a finite-dimensional subspace of $V$ and $v \in V$.
-    Define a linear functional $\phi\colon U \to \fbb$ by
+    Define a linear functional $\phi\colon U \to \FF$ by
     \[
         \phi(u) = \ip{u, v}
     \]
@@ -240,7 +240,7 @@
     Let $U = \range P$.
     From \exref{3b27}, $P^2 = P$ implies $V = U \oplus \nul P$.
     Let $w \in \nul P$ and $u \in U$.
-    For every $\alpha \in \fbb$,
+    For every $\alpha \in \FF$,
     \[
         \norm{u} = \norm{P(u + \alpha w)} \leq \norm{u + \alpha w}.
     \]
@@ -306,7 +306,7 @@
 \end{sol}
 
 \begin{exercise}{6c13}
-    Suppose $\fbb = \rbb$ and $V$ is finite-dimensional.
+    Suppose $\FF = \RR$ and $V$ is finite-dimensional.
     For each $v \in V$, let $\phi_v$ denote the linear functional on $V$ defined by
     \[
         \phi_v(u) = \ip{u, v}
@@ -316,13 +316,13 @@
         \item Show that $v \mapsto \phi_v$ is an injective linear map from $V$ to $V'$.
         \item Use (a) and a dimension-counting argument to show that $v \mapsto \phi_v$ is an isomorphism from $V$ onto $V'$.
     \end{subexercises}
-    \note{The purpose of this exercise is to give an alternative proof of the Riesz representation theorem (6.42 and 6.58) when $\fbb = \rbb$.
+    \note{The purpose of this exercise is to give an alternative proof of the Riesz representation theorem (6.42 and 6.58) when $\FF = \RR$.
     Thus, you should not use the Riesz representation theorem as a tool in your solution.}
 \end{exercise}
 
 \begin{solenum}
     \item Define the map $\Phi : V \to V'$ by $\Phi(v) = \phi_v$ for all $v \in V$.
-    To show that $\Phi$ is linear, let $v_1, v_2 \in V$ and $a, b \in \rbb$.
+    To show that $\Phi$ is linear, let $v_1, v_2 \in V$ and $a, b \in \RR$.
     Then for any $u \in V$,
     \begin{align*}
         \Phi(av_1 + bv_2)(u) &= \phi_{av_1 + bv_2}(u) \\
@@ -358,7 +358,7 @@
 \end{sol}
 
 \begin{exercise}{6c15}
-    In $\rbb^4$, let
+    In $\RR^4$, let
     \[
         U = \spn((1, 1, 0, 0),\, (1, 1, 1, 2)).
     \]
@@ -409,11 +409,11 @@
 \end{solenum}
 
 \begin{exercise}{6c17}
-    Find $p \in \pcal_3(\rbb)$ such that $p(0) = 0$, $p'(0) = 0$, and $\int_0^1 |2 + 3x - p(x)|^2\, dx$ is as small as possible.
+    Find $p \in \PPP_3(\RR)$ such that $p(0) = 0$, $p'(0) = 0$, and $\int_0^1 |2 + 3x - p(x)|^2\, dx$ is as small as possible.
 \end{exercise}
 
 \begin{sol}
-    The conditions $p(0) = 0$ and $p'(0) = 0$ imply that $p(x) = ax^2 + bx^3$ for some scalars $a, b \in \rbb$.
+    The conditions $p(0) = 0$ and $p'(0) = 0$ imply that $p(x) = ax^2 + bx^3$ for some scalars $a, b \in \RR$.
     Let $f(x) = 2 + 3x$ and $g(x) = ax^2 + bx^3$.
     To minimize the integral, we project $f$ onto $\spn(x^2, x^3)$ in $C[0, 1]$ to get the resulting system of equations:
     \begin{align*}
@@ -424,7 +424,7 @@
 \end{sol}
 
 \begin{exercise}{6c18}
-    Find $p \in \pcal_5(\rbb)$ that makes $\int_{-\pi}^{\pi} |\sin x - p(x)|^2\, dx$ as small as possible.
+    Find $p \in \PPP_5(\RR)$ that makes $\int_{-\pi}^{\pi} |\sin x - p(x)|^2\, dx$ as small as possible.
 
     \note{The polynomial 6.65 is an excellent approximation to the answer to this exercise, but here you are asked to find the exact solution, which involves powers of $\pi$.
     A computer that can perform symbolic integration should help.}
@@ -509,12 +509,12 @@
 \end{sol}
 
 \begin{exercise}{6c21}
-    Suppose $T \in \lin{\fbb^3, \fbb^2}$ is defined by
+    Suppose $T \in \lin{\FF^3, \FF^2}$ is defined by
     \[
         T(a, b, c) = (a + b + c,\, 2b + 3c).
     \]
     \begin{subexercises}
-        \item For $(x, y) \in \fbb^2$, find a formula for $T^\dagger(x, y)$.
+        \item For $(x, y) \in \FF^2$, find a formula for $T^\dagger(x, y)$.
         \item Verify that the equation $TT^\dagger = P_{\range T}$ from 6.69(b) holds with the formula for $T^\dagger$ obtained in (a).
         \item Verify that the equation $T^\dagger T = P_{(\nul T)^\perp}$ from 6.69(c) holds with the formula for $T^\dagger$ obtained in (a).
     \end{subexercises}
@@ -525,7 +525,7 @@
     \[
         (\nul T)^\perp = \set{(a, b, c) : a - 3b + 2c = 0}.
     \]
-    Moreover, $\range T = \fbb^2$, so $P_{\range T} = I$.
+    Moreover, $\range T = \FF^2$, so $P_{\range T} = I$.
     Let $T^\dagger(x, y) = (a, b, c)$.
     Then $T(a, b, c) = (x, y)$ and $(a, b, c) \in (\nul T)^\perp$.
     Hence, we have the system of equations
@@ -540,7 +540,7 @@
     \[
         T^\dagger(x, y) = \left(\frac{13x - 5y}{14}, \frac{3x + y}{14}, \frac{-2x + 4y}{14}\right).
     \]
-    \item For $(x, y) \in \fbb^2$, we have
+    \item For $(x, y) \in \FF^2$, we have
     \[
         TT^\dagger(x, y) = T\left(\frac{13x - 5y}{14}, \frac{3x + y}{14}, \frac{-2x + 4y}{14}\right) = (x, y),
     \]
@@ -550,7 +550,7 @@
     \[
         P_{(\nul T)^\perp}(a, b, c) = (a, b, c) - \frac{a - 3b + 2c}{14}(1, -3, 2) = \left(\frac{13a + 3b - 2c}{14}, \frac{3a + 5b + 6c}{14}, \frac{-2a + 6b + 10c}{14}\right).
     \]
-    For $(a, b, c) \in \fbb^3$, we have
+    For $(a, b, c) \in \FF^3$, we have
     \[
         T^\dagger T(a, b, c) = T^\dagger(a + b + c, 2b + 3c) = \left(\frac{13a + 3b - 2c}{14}, \frac{3a + 5b + 6c}{14}, \frac{-2a + 6b + 10c}{14}\right),
     \]

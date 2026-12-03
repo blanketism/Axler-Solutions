@@ -32,13 +32,13 @@
     Suppose $U$ is a subspace of $V$ invariant under $T$.
 	If $U = \set{0}$, we are done.
 	Suppose $U$ is nonzero and finite-dimensional.
-	By invariance of $U$ under $T$, $T|_U \in \lin U$, and $T|_U$ has an eigenvalue $\lambda \in \cbb$ with corresponding eigenvector $v \in U$, $v \neq 0$.
+	By invariance of $U$ under $T$, $T|_U \in \lin U$, and $T|_U$ has an eigenvalue $\lambda \in \CC$ with corresponding eigenvector $v \in U$, $v \neq 0$.
 	But then $v$ is also an eigenvector of $T$ with eigenvalue $\lambda$, contradicting the assumption that $T$ has no eigenvalues.
 	Hence, any nonzero invariant subspace $U$ must be infinite-dimensional.
 \end{sol}
 
 \begin{exercise}{5b3}
-    Suppose $n$ is a positive integer and $T \in \lin{\fbb^n}$ is defined by
+    Suppose $n$ is a positive integer and $T \in \lin{\FF^n}$ is defined by
     \[
     	T(x_1, \ldots, x_n) = (x_1 + \cdots + x_n, \ldots, x_1 + \cdots + x_n).
     \]
@@ -49,8 +49,8 @@
 \end{exercise}
 
 \begin{solenum}
-    \item If $n = 1$, then $T(x_1) = (x_1)$, and the only eigenvalue is $1$ with corresponding eigenvectors being all nonzero vectors in $\fbb^1$.
-    Otherwise, suppose $T(x_1, \ldots, x_n) = \lambda (x_1, \ldots, x_n)$ for some $\lambda \in \fbb$ and $(x_1, \ldots, x_n) \neq 0$.
+    \item If $n = 1$, then $T(x_1) = (x_1)$, and the only eigenvalue is $1$ with corresponding eigenvectors being all nonzero vectors in $\FF^1$.
+    Otherwise, suppose $T(x_1, \ldots, x_n) = \lambda (x_1, \ldots, x_n)$ for some $\lambda \in \FF$ and $(x_1, \ldots, x_n) \neq 0$.
 	Then
     \[
     	\lambda x_j = x_1 + \cdots + x_n \quad \text{for all } j = 1, \ldots, n.
@@ -79,7 +79,7 @@
 \end{solenum}
 
 \begin{exercise}{5b4}
-    Suppose $\fbb = \cbb$, $T \in \lin{V}$, $p \in \pcal(\cbb)$, and $\alpha \in \cbb$.
+    Suppose $\FF = \CC$, $T \in \lin{V}$, $p \in \PPP(\CC)$, and $\alpha \in \CC$.
 	Prove that $\alpha$ is an eigenvalue of $p(T)$ if and only if $\alpha = p(\lambda)$ for some eigenvalue $\lambda$ of $T$.
 \end{exercise}
 
@@ -87,14 +87,14 @@
     Suppose $\alpha$ is an eigenvalue of $p(T)$.
 	Then there exists a nonzero vector $v \in V$ such that $p(T)v = \alpha v$.
 	Then $p(T) - \alpha I$ is not injective.
-    If $p(z) - \alpha = 0$, then $\alpha = p(\lambda)$ for any $\lambda \in \cbb$, and we are done.
-    If $p(z) - \alpha = \beta$ for some constant $\beta \in \fbb$, then $p(T) - \alpha I = \beta I$ is injective, which contradicts the fact that $p(T) - \alpha I$ is not injective.
+    If $p(z) - \alpha = 0$, then $\alpha = p(\lambda)$ for any $\lambda \in \CC$, and we are done.
+    If $p(z) - \alpha = \beta$ for some constant $\beta \in \FF$, then $p(T) - \alpha I = \beta I$ is injective, which contradicts the fact that $p(T) - \alpha I$ is not injective.
     We may now assume that $p(z) - \alpha$ is a nonconstant polynomial.
 	By the Fundamental Theorem of Algebra, we can factor $p(z) - \alpha$ as
     \[
     	p(z) - \alpha = c(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_m)
     \]
-    for some $c \in \cbb \setminus \set{0}$ and $\lambda_1, \ldots, \lambda_m \in \cbb$.
+    for some $c \in \CC \setminus \set{0}$ and $\lambda_1, \ldots, \lambda_m \in \CC$.
 	Then
     \[
     	p(T) - \alpha I = c(T - \lambda_1 I)(T - \lambda_2 I) \cdots (T - \lambda_m I).
@@ -111,12 +111,12 @@
 \end{sol}
 
 \begin{exercise}{5b5}
-    Give an example of an operator on $\rbb^2$ that shows the result in Exercise 4 does not hold if $\cbb$ is replaced with $\rbb$.
+    Give an example of an operator on $\RR^2$ that shows the result in Exercise 4 does not hold if $\CC$ is replaced with $\RR$.
 \end{exercise}
 
 \begin{sol}
-    Consider the operator $T \in \lin{\rbb^2}$ defined by $T(x, y) = (-y, x)$, which represents a counterclockwise rotation by $90^\circ$.
-	Observe that $T$ has no real eigenvalues as follows: If $(x, y)$ is an eigenvector of $T$ with eigenvalue $\lambda \in \rbb$, then $T(x, y) = \lambda (x, y)$ implies $(-y, x) = (\lambda x, \lambda y)$.
+    Consider the operator $T \in \lin{\RR^2}$ defined by $T(x, y) = (-y, x)$, which represents a counterclockwise rotation by $90^\circ$.
+	Observe that $T$ has no real eigenvalues as follows: If $(x, y)$ is an eigenvector of $T$ with eigenvalue $\lambda \in \RR$, then $T(x, y) = \lambda (x, y)$ implies $(-y, x) = (\lambda x, \lambda y)$.
 	This gives the system of equations:
     \[
     	-y = \lambda x \quad \text{and} \quad x = \lambda y.
@@ -128,13 +128,13 @@
     \[
     	p(T)(x, y) = T^2(x, y) + (x, y) = (-x, -y) + (x, y) = (0, 0).
     \]
-    Thus, $0$ is an eigenvalue of $p(T)$ with corresponding eigenvector $(1, 0)$ (or any nonzero vector in $\rbb^2$).
+    Thus, $0$ is an eigenvalue of $p(T)$ with corresponding eigenvector $(1, 0)$ (or any nonzero vector in $\RR^2$).
 	However, there is no real eigenvalue $\lambda$ of $T$ such that $p(\lambda) = 0$, since the eigenvalues of $T$ are complex.
-	This example demonstrates that the result in \exref{5b4} does not hold when $\cbb$ is replaced with $\rbb$.
+	This example demonstrates that the result in \exref{5b4} does not hold when $\CC$ is replaced with $\RR$.
 \end{sol}
 
 \begin{exercise}{5b6}
-    Suppose $T \in \lin{\fbb^2}$ is defined by $T(w, z) = (-z, w)$.
+    Suppose $T \in \lin{\FF^2}$ is defined by $T(w, z) = (-z, w)$.
 	Find the minimal polynomial of $T$.
 \end{exercise}
 
@@ -142,22 +142,22 @@
     By the computation done in \exref{5b5}, we have $T^2(w, z) = (-w, -z)$, so $T^2 + I = 0$.
 	Therefore, the polynomial $p(z) = z^2 + 1$ annihilates $T$.
 	To see that this is the minimal polynomial, suppose $T = \alpha I$.
-	Then $T(1, 0) = (0, 1) \neq \alpha(1, 0)$ for any $\alpha \in \fbb$, so $T \neq \alpha I$.
+	Then $T(1, 0) = (0, 1) \neq \alpha(1, 0)$ for any $\alpha \in \FF$, so $T \neq \alpha I$.
 	Hence, the minimal polynomial of $T$ is $p(z) = z^2 + 1$.
 \end{sol}
 
 \begin{exercise}{5b7}
     \begin{subexercises}
-        \item Give an example of $S, T \in \lin{\fbb^2}$ such that the minimal polynomial of $ST$ does not equal the minimal polynomial of $TS$.
+        \item Give an example of $S, T \in \lin{\FF^2}$ such that the minimal polynomial of $ST$ does not equal the minimal polynomial of $TS$.
         \item Suppose $V$ is finite-dimensional and $S, T \in \lin{V}$.
 	Prove that if at least one of $S, T$ is invertible, then the minimal polynomial of $ST$ equals the minimal polynomial of $TS$.
     \end{subexercises}
 
-    \hint{Show that if $S$ is invertible and $p \in \pcal(\fbb)$, then $p(TS) = S\inv p(ST) S$.}
+    \hint{Show that if $S$ is invertible and $p \in \PPP(\FF)$, then $p(TS) = S\inv p(ST) S$.}
 \end{exercise}
 
 \begin{solenum}
-    \item Consider the operators $S, T \in \lin{\fbb^2}$ defined by $S(w, z) = (0, w)$ and $T(w, z) = (w, 0)$.
+    \item Consider the operators $S, T \in \lin{\FF^2}$ defined by $S(w, z) = (0, w)$ and $T(w, z) = (w, 0)$.
 	Then
     \[
     	ST(w, z) = S(w, 0) = (0, w) \quad \text{and} \quad TS(w, z) = T(0, w) = (0, 0).
@@ -181,21 +181,21 @@
 \end{solenum}
 
 \begin{exercise}{5b8}
-    Suppose $T \in \lin{\rbb^2}$ is the operator of counterclockwise rotation by $1^\circ$.
+    Suppose $T \in \lin{\RR^2}$ is the operator of counterclockwise rotation by $1^\circ$.
 	Find the minimal polynomial of $T$.
 
-    \note{Because $\dim \rbb^2 = 2$, the degree of the minimal polynomial of $T$ is at most $2$.
+    \note{Because $\dim \RR^2 = 2$, the degree of the minimal polynomial of $T$ is at most $2$.
 	Thus, the minimal polynomial of $T$ is not the tempting polynomial $x^{180} + 1$, even though $T^{180} = -I$.}
 \end{exercise}
 
 \begin{sol}
     Since $T$ is not a scalar multiple of the identity operator, the minimal polynomial of $T$ cannot have degree 1.
-	Moreover, $\dim \rbb^2 = 2$ implies that the degree of the minimal polynomial of $T$ must be 2.
+	Moreover, $\dim \RR^2 = 2$ implies that the degree of the minimal polynomial of $T$ must be 2.
 	Therefore, the minimal polynomial of $T$ is of the form
     \[
     	p(z) = z^2 + bz + c.
     \]
-    Consider the point $(1, 0) \in \rbb^2$.
+    Consider the point $(1, 0) \in \RR^2$.
 	Note that $T(x, y) = (x \cos 1^\circ - y \sin 1^\circ, x \sin 1^\circ + y \cos 1^\circ)$.
 	Then
     \[
@@ -359,7 +359,7 @@
 \end{solenum}
 
 \begin{exercise}{5b12}
-    Define $T \in \lin{\fbb^n}$ by $T(x_1, x_2, x_3, \ldots, x_n) = (x_1, 2x_2, 3x_3, \ldots, nx_n)$.
+    Define $T \in \lin{\FF^n}$ by $T(x_1, x_2, x_3, \ldots, x_n) = (x_1, 2x_2, 3x_3, \ldots, nx_n)$.
 	Find the minimal polynomial of $T$.
 \end{exercise}
 
@@ -380,8 +380,8 @@
 \end{sol}
 
 \begin{exercise}{5b13}
-    Suppose $T \in \lin{V}$ and $p \in \pcal(\fbb)$.
-	Prove that there exists a unique $r \in \pcal(\fbb)$ such that $p(T) = r(T)$ and $\deg r$ is less than the degree of the minimal polynomial of $T$.
+    Suppose $T \in \lin{V}$ and $p \in \PPP(\FF)$.
+	Prove that there exists a unique $r \in \PPP(\FF)$ such that $p(T) = r(T)$ and $\deg r$ is less than the degree of the minimal polynomial of $T$.
 \end{exercise}
 
 \begin{sol}
@@ -390,7 +390,7 @@
     \[
     	p(z) = q(z)m(z) + r(z),
     \]
-    where $q, r \in \pcal(\fbb)$ and $\deg r < d$.
+    where $q, r \in \PPP(\FF)$ and $\deg r < d$.
     Applying this to $T$, we have
     \[
     	p(T) = q(T)m(T) + r(T).
@@ -401,7 +401,7 @@
     \]
     Thus, there exists a polynomial $r$ such that $p(T) = r(T)$ and $\deg r < d$.
 
-    To show uniqueness, suppose there exists another polynomial $s \in \pcal(\fbb)$ such that $p(T) = s(T)$ and $\deg s < d$.
+    To show uniqueness, suppose there exists another polynomial $s \in \PPP(\FF)$ such that $p(T) = s(T)$ and $\deg s < d$.
     Then we have
     \[
     	r(T) = p(T) = s(T).
@@ -439,7 +439,7 @@
 
 \begin{exercise}{5b15}
     Suppose $V$ is a finite-dimensional complex vector space with $\dim V > 0$ and $T \in \lin{V}$.
-	Define $f: \cbb \to \rbb$ by
+	Define $f: \CC \to \RR$ by
     \[
     	f(\lambda) = \dim \range(T - \lambda I).
     \]
@@ -447,8 +447,8 @@
 \end{exercise}
 
 \begin{sol}
-    Since $V$ is a finite-dimensional complex vector space, the operator $T$ has at least one eigenvalue $\lambda_0 \in \cbb$.
-    By \exref{5a11}, there exists $\delta > 0$ such that $T - \lambda I$ is invertible for all $\lambda \in \cbb$ with $0 < |\lambda - \lambda_0| < \delta$.
+    Since $V$ is a finite-dimensional complex vector space, the operator $T$ has at least one eigenvalue $\lambda_0 \in \CC$.
+    By \exref{5a11}, there exists $\delta > 0$ such that $T - \lambda I$ is invertible for all $\lambda \in \CC$ with $0 < |\lambda - \lambda_0| < \delta$.
     This implies that for all such $\lambda$, we have $\dim \range(T - \lambda I) = \dim V$.
     However, at the eigenvalue $\lambda_0$, we have $\dim \range(T - \lambda_0 I) < \dim V$ since $\dim \nul(T - \lambda_0 I) > 0$.
     Therefore,
@@ -459,8 +459,8 @@
 \end{sol}
 
 \begin{exercise}{5b16}
-    Suppose $a_0, \ldots, a_{n-1} \in \fbb$.
-	Let $T$ be the operator on $\fbb^n$ whose matrix (with respect to the standard basis) is
+    Suppose $a_0, \ldots, a_{n-1} \in \FF$.
+	Let $T$ be the operator on $\FF^n$ whose matrix (with respect to the standard basis) is
     \[
         \begin{pmatrix}
             0 & & & & & -a_0 \\
@@ -480,7 +480,7 @@
 
 \begin{sol}
     Let $p(z) = a_0 + a_1 z + \cdots + a_{n-1} z^{n-1} + z^n$.
-    Let $e_1, \ldots, e_n$ be the standard basis of $\fbb^n$.
+    Let $e_1, \ldots, e_n$ be the standard basis of $\FF^n$.
     We will show that $p(T) = 0$ and that no polynomial of lower degree annihilates $T$.
     First, we compute $T^k e_1$ for $k = 0, 1, \ldots, n$:
     \[
@@ -497,7 +497,7 @@
     	p(T)e_j = p(T)T^{j-1} e_1 = T^{j-1} p(T) e_1 = T^{j-1} 0 = 0
     \]
     for all $j = 1, 2, \ldots, n$.
-    Since $\{e_1, e_2, \ldots, e_n\}$ is a basis for $\fbb^n$, it follows that $p(T) = 0$.
+    Since $\{e_1, e_2, \ldots, e_n\}$ is a basis for $\FF^n$, it follows that $p(T) = 0$.
 
     To show that $p$ is the minimal polynomial, suppose there exists a polynomial $q(z) = b_0 + b_1 z + \cdots + b_{m-1} z^{m-1} + z^m$ of degree $m < n$ such that $q(T) = 0$.
     Then we would have
@@ -511,7 +511,7 @@
 
 \begin{exercise}{5b17}
     Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and $p$ is the minimal polynomial of $T$.
-	Suppose $\lambda \in \fbb$.
+	Suppose $\lambda \in \FF$.
 	Show that the minimal polynomial of $T - \lambda I$ is the polynomial $q$ defined by $q(z) = p(z + \lambda)$.
 \end{exercise}
 
@@ -544,7 +544,7 @@
 
 \begin{exercise}{5b18}
     Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and $p$ is the minimal polynomial of $T$.
-	Suppose $\lambda \in \fbb \setminus \set{0}$.
+	Suppose $\lambda \in \FF \setminus \set{0}$.
 	Show that the minimal polynomial of $\lambda T$ is the polynomial $q$ defined by $q(z) = \lambda^{\deg p} p (\frac{z}{\lambda})$.
 \end{exercise}
 
@@ -572,49 +572,49 @@
 
 \begin{exercise}{5b19}
     Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
-	Let $\ecal$ be the subspace of $\lin{V}$ defined by
+	Let $\EEE$ be the subspace of $\lin{V}$ defined by
     \[
-    	\ecal = \set{q(T) : q \in \pcal(\fbb)}.
+    	\EEE = \set{q(T) : q \in \PPP(\FF)}.
     \]
-    Prove that $\dim \ecal$ equals the degree of the minimal polynomial of $T$.
+    Prove that $\dim \EEE$ equals the degree of the minimal polynomial of $T$.
 \end{exercise}
 
 \begin{sol}
     Let $p(z)$ be the minimal polynomial of $T$ with degree $d$.
-    Let $\ical = \set{I, T, T^2, \ldots, T^{d-1}}$.
-    We will show that $\ical$ is a basis for $\ecal$.
+    Let $\III = \set{I, T, T^2, \ldots, T^{d-1}}$.
+    We will show that $\III$ is a basis for $\EEE$.
 
-    First, we show that $\dim \ecal \leq d$.
-    By the Division Algorithm for polynomials, for any polynomial $q \in \pcal(\fbb)$, we can write
+    First, we show that $\dim \EEE \leq d$.
+    By the Division Algorithm for polynomials, for any polynomial $q \in \PPP(\FF)$, we can write
     \[
     	q(z) = s(z)p(z) + r(z),
     \]
-    where $s, r \in \pcal(\fbb)$ and $\deg r < d$.
+    where $s, r \in \PPP(\FF)$ and $\deg r < d$.
     Then we have
     \[
     	q(T) = s(T)p(T) + r(T) = 0 + r(T) = r(T).
     \]
-    Since $\deg r < d$, the set $\ical$ spans $\ecal$.
-    Hence, $\dim \ecal \leq d$.
+    Since $\deg r < d$, the set $\III$ spans $\EEE$.
+    Hence, $\dim \EEE \leq d$.
 
-    Next, we show that $\dim \ecal \geq d$.
+    Next, we show that $\dim \EEE \geq d$.
     Suppose
     \[
     	a_0 I + a_1 T + a_2 T^2 + \cdots + a_{d-1} T^{d-1} = 0
     \]
-    for scalars $a_0, a_1, \ldots, a_{d-1} \in \fbb$ not all zero.
+    for scalars $a_0, a_1, \ldots, a_{d-1} \in \FF$ not all zero.
     Then the polynomial
     \[
     	q(z) = a_0 + a_1 z + a_2 z^2 + \cdots + a_{d-1} z^{d-1}
     \]
     annihilates $T$, contradicting the minimality of $p(z)$ since $\deg q < d$.
-    Therefore, the set $\ical$ is linearly independent in $\ecal$, which implies that $\dim \ecal \geq d$.
+    Therefore, the set $\III$ is linearly independent in $\EEE$, which implies that $\dim \EEE \geq d$.
 
-    Combining both inequalities, we conclude that $\dim \ecal = d$, which is the degree of the minimal polynomial of $T$.
+    Combining both inequalities, we conclude that $\dim \EEE = d$, which is the degree of the minimal polynomial of $T$.
 \end{sol}
 
 \begin{exercise}{5b20}
-    Suppose $T \in \lin{\fbb^4}$ is such that the eigenvalues of $T$ are $3, 5, 8$.
+    Suppose $T \in \lin{\FF^4}$ is such that the eigenvalues of $T$ are $3, 5, 8$.
 	Prove that $(T - 3I)^2(T - 5I)^2(T - 8I)^2 = 0$.
 \end{exercise}
 
@@ -829,10 +829,10 @@
 \end{sol}
 
 \begin{exercise}{5b27}
-    Suppose $\fbb = \rbb$, $V$ is finite-dimensional, and $T \in \lin{V}$.
-	Prove that the minimal polynomial of $T_\cbb$ equals the minimal polynomial of $T$.
+    Suppose $\FF = \RR$, $V$ is finite-dimensional, and $T \in \lin{V}$.
+	Prove that the minimal polynomial of $T_\CC$ equals the minimal polynomial of $T$.
 
-    \note{The complexification $T_\cbb$ was defined in \exref{3b33}.}
+    \note{The complexification $T_\CC$ was defined in \exref{3b33}.}
 \end{exercise}
 
 \begin{sol}
@@ -841,32 +841,32 @@
     \[
     	p(T) = 0.
     \]
-    Consider the complexification $T_\cbb$ of $T$.
-    By definition, $T_\cbb$ applied on $v + iw \in V_\cbb$ is given by
+    Consider the complexification $T_\CC$ of $T$.
+    By definition, $T_\CC$ applied on $v + iw \in V_\CC$ is given by
     \[
-    	T_\cbb(v + iw) = T(v) + iT(w)
+    	T_\CC(v + iw) = T(v) + iT(w)
     \]
-    for all $v, w \in V$. By induction, we can extend the polynomial $p(z)$ to act on $V_\cbb$ by defining
+    for all $v, w \in V$. By induction, we can extend the polynomial $p(z)$ to act on $V_\CC$ by defining
     \[
-    	p(T_\cbb)(v + iw) = p(T)v + ip(T)w.
+    	p(T_\CC)(v + iw) = p(T)v + ip(T)w.
     \]
     Since $p(T) = 0$, it follows that
     \[
-    	p(T_\cbb)(v + iw) = 0 + i0 = 0
+    	p(T_\CC)(v + iw) = 0 + i0 = 0
     \]
     for all $v, w \in V$.
-    Therefore, $p(T_\cbb) = 0$, which shows that the minimal polynomial of $T_\cbb$ divides $p(z)$.
+    Therefore, $p(T_\CC) = 0$, which shows that the minimal polynomial of $T_\CC$ divides $p(z)$.
 
-    Conversely, let $q(z)$ be the minimal polynomial of $T_\cbb$.
-    We can split $q(z)$ into its real and imaginary parts, say $q(z) = r(z) + is(z)$, where $r(z), s(z) \in \pcal(\rbb)$.
-    Then for any $v \in V$ which can be viewed as $v + i0 \in V_\cbb$, we have
+    Conversely, let $q(z)$ be the minimal polynomial of $T_\CC$.
+    We can split $q(z)$ into its real and imaginary parts, say $q(z) = r(z) + is(z)$, where $r(z), s(z) \in \PPP(\RR)$.
+    Then for any $v \in V$ which can be viewed as $v + i0 \in V_\CC$, we have
     \[
-    	q(T_\cbb)(v + i0) = r(T)(v + i0) + is(T)(v + i0) = r(T)v + i s(T)v.
+    	q(T_\CC)(v + i0) = r(T)(v + i0) + is(T)(v + i0) = r(T)v + i s(T)v.
     \]
-    Since $q(T_\cbb) = 0$, it follows that $r(T)v = 0$ and $s(T)v = 0$ for all $v \in V$.
+    Since $q(T_\CC) = 0$, it follows that $r(T)v = 0$ and $s(T)v = 0$ for all $v \in V$.
     Therefore, both $r(T)$ and $s(T)$ must be $0$, which implies that the minimal polynomial of $T$ divides $r(z)$ and $s(z)$.
     Since $q(z) = r(z) + is(z)$, it follows that the minimal polynomial of $T$ divides $q(z)$.
-    Combining both directions, we conclude that the minimal polynomial of $T_\cbb$ equals the minimal polynomial of $T$.
+    Combining both directions, we conclude that the minimal polynomial of $T_\CC$ equals the minimal polynomial of $T$.
 \end{sol}
 
 \begin{exercise}{5b28}
@@ -896,16 +896,16 @@
 \begin{exercise}*{5b29}
     Show that every operator on a finite-dimensional vector space of dimension at least two has an invariant subspace of dimension two.
 
-    \note{\exref{5c6} will give an improvement of this result when $\fbb = \cbb$.}
+    \note{\exref{5c6} will give an improvement of this result when $\FF = \CC$.}
 \end{exercise}
 
 \begin{sol}
     Let $V$ be a finite-dimensional vector space with $\dim V \geq 2$, and let $T \in \lin{V}$.
     Let $p(z)$ be the minimal polynomial of $T$.
-    Over $\fbb$, every nonconstant polynomial factors into linear and irreducible quadratic factors.
+    Over $\FF$, every nonconstant polynomial factors into linear and irreducible quadratic factors.
     We split the proof into two cases based on the factorization of $p(z)$.
     \begin{enumerate}
-        \item Suppose $p(z)$ has a linear factor $z - \lambda$ for some $\lambda \in \fbb$. 
+        \item Suppose $p(z)$ has a linear factor $z - \lambda$ for some $\lambda \in \FF$. 
         If $\deg p(z) = 1$, then $p(z) = z - \lambda$, which implies $T - \lambda I = 0$, or simply $T = \lambda I$. Since $T$ is just a scalar multiple of the identity, every single subspace of $V$ is invariant under $T$. Because $\dim V \geq 2$, we can choose any two linearly independent vectors $v, w \in V$, and $\spn(v, w)$ will form a 2-dimensional invariant subspace.
 
         If $\deg p(z) \geq 2$, then $p(z)/(z - \lambda)$ has degree at least 1 and must itself contain either a linear factor or an irreducible quadratic factor. The latter is handled by Case 2 below, so we consider the two linear cases:
@@ -916,7 +916,7 @@
             Then $u \neq 0$ and $(T - \lambda I)u = (T - \lambda I)^2 w = 0$, which implies $Tu = \lambda u$. 
             Thus, $u$ is an eigenvector corresponding to the eigenvalue $\lambda$. Moreover, $Tw = (T - \lambda I)w + \lambda w = u + \lambda w$, which shows that $Tw \in \spn(u, w)$. 
             
-            To confirm linear independence, suppose $u = \alpha w$ for some $\alpha \in \fbb$.
+            To confirm linear independence, suppose $u = \alpha w$ for some $\alpha \in \FF$.
             Then $(T - \lambda I)w = \alpha w$, so $w$ is an eigenvector of $T$ with eigenvalue $\lambda + \alpha$.
             But then $(T - \lambda I)^2 w = \alpha^2 w$. Since $(T - \lambda I)^2 w = 0$ and $w \neq 0$, this forces $\alpha = 0$, contradicting our deduction that $\alpha \neq 0$ (since $u \neq 0$).
             Therefore, $u$ and $w$ are linearly independent, and $\spn(u, w)$ is a 2-dimensional invariant subspace of $V$ under $T$.
@@ -925,7 +925,7 @@
             The subspace $\spn(v, u)$ is 2-dimensional, and since $Tv = \lambda v \in \spn(v, u)$ and $Tu = \mu u \in \spn(v, u)$, it is explicitly invariant.
         \end{itemize}
 
-        \item Suppose $p(z)$ has an irreducible quadratic factor, say $z^2 + az + b$ for some $a, b \in \fbb$.
+        \item Suppose $p(z)$ has an irreducible quadratic factor, say $z^2 + az + b$ for some $a, b \in \FF$.
         This means we can write $p(z) = (z^2 + az + b)q(z)$ for some polynomial $q(z)$.
         Since $p(z)$ is the minimal polynomial, $q(T)$ is not the zero operator, meaning there exists some vector $x \in V$ such that $q(T)x \neq 0$.
         
@@ -937,8 +937,8 @@
         Rearranging this provides the operator relation $T^2 u_1 = -b u_1 - a u_2$, where we define $u_2 = Tu_1$.
         
         The vectors $u_1$ and $u_2$ must be linearly independent.
-        If $Tu_1 = cu_1$ for some $c \in \fbb$, then $(T^2 + aT + bI)u_1 = (c^2 + ac + b)u_1 = 0$.
-        Since $u_1 \neq 0$, this implies $c^2 + ac + b = 0$, meaning $c$ is a root of $z^2 + az + b$ over $\fbb$, contradicting its irreducibility.
+        If $Tu_1 = cu_1$ for some $c \in \FF$, then $(T^2 + aT + bI)u_1 = (c^2 + ac + b)u_1 = 0$.
+        Since $u_1 \neq 0$, this implies $c^2 + ac + b = 0$, meaning $c$ is a root of $z^2 + az + b$ over $\FF$, contradicting its irreducibility.
         
         Let $U = \spn(u_1, u_2)$, which has dimension two.
         Checking the images of our basis elements under $T$ yields:

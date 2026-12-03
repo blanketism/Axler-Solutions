@@ -62,7 +62,7 @@
 \end{sol}
 
 \begin{exercise}{5a5}
-    Suppose $T \in \lin{\rbb^2}$ is defined by $T(x, y) = (-3y, x)$.
+    Suppose $T \in \lin{\RR^2}$ is defined by $T(x, y) = (-3y, x)$.
 	Find the eigenvalues of $T$.
 \end{exercise}
 
@@ -79,7 +79,7 @@
 \end{sol}
 
 \begin{exercise}{5a6}
-    Define $T \in \lin{\fbb^2}$ by $T(w, z) = (z, w)$.
+    Define $T \in \lin{\FF^2}$ by $T(w, z) = (z, w)$.
 	Find all eigenvalues and eigenvectors of $T$.
 \end{exercise}
 
@@ -101,7 +101,7 @@
 \end{sol}
 
 \begin{exercise}{5a7}
-    Define $T \in \lin{\fbb^3}$ by $T(z_1, z_2, z_3) = (2z_2, 0, 5z_3)$.
+    Define $T \in \lin{\FF^3}$ by $T(z_1, z_2, z_3) = (2z_2, 0, 5z_3)$.
 	Find all eigenvalues and eigenvectors of $T$.
 \end{exercise}
 
@@ -138,12 +138,12 @@
 \end{sol}
 
 \begin{exercise}{5a9}
-    Define $T: \pcal(\rbb) \to \pcal(\rbb)$ by $Tp = p'$.
+    Define $T: \PPP(\RR) \to \PPP(\RR)$ by $Tp = p'$.
 	Find all eigenvalues and eigenvectors of $T$.
 \end{exercise}
 
 \begin{sol}
-    Let $p \in \pcal(\rbb)$ such that $p' = \lambda p$ for some $\lambda \in \rbb$.
+    Let $p \in \PPP(\RR)$ such that $p' = \lambda p$ for some $\lambda \in \RR$.
     \begin{itemize}
         \item If $\lambda \neq 0$, suppose $\deg p = 0$. Then $p$ is a constant polynomial, and $p' = 0 \neq \lambda p$, so $\deg p \geq 1$.
         If $\deg p = n \geq 1$, then $\deg p' = n - 1$, so $\deg p' \neq \deg p$, which contradicts $p' = \lambda p$.
@@ -153,7 +153,7 @@
 \end{sol}
 
 \begin{exercise}{5a10}
-    Define $T \in \lin{\pcal_4(\rbb)}$ by $(Tp)(x) = xp'(x)$ for all $x \in \rbb$.
+    Define $T \in \lin{\PPP_4(\RR)}$ by $(Tp)(x) = xp'(x)$ for all $x \in \RR$.
 	Find all eigenvalues and eigenvectors of $T$.
 \end{exercise}
 
@@ -173,20 +173,20 @@
 \end{sol}
 
 \begin{exercise}{5a11}
-    Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and $\alpha \in \fbb$.
-	Prove that there exists $\delta > 0$ such that $T - \lambda I$ is invertible for all $\lambda \in \fbb$ such that $0 < |\alpha - \lambda| < \delta$.
+    Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and $\alpha \in \FF$.
+	Prove that there exists $\delta > 0$ such that $T - \lambda I$ is invertible for all $\lambda \in \FF$ such that $0 < |\alpha - \lambda| < \delta$.
 \end{exercise}
 
 \begin{sol}
     Since $V$ is finite-dimensional, the set of eigenvalues of $T$ is finite.
-	If $T$ has no eigenvalues, then $T - \lambda I$ is invertible for all $\lambda \in \fbb$, and we can choose any $\delta > 0$.
+	If $T$ has no eigenvalues, then $T - \lambda I$ is invertible for all $\lambda \in \FF$, and we can choose any $\delta > 0$.
 	Otherwise, let $\lambda_1, \ldots, \lambda_m$ be the eigenvalues of $T$.
 	Define
     \[
     	\delta = \min_{\lambda_j \neq \alpha} |\alpha - \lambda_j|.
     \]
     If $\alpha$ is the only eigenvalue, then we can select any $\delta > 0$ since any $\lambda$ satisfying $0 < |\alpha - \lambda| < \delta$ will not be equal to $\alpha$, and hence $T - \lambda I$ will be invertible.
-	Otherwise, we have for any $\lambda \in \fbb$ such that $0 < |\alpha - \lambda| < \delta$, we have $\lambda \neq \lambda_j$ for all $j = 1, \ldots, m$, so $\lambda$ is not an eigenvalue of $T$.
+	Otherwise, we have for any $\lambda \in \FF$ such that $0 < |\alpha - \lambda| < \delta$, we have $\lambda \neq \lambda_j$ for all $j = 1, \ldots, m$, so $\lambda$ is not an eigenvalue of $T$.
 	Hence, $T - \lambda I$ is invertible for all such $\lambda$.
 \end{sol}
 
@@ -230,11 +230,11 @@
 \end{solenum}
 
 \begin{exercise}{5a14}
-    Give an example of an operator on $\rbb^4$ that has no (real) eigenvalues.
+    Give an example of an operator on $\RR^4$ that has no (real) eigenvalues.
 \end{exercise}
 
 \begin{sol}
-    Consider the linear operator on $\rbb^4$ given by the matrix
+    Consider the linear operator on $\RR^4$ given by the matrix
     \[
         T = 
         \begin{pmatrix}
@@ -244,19 +244,19 @@
             0 & 0 & 1 & 0
         \end{pmatrix}.
     \]
-    Letting $T$ act on $(x_1, x_2, x_3, x_4) \in \rbb^4$, we have
+    Letting $T$ act on $(x_1, x_2, x_3, x_4) \in \RR^4$, we have
     \[
     	T(x_1, x_2, x_3, x_4) = (-x_2, x_1, -x_4, x_3).
     \]
-    Then any eigenvector $(x_1, x_2, x_3, x_4) \in \rbb^4$ with eigenvalue $\lambda$ must satisfy
+    Then any eigenvector $(x_1, x_2, x_3, x_4) \in \RR^4$ with eigenvalue $\lambda$ must satisfy
     \[
     	(-x_2, x_1, -x_4, x_3) = \lambda (x_1, x_2, x_3, x_4).
     \]
-    This yields $\lambda^2 + 1 = 0$, which has no solution in $\rbb$.
+    This yields $\lambda^2 + 1 = 0$, which has no solution in $\RR$.
 \end{sol}
 
 \begin{exercise}{5a15}
-    Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and $\lambda \in \fbb$.
+    Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and $\lambda \in \FF$.
 	Show that $\lambda$ is an eigenvalue of $T$ if and only if $\lambda$ is an eigenvalue of the dual operator $T' \in \lin{V'}$.
 \end{exercise}
 
@@ -273,93 +273,93 @@
     Suppose $v_1, \ldots, v_n$ is a basis of $V$ and $T \in \lin{V}$.
 	Prove that if $\lambda$ is an eigenvalue of $T$, then
     \[
-    	|\lambda| \leq n \max\{|\mcal(T)_{j, k}| : 1 \leq j, k \leq n\},
+    	|\lambda| \leq n \max\{|\MMM(T)_{j, k}| : 1 \leq j, k \leq n\},
     \]
-    where $\mcal(T)_{j, k}$ denotes the entry in row $j$, column $k$ of the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
+    where $\MMM(T)_{j, k}$ denotes the entry in row $j$, column $k$ of the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
     
     \note{See \exref{6a19} for a different bound on $|\lambda|$.}
 \end{exercise}
 
 \begin{sol}
     Let $\lambda$ be an eigenvalue of $T$ with eigenvector $u \in V$, so $Tu = \lambda u$.
-	Let $\mcal(T)$ be the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
+	Let $\MMM(T)$ be the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
 	Then
     \[
-    	\lambda u_j = (\mcal(T)u)_j = \sum_{k=1}^n \mcal(T)_{j, k} u_k \quad \text{for each } j = 1, \ldots, n.
+    	\lambda u_j = (\MMM(T)u)_j = \sum_{k=1}^n \MMM(T)_{j, k} u_k \quad \text{for each } j = 1, \ldots, n.
     \]
     Taking absolute values, we get
     \[
-    	|\lambda||u_j| = \left|\sum_{k=1}^n \mcal(T)_{j, k} u_k\right| \leq \sum_{k=1}^n |\mcal(T)_{j, k}| |u_k| \leq n \max\{|\mcal(T)_{j, k}| : 1 \leq j, k \leq n\} \max\{|u_k| : 1 \leq k \leq n\}.
+    	|\lambda||u_j| = \left|\sum_{k=1}^n \MMM(T)_{j, k} u_k\right| \leq \sum_{k=1}^n |\MMM(T)_{j, k}| |u_k| \leq n \max\{|\MMM(T)_{j, k}| : 1 \leq j, k \leq n\} \max\{|u_k| : 1 \leq k \leq n\}.
     \]
     Choosing $j$ such that $|u_j| = \max\{|u_k| : 1 \leq k \leq n\}$, we obtain
     \[
-    	|\lambda| \leq n \max\{|\mcal(T)_{j, k}| : 1 \leq j, k \leq n\}. \qedhere
+    	|\lambda| \leq n \max\{|\MMM(T)_{j, k}| : 1 \leq j, k \leq n\}. \qedhere
     \]
 \end{sol}
 
 \begin{exercise}{5a17}
-    Suppose $\fbb = \rbb$, $T \in \lin{V}$, and $\lambda \in \rbb$.
-	Prove that $\lambda$ is an eigenvalue of $T$ if and only if $\lambda$ is an eigenvalue of the complexification $T_\cbb$.
+    Suppose $\FF = \RR$, $T \in \lin{V}$, and $\lambda \in \RR$.
+	Prove that $\lambda$ is an eigenvalue of $T$ if and only if $\lambda$ is an eigenvalue of the complexification $T_\CC$.
     
-    \note{See \exref{3b33} for the definition of $T_\cbb$.}
+    \note{See \exref{3b33} for the definition of $T_\CC$.}
 \end{exercise}
 
 \begin{sol}
     Suppose $\lambda$ is an eigenvalue of $T$ with eigenvector $v \in V$, so $Tv = \lambda v$.
-	Then in the complexification, we have $T_\cbb(v + i0) = Tv + iT0 = \lambda v + i0 = \lambda (v + i0)$, showing that $\lambda$ is an eigenvalue of $T_\cbb$ with eigenvector $v + i0$.
+	Then in the complexification, we have $T_\CC(v + i0) = Tv + iT0 = \lambda v + i0 = \lambda (v + i0)$, showing that $\lambda$ is an eigenvalue of $T_\CC$ with eigenvector $v + i0$.
 
-    Conversely, suppose $\lambda$ is an eigenvalue of $T_\cbb$ with eigenvector $v + iw \in V_\cbb$, where $v, w \in V$.
+    Conversely, suppose $\lambda$ is an eigenvalue of $T_\CC$ with eigenvector $v + iw \in V_\CC$, where $v, w \in V$.
 	Then
     \[
-    	T_\cbb(v + iw) = Tv + iTw = \lambda (v + iw) = \lambda v + i\lambda w.
+    	T_\CC(v + iw) = Tv + iTw = \lambda (v + iw) = \lambda v + i\lambda w.
     \]
     Equating real and imaginary parts, we get
     \[
     	Tv = \lambda v \quad \text{and} \quad Tw = \lambda w.
     \]
-    Since $\lambda \in \rbb$, if $v \neq 0$, then $v$ is an eigenvector of $T$ corresponding to $\lambda$.
+    Since $\lambda \in \RR$, if $v \neq 0$, then $v$ is an eigenvector of $T$ corresponding to $\lambda$.
 	If $v = 0$, then $w \neq 0$ and $Tw = \lambda w$, so $w$ is an eigenvector of $T$ corresponding to $\lambda$.
 	This shows that $\lambda$ is an eigenvalue of $T$.
 \end{sol}
 
 \begin{exercise}{5a18}
-    Suppose $\fbb = \rbb$, $T \in \lin{V}$, and $\lambda \in \cbb$.
-	Prove that $\lambda$ is an eigenvalue of the complexification $T_\cbb$ if and only if $\bar{\lambda}$ is an eigenvalue of $T_\cbb$.
+    Suppose $\FF = \RR$, $T \in \lin{V}$, and $\lambda \in \CC$.
+	Prove that $\lambda$ is an eigenvalue of the complexification $T_\CC$ if and only if $\bar{\lambda}$ is an eigenvalue of $T_\CC$.
 \end{exercise}
 
 \begin{sol}
-    Suppose $\lambda$ is an eigenvalue of $T_\cbb$ with eigenvector $v + iw \in V_\cbb$, where $v, w \in V$.
+    Suppose $\lambda$ is an eigenvalue of $T_\CC$ with eigenvector $v + iw \in V_\CC$, where $v, w \in V$.
 	Then
     \[
-    	T_\cbb(v + iw) = Tv + iTw = \lambda (v + iw) = \lambda v + i\lambda w.
+    	T_\CC(v + iw) = Tv + iTw = \lambda (v + iw) = \lambda v + i\lambda w.
     \]
     Moreover, we have
     \[
-    	T_\cbb(v - iw) = Tv - iTw.
+    	T_\CC(v - iw) = Tv - iTw.
     \]
     Note that $v + iw = 0$ if and only if both $v = w = 0$.
 	Then $v + iw \neq 0$ implies $v -i w \neq 0$.
-	Let $\lambda = a + bi$ with $a, b \in \rbb$.
+	Let $\lambda = a + bi$ with $a, b \in \RR$.
 	Then equating real and imaginary parts, we have
     \[
     	Tv = av - bw \quad \text{and} \quad Tw = bv + aw.
     \]
     Then
     \begin{align*}
-        T_\cbb(v - iw) &= Tv - iTw \\
+        T_\CC(v - iw) &= Tv - iTw \\
         &= (av - bw) - i(bv + aw) \\
         &= av - ibv - bw - iaw \\
         &= (a - ib)(v - iw) \\
         &= \bar{\lambda} (v - iw).
     \end{align*}
-    Since $v - iw \neq 0$, this shows that $\bar{\lambda}$ is an eigenvalue of $T_\cbb$ with eigenvector $v - iw$.
+    Since $v - iw \neq 0$, this shows that $\bar{\lambda}$ is an eigenvalue of $T_\CC$ with eigenvector $v - iw$.
 
-    Conversely, if $\bar{\lambda}$ is an eigenvalue of $T_\cbb$, then by the same argument, $\lambda$ is an eigenvalue of $T_\cbb$.
+    Conversely, if $\bar{\lambda}$ is an eigenvalue of $T_\CC$, then by the same argument, $\lambda$ is an eigenvalue of $T_\CC$.
 	This completes the proof.
 \end{sol}
 
 \begin{exercise}{5a19}
-    Show that the forward shift operator $T \in \lin{\fbb^\infty}$ defined by
+    Show that the forward shift operator $T \in \lin{\FF^\infty}$ defined by
     \[
     	T(z_1, z_2, \ldots) = (0, z_1, z_2, \ldots)
     \]
@@ -367,7 +367,7 @@
 \end{exercise}
 
 \begin{sol}
-    Suppose $\lambda \in \fbb$ is an eigenvalue of $T$ with eigenvector $(z_1, z_2, \ldots) \in \fbb^\infty$.
+    Suppose $\lambda \in \FF$ is an eigenvalue of $T$ with eigenvector $(z_1, z_2, \ldots) \in \FF^\infty$.
 	Then
     \[
     	T(z_1, z_2, \ldots) = (0, z_1, z_2, \ldots) = \lambda (z_1, z_2, \ldots).
@@ -381,26 +381,26 @@
 \end{sol}
 
 \begin{exercise}{5a20}
-    Define the backward shift operator $S \in \lin{\fbb^\infty}$ by
+    Define the backward shift operator $S \in \lin{\FF^\infty}$ by
     \[
     	S(z_1, z_2, z_3, \ldots) = (z_2, z_3, \ldots).
     \]
     \begin{subexercises}
-        \item Show that every element of $\fbb$ is an eigenvalue of $S$.
+        \item Show that every element of $\FF$ is an eigenvalue of $S$.
         \item Find all eigenvectors of $S$.
     \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item Let $\alpha \in \fbb$.
-	Consider the vector $(1, \alpha, \alpha^2, \ldots) \in \fbb^\infty$.
+    \item Let $\alpha \in \FF$.
+	Consider the vector $(1, \alpha, \alpha^2, \ldots) \in \FF^\infty$.
 	Then
     \[
     	S(1, \alpha, \alpha^2, \ldots) = (\alpha, \alpha^2, \alpha^3, \ldots) = \alpha (1, \alpha, \alpha^2, \ldots),
     \]
     showing that $\alpha$ is an eigenvalue of $S$ with eigenvector $(1, \alpha, \alpha^2, \ldots)$.
-	Since $\alpha \in \fbb$ was arbitrary, every element of $\fbb$ is an eigenvalue of $S$.
-    \item Let $\alpha \in \fbb$ and consider the eigenvalue $\alpha$ of $S$.
+	Since $\alpha \in \FF$ was arbitrary, every element of $\FF$ is an eigenvalue of $S$.
+    \item Let $\alpha \in \FF$ and consider the eigenvalue $\alpha$ of $S$.
 	Any eigenvector corresponding to $\alpha$ must satisfy
     \[
     	S(z_1, z_2, z_3, \ldots) = \alpha (z_1, z_2, z_3, \ldots),
@@ -416,14 +416,14 @@
 \begin{exercise}{5a21}
     Suppose $T \in \lin{V}$ is invertible.
     \begin{subexercises}
-        \item Suppose $\lambda \in \fbb$ with $\lambda \neq 0$.
+        \item Suppose $\lambda \in \FF$ with $\lambda \neq 0$.
 	Prove that $\lambda$ is an eigenvalue of $T$ if and only if $\frac{1}{\lambda}$ is an eigenvalue of $T\inv$.
         \item Prove that $T$ and $T\inv$ have the same eigenvectors.
     \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item Suppose $\lambda \in \fbb$ with $\lambda \neq 0$ is an eigenvalue of $T$ with eigenvector $v \in V$.
+    \item Suppose $\lambda \in \FF$ with $\lambda \neq 0$ is an eigenvalue of $T$ with eigenvector $v \in V$.
 	Then
     \[
     	Tv = \lambda v.
@@ -438,7 +438,7 @@
     \]
     This shows that $\frac{1}{\lambda}$ is an eigenvalue of $T\inv$ with the same eigenvector $v$.
     
-    Conversely, suppose $\mu \in \fbb$ with $\mu \neq 0$ is an eigenvalue of $T\inv$ with eigenvector $v \in V$.
+    Conversely, suppose $\mu \in \FF$ with $\mu \neq 0$ is an eigenvalue of $T\inv$ with eigenvector $v \in V$.
 	Then
     \[
     	T\inv v = \mu v.
@@ -504,8 +504,8 @@
 \end{sol}
 
 \begin{exercise}{5a24}
-    Suppose $A$ is an $n$-by-$n$ matrix with entries in $\fbb$.
-	Define $T \in \lin{\fbb^n}$ by $Tx = Ax$, where elements of $\fbb^n$ are thought of as $n$-by-$1$ column vectors.
+    Suppose $A$ is an $n$-by-$n$ matrix with entries in $\FF$.
+	Define $T \in \lin{\FF^n}$ by $Tx = Ax$, where elements of $\FF^n$ are thought of as $n$-by-$1$ column vectors.
     \begin{subexercises}
         \item Suppose the sum of the entries in each row of $A$ equals $1$.
 	Prove that $1$ is an eigenvalue of $T$.
@@ -516,7 +516,7 @@
 
 \begin{solenum}
     \item Suppose the sum of the entries in each row of $A$ equals $1$.
-	Let $v = (1, 1, \ldots, 1)\trans \in \fbb^n$.
+	Let $v = (1, 1, \ldots, 1)\trans \in \FF^n$.
 	Then
     \[
     	Tv = Av = v,
@@ -534,8 +534,8 @@
 \end{exercise}
 
 \begin{sol}
-    Let $Tu = \lambda u$ and $Tw = \mu w$ for some scalars $\lambda, \mu \in \fbb$.
-	Since $u + w$ is also an eigenvector of $T$, we have $T(u + w) = \nu (u + w)$ for some scalar $\nu \in \fbb$.
+    Let $Tu = \lambda u$ and $Tw = \mu w$ for some scalars $\lambda, \mu \in \FF$.
+	Since $u + w$ is also an eigenvector of $T$, we have $T(u + w) = \nu (u + w)$ for some scalar $\nu \in \FF$.
 	Then
     \[
     	\lambda u + \mu w = Tu + Tw = T(u + w) = \nu (u + w) = \nu u + \nu w.
@@ -552,20 +552,20 @@
 
 \begin{sol}
     Let $v \in V$ be any nonzero vector.
-	By assumption, $v$ is an eigenvector of $T$, so $Tv = \lambda_v v$ for some scalar $\lambda_v \in \fbb$.
+	By assumption, $v$ is an eigenvector of $T$, so $Tv = \lambda_v v$ for some scalar $\lambda_v \in \FF$.
 	Now, let $u \in V$ be another nonzero vector.
 	Consider the vector $u + v$.
-	If $u$ and $v$ are linearly dependent, then without loss of generality, let $u = \alpha v$ for some scalar $\alpha \in \fbb$.
+	If $u$ and $v$ are linearly dependent, then without loss of generality, let $u = \alpha v$ for some scalar $\alpha \in \FF$.
 	Then $Tu = \lambda_u u = \lambda_u \alpha v$, and $Tu = T(\alpha v) = \alpha Tv = \alpha \lambda_v v$.
 	Equating these, we get $\lambda_u \alpha v = \alpha \lambda_v v$, and since $\alpha \neq 0$ and $v \neq 0$, it follows that $\lambda_u = \lambda_v$.
 
     The remaining case is when $u + v$ are linearly independent.
-	In this case, $u + v$ is an eigenvector of $T$, so $T(u + v) = \lambda_{u+v} (u + v)$ for some scalar $\lambda_{u+v} \in \fbb$.
+	In this case, $u + v$ is an eigenvector of $T$, so $T(u + v) = \lambda_{u+v} (u + v)$ for some scalar $\lambda_{u+v} \in \FF$.
 	On the other hand, $T(u + v) = Tu + Tv = \lambda_u u + \lambda_v v$.
 	Equating these, we get $\lambda_{u+v} u + \lambda_{u+v} v = \lambda_u u + \lambda_v v$.
 	Since $u$ and $v$ are linearly independent, we can equate coefficients to get $\lambda_{u+v} = \lambda_u = \lambda_v$.
     
-    Since $u$ and $v$ were arbitrary nonzero vectors, it follows that there exists a scalar $\lambda \in \fbb$ such that $Tv = \lambda v$ for all nonzero $v \in V$.
+    Since $u$ and $v$ were arbitrary nonzero vectors, it follows that there exists a scalar $\lambda \in \FF$ such that $Tv = \lambda v$ for all nonzero $v \in V$.
 	Hence, $T = \lambda I$.
 \end{sol}
 
@@ -608,15 +608,15 @@
 \end{sol}
 
 \begin{exercise}{5a29}
-    Suppose $T \in \lin{\rbb^3}$ and $-4, 5$, and $\sqrt{7}$ are eigenvalues of $T$.
-	Prove that there exists $x \in \rbb^3$ such that $Tx - 9x = (-4, 5, \sqrt{7})$.
+    Suppose $T \in \lin{\RR^3}$ and $-4, 5$, and $\sqrt{7}$ are eigenvalues of $T$.
+	Prove that there exists $x \in \RR^3$ such that $Tx - 9x = (-4, 5, \sqrt{7})$.
 \end{exercise}
 
 \begin{sol}
-    Since $\dim \rbb^3 = 3$, the eigenvalues of $T$ are exactly $-4, 5$, and $\sqrt 7$.
+    Since $\dim \RR^3 = 3$, the eigenvalues of $T$ are exactly $-4, 5$, and $\sqrt 7$.
 	It follows that 9 is not an eigenvalue of $T$, and $\nul(T - 9I) = \set 0$.
-	Then $T - 9I$ is injective, and since $\rbb^3$ is finite-dimensional, $T - 9I$ is also surjective.
-	Therefore, for any vector in $\rbb^3$, there exists $x \in \rbb^3$ such that $(T - 9I)x = (-4, 5, \sqrt{7})$.
+	Then $T - 9I$ is injective, and since $\RR^3$ is finite-dimensional, $T - 9I$ is also surjective.
+	Therefore, for any vector in $\RR^3$, there exists $x \in \RR^3$ such that $(T - 9I)x = (-4, 5, \sqrt{7})$.
 \end{sol}
 
 \begin{exercise}{5a30}
@@ -636,7 +636,7 @@
 \end{sol}
 
 \begin{exercise}{5a31}
-    Give an example of $T \in \lin{\rbb^2}$ such that $T^4 = -I$.
+    Give an example of $T \in \lin{\RR^2}$ such that $T^4 = -I$.
 \end{exercise}
 
 \begin{sol}
@@ -732,7 +732,7 @@
 
 \begin{exercise}{5a35}
     Suppose that $\lambda_1, \ldots, \lambda_n$ is a list of distinct real numbers.
-	Prove that the list $e^{\lambda_1 x}, \ldots, e^{\lambda_n x}$ is linearly independent in the vector space of real-valued functions on $\rbb$.
+	Prove that the list $e^{\lambda_1 x}, \ldots, e^{\lambda_n x}$ is linearly independent in the vector space of real-valued functions on $\RR$.
     
     \hint{Let $V = \spn(e^{\lambda_1 x}, \ldots, e^{\lambda_n x})$, and define an operator $D \in \lin{V}$ by $Df = f'$.
 	Find eigenvalues and eigenvectors of $D$.}
@@ -743,7 +743,7 @@
     \[
     	a_1 e^{\lambda_1 x} + \cdots + a_n e^{\lambda_n x} = 0
     \]
-    for all $x \in \rbb$.
+    for all $x \in \RR$.
 	Let $V = \spn(e^{\lambda_1 x}, \ldots, e^{\lambda_n x})$ and define $D \in \lin{V}$ by $Df = f'$.
 	Then $De^{\lambda_i x} = \lambda_i e^{\lambda_i x}$, so $e^{\lambda_i x}$ is an eigenvector of $D$ corresponding to the eigenvalue $\lambda_i$.
 	Since the $\lambda_i$ are distinct, by 5.11, the eigenvectors corresponding to distinct eigenvalues are linearly independent.
@@ -752,7 +752,7 @@
 
 \begin{exercise}{5a36}
     Suppose that $\lambda_1, \ldots, \lambda_n$ is a list of distinct positive numbers.
-	Prove that the list $\cos(\lambda_1 x), \ldots, \\ \cos(\lambda_n x)$ is linearly independent in the vector space of real-valued functions on $\rbb$.
+	Prove that the list $\cos(\lambda_1 x), \ldots, \\ \cos(\lambda_n x)$ is linearly independent in the vector space of real-valued functions on $\RR$.
 \end{exercise}
 
 \begin{sol}
@@ -760,7 +760,7 @@
     \[
     	a_1 \cos(\lambda_1 x) + \cdots + a_n \cos(\lambda_n x) = 0
     \]
-    for all $x \in \rbb$.
+    for all $x \in \RR$.
 	Let $V = \spn(\cos(\lambda_1 x), \sin(\lambda_1 x), \ldots, \cos(\lambda_n x), \sin(\lambda_n x))$ and define $D \in \lin{V}$ by $Df = f'$.
 	Then $D^2 \cos(\lambda_i x) = -\lambda_i^2 \cos(\lambda_i x)$, so $\cos(\lambda_i x)$ is an eigenvector of $D^2$ corresponding to the eigenvalue $-\lambda_i^2$.
 	Since the $\lambda_i$ are distinct and positive, the $-\lambda_i^2$ are distinct, and by 5.11, the eigenvectors corresponding to distinct eigenvalues are linearly independent.
@@ -769,12 +769,12 @@
 
 \begin{exercise}{5a37}
     Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
-	Define $\acal \in \lin{\lin{V}}$ by
+	Define $\AAA \in \lin{\lin{V}}$ by
     \[
-    	\acal(S) = TS
+    	\AAA(S) = TS
     \]
     for each $S \in \lin{V}$.
-	Prove that the set of eigenvalues of $T$ equals the set of eigenvalues of $\acal$.
+	Prove that the set of eigenvalues of $T$ equals the set of eigenvalues of $\AAA$.
 \end{exercise}
 
 \begin{sol}
@@ -784,12 +784,12 @@
     \[
     	TSw = T(\phi(w)v) = \phi(w)Tv = \phi(w)\lambda v = \lambda \phi(w)v = \lambda Sw.
     \]
-    Hence, $\lambda$ is an eigenvalue of $\acal$.
+    Hence, $\lambda$ is an eigenvalue of $\AAA$.
     
-    Conversely, if $\lambda$ is an eigenvalue of $\acal$ with corresponding eigenvector $S \in \lin{V}$, then $\acal(S) = TS = \lambda S$.
+    Conversely, if $\lambda$ is an eigenvalue of $\AAA$ with corresponding eigenvector $S \in \lin{V}$, then $\AAA(S) = TS = \lambda S$.
 	Since $S \neq 0$, there exists $v \in V$ such that $Sv \neq 0$.
 	Then $TSv = \lambda Sv$, so $\lambda$ is an eigenvalue of $T$.
-	Therefore, the set of eigenvalues of $T$ equals the set of eigenvalues of $\acal$.
+	Therefore, the set of eigenvalues of $T$ equals the set of eigenvalues of $\AAA$.
 \end{sol}
 
 \begin{exercise}{5a38}
@@ -811,7 +811,7 @@
 	Hence, the definition of $T / U$ is well-defined.
 
     To show that $T / U$ is an operator on $V / U$, note that for any $v + U \in V / U$, $(T / U)(v + U) = Tv + U \in V / U$.
-	Linearity follows from the linearity of $T$: for any $\alpha, \beta \in \fbb$ and $v + U, w + U \in V / U$,
+	Linearity follows from the linearity of $T$: for any $\alpha, \beta \in \FF$ and $v + U, w + U \in V / U$,
     \begin{align*}
         (T / U)(\alpha(v + U) + \beta(w + U)) &= (T / U)(\alpha v + \beta w + U) \\
         &= T(\alpha v + \beta w) + U \\
@@ -850,7 +850,7 @@
 
 \begin{exercise}{5a40}
     Suppose $S, T \in \lin{V}$ and $S$ is invertible.
-	Suppose $p \in \pcal(\fbb)$ is a polynomial.
+	Suppose $p \in \PPP(\FF)$ is a polynomial.
 	Prove that
     \[
     	p(STS\inv) = Sp(T)S\inv.
@@ -884,7 +884,7 @@
 
 \begin{exercise}{5a41}
     Suppose $T \in \lin{V}$ and $U$ is a subspace of $V$ invariant under $T$.
-	Prove that $U$ is invariant under $p(T)$ for every polynomial $p \in \pcal(\fbb)$.
+	Prove that $U$ is invariant under $p(T)$ for every polynomial $p \in \PPP(\FF)$.
 \end{exercise}
 
 \begin{sol}
@@ -899,19 +899,19 @@
     	p(T)(u) = a_0 u + a_1 T(u) + \cdots + a_m T^m(u) \in U,
     \]
     since each term is in $U$.
-	Therefore, $U$ is invariant under $p(T)$ for every polynomial $p \in \pcal(\fbb)$.
+	Therefore, $U$ is invariant under $p(T)$ for every polynomial $p \in \PPP(\FF)$.
 \end{sol}
 
 \begin{exercise}*{5a42}
-    Define $T \in \lin{\fbb^n}$ by $T(x_1, x_2, x_3, \ldots, x_n) = (x_1, 2x_2, 3x_3, \ldots, nx_n)$.
+    Define $T \in \lin{\FF^n}$ by $T(x_1, x_2, x_3, \ldots, x_n) = (x_1, 2x_2, 3x_3, \ldots, nx_n)$.
     \begin{subexercises}
         \item Find all eigenvalues and eigenvectors of $T$.
-        \item Find all subspaces of $\fbb^n$ that are invariant under $T$.
+        \item Find all subspaces of $\FF^n$ that are invariant under $T$.
     \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item Let $\lambda$ be an eigenvalue of $T$ with corresponding eigenvector $v = (x_1, x_2, \ldots, x_n) \in \fbb^n$.
+    \item Let $\lambda$ be an eigenvalue of $T$ with corresponding eigenvector $v = (x_1, x_2, \ldots, x_n) \in \FF^n$.
 	Then $T(v) = \lambda v$, which means
     \[
     	(x_1, 2x_2, 3x_3, \ldots, nx_n) = (\lambda x_1, \lambda x_2, \ldots, \lambda x_n).
@@ -919,12 +919,12 @@
     Comparing components, we get $\lambda x_i = i x_i$ for each $i = 1, 2, \ldots, n$.
 	Hence, if $x_i \neq 0$, then $\lambda = i$.
 	Therefore, the eigenvalues of $T$ are $1, 2, \ldots, n$, and the corresponding eigenvectors are nonzero multiples of the standard basis vectors $e_1, e_2, \ldots, e_n$.
-    \item Let $U$ be an invariant subspace of $\fbb^n$ under $T$.
+    \item Let $U$ be an invariant subspace of $\FF^n$ under $T$.
 	Let
     \[
     	u = \sum_{i = 1}^n \alpha_i e_i \in U,
     \]
-    where $e_i$ are the standard basis vectors of $\fbb^n$ and $\alpha_i \in \fbb$.
+    where $e_i$ are the standard basis vectors of $\FF^n$ and $\alpha_i \in \FF$.
 	Since $U$ is invariant under $T$, we have
     \[
     	Tu = \sum_{i = 1}^n \alpha_i T(e_i) = \sum_{i = 1}^n \alpha_i i e_i \in U.
@@ -948,7 +948,7 @@
 
 \begin{exercise}*{5a43}
     Suppose that $V$ is finite-dimensional, $\dim V > 1$, and $T \in \lin{V}$.
-	Prove that $\set{p(T) : p \in \pcal(\fbb)} \neq \lin{V}$.
+	Prove that $\set{p(T) : p \in \PPP(\FF)} \neq \lin{V}$.
 \end{exercise}
 
 \begin{sol}
@@ -956,8 +956,8 @@
     Otherwise, because $\dim V > 1$, there is at least one nonzero vector $v_1 \in V$ that is not an eigenvector of $T$.
     Let $Tv_1 = v_2$, so that $v_1$ and $v_2$ are linearly independent, and extend $v_1, v_2$ to a basis $v_1, \dots, v_n$ for $V$.
 
-    Now suppose that $\set{p(T) : p \in \pcal(\fbb)} = \lin{V}$ and consider the map $S \in \lin{V}$ defined by $Sv_1 = 0$ and $Sv_i = v_i$ for $i = 2,\dots,n$. Because $S \in \lin{V}$, there must be a polynomial $p \in \pcal(\fbb)$ such that $p(T) = S$.
+    Now suppose that $\set{p(T) : p \in \PPP(\FF)} = \lin{V}$ and consider the map $S \in \lin{V}$ defined by $Sv_1 = 0$ and $Sv_i = v_i$ for $i = 2,\dots,n$. Because $S \in \lin{V}$, there must be a polynomial $p \in \PPP(\FF)$ such that $p(T) = S$.
     Because the null space of $p(T)$ is invariant under $T$, it must be that the null space of $S$ is invariant under $T$. 
     This is impossible, though, as $Sv_1 = 0$ and $STv_1 = Sv_2 = v_2 \neq 0$. 
-    Therefore, there is no $T \in \lin{V}$ such that $\set{p(T) : p \in \pcal(\fbb)} = \lin{V}$.
+    Therefore, there is no $T \in \lin{V}$ such that $\set{p(T) : p \in \PPP(\FF)} = \lin{V}$.
 \end{sol}

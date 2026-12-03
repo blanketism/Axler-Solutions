@@ -5,7 +5,7 @@
 \renewcommand{\thesubsection}{\thesection-}
 
 \begin{exercise}{4-1}
-    Suppose $w, z \in \cbb$.
+    Suppose $w, z \in \CC$.
 	Verify the following equalities and inequalities.
     \begin{subexercises}
         \item $z + \bar{z} = 2 \Re z$
@@ -20,7 +20,7 @@
 \end{exercise}
 
 \begin{sol}
-    In this problem, let $z = a + bi$ and $w = c + di$ with $a, b, c, d \in \rbb$.
+    In this problem, let $z = a + bi$ and $w = c + di$ with $a, b, c, d \in \RR$.
 	Then
     \begin{subexercises}
         \item $z + \bar{z} = (a + bi) + (a - bi) = 2a = 2 \Re z$.
@@ -35,13 +35,13 @@
 \end{sol}
 
 \begin{exercise}{4-2}
-    Prove that if $w, z \in \cbb$, then $||w| - |z|| \leq |w - z|$.
+    Prove that if $w, z \in \CC$, then $||w| - |z|| \leq |w - z|$.
     
     \note{The inequality above is called the \term{reverse triangle inequality}.}
 \end{exercise}
 
 \begin{sol}
-    Let $w, z \in \cbb$.
+    Let $w, z \in \CC$.
 	By the triangle inequality, we have
     \[
     	|w| = |(w - z) + z| \leq |w - z| + |z|.
@@ -60,7 +60,7 @@
 
 \begin{exercise}{4-3}
     Suppose $V$ is a complex vector space and $\phi \in V'$.
-	Define $\sigma: V \to \rbb$ by $\sigma(v) = \Re \phi(v)$ for each $v \in V$.
+	Define $\sigma: V \to \RR$ by $\sigma(v) = \Re \phi(v)$ for each $v \in V$.
 	Show that
     \[
     	\phi(v) = \sigma(v) - i\sigma(iv)
@@ -70,7 +70,7 @@
 
 \begin{sol}
     Let $v \in V$.
-	Then there exist $s, t \in \rbb$ such that
+	Then there exist $s, t \in \RR$ such that
     \[
     	\phi(v) = s + ti.
     \]
@@ -88,14 +88,14 @@
     Suppose $m$ is a positive integer.
 	Is the set
     \[
-    	\set{0} \cup \set{p \in \pcal(\fbb) : \deg p = m}
+    	\set{0} \cup \set{p \in \PPP(\FF) : \deg p = m}
     \]
-    a subspace of $\pcal(\fbb)$?
+    a subspace of $\PPP(\FF)$?
 \end{exercise}
 
 \begin{sol}
-    No, the set is not a subspace of $\pcal(\fbb)$.
-	To see this, consider two polynomials $p, q \in \pcal(\fbb)$ with $p(x) = x^m$ and $q(x) = -x^m + x^{m - 1}$.
+    No, the set is not a subspace of $\PPP(\FF)$.
+	To see this, consider two polynomials $p, q \in \PPP(\FF)$ with $p(x) = x^m$ and $q(x) = -x^m + x^{m - 1}$.
 	Then $p + q = x^{m - 1}$, which has degree $m - 1$ and is not in the set.
 	Therefore, the set is not closed under addition and hence not a subspace.
 \end{sol}
@@ -103,21 +103,21 @@
 \begin{exercise}{4-5}
     Is the set
     \[
-    	\set{0} \cup \set{p \in \pcal(\fbb) : \deg p \text{ is even}}
+    	\set{0} \cup \set{p \in \PPP(\FF) : \deg p \text{ is even}}
     \]
-    a subspace of $\pcal(\fbb)$?
+    a subspace of $\PPP(\FF)$?
 \end{exercise}
 
 \begin{sol}
-    No, the set is not a subspace of $\pcal(\fbb)$.
-	To see this, consider two polynomials $p, q \in \pcal(\fbb)$ with $p(x) = x^2$ and $q(x) = x - x^2$.
+    No, the set is not a subspace of $\PPP(\FF)$.
+	To see this, consider two polynomials $p, q \in \PPP(\FF)$ with $p(x) = x^2$ and $q(x) = x - x^2$.
 	Then $p + q = x$, which has degree $1$ and is not even.
 	Therefore, the set is not closed under addition and hence not a subspace.
 \end{sol}
 
 \begin{exercise}{4-6}
-    Suppose that $m$ and $n$ are positive integers with $m \leq n$, and suppose $\lambda_1, \ldots, \lambda_m \in \fbb$.
-	Prove that there exists a polynomial $p \in \pcal(\fbb)$ with $\deg p = n$ such that $0 = p(\lambda_1) = \cdots = p(\lambda_m)$ and such that $p$ has no other zeros.
+    Suppose that $m$ and $n$ are positive integers with $m \leq n$, and suppose $\lambda_1, \ldots, \lambda_m \in \FF$.
+	Prove that there exists a polynomial $p \in \PPP(\FF)$ with $\deg p = n$ such that $0 = p(\lambda_1) = \cdots = p(\lambda_m)$ and such that $p$ has no other zeros.
 \end{exercise}
 
 \begin{sol}
@@ -130,8 +130,8 @@
 \end{sol}
 
 \begin{exercise}{4-7}
-    Suppose that $m$ is a nonnegative integer, $z_1, \ldots, z_{m + 1}$ are distinct elements of $\fbb$, and $w_1, \ldots, w_{m + 1} \in \fbb$.
-	Prove that there exists a unique polynomial $p \in \pcal_m(\fbb)$ such that
+    Suppose that $m$ is a nonnegative integer, $z_1, \ldots, z_{m + 1}$ are distinct elements of $\FF$, and $w_1, \ldots, w_{m + 1} \in \FF$.
+	Prove that there exists a unique polynomial $p \in \PPP_m(\FF)$ such that
     \[
     	p(z_k) = w_k
     \]
@@ -142,19 +142,19 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the linear map $T: \pcal_m(\fbb) \to \fbb^{m + 1}$ defined by
+    Consider the linear map $T: \PPP_m(\FF) \to \FF^{m + 1}$ defined by
     \[
     	T(p) = (p(z_1), \ldots, p(z_{m + 1})).
     \]
-    Since $\dim \pcal_m(\fbb) = m + 1$ and $\dim \fbb^{m + 1} = m + 1$, it suffices to show that $T$ is injective to conclude that it is also surjective.
+    Since $\dim \PPP_m(\FF) = m + 1$ and $\dim \FF^{m + 1} = m + 1$, it suffices to show that $T$ is injective to conclude that it is also surjective.
 	Suppose $T(p) = 0$, i.e., $p(z_k) = 0$ for all $k = 1, \ldots, m + 1$.
 	Since $p$ has degree at most $m$ and has $m + 1$ distinct zeros, it must be the zero polynomial.
 	Therefore, $T$ is injective, and hence bijective.
-	This shows that for any $(w_1, \ldots, w_{m + 1}) \in \fbb^{m + 1}$, there exists a unique $p \in \pcal_m(\fbb)$ such that $T(p) = (w_1, \ldots, w_{m + 1})$, which is exactly the desired polynomial.
+	This shows that for any $(w_1, \ldots, w_{m + 1}) \in \FF^{m + 1}$, there exists a unique $p \in \PPP_m(\FF)$ such that $T(p) = (w_1, \ldots, w_{m + 1})$, which is exactly the desired polynomial.
 \end{sol}
 
 \begin{exercise}{4-8}
-    Suppose $p \in \pcal(\cbb)$ has degree $m$.
+    Suppose $p \in \PPP(\CC)$ has degree $m$.
 	Prove that $p$ has $m$ distinct zeros if and only if $p$ and its derivative $p'$ have no zeros in common.
 \end{exercise}
 
@@ -180,7 +180,7 @@
 \end{sol}
 
 \begin{exercise}{4-10}
-    For $p \in \pcal(\rbb)$, define $Tp: \rbb \to \rbb$ by
+    For $p \in \PPP(\RR)$, define $Tp: \RR \to \RR$ by
     \[
         (Tp)(x) =
         \begin{cases}
@@ -188,34 +188,34 @@
             p'(3) & \text{if } x = 3
         \end{cases}
     \]
-    for each $x \in \rbb$.
-	Show that $Tp \in \pcal(\rbb)$ for every polynomial $p \in \pcal(\rbb)$ and also show that $T: \pcal(\rbb) \to \pcal(\rbb)$ is a linear map.
+    for each $x \in \RR$.
+	Show that $Tp \in \PPP(\RR)$ for every polynomial $p \in \PPP(\RR)$ and also show that $T: \PPP(\RR) \to \PPP(\RR)$ is a linear map.
 \end{exercise}
 
 \begin{sol}
-    Let $p \in \pcal(\rbb)$.
-	Since $p(x) - p(3)$ has a zero at $x = 3$, we can factor it as $(x - 3)q(x)$ for some polynomial $q \in \pcal(\rbb)$.
+    Let $p \in \PPP(\RR)$.
+	Since $p(x) - p(3)$ has a zero at $x = 3$, we can factor it as $(x - 3)q(x)$ for some polynomial $q \in \PPP(\RR)$.
 	Then for $x \neq 3$,
     \[
     	(Tp)(x) = \frac{p(x) - p(3)}{x - 3} = q(x),
     \]
     and differentiating $p$ gives $p'(3) = q(3)$.
-	Since $Tp(3) = p'(3) = q(3)$, we have $Tp(x) = q(x)$ for all $x \in \rbb$.
-	Therefore, $Tp \in \pcal(\rbb)$.
+	Since $Tp(3) = p'(3) = q(3)$, we have $Tp(x) = q(x)$ for all $x \in \RR$.
+	Therefore, $Tp \in \PPP(\RR)$.
 
-    Let $p_1, p_2 \in \pcal(\rbb)$ and $\alpha, \beta \in \rbb$.
-	Let $p_1(x) - p_1(3) = (x - 3)q_1(x)$ and $p_2(x) - p_2(3) = (x - 3)q_2(x)$ for some $q_1, q_2 \in \pcal(\rbb)$.
+    Let $p_1, p_2 \in \PPP(\RR)$ and $\alpha, \beta \in \RR$.
+	Let $p_1(x) - p_1(3) = (x - 3)q_1(x)$ and $p_2(x) - p_2(3) = (x - 3)q_2(x)$ for some $q_1, q_2 \in \PPP(\RR)$.
 	Then
     \[
     	(\alpha p_1 + \beta p_2)(x) = (\alpha p_1(3) + \beta p_2(3)) + (x - 3)(\alpha q_1(x) + \beta q_2(x)).
     \]
-    Hence, $T(\alpha p_1 + \beta p_2)(x) = \alpha q_1(x) + \beta q_2(x) = \alpha Tp_1(x) + \beta Tp_2(x)$ for all $x \in \rbb$.
+    Hence, $T(\alpha p_1 + \beta p_2)(x) = \alpha q_1(x) + \beta q_2(x) = \alpha Tp_1(x) + \beta Tp_2(x)$ for all $x \in \RR$.
 	Therefore, $T$ is a linear map.
 \end{sol}
 
 \begin{exercise}*{4-11}
-    Suppose $p \in \pcal(\cbb)$.
-	Define $q: \cbb \to \cbb$ by
+    Suppose $p \in \PPP(\CC)$.
+	Define $q: \CC \to \CC$ by
     \[
     	q(z) = p(z) \bar{p(\bar{z})}.
     \]
@@ -223,7 +223,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $p \in \pcal(\cbb)$ have the form $p(z) = a_0 + a_1 z + \cdots + a_n z^n$ with $a_k \in \cbb$.
+    Let $p \in \PPP(\CC)$ have the form $p(z) = a_0 + a_1 z + \cdots + a_n z^n$ with $a_k \in \CC$.
 	Then
     \[
     	\bar{p(\bar z)} = \bar{\sum_{i = 0}^n a_i \bar z^i} = \sum_{i = 0}^n \bar a_i z^i.
@@ -237,80 +237,80 @@
     \[
     	b_m = \sum_{i + j = m} a_i \bar a_j = \sum_{i + j = m} \bar a_j a_i = \bar{b_m}.
     \]
-    Hence, $b_m \in \rbb$ for each $m = 0, 1, \ldots, 2n$.
+    Hence, $b_m \in \RR$ for each $m = 0, 1, \ldots, 2n$.
 	Therefore, $q$ is a polynomial with real coefficients.
 \end{sol}
 
 \begin{exercise}{4-12}
-    Suppose $m$ is a nonnegative integer and $p \in \pcal_m(\cbb)$ is such that there are distinct real numbers $x_0, x_1, \ldots, x_m$ with $p(x_k) \in \rbb$ for each $k = 0, 1, \ldots, m$.
+    Suppose $m$ is a nonnegative integer and $p \in \PPP_m(\CC)$ is such that there are distinct real numbers $x_0, x_1, \ldots, x_m$ with $p(x_k) \in \RR$ for each $k = 0, 1, \ldots, m$.
 	Prove that all coefficients of $p$ are real.
 \end{exercise}
 
 \begin{sol}
-    Let $p(x_k) = y_k \in \rbb$ for each $k = 0, 1, \ldots, m$.
-	By \exref{4-7} with $\fbb = \rbb$, there exists a polynomial $q \in \pcal_m(\rbb)$ that satisfies $q(x_k) = y_k$ for each $k = 0, 1, \ldots, m$.
-	Note that this polynomial must be the same as the original $p \in \pcal_m(\cbb)$ because a polynomial of degree at most $m$ is uniquely determined by its values at $m+1$ distinct points.
+    Let $p(x_k) = y_k \in \RR$ for each $k = 0, 1, \ldots, m$.
+	By \exref{4-7} with $\FF = \RR$, there exists a polynomial $q \in \PPP_m(\RR)$ that satisfies $q(x_k) = y_k$ for each $k = 0, 1, \ldots, m$.
+	Note that this polynomial must be the same as the original $p \in \PPP_m(\CC)$ because a polynomial of degree at most $m$ is uniquely determined by its values at $m+1$ distinct points.
 	Therefore, all coefficients of $p$ are real.
 \end{sol}
 
 \begin{exercise}{4-13}
-    Suppose $p \in \pcal(\fbb)$ with $p \neq 0$.
-	Let $U = \set{pq : q \in \pcal(\fbb)}$.
+    Suppose $p \in \PPP(\FF)$ with $p \neq 0$.
+	Let $U = \set{pq : q \in \PPP(\FF)}$.
     \begin{subexercises}
-        \item Show that $\dim \pcal(\fbb) / U = \deg p$.
-        \item Find a basis of $\pcal(\fbb) / U$.
+        \item Show that $\dim \PPP(\FF) / U = \deg p$.
+        \item Find a basis of $\PPP(\FF) / U$.
     \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item We first show that $U$ is a subspace of $\pcal(\fbb)$.
+    \item We first show that $U$ is a subspace of $\PPP(\FF)$.
 	Clearly, $0 \in U$ since $0 = p \cdot 0$.
-	If $u_1, u_2 \in U$, then $u_1 = pq_1$ and $u_2 = pq_2$ for some $q_1, q_2 \in \pcal(\fbb)$.
-	For any scalars $\alpha, \beta \in \fbb$, we have $\alpha u_1 + \beta u_2 = \alpha pq_1 + \beta pq_2 = p(\alpha q_1 + \beta q_2) \in U$.
-	Therefore, $U$ is closed under addition and scalar multiplication, and hence $U$ is a subspace of $\pcal(\fbb)$.
+	If $u_1, u_2 \in U$, then $u_1 = pq_1$ and $u_2 = pq_2$ for some $q_1, q_2 \in \PPP(\FF)$.
+	For any scalars $\alpha, \beta \in \FF$, we have $\alpha u_1 + \beta u_2 = \alpha pq_1 + \beta pq_2 = p(\alpha q_1 + \beta q_2) \in U$.
+	Therefore, $U$ is closed under addition and scalar multiplication, and hence $U$ is a subspace of $\PPP(\FF)$.
     
-    Now let $r \in \pcal(\fbb)$.
-	By the division algorithm for polynomials, there exist unique polynomials $q_0 \in \pcal(\fbb)$ and $s \in \pcal(\fbb)$ with $\deg s < \deg p$ such that $r = pq_0 + s$.
-	This shows that every polynomial in $\pcal(\fbb)$ can be written as an element of $U$ plus a polynomial of degree less than $\deg p$.
-	Consider the map $T : \pcal_{\deg p - 1}(\fbb) \to \pcal(\fbb) / U$ defined by $T(s) = s + U$.
-	This map is linear and surjective, and $\nul T$ is trivial since if $s + U = U$, then $s \in U$, which implies $s = pq$ for some $q \in \pcal(\fbb)$.
+    Now let $r \in \PPP(\FF)$.
+	By the division algorithm for polynomials, there exist unique polynomials $q_0 \in \PPP(\FF)$ and $s \in \PPP(\FF)$ with $\deg s < \deg p$ such that $r = pq_0 + s$.
+	This shows that every polynomial in $\PPP(\FF)$ can be written as an element of $U$ plus a polynomial of degree less than $\deg p$.
+	Consider the map $T : \PPP_{\deg p - 1}(\FF) \to \PPP(\FF) / U$ defined by $T(s) = s + U$.
+	This map is linear and surjective, and $\nul T$ is trivial since if $s + U = U$, then $s \in U$, which implies $s = pq$ for some $q \in \PPP(\FF)$.
 	Then
     \[
     	\deg s = \deg p + \deg q < \deg p.
     \]
 	Therefore, $q = 0$, hence $s = 0$, and $T$ is an isomorphism.
-    We conclude that $\dim \pcal(\fbb) / U = \dim \pcal_{\deg p - 1}(\fbb) = \deg p$.
-    \item A basis of $\pcal(\fbb) / U$ is given by the images of the standard basis of $\pcal_{\deg p - 1}(\fbb)$ under $T$, namely $\set{1 + U, x + U, \ldots, x^{\deg p - 1} + U}$.
+    We conclude that $\dim \PPP(\FF) / U = \dim \PPP_{\deg p - 1}(\FF) = \deg p$.
+    \item A basis of $\PPP(\FF) / U$ is given by the images of the standard basis of $\PPP_{\deg p - 1}(\FF)$ under $T$, namely $\set{1 + U, x + U, \ldots, x^{\deg p - 1} + U}$.
 \end{solenum}
 
 \begin{exercise}{4-14}
-    Suppose $p, q \in \pcal(\cbb)$ are nonconstant polynomials with no zeros in common.
+    Suppose $p, q \in \PPP(\CC)$ are nonconstant polynomials with no zeros in common.
 	Let $m = \deg p$ and $n = \deg q$.
-	Use linear algebra as outlined below in (a)--(c) to prove that there exist $r \in \pcal_{n-1}(\cbb)$ and $s \in \pcal_{m-1}(\cbb)$ such that
+	Use linear algebra as outlined below in (a)--(c) to prove that there exist $r \in \PPP_{n-1}(\CC)$ and $s \in \PPP_{m-1}(\CC)$ such that
     \[
     	rp + sq = 1.
     \]
     \begin{subexercises}
-        \item Define $T: \pcal_{n-1}(\cbb) \times \pcal_{m-1}(\cbb) \to \pcal_{m+n-1}(\cbb)$ by
+        \item Define $T: \PPP_{n-1}(\CC) \times \PPP_{m-1}(\CC) \to \PPP_{m+n-1}(\CC)$ by
         \[
         	T(r, s) = rp + sq.
         \]
         Show that the linear map $T$ is injective.
         \item Show that the linear map $T$ in (a) is surjective.
-        \item Use (b) to conclude that there exist $r \in \pcal_{n-1}(\cbb)$ and $s \in \pcal_{m-1}(\cbb)$ such that $rp + sq = 1$.
+        \item Use (b) to conclude that there exist $r \in \PPP_{n-1}(\CC)$ and $s \in \PPP_{m-1}(\CC)$ such that $rp + sq = 1$.
     \end{subexercises}
     \remark{In part (a), one may also observe that a multiple of $p$ and $q$ must have $\deg p + \deg q$, but $\deg rp = \deg r + \deg p \leq n - 1 + m$.}
 \end{exercise}
 
 \begin{solenum}
-    \item To show that $T$ is injective, suppose that $T(r, s) = rp + sq = 0$ for some $(r, s) \in \pcal_{n-1}(\cbb) \times \pcal_{m-1}(\cbb)$.
+    \item To show that $T$ is injective, suppose that $T(r, s) = rp + sq = 0$ for some $(r, s) \in \PPP_{n-1}(\CC) \times \PPP_{m-1}(\CC)$.
     Then $rp = -sq$ implies $rp$ is a polynomial multiple of $q$, so every zero of $q$ must be a zero of $rp$.
     Because $p$ and $q$ have no zeros in common, every zero of $q$ must be a zero of $r$. But $\deg r < \deg q$, so it must be that $r = 0$.
     Because $r = 0$, we have $-sq = 0$. Then since $q$ is nonconstant, it must be that $s = 0$.
     Therefore, if $(r,s) \in \nul T$, we have $(r,s) = 0$, so $T$ is injective.
-    \item To show that $T$ is surjective, note that $\dim(\pcal_{n-1}(\cbb) \times \pcal_{m-1}(\cbb)) = n + m = \dim \pcal_{m+n-1}(\cbb)$.
+    \item To show that $T$ is surjective, note that $\dim(\PPP_{n-1}(\CC) \times \PPP_{m-1}(\CC)) = n + m = \dim \PPP_{m+n-1}(\CC)$.
 	Since $T$ is a linear map between vector spaces of the same finite dimension, and we have already shown that $T$ is injective, it follows that $T$ is also surjective.
-    \item Since $T$ is surjective, for the polynomial $1 \in \pcal_{m+n-1}(\cbb)$, there exist $r \in \pcal_{n-1}(\cbb)$ and $s \in \pcal_{m-1}(\cbb)$ such that $T(r, s) = rp + sq = 1$.
+    \item Since $T$ is surjective, for the polynomial $1 \in \PPP_{m+n-1}(\CC)$, there exist $r \in \PPP_{n-1}(\CC)$ and $s \in \PPP_{m-1}(\CC)$ such that $T(r, s) = rp + sq = 1$.
 \end{solenum}
 
 \endgroup

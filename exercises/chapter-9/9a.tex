@@ -3,16 +3,16 @@
 \subsection{Bilinear Forms and Quadratic Forms}
 
 \begin{exercise}{9a1}
-    Prove that if $\beta$ is a bilinear form on $\fbb$, then there exists $c \in \fbb$ such that
+    Prove that if $\beta$ is a bilinear form on $\FF$, then there exists $c \in \FF$ such that
     \[
         \beta(x, y) = cxy
     \]
-    for all $x, y \in \fbb$.
+    for all $x, y \in \FF$.
 \end{exercise}
 
 \begin{sol}
     Let $c = \beta(1, 1)$.
-    Then for all $x, y \in \fbb$, homogeneity in the first and second slots gives
+    Then for all $x, y \in \FF$, homogeneity in the first and second slots gives
     \[
         \beta(x, y) = \beta(x \cdot 1, y \cdot 1) = xy \beta(1, 1) = cxy. \qedhere
     \]
@@ -41,7 +41,7 @@
 \end{sol}
 
 \begin{exercise}{9a3}
-    Suppose $\beta \colon V \times V \to \fbb$ is a bilinear form on $V$ and also is a linear functional on $V \times V$.
+    Suppose $\beta \colon V \times V \to \FF$ is a bilinear form on $V$ and also is a linear functional on $V \times V$.
     Prove that $\beta = 0$.
 \end{exercise}
 
@@ -67,7 +67,7 @@
     By \exref{6c13}, $\Phi \colon V \to V'$ defined by $\Phi(v) = \phi_v$ is an isomorphism, so $\Phi\inv \in \lin{V', V}$ exists.
     Define $\Psi \colon V \to V'$ by $\Psi(v)(u) = \beta(u, v)$ for all $u \in V$.
     By linearity of $\beta$ in the first slot, $\Psi(v) \in V'$.
-    Moreover, for any $\lambda, \mu \in \rbb$ and $v, w \in V$, we have
+    Moreover, for any $\lambda, \mu \in \RR$ and $v, w \in V$, we have
     \[
         \Psi(\lambda v + \mu w)(u) = \beta(u, \lambda v + \mu w) = \lambda \Psi(v)(u) + \mu \Psi(w)(u)
     \]
@@ -88,7 +88,7 @@
 
 \begin{sol}
     Let $\ip{\cdot, \cdot}_T$ be defined as in \exref{7c23}.
-    Since $\fbb = \rbb$, for all $u, v \in V$, we have
+    Since $\FF = \RR$, for all $u, v \in V$, we have
     \[
         \ip{u, v}_T = \ip{T u, v} = \ip{v, T u} = \beta(v, u),
     \]
@@ -106,8 +106,8 @@
 
 \begin{sol}
     The statement is false.
-    Consider $V = \fbb^2$ and let $e_1, e_2$ be the standard basis of $V$.
-    Define $\rho \colon V \times V \to \fbb$ by
+    Consider $V = \FF^2$ and let $e_1, e_2$ be the standard basis of $V$.
+    Define $\rho \colon V \times V \to \FF$ by
     \[
         \rho(a e_1 + b e_2, c e_1 + d e_2) = ad + bc.
     \]
@@ -117,14 +117,14 @@
 \end{sol}
 
 \begin{exercise}{9a7}
-    Explain why the proof of 9.13 (diagonalization of a symmetric bilinear form by an orthonormal basis on a real inner product space) fails if the hypothesis that $\fbb = \rbb$ is dropped.
+    Explain why the proof of 9.13 (diagonalization of a symmetric bilinear form by an orthonormal basis on a real inner product space) fails if the hypothesis that $\FF = \RR$ is dropped.
 
     \remark{I ultimately decided to point out one specific failure within the proof, but there are other places where the argument relies on the entries being real.}
 \end{exercise}
 
 \begin{sol}
     The proof of 9.13 fails when it claims that $T$ is self-adjoint:
-    since $f_1, \ldots, f_n$ is an orthonormal basis of $V$, 7.9 gives $\mcal(T^\ast) = B^\ast = \bar B$ because $B\trans = B$.
+    since $f_1, \ldots, f_n$ is an orthonormal basis of $V$, 7.9 gives $\MMM(T^\ast) = B^\ast = \bar B$ because $B\trans = B$.
     Therefore, $T = T^\ast$ only holds when $B = \bar B$, i.e., when the entries of $B$ are real, which fails when $B$ is symmetric with non-real entries.
 \end{sol}
 
@@ -134,24 +134,24 @@
 
 \begin{sol}
     Let $n = \dim V$ and fix some basis of $V$.
-    Let $\phi \colon V\mlnset{2} \to \fbb^{n,n}$ be defined by $\phi(\beta) = \mcal(\beta)$.
-    Define $\scal$ to be the set of symmetric $n$-by-$n$ matrices over $\fbb$.
-    By 9.5 and 9.12, $\phi$ restricts to an isomorphism from $V\mlnsym{2}$ to $\scal$, so $\dim V\mlnsym{2} = \dim \scal$.
+    Let $\phi \colon V\mlnset{2} \to \FF^{n,n}$ be defined by $\phi(\beta) = \MMM(\beta)$.
+    Define $\SSS$ to be the set of symmetric $n$-by-$n$ matrices over $\FF$.
+    By 9.5 and 9.12, $\phi$ restricts to an isomorphism from $V\mlnsym{2}$ to $\SSS$, so $\dim V\mlnsym{2} = \dim \SSS$.
     Consider the matrix $E_{j,k}$ with a $1$ in the $(j,k)$th entry and $0$ elsewhere.
     We claim that the set
     \[
-        \ecal = \set{E_{j,j} : 1 \leq j \leq n} \cup \set{E_{j,k} + E_{k,j} : 1 \leq j < k \leq n}
+        \EEE = \set{E_{j,j} : 1 \leq j \leq n} \cup \set{E_{j,k} + E_{k,j} : 1 \leq j < k \leq n}
     \]
-    is a basis of $\scal$.
-    Indeed, each $A \in \scal$ can be written as
+    is a basis of $\SSS$.
+    Indeed, each $A \in \SSS$ can be written as
     \[
         A = \sum_{j=1}^n A_{j,j} E_{j,j} + \sum_{1 \leq j < k \leq n} A_{j,k} (E_{j,k} + E_{k,j}),
     \]
-    and comparing the $(j,k)$th entries, we see that the coefficients are uniquely determined, so 2.28 gives that $\ecal$ is a basis of $\scal$.
-    Counting the elements of $\ecal$, we have $n$ matrices of the form $E_{j,j}$ and $\frac{n(n-1)}{2}$ matrices of the form $E_{j,k} + E_{k,j}$ with $j < k$.
+    and comparing the $(j,k)$th entries, we see that the coefficients are uniquely determined, so 2.28 gives that $\EEE$ is a basis of $\SSS$.
+    Counting the elements of $\EEE$, we have $n$ matrices of the form $E_{j,j}$ and $\frac{n(n-1)}{2}$ matrices of the form $E_{j,k} + E_{k,j}$ with $j < k$.
     Hence,
     \[
-        \dim \scal = n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2} = \dim V\mlnsym{2}.
+        \dim \SSS = n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2} = \dim V\mlnsym{2}.
     \]
     Finally, 9.5 gives that $\dim V\mlnset{2} = n^2$ and 9.17 gives that $V\mlnset{2} = V\mlnsym{2} \oplus V\mlnalt{2}$, so by 3.94,
     \[
@@ -160,8 +160,8 @@
 \end{sol}
 
 \begin{exercise}{9a9}
-    Suppose that $n$ is a positive integer and $V = \set{p \in \pcal_n(\rbb) : p(0) = p(1)}$.
-    Define $\alpha \colon V \times V \to \rbb$ by
+    Suppose that $n$ is a positive integer and $V = \set{p \in \PPP_n(\RR) : p(0) = p(1)}$.
+    Define $\alpha \colon V \times V \to \RR$ by
     \[
         \alpha(p, q) = \int_0^1 pq'.
     \]
@@ -182,9 +182,9 @@
 \begin{exercise}{9a10}
     Suppose that $n$ is a positive integer and
     \[
-        V = \set{p \in \pcal_n(\rbb) : p(0) = p(1) \text{ and } p'(0) = p'(1)}.
+        V = \set{p \in \PPP_n(\RR) : p(0) = p(1) \text{ and } p'(0) = p'(1)}.
     \]
-    Define $\rho \colon V \times V \to \rbb$ by
+    Define $\rho \colon V \times V \to \RR$ by
     \[
         \rho(p, q) = \int_0^1 pq''.
     \]
@@ -192,8 +192,8 @@
 \end{exercise}
 
 \begin{sol}
-    Let $U = \set{p \in \pcal_n(\rbb) : p(0) = p(1)}$ and let $\alpha$ be as in \exref{9a9}.
-    For any $p, q \in V$, we have $p, q' \in U$ because $q' \in \pcal_{n-1}(\rbb)$ and $q'(0) = q'(1)$.
+    Let $U = \set{p \in \PPP_n(\RR) : p(0) = p(1)}$ and let $\alpha$ be as in \exref{9a9}.
+    For any $p, q \in V$, we have $p, q' \in U$ because $q' \in \PPP_{n-1}(\RR)$ and $q'(0) = q'(1)$.
     Therefore, $\rho(p, q) = \alpha(p, q')$.
     Moreover, $\rho$ is linear in $p$ because $\alpha$ is linear in its first slot.
     Also, $\rho$ is linear in $q$ since $q \mapsto q'$ is linear and $\alpha$ is linear in its second slot.
