@@ -12,7 +12,7 @@
 \end{sol}
 
 \begin{exercise}{7c2}
-    Suppose $T \in \lin{\fbb^4}$ is the operator whose matrix (with respect to the standard basis) is
+    Suppose $T \in \lin{\FF^4}$ is the operator whose matrix (with respect to the standard basis) is
     \[
         \begin{pmatrix}
             2 & -1 & 0 & 0 \\
@@ -25,8 +25,8 @@
 \end{exercise}
 
 \begin{sol}
-    Note that the standard basis is orthonormal, and $\mcal(T)$ as given is equal to its conjugate transpose, so $T$ is self-adjoint.
-    For any $x = (x_1, x_2, x_3, x_4) \in \fbb^4$, we have
+    Note that the standard basis is orthonormal, and $\MMM(T)$ as given is equal to its conjugate transpose, so $T$ is self-adjoint.
+    For any $x = (x_1, x_2, x_3, x_4) \in \FF^4$, we have
     \[
         T x = (2x_1 - x_2, -x_1 + 2x_2 - x_3, -x_2 + 2x_3 - x_4, -x_3 + 2x_4).
     \]
@@ -38,7 +38,7 @@
         &=|x_1|^2 + |x_1 - x_2|^2 + |x_2 - x_3|^2 + |x_3 - x_4|^2 + |x_4|^2 \geq 0.
     \end{align*}
     Hence, $T$ is a positive operator.
-    Moreover, if $T x = 0$ for some $x \in \fbb^4$, then
+    Moreover, if $T x = 0$ for some $x \in \FF^4$, then
     \[
         0 = \ip{T x, x} = |x_1|^2 + |x_1 - x_2|^2 + |x_2 - x_3|^2 + |x_3 - x_4|^2 + |x_4|^2.
     \]
@@ -47,32 +47,32 @@
 \end{sol}
 
 \begin{exercise}{7c3}
-    Suppose $n$ is a positive integer and $T \in \lin{\fbb^n}$ is the operator whose matrix (with respect to the standard basis) consists of all $1$'s.
+    Suppose $n$ is a positive integer and $T \in \lin{\FF^n}$ is the operator whose matrix (with respect to the standard basis) consists of all $1$'s.
     Show that $T$ is a positive operator.
 \end{exercise}
 
 \begin{sol}
-    Since the standard basis is orthonormal, $\mcal(T)$ is equal to its conjugate transpose, so $T$ is self-adjoint by 7.9.
-    Let $x = (1, \ldots, 1) \in \fbb^n$.
-    For any $y \in \fbb^n$, observe that $Ty = \ip{y, x} x$.
+    Since the standard basis is orthonormal, $\MMM(T)$ is equal to its conjugate transpose, so $T$ is self-adjoint by 7.9.
+    Let $x = (1, \ldots, 1) \in \FF^n$.
+    For any $y \in \FF^n$, observe that $Ty = \ip{y, x} x$.
     Therefore,
     \[
         \ip{T y, y} = \ip{\ip{y, x} x, y} = \ip{y, x} \ip{x, y} = |\ip{y, x}|^2 \geq 0
     \]
-    for all $y \in \fbb^n$.
+    for all $y \in \FF^n$.
     Hence, $T$ is a positive operator.
 \end{sol}
 
 \begin{exercise}{7c4}
     Suppose $n$ is an integer with $n > 1$.
-    Show that there exists an $n$-by-$n$ matrix $A$ such that all of the entries of $A$ are positive numbers and $A = A^\ast$, but the operator on $\fbb^n$ whose matrix (with respect to the standard basis) equals $A$ is not a positive operator.
+    Show that there exists an $n$-by-$n$ matrix $A$ such that all of the entries of $A$ are positive numbers and $A = A^\ast$, but the operator on $\FF^n$ whose matrix (with respect to the standard basis) equals $A$ is not a positive operator.
 \end{exercise}
 
 \begin{sol}
     Let $A$ be the $n$-by-$n$ matrix whose entries are all $1$ except $A_{1, 2} = A_{2, 1} = 2$.
     Then all entries of $A$ are positive numbers, and $A = A^\ast$ by construction.
-    Let $T \in \lin{\fbb^n}$ be the operator whose matrix with respect to the standard basis is $A$.
-    However, consider $x = (1, -1, 0, \ldots, 0) \in \fbb^n$.
+    Let $T \in \lin{\FF^n}$ be the operator whose matrix with respect to the standard basis is $A$.
+    However, consider $x = (1, -1, 0, \ldots, 0) \in \FF^n$.
     Then $(T x)_1 = 1 + 2(-1) = -1$, $(T x)_2 = 2(1) + (-1) = 1$, and $(T x)_i = 1 - 1 = 0$ for $i > 2$.
     Hence,
     \[
@@ -83,20 +83,20 @@
 
 \begin{exercise}{7c5}
     Suppose $T \in \lin{V}$ is self-adjoint.
-    Prove that $T$ is a positive operator if and only if for every orthonormal basis $e_1, \ldots, e_n$ of $V$, all entries on the diagonal of $\mcal(T, (e_1, \ldots, e_n))$ are nonnegative numbers.
+    Prove that $T$ is a positive operator if and only if for every orthonormal basis $e_1, \ldots, e_n$ of $V$, all entries on the diagonal of $\MMM(T, (e_1, \ldots, e_n))$ are nonnegative numbers.
 \end{exercise}
 
 \begin{sol}
-    Note that the $(j, k)$th entry of $\mcal(T, (e_1, \ldots, e_n))$ is $\ip{T e_k, e_j}$, hence the diagonal entries are $\ip{T e_j, e_j}$ for $j = 1, \ldots, n$.
+    Note that the $(j, k)$th entry of $\MMM(T, (e_1, \ldots, e_n))$ is $\ip{T e_k, e_j}$, hence the diagonal entries are $\ip{T e_j, e_j}$ for $j = 1, \ldots, n$.
 
     \rightimp Since $T$ is self-adjoint by hypothesis, $T$ is positive if and only if $\ip{T v, v} \geq 0$ for all $v \in V$.
-    In particular, this must hold for each $v = e_j$ in any orthonormal basis $e_1, \ldots, e_n$ of $V$, which shows that all diagonal entries of $\mcal(T, (e_1, \ldots, e_n))$ are nonnegative.
+    In particular, this must hold for each $v = e_j$ in any orthonormal basis $e_1, \ldots, e_n$ of $V$, which shows that all diagonal entries of $\MMM(T, (e_1, \ldots, e_n))$ are nonnegative.
 
     \leftimp If $v = 0$, then $\ip{T v, v} = 0 \geq 0$.
     Suppose $v \neq 0$, and let $e_1 = v / \norm{v}$.
     Then $\norm{e_1} = 1$, so $e_1$ is an orthonormal list by itself.
     Extend $e_1$ to an orthonormal basis $e_1, \ldots, e_n$ of $V$.
-    Then the first diagonal entry of $\mcal(T, (e_1, \ldots, e_n))$ is $\ip{T e_1, e_1} = \ip{T (v / \norm{v}), v / \norm{v}} = \ip{T v, v} / \norm{v}^2 \geq 0$.
+    Then the first diagonal entry of $\MMM(T, (e_1, \ldots, e_n))$ is $\ip{T e_1, e_1} = \ip{T (v / \norm{v}), v / \norm{v}} = \ip{T v, v} / \norm{v}^2 \geq 0$.
     Hence, $\ip{T v, v} \geq 0$ for all $v \in V$, which shows that $T$ is a positive operator.
 \end{sol}
 
@@ -145,7 +145,7 @@
             0 & \text{if } \lambda_j = 0.
         \end{cases}
     \]
-    Hence, $\mcal(T^\dagger, (e_1, \ldots, e_n))$ is a diagonal matrix with nonnegative entries, which shows that $T^\dagger$ is a positive operator by 7.38(c).
+    Hence, $\MMM(T^\dagger, (e_1, \ldots, e_n))$ is a diagonal matrix with nonnegative entries, which shows that $T^\dagger$ is a positive operator by 7.38(c).
 
     \leftimp By \exref{6c23}, $(T^\dagger)^\dagger = T$. 
     Applying the forward direction to $T^\dagger$ in place of $T$ shows that $T$ is positive.
@@ -210,13 +210,13 @@
 \end{exercise}
 
 \begin{sol}
-    By 7.38(c), there is an orthonormal basis $e_1, \ldots, e_n$ of $V$ with respect to which $\mcal(T, (e_1, \ldots, e_n))$ is diagonal with nonnegative entries $\lambda_1, \ldots, \lambda_n$.
-    By 3.43 and induction on $k$, $\mcal(T^k, (e_1, \ldots, e_n)) = (\mcal(T, (e_1, \ldots, e_n)))^k$ is diagonal with entries $\lambda_1^k, \ldots, \lambda_n^k$, which are all nonnegative.
+    By 7.38(c), there is an orthonormal basis $e_1, \ldots, e_n$ of $V$ with respect to which $\MMM(T, (e_1, \ldots, e_n))$ is diagonal with nonnegative entries $\lambda_1, \ldots, \lambda_n$.
+    By 3.43 and induction on $k$, $\MMM(T^k, (e_1, \ldots, e_n)) = (\MMM(T, (e_1, \ldots, e_n)))^k$ is diagonal with entries $\lambda_1^k, \ldots, \lambda_n^k$, which are all nonnegative.
     By 7.38(c) again, this shows that $T^k$ is positive.
 \end{sol}
 
 \begin{exercise}{7c13}
-    Suppose $T \in \lin{V}$ is self-adjoint and $\alpha \in \rbb$.
+    Suppose $T \in \lin{V}$ is self-adjoint and $\alpha \in \RR$.
     \begin{subexercises}
         \item Prove that $T - \alpha I$ is a positive operator if and only if $\alpha$ is less than or equal to every eigenvalue of $T$.
         \item Prove that $\alpha I - T$ is a positive operator if and only if $\alpha$ is greater than or equal to every eigenvalue of $T$.
@@ -228,7 +228,7 @@
     Since $Tv = \lambda v$ if and only if $(T - \alpha I)v = (\lambda - \alpha)v$, the eigenvalues of $T - \alpha I$ are precisely $\lambda - \alpha$, where $\lambda$ ranges over the eigenvalues of $T$.
     Hence, $\alpha \leq \lambda$ for every eigenvalue $\lambda$ of $T$.
 
-    \leftimp By 7.5(a), (b), (e), self-adjointness of $T$, and $\alpha \in \rbb$,
+    \leftimp By 7.5(a), (b), (e), self-adjointness of $T$, and $\alpha \in \RR$,
     \[
         (T - \alpha I)^\ast = T^\ast - \bar\alpha I^\ast = T - \alpha I,
     \]
@@ -264,11 +264,11 @@
 \end{exercise}
 
 \begin{sol}
-    If $\fbb = \rbb$, the real spectral theorem applies directly, and if $\fbb = \cbb$, self-adjointness implies normality, so the complex spectral theorem applies.
+    If $\FF = \RR$, the real spectral theorem applies directly, and if $\FF = \CC$, self-adjointness implies normality, so the complex spectral theorem applies.
     In either case, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \ldots, \lambda_n$.
     Since $T$ is self-adjoint, $T^\ast T = T^2$.
     By the linear map lemma, there exists an operator $C$ on $V$ such that $C e_k = |\lambda_k| e_k$ for each $k = 1, \ldots, n$.
-    Since $\mcal(C, (e_1, \ldots, e_n))$ is diagonal with nonnegative entries, $C$ is a positive operator by 7.38(c).
+    Since $\MMM(C, (e_1, \ldots, e_n))$ is diagonal with nonnegative entries, $C$ is a positive operator by 7.38(c).
     Moreover, $C^2 e_k = |\lambda_k|^2 e_k = \lambda_k^2 e_k = T^2 e_k$ for each $k$, so $C^2 = T^2$ by the linear map lemma.
     By 7.39, $C = \sqrt{T^2} = \sqrt{T^\ast T}$.
 
@@ -281,7 +281,7 @@
     \[
         A e_k = \frac{1}{2}(C + T) e_k = \frac{1}{2}(|\lambda_k| + \lambda_k) e_k \quad \text{and} \quad B e_k = \frac{1}{2}(C - T) e_k = \frac{1}{2}(|\lambda_k| - \lambda_k) e_k.
     \]
-    Then the diagonal entries of $\mcal(A, (e_1, \ldots, e_n))$ and $\mcal(B, (e_1, \ldots, e_n))$ are nonnegative, so $A$ and $B$ are positive operators by 7.38(c).
+    Then the diagonal entries of $\MMM(A, (e_1, \ldots, e_n))$ and $\MMM(B, (e_1, \ldots, e_n))$ are nonnegative, so $A$ and $B$ are positive operators by 7.38(c).
     Finally,
     \[
         AB e_k = \frac{1}{4}((C + T)(C - T)) e_k = \frac{1}{4}((|\lambda_k| + \lambda_k)(|\lambda_k| - \lambda_k)) e_k = 0 \quad \text{and} \quad BA e_k = 0
@@ -316,11 +316,11 @@
     Since $n \geq 1$, $T$ has at least one eigenvalue.
     Let $\mu_1, \ldots, \mu_m$ be the distinct eigenvalues of $T$, so $m \geq 1$.
     Because $e_k \neq 0$, $\lambda_k$ is an eigenvalue of $T$ so that $\lambda_k \in \set{\mu_1, \ldots, \mu_m}$ for each $k = 1, \ldots, n$.
-    By 7.38(b), each $\mu_j \geq 0$ so that $\sqrt{\mu_j} \in \rbb$ for each $j = 1, \ldots, m$.
-    By \exref{4-7} applied over $\rbb$, there exists $p \in \pcal_{m-1}(\rbb)$ such that $p(\mu_j) = \sqrt{\mu_j}$ for each $j = 1, \ldots, m$.
+    By 7.38(b), each $\mu_j \geq 0$ so that $\sqrt{\mu_j} \in \RR$ for each $j = 1, \ldots, m$.
+    By \exref{4-7} applied over $\RR$, there exists $p \in \PPP_{m-1}(\RR)$ such that $p(\mu_j) = \sqrt{\mu_j}$ for each $j = 1, \ldots, m$.
     Since $T^i e_k = \lambda_k^i e_k$ for each nonnegative integer $i$, the definition of $p(T)$ gives $p(T) e_k = p(\lambda_k) e_k$ for each $k = 1, \ldots, n$.
     Since $\lambda_k \in \set{\mu_1, \ldots, \mu_m}$ and $p(\mu_j) = \sqrt{\mu_j}$ for each $j = 1, \ldots, m$, we have $p(\lambda_k) = \sqrt{\lambda_k}$ for each $k = 1, \ldots, n$.
-    Then $\mcal(p(T), (e_1, \ldots, e_n))$ is diagonal with diagonal entries $\sqrt{\lambda_1}, \ldots, \sqrt{\lambda_n}$.
+    Then $\MMM(p(T), (e_1, \ldots, e_n))$ is diagonal with diagonal entries $\sqrt{\lambda_1}, \ldots, \sqrt{\lambda_n}$.
     By 7.38(c), $p(T)$ is positive.
     Then
     \[
@@ -346,23 +346,23 @@
 \end{soliff}
 
 \begin{exercise}{7c19}
-    Show that the identity operator on $\fbb^2$ has infinitely many self-adjoint square roots.
+    Show that the identity operator on $\FF^2$ has infinitely many self-adjoint square roots.
 \end{exercise}
 
 \begin{sol}
-    Let $x, y \in \rbb$, and define the family of operators $T_{x, y}$ on $\fbb^2$ whose matrices with respect to the standard basis are
+    Let $x, y \in \RR$, and define the family of operators $T_{x, y}$ on $\FF^2$ whose matrices with respect to the standard basis are
     \[
-        \mcal(T_{x, y}) =
+        \MMM(T_{x, y}) =
         \begin{pmatrix}
             x & y \\
             y & -x
         \end{pmatrix}.
     \]
-    Then $\mcal(T_{x, y}) = \mcal(T_{x, y})^*$.
+    Then $\MMM(T_{x, y}) = \MMM(T_{x, y})^*$.
     Since the standard basis is orthonormal, $T_{x, y}$ is self-adjoint by 7.9.
     Moreover,
     \[
-        \mcal(T_{x, y})^2 =
+        \MMM(T_{x, y})^2 =
         \begin{pmatrix}
             x & y \\
             y & -x
@@ -373,9 +373,9 @@
             0 & x^2 + y^2
         \end{pmatrix} = (x^2 + y^2) I.
     \]
-    Taking $x = \cos \theta$ and $y = \sin \theta$ for $\theta \in \rbb$, we get $x^2 + y^2 = 1$.
+    Taking $x = \cos \theta$ and $y = \sin \theta$ for $\theta \in \RR$, we get $x^2 + y^2 = 1$.
     Since $(\cos \theta, \sin \theta)$ takes on infinitely many distinct values and $T_{\cos \theta, \sin \theta}(1, 0) = (\cos \theta, \sin \theta)$, the operators $T_{\cos \theta, \sin \theta}$ are all distinct.
-    Therefore, the identity operator on $\fbb^2$ has infinitely many self-adjoint square roots.
+    Therefore, the identity operator on $\FF^2$ has infinitely many self-adjoint square roots.
 \end{sol}
 
 \begin{exercise}{7c20}
@@ -434,7 +434,7 @@
 
 \begin{sol}
     Let $e_1, \ldots, e_n$ be the orthonormal basis of $V$ with respect to which the matrix of $T$ is the $n$-by-$n$ Hilbert matrix.
-    Let $H_n = \mcal(T, (e_1, \ldots, e_n))$.
+    Let $H_n = \MMM(T, (e_1, \ldots, e_n))$.
     Since $H_n$ has real entries, and $\frac{1}{j+k-1} = \frac{1}{k+j-1}$, it follows that $H_n = H_n^\ast$.
     By 7.9, it follows that $T$ is self-adjoint.
 
@@ -443,7 +443,7 @@
         \int_0^1 x^{j-1} x^{k-1} \dd x = \frac{1}{j+k-1}
     \]
     for all $j, k = 1, \ldots, n$.
-    Consider $v = \sum_{k=1}^n \alpha_k e_k \in V$ for $\alpha_1, \ldots, \alpha_n \in \fbb$, and define the polynomial $p(x) = \sum_{k=1}^n \alpha_k x^{k-1}$.
+    Consider $v = \sum_{k=1}^n \alpha_k e_k \in V$ for $\alpha_1, \ldots, \alpha_n \in \FF$, and define the polynomial $p(x) = \sum_{k=1}^n \alpha_k x^{k-1}$.
     Note that $\bar{p(x)} = \sum_{k=1}^n \bar{\alpha_k} x^{k-1}$ since $x$ is real.
     Then
     \begin{align*}
@@ -531,12 +531,12 @@
     Conversely, $\ip{0, 0}_T = \ip{T0, 0} = \ip{0, 0} = 0$.
     Therefore, $\ip{\cdot, \cdot}_T$ is an inner product on $V$.
     \item Let $\ip{\cdot, \cdot}'$ be an inner product on $V$.
-    For each $v \in V$, define $\phi_v : V \to \fbb$ by $\phi_v(u) = \ip{u, v}'$.
+    For each $v \in V$, define $\phi_v : V \to \FF$ by $\phi_v(u) = \ip{u, v}'$.
     Since $\ip{\cdot, \cdot}'$ is an inner product on $V$, $\phi_v$ is a linear functional on $V$.
     By the Riesz representation theorem, there exists a unique $Sv \in V$ such that $\phi_v(u) = \ip{u, Sv}$ for all $u \in V$.
     This defines a function $S : V \to V$.
     We claim that $S$ is linear.
-    To see this, let $v, w \in V$ and $\mu \in \fbb$. Then for all $u \in V$,
+    To see this, let $v, w \in V$ and $\mu \in \FF$. Then for all $u \in V$,
     \[
         \ip{u, S(v + w)} = \ip{u, v + w}' = \ip{u, v}' + \ip{u, w}' = \ip{u, Sv} + \ip{u, Sw} = \ip{u, Sv + Sw},
     \]

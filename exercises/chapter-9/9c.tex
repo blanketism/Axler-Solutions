@@ -49,8 +49,8 @@
 \end{exercise}
 
 \begin{sol}
-    By 8.18, $V$ has a basis with respect to which $\mcal(T)$ is strictly upper triangular.
-    By 3.35, $\mcal(I + T) = I + \mcal(T)$ is upper triangular with all diagonal entries equal to $1$.
+    By 8.18, $V$ has a basis with respect to which $\MMM(T)$ is strictly upper triangular.
+    By 3.35, $\MMM(I + T) = I + \MMM(T)$ is upper triangular with all diagonal entries equal to $1$.
     By 9.53 and 9.48, $\det(I + T) = 1$.
 \end{sol}
 
@@ -103,9 +103,9 @@
     \]
     where $B$ is block upper triangular with diagonal blocks $A_2, \ldots, A_m$.
     By the induction hypothesis, it suffices to show that $\det A = (\det A_1)(\det B)$.
-    Let $A_1$ be $n$-by-$n$, $B$ be $p$-by-$p$, and let $e_1, \ldots, e_n$ denote the standard basis of $\fbb^n$.
-    For $v_1, \ldots, v_n \in \fbb^n$, let $\alpha(v_1, \ldots, v_n)$ be the determinant of $A$ with the first $n$ columns replaced by $(v_1, 0), \ldots, (v_n, 0)$, where $0$ denotes the zero vector in $\fbb^p$.
-    Since the map $v \mapsto (v, 0)$ is linear from $\fbb^n$ to $\fbb^{n+p}$, 9.45 implies that $\alpha$ is an alternating $n$-linear form on $\fbb^n$.
+    Let $A_1$ be $n$-by-$n$, $B$ be $p$-by-$p$, and let $e_1, \ldots, e_n$ denote the standard basis of $\FF^n$.
+    For $v_1, \ldots, v_n \in \FF^n$, let $\alpha(v_1, \ldots, v_n)$ be the determinant of $A$ with the first $n$ columns replaced by $(v_1, 0), \ldots, (v_n, 0)$, where $0$ denotes the zero vector in $\FF^p$.
+    Since the map $v \mapsto (v, 0)$ is linear from $\FF^n$ to $\FF^{n+p}$, 9.45 implies that $\alpha$ is an alternating $n$-linear form on $\FF^n$.
     By 9.36 applied to the standard basis and 9.46, we have
     \[
         \alpha(v_1, \ldots, v_n) = \alpha(e_1, \ldots, e_n) \det(v_1, \ldots, v_n).
@@ -132,7 +132,7 @@
 \end{exercise}
 
 \begin{sol}
-    By 9.45, $\alpha(u_1, \ldots, u_n) = \det \begin{pmatrix} u_1 & \cdots & u_n \end{pmatrix}$ is an alternating $n$-linear form on $\fbb^n$.
+    By 9.45, $\alpha(u_1, \ldots, u_n) = \det \begin{pmatrix} u_1 & \cdots & u_n \end{pmatrix}$ is an alternating $n$-linear form on $\FF^n$.
     Applying 9.35 to $\alpha$ and the list $v_1, \ldots, v_n$, we get
     \[
         \alpha(v_{m_1}, \ldots, v_{m_n}) = \sign(m_1, \ldots, m_n) \alpha(v_1, \ldots, v_n),
@@ -147,7 +147,7 @@
     \[
         q(z) = \frac{1}{p(0)} z^{\dim V} p\left(\frac{1}{z}\right)
     \]
-    for all nonzero $z \in \fbb$.
+    for all nonzero $z \in \FF$.
 \end{exercise}
 
 \begin{sol}
@@ -168,7 +168,7 @@
 \end{sol}
 
 \begin{exercise}{9c8}
-    Suppose $T \in \lin{V}$ is an operator with no eigenvalues (which implies that $\fbb = \rbb$).
+    Suppose $T \in \lin{V}$ is an operator with no eigenvalues (which implies that $\FF = \RR$).
     Prove that $\det T > 0$.
 \end{exercise}
 
@@ -179,7 +179,7 @@
     \[
         p(z) = \prod_{j=1}^M (z^2 + b_j z + c_j),
     \]
-    where $b_j, c_j \in \rbb$ and $b_j^2 < 4c_j$ for each $j$.
+    where $b_j, c_j \in \RR$ and $b_j^2 < 4c_j$ for each $j$.
     Comparing degrees gives $n = 2M$, and since $b_j^2 < 4c_j$, we have $c_j > 0$ for each $j$, so
     \[
         \det T = p(0) = \prod_{j=1}^M c_j > 0. \qedhere
@@ -198,7 +198,7 @@
     \[
         p(z) = \prod_{j=1}^m (z - \lambda_j) \prod_{k=1}^M (z^2 + b_k z + c_k),
     \]
-    where $\lambda_j \in \rbb$, $b_k, c_k \in \rbb$, and $c_k > b_k^2/4 \geq 0$ for each $k$.
+    where $\lambda_j \in \RR$, $b_k, c_k \in \RR$, and $c_k > b_k^2/4 \geq 0$ for each $k$.
     Since $\deg p$ is even and the second product has degree $2M$, it follows that $m$ must also be even.
     Evaluating $p$ at $0$ gives
     \[
@@ -224,38 +224,38 @@
     \[
         p(z) = \prod_{j=1}^m (z - \lambda_j) \prod_{k=1}^M (z^2 + b_k z + c_k),
     \]
-    where $\lambda_j \in \rbb$, $b_k, c_k \in \rbb$, and $b_k^2 < 4c_k$ for each $k$.
+    where $\lambda_j \in \RR$, $b_k, c_k \in \RR$, and $b_k^2 < 4c_k$ for each $k$.
     Comparing degrees, we have $n = m + 2M$, which forces $m \geq 1$ since $n$ is odd.
     Then $p(\lambda_1) = 0$, so $\lambda_1$ is an eigenvalue of $T$ by 9.51.
 \end{sol}
 
 \begin{exercise}{9c11}
-    Prove or give a counterexample: If $\fbb = \rbb$, $T \in \lin{V}$, and $\det T > 0$, then $T$ has a square root.
+    Prove or give a counterexample: If $\FF = \RR$, $T \in \lin{V}$, and $\det T > 0$, then $T$ has a square root.
 
-    \note{If $\fbb = \cbb$, $T \in \lin{V}$, and $\det T \neq 0$, then $T$ has a square root (see 8.41).}
+    \note{If $\FF = \CC$, $T \in \lin{V}$, and $\det T \neq 0$, then $T$ has a square root (see 8.41).}
 \end{exercise}
 
 \begin{sol}
     This is false.
     Suppose $V$ is a real vector space with $\dim V = 2$ and basis $v_1, v_2$.
     By the linear map lemma, define $T \in \lin{V}$ by $T v_1 = -v_1$ and $T v_2 = -2 v_2$.
-    Then $\mcal(T)$ with respect to the basis $v_1, v_2$ is diagonal with diagonal entries $-1$ and $-2$, so $\det T = 2 > 0$ by 9.53 and 9.48.
-    Moreover, for any $\lambda, \mu \in \rbb$, we have
+    Then $\MMM(T)$ with respect to the basis $v_1, v_2$ is diagonal with diagonal entries $-1$ and $-2$, so $\det T = 2 > 0$ by 9.53 and 9.48.
+    Moreover, for any $\lambda, \mu \in \RR$, we have
     \[
         (T + I)(\lambda v_1 + \mu v_2) = \lambda ( -v_1 + v_1) + \mu (-2 v_2 + v_2) = -\mu v_2,
     \]
     so $E(-1, T) = \nul(T + I) = \spn v_1$.
 
     Suppose $T$ has a square root $S$, so $S^2 = T$.
-    Then $S T = S^3 = T S$, so $E(-1, T)$ is invariant under $S$ by 5.75, and $S v_1 = \nu v_1$ for some $\nu \in \rbb$.
+    Then $S T = S^3 = T S$, so $E(-1, T)$ is invariant under $S$ by 5.75, and $S v_1 = \nu v_1$ for some $\nu \in \RR$.
     However, $- v_1 = T v_1 = S^2 v_1 = S(\nu v_1) = \nu S v_1 = \nu^2 v_1$ gives $v_1 = 0$ or $\nu^2 = -1$.
-    Since $v_1$ is a basis vector and $\nu \in \rbb$, this is impossible.
+    Since $v_1$ is a basis vector and $\nu \in \RR$, this is impossible.
     Therefore, $T$ cannot have a square root.
 \end{sol}
 
 \begin{exercise}{9c12}
     Suppose $S, T \in \lin{V}$ and $S$ is invertible.
-    Define $p \colon \fbb \to \fbb$ by
+    Define $p \colon \FF \to \FF$ by
     \[
         p(z) = \det(zS - T).
     \]
@@ -269,7 +269,7 @@
 \end{sol}
 
 \begin{exercise}{9c13}
-    Suppose $\fbb = \cbb$, $T \in \lin{V}$, and $n = \dim V > 2$.
+    Suppose $\FF = \CC$, $T \in \lin{V}$, and $n = \dim V > 2$.
     Let $\lambda_1, \ldots, \lambda_n$ denote the eigenvalues of $T$, with each eigenvalue included as many times as its multiplicity.
     \begin{subexercises}
         \item Find a formula for the coefficient of $z^{n-2}$ in the characteristic polynomial of $T$ in terms of $\lambda_1, \ldots, \lambda_n$.
@@ -329,7 +329,7 @@
 
 \begin{exercise}{9c16}
     Suppose $T \in \lin{V}$.
-    Define $g \colon \fbb \to \fbb$ by $g(x) = \det(I + xT)$.
+    Define $g \colon \FF \to \FF$ by $g(x) = \det(I + xT)$.
     Show that $g'(0) = \tr T$.
 
     \hint{Look for a clean solution to this exercise, without using the explicit but complicated formula for the determinant of a matrix.}
@@ -341,10 +341,10 @@
     \[
         \det(zI + T) = z^n + (\tr T) z^{n-1} + \sum_{k=0}^{n-2} \lambda_k z^k
     \]
-    for $\lambda_0, \ldots, \lambda_{n-2} \in \fbb$.
+    for $\lambda_0, \ldots, \lambda_{n-2} \in \FF$.
     For nonzero $x$, we have $I + xT = x(\frac{1}{x}I + T)$.
-    By 9.53, 3.38, and 9.57(c) applied to each column of $x \mcal(\frac{1}{x}I + T)$, we have $\det(x(\frac{1}{x}I + T)) = x^n \det(\frac{1}{x}I + T)$.
-    Using the substitution $z = \frac{1}{x}$ and the fact that $g(0) = \det I = 1$ by 9.53 and 9.48, we have for all $x \in \fbb$ that
+    By 9.53, 3.38, and 9.57(c) applied to each column of $x \MMM(\frac{1}{x}I + T)$, we have $\det(x(\frac{1}{x}I + T)) = x^n \det(\frac{1}{x}I + T)$.
+    Using the substitution $z = \frac{1}{x}$ and the fact that $g(0) = \det I = 1$ by 9.53 and 9.48, we have for all $x \in \FF$ that
     \[
         g(x) = 1 + (\tr T) x + \sum_{k=2}^{n} \lambda_{n-k} x^k.
     \]
@@ -355,15 +355,15 @@
     Suppose $a, b, c$ are positive numbers.
     Find the volume of the ellipsoid
     \[
-        \set*{(x, y, z) \in \rbb^3 : \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} < 1}
+        \set*{(x, y, z) \in \RR^3 : \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} < 1}
     \]
-    by finding a set $\Omega \subseteq \rbb^3$ whose volume you know and an operator $T$ on $\rbb^3$ such that $T(\Omega)$ equals the ellipsoid above.
+    by finding a set $\Omega \subseteq \RR^3$ whose volume you know and an operator $T$ on $\RR^3$ such that $T(\Omega)$ equals the ellipsoid above.
 \end{exercise}
 
 \begin{sol}
     Let $E$ be the ellipsoid in question.
-    Let $\Omega$ be the unit ball in $\rbb^3$ with $\volume(\Omega) = \frac{4}{3} \pi$.
-    Define $T \in \lin{\rbb^3}$ by $T(x, y, z) = (ax, by, cz)$.
+    Let $\Omega$ be the unit ball in $\RR^3$ with $\volume(\Omega) = \frac{4}{3} \pi$.
+    Define $T \in \lin{\RR^3}$ by $T(x, y, z) = (ax, by, cz)$.
     We claim that $T(\Omega) = E$.
 
     \rightset Suppose $(x, y, z) \in \Omega$.
@@ -381,7 +381,7 @@
     so $(\frac{p}{a}, \frac{q}{b}, \frac{r}{c}) \in \Omega$, and thus $T(\frac{p}{a}, \frac{q}{b}, \frac{r}{c}) = (p, q, r) \in T(\Omega)$, whence $E \subseteq T(\Omega)$.
 
     Therefore, $T(\Omega) = E$.
-    With respect to the standard basis of $\rbb^3$, the matrix of $T$ is diagonal with diagonal entries $a$, $b$, and $c$, so $\det T = abc$ by 9.53 and 9.48.
+    With respect to the standard basis of $\RR^3$, the matrix of $T$ is diagonal with diagonal entries $a$, $b$, and $c$, so $\det T = abc$ by 9.53 and 9.48.
     By 9.61, $\volume E = |\det T|(\volume \Omega) = \frac{4}{3} abc \pi$.
 \end{sol}
 
@@ -393,8 +393,8 @@
 \begin{sol}
     Since $A$ is invertible, $A x = 0$ only when $x = 0$, so the columns $v_1, \ldots, v_n$ of $A$ are linearly independent by 3.50.
     By QR factorization, we may write $A = QR$, where $Q$ is unitary and $R$ is upper triangular with positive diagonal entries.
-    Let $e_1, \ldots, e_n$ be the standard basis of $\fbb^n$ and let $T \in \lin{\fbb^n}$ be such that $\mcal(T, (e_1, \ldots, e_n)) = Q$.
-    By 7.57(d), $Q^\ast Q = I$, where $(Q^\ast Q)_{j, k} = \ip{Q_{\cdot, k}, Q_{\cdot, j}}$, so the columns of $Q$ are orthonormal, and hence form an orthonormal basis of $\fbb^n$ by 6.28.
+    Let $e_1, \ldots, e_n$ be the standard basis of $\FF^n$ and let $T \in \lin{\FF^n}$ be such that $\MMM(T, (e_1, \ldots, e_n)) = Q$.
+    By 7.57(d), $Q^\ast Q = I$, where $(Q^\ast Q)_{j, k} = \ip{Q_{\cdot, k}, Q_{\cdot, j}}$, so the columns of $Q$ are orthonormal, and hence form an orthonormal basis of $\FF^n$ by 6.28.
     By 3.75, $T e_k = Q_{\cdot, k}$ for each $k = 1, \ldots, n$, so $T$ is unitary by 7.53(d).
     By 9.43 and 9.58, $|\det Q| = |\det T| = 1$.
     By 9.49(b), 9.48, and $R_{k, k} > 0$ for each $k$, we have
@@ -416,9 +416,9 @@
     Then $R$ is diagonal, so $v_k = R_{k, k} Q_{\cdot, k}$ for each $k = 1, \ldots, n$.
     Since the columns of $Q$ are orthonormal, $\ip{v_j, v_k} = 0$ for all $j \neq k$, i.e., each column of $A$ is orthogonal to the other columns.
 
-    \leftimp Suppose the columns $v_1, \dots, v_n$ of $A$ are mutually orthogonal, and let $e_1, \ldots, e_n$ be the standard orthonormal basis of $\fbb^n$.
-    Let $T \in \lin{\fbb^n}$ be such that $\mcal(T, (e_1, \ldots, e_n)) = A$.
-    By 7.9 and 3.43, $\mcal(T^\ast T) = A^\ast A$.
+    \leftimp Suppose the columns $v_1, \dots, v_n$ of $A$ are mutually orthogonal, and let $e_1, \ldots, e_n$ be the standard orthonormal basis of $\FF^n$.
+    Let $T \in \lin{\FF^n}$ be such that $\MMM(T, (e_1, \ldots, e_n)) = A$.
+    By 7.9 and 3.43, $\MMM(T^\ast T) = A^\ast A$.
     By 9.43, 9.53, and 9.60, $|\det A| = |\det T| = \sqrt{\det(T^\ast T)} = \sqrt{\det(A^\ast A)}$.
     By 3.46, the $(j,k)$th entry of $A^\ast A$ is $\ip{v_k, v_j}$.
     By orthogonality of the columns, the off-diagonal entries of $A^\ast A$ are zero, and the diagonal entries are $\ip{v_k, v_k} = \norm{v_k}^2$.
@@ -438,9 +438,9 @@
 \end{exercise}
 
 \begin{sol}
-    Let $A = \mcal(\sqrt{T}, (e_1, \ldots, e_n))$.
+    Let $A = \MMM(\sqrt{T}, (e_1, \ldots, e_n))$.
     Since $\sqrt{T}$ is positive, it is self-adjoint.
-    By 3.75, $A_{\cdot, k} = \mcal(\sqrt{T} e_k)$ for each $k = 1, \ldots, n$.
+    By 3.75, $A_{\cdot, k} = \MMM(\sqrt{T} e_k)$ for each $k = 1, \ldots, n$.
     By 6.30(c) and self-adjointness,
     \[
         \ip{A_{\cdot, k}, A_{\cdot, j}} = \ip{\sqrt{T} e_k, \sqrt{T} e_j} = \ip{T e_k, e_j},
@@ -459,8 +459,8 @@
         By 6.30(a), $T e_k = \ip{T e_k, e_k} e_k$ for each $k = 1, \ldots, n$, so $e_k$ is an eigenvector of $T$.
 
         \leftimp Suppose $e_k$ is an eigenvector of $T$ for each $k = 1, \ldots, n$.
-        Then $T e_k = \lambda_k e_k$ for some $\lambda_k \in \fbb$ and each $k = 1, \ldots, n$.
-        It follows that $\mcal(T, (e_1, \ldots, e_n))$ is diagonal with diagonal entries $\lambda_k = \ip{T e_k, e_k}$ for each $k = 1, \ldots, n$.
+        Then $T e_k = \lambda_k e_k$ for some $\lambda_k \in \FF$ and each $k = 1, \ldots, n$.
+        It follows that $\MMM(T, (e_1, \ldots, e_n))$ is diagonal with diagonal entries $\lambda_k = \ip{T e_k, e_k}$ for each $k = 1, \ldots, n$.
         By 9.53 and 9.48,
         \[
             \det T = \prod_{k=1}^n \lambda_k = \prod_{k=1}^n \ip{T e_k, e_k}. \qedhere
@@ -494,27 +494,27 @@
 \end{sol}
 
 \begin{exercise}{9c21}
-    Suppose $n$ is a positive integer and $\delta \colon \cbb^{n,n} \to \cbb$ is a function such that
+    Suppose $n$ is a positive integer and $\delta \colon \CC^{n,n} \to \CC$ is a function such that
     \[
         \delta(AB) = \delta(A) \cdot \delta(B)
     \]
-    for all $A, B \in \cbb^{n,n}$ and $\delta(A)$ equals the product of the diagonal entries of $A$ for each diagonal matrix $A \in \cbb^{n,n}$.
+    for all $A, B \in \CC^{n,n}$ and $\delta(A)$ equals the product of the diagonal entries of $A$ for each diagonal matrix $A \in \CC^{n,n}$.
     Prove that
     \[
         \delta(A) = \det A
     \]
-    for all $A \in \cbb^{n,n}$.
+    for all $A \in \CC^{n,n}$.
 
-    \note{Recall that $\cbb^{n,n}$ denotes the set of $n$-by-$n$ matrices with entries in $\cbb$.
+    \note{Recall that $\CC^{n,n}$ denotes the set of $n$-by-$n$ matrices with entries in $\CC$.
     This exercise shows that the determinant is the unique function defined on square matrices that is multiplicative and has the desired behavior on diagonal matrices.
     This result is analogous to \exref{8d10}, which shows that the trace is uniquely determined by its algebraic properties.}
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, \ldots, e_n$ be the standard basis of $\cbb^n$.
+    Let $e_1, \ldots, e_n$ be the standard basis of $\CC^n$.
     Since $I$ is diagonal, $\delta(I) = 1$.
-    For every invertible matrix $P \in \cbb^{n,n}$, we have $\delta(P)\delta(P\inv) = \delta(PP\inv) = \delta(I) = 1$, so $\delta(P\inv X P) = \delta(X)$ for all $X \in \cbb^{n,n}$.
-    Note that $\det I = 1$ by 9.48, so by 9.49(b), $\det(P\inv X P) = \det(P\inv)(\det X)(\det P) = \det X$ for all $X \in \cbb^{n,n}$ and invertible $P$.
+    For every invertible matrix $P \in \CC^{n,n}$, we have $\delta(P)\delta(P\inv) = \delta(PP\inv) = \delta(I) = 1$, so $\delta(P\inv X P) = \delta(X)$ for all $X \in \CC^{n,n}$.
+    Note that $\det I = 1$ by 9.48, so by 9.49(b), $\det(P\inv X P) = \det(P\inv)(\det X)(\det P) = \det X$ for all $X \in \CC^{n,n}$ and invertible $P$.
     Therefore, $\delta(X) = \det X$ whenever $X = P\inv D P$ for some invertible $P$ and diagonal matrix $D$.
     We split by whether $X$ is invertible or not.
     \begin{itemize}
@@ -523,7 +523,7 @@
         Since $\det Y = \det X \neq 0$ by 9.48 and 9.50, $\lambda_k \neq 0$ for all $k$.
         Let $D$ be diagonal with diagonal entries $\lambda_k/k$ for each $k = 1, \ldots, n$.
         Then $Y' = D\inv Y$ is upper triangular with entries $1, \ldots, n$ on the diagonal.
-        By 5.41, the operator $T \in \lin{\cbb^n}$ such that $\mcal(T, (e_1, \ldots, e_n)) = Y'$ has eigenvalues $1, \ldots, n$.
+        By 5.41, the operator $T \in \lin{\CC^n}$ such that $\MMM(T, (e_1, \ldots, e_n)) = Y'$ has eigenvalues $1, \ldots, n$.
         By 5.58, $T$ is diagonalizable, so 3.84 gives $Y' = Q\inv D' Q$ for invertible $Q$ and diagonal $D'$.
         By the beginning calculation, $\det Y' = \det D'$, so $\det Y = (\det D)(\det Y') = (\det D)(\det D')$ by 9.49(b).
         Therefore,
@@ -531,11 +531,11 @@
             \delta(X) = \delta(P\inv Y P) = \delta(Y) = \delta(D) \delta(Y') = (\det D)(\det D') = \det Y = \det X.
         \]
         \item Suppose $X$ is not invertible.
-        Let $S \in \lin{\cbb^n}$ be such that $\mcal(S, (e_1, \ldots, e_n)) = X$.
+        Let $S \in \lin{\CC^n}$ be such that $\MMM(S, (e_1, \ldots, e_n)) = X$.
         By 3.86, $S$ is not invertible, so it is not injective by 3.65.
-        Then there exists nonzero $v \in \cbb^n$ such that $S v = 0$, whence $X v = \mcal(S v) = 0$ by 3.76.
-        By 2.32, extend $v$ to a basis $v, v_2, \ldots, v_n$ of $\cbb^n$, and let $Q$ be the matrix whose columns are $v, v_2, \ldots, v_n$.
-        Since $Q = \mcal(I, (v, v_2, \ldots, v_n), (e_1, e_2, \ldots, e_n))$, 3.82 gives that $Q$ is invertible.
+        Then there exists nonzero $v \in \CC^n$ such that $S v = 0$, whence $X v = \MMM(S v) = 0$ by 3.76.
+        By 2.32, extend $v$ to a basis $v, v_2, \ldots, v_n$ of $\CC^n$, and let $Q$ be the matrix whose columns are $v, v_2, \ldots, v_n$.
+        Since $Q = \MMM(I, (v, v_2, \ldots, v_n), (e_1, e_2, \ldots, e_n))$, 3.82 gives that $Q$ is invertible.
         Let $M = Q\inv X Q$.
         Then $M$ has the first column equal to $0$, and thus $M = M E$, where $E$ is diagonal with diagonal entries $0, 1, \ldots, 1$.
         By 9.53 and 9.50, we have $\det X = \det S = 0$.

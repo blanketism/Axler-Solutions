@@ -5,11 +5,11 @@
 \end{exercise}
 
 \begin{sol}
-    Let $T \in \lin{\rbb^5, \rbb^2}$ be defined by
+    Let $T \in \lin{\RR^5, \RR^2}$ be defined by
     \[
     	T(x_1, x_2, x_3, x_4, x_5) = (x_1, x_2).
     \]
-    Then $\nul T = \set{(0, 0, x_3, x_4, x_5) : x_3, x_4, x_5 \in \rbb}$, which has dimension $3$, and $\range T = \rbb^2$, which has dimension $2$.
+    Then $\nul T = \set{(0, 0, x_3, x_4, x_5) : x_3, x_4, x_5 \in \RR}$, which has dimension $3$, and $\range T = \RR^2$, which has dimension $2$.
 \end{sol}
 
 \begin{exercise}{3b2}
@@ -33,7 +33,7 @@
 
 \begin{exercise}{3b3}
     Suppose $v_1, \ldots, v_m$ is a list of vectors in $V$.
-	Define $T \in \lin{\fbb^m, V}$ by
+	Define $T \in \lin{\FF^m, V}$ by
     \[
     	T(z_1, \ldots, z_m) = z_1 v_1 + \cdots + z_m v_m.
     \]
@@ -49,11 +49,11 @@
 \end{solenum}
 
 \begin{exercise}{3b4}
-    Show that $\set{T \in \lin{\rbb^5, \rbb^4} : \dim \nul T > 2}$ is not a subspace of $\lin{\rbb^5, \rbb^4}$.
+    Show that $\set{T \in \lin{\RR^5, \RR^4} : \dim \nul T > 2}$ is not a subspace of $\lin{\RR^5, \RR^4}$.
 \end{exercise}
 
 \begin{sol}
-    Let $T_1, T_2 \in \lin{\rbb^5, \rbb^4}$ be defined by
+    Let $T_1, T_2 \in \lin{\RR^5, \RR^4}$ be defined by
     \[
     	T_1(x_1, x_2, x_3, x_4, x_5) = (x_1, x_2, 0, 0)
     \]
@@ -61,49 +61,49 @@
     \[
     	T_2(x_1, x_2, x_3, x_4, x_5) = (0, 0, x_3, x_4).
     \]
-    Then $\nul T_1 = \set{(0, 0, x_3, x_4, x_5) : x_3, x_4, x_5 \in \rbb}$ and $\nul T_2 = \set{(x_1, x_2, 0, 0, x_5) : x_1, x_2, x_5 \in \rbb}$ both have dimension $3$, so $T_1$ and $T_2$ are in the set $\set{T \in \lin{\rbb^5, \rbb^4} : \dim \nul T > 2}$.
+    Then $\nul T_1 = \set{(0, 0, x_3, x_4, x_5) : x_3, x_4, x_5 \in \RR}$ and $\nul T_2 = \set{(x_1, x_2, 0, 0, x_5) : x_1, x_2, x_5 \in \RR}$ both have dimension $3$, so $T_1$ and $T_2$ are in the set $\set{T \in \lin{\RR^5, \RR^4} : \dim \nul T > 2}$.
 	However,
     \[
     	(T_1 + T_2)(x_1, x_2, x_3, x_4, x_5) = (x_1, x_2, x_3, x_4),
     \]
-    which has null space $\nul(T_1 + T_2) = \set{(0, 0, 0, 0, x_5) : x_5 \in \rbb}$ of dimension $1$.
+    which has null space $\nul(T_1 + T_2) = \set{(0, 0, 0, 0, x_5) : x_5 \in \RR}$ of dimension $1$.
 	Therefore,
     \[
     	\dim \nul(T_1 + T_2) = 1 < 2,
     \]
     so $T_1 + T_2$ is not in the set.
-	Hence, the set is not closed under addition and is not a subspace of $\lin{\rbb^5, \rbb^4}$.
+	Hence, the set is not closed under addition and is not a subspace of $\lin{\RR^5, \RR^4}$.
 \end{sol}
 
 \begin{exercise}{3b5}
-    Give an example of $T \in \lin{\rbb^4}$ such that $\range T = \nul T$.
+    Give an example of $T \in \lin{\RR^4}$ such that $\range T = \nul T$.
 \end{exercise}
 
 \begin{sol}
-    Let $v_1, v_2, v_3, v_4$ be the standard basis of $\rbb^4$.
-	Define $T \in \lin{\rbb^4}$ by
+    Let $v_1, v_2, v_3, v_4$ be the standard basis of $\RR^4$.
+	Define $T \in \lin{\RR^4}$ by
     \[
     	Tv_1 = v_3, \quad Tv_2 = v_4, \quad Tv_3 = 0, \quad Tv_4 = 0.
     \]
-    Then for any $x = (x_1, x_2, x_3, x_4) \in \rbb^4$,
+    Then for any $x = (x_1, x_2, x_3, x_4) \in \RR^4$,
     \[
     	Tx = x_1 Tv_1 + x_2 Tv_2 + x_3 Tv_3 + x_4 Tv_4 = x_1 v_3 + x_2 v_4.
     \]
     Then $\range T = \spn(v_3, v_4)$.
 	If $Tx = 0$, then $x_1 v_3 + x_2 v_4 = 0$, which implies $x_1 = x_2 = 0$.
-	Therefore, $\nul T = \set{(0, 0, x_3, x_4) : x_3, x_4 \in \rbb} = \spn(v_3, v_4)$.
+	Therefore, $\nul T = \set{(0, 0, x_3, x_4) : x_3, x_4 \in \RR} = \spn(v_3, v_4)$.
 	Hence, $\range T = \nul T$.
 \end{sol}
 
 \begin{exercise}{3b6}
-    Prove that there does not exist $T \in \lin{\rbb^5}$ such that $\range T = \nul T$.
+    Prove that there does not exist $T \in \lin{\RR^5}$ such that $\range T = \nul T$.
 \end{exercise}
 
 \begin{sol}
-    Suppose for contradiction that there exists $T \in \lin{\rbb^5}$ such that $\range T = \nul T$.
+    Suppose for contradiction that there exists $T \in \lin{\RR^5}$ such that $\range T = \nul T$.
 	Then by the fundamental theorem of linear maps,
     \[
-    	\dim \rbb^5 = \dim \nul T + \dim \range T = 2\dim \range T.
+    	\dim \RR^5 = \dim \nul T + \dim \range T = 2\dim \range T.
     \]
     Therefore, $5 = 2\dim \range T$, which is impossible since $5$ is odd and $2\dim \range T$ is even.
 	Hence, no such $T$ exists.
@@ -184,7 +184,7 @@
 \end{exercise}
 
 \begin{sol}
-    Suppose $a_1, \ldots, a_n \in \fbb$ are such that
+    Suppose $a_1, \ldots, a_n \in \FF$ are such that
     \[
     	a_1 Tv_1 + \cdots + a_n Tv_n = 0.
     \]
@@ -212,7 +212,7 @@
     \[
     	v = a_1 v_1 + \cdots + a_n v_n
     \]
-    for some scalars $a_1, \ldots, a_n \in \fbb$.
+    for some scalars $a_1, \ldots, a_n \in \FF$.
 	By linearity of $T$, we have
     \[
     	w = Tv = T(a_1 v_1 + \cdots + a_n v_n) = a_1 Tv_1 + \cdots + a_n Tv_n.
@@ -244,9 +244,9 @@
 \end{sol}
 
 \begin{exercise}{3b12}
-    Suppose $T$ is a linear map from $\fbb^4$ to $\fbb^2$ such that
+    Suppose $T$ is a linear map from $\FF^4$ to $\FF^2$ such that
     \[
-    	\nul T = \set{(x_1, x_2, x_3, x_4) \in \fbb^4 : x_1 = 5x_2 \text{ and } x_3 = 7x_4}.
+    	\nul T = \set{(x_1, x_2, x_3, x_4) \in \FF^4 : x_1 = 5x_2 \text{ and } x_3 = 7x_4}.
     \]
     Prove that $T$ is surjective.
 \end{exercise}
@@ -254,51 +254,51 @@
 \begin{sol}
     We may write the null space of $T$ as
     \[
-    	\nul T = \set{(5x_2, x_2, 7x_4, x_4) : x_2, x_4 \in \fbb}.
+    	\nul T = \set{(5x_2, x_2, 7x_4, x_4) : x_2, x_4 \in \FF}.
     \]
     From this, we can see that $\nul T$ is spanned by the vectors $(5, 1, 0, 0)$ and $(0, 0, 7, 1)$.
 	Therefore, $\dim \nul T = 2$.
 	By the fundamental theorem of linear maps, we have
     \[
-    	\dim \fbb^4 = \dim \nul T + \dim \range T \implies 4 = 2 + \dim \range T.
+    	\dim \FF^4 = \dim \nul T + \dim \range T \implies 4 = 2 + \dim \range T.
     \]
     Solving for $\dim \range T$, we find that $\dim \range T = 2$.
-	Since $\dim \fbb^2 = 2$, it follows that $\range T = \fbb^2$.
+	Since $\dim \FF^2 = 2$, it follows that $\range T = \FF^2$.
 	Therefore, $T$ is surjective.
 \end{sol}
 
 \begin{exercise}{3b13}
-    Suppose $U$ is a three-dimensional subspace of $\rbb^8$ and that $T$ is a linear map from $\rbb^8$ to $\rbb^5$ such that $\nul T = U$.
+    Suppose $U$ is a three-dimensional subspace of $\RR^8$ and that $T$ is a linear map from $\RR^8$ to $\RR^5$ such that $\nul T = U$.
 	Prove that $T$ is surjective.
 \end{exercise}
 
 \begin{sol}
     By the fundamental theorem of linear maps, we have
     \[
-    	\dim \rbb^8 = \dim \nul T + \dim \range T \implies 8 = 3 + \dim \range T.
+    	\dim \RR^8 = \dim \nul T + \dim \range T \implies 8 = 3 + \dim \range T.
     \]
     Solving for $\dim \range T$, we find that $\dim \range T = 5$.
-	Since $\dim \rbb^5 = 5$, it follows that $\range T = \rbb^5$.
+	Since $\dim \RR^5 = 5$, it follows that $\range T = \RR^5$.
 	Therefore, $T$ is surjective.
 \end{sol}
 
 \begin{exercise}{3b14}
-    Prove that there does not exist a linear map from $\fbb^5$ to $\fbb^2$ whose null space equals $\set{(x_1, x_2, x_3, x_4, x_5) \in \fbb^5 : x_1 = 3x_2 \text{ and } x_3 = x_4 = x_5}$.
+    Prove that there does not exist a linear map from $\FF^5$ to $\FF^2$ whose null space equals $\set{(x_1, x_2, x_3, x_4, x_5) \in \FF^5 : x_1 = 3x_2 \text{ and } x_3 = x_4 = x_5}$.
 \end{exercise}
 
 \begin{sol}
     We can express the null space as
     \[
-    	\nul T = \set{(3x_2, x_2, x_4, x_4, x_4) : x_2, x_4 \in \fbb}.
+    	\nul T = \set{(3x_2, x_2, x_4, x_4, x_4) : x_2, x_4 \in \FF}.
     \]
     From this, we can see that $\nul T$ is spanned by the vectors $(3, 1, 0, 0, 0)$ and $(0, 0, 1, 1, 1)$.
 	Therefore, $\dim \nul T = 2$.
 	By the fundamental theorem of linear maps, we have
     \[
-    	\dim \fbb^5 = \dim \nul T + \dim \range T \implies 5 = 2 + \dim \range T.
+    	\dim \FF^5 = \dim \nul T + \dim \range T \implies 5 = 2 + \dim \range T.
     \]
     Solving for $\dim \range T$, we find that $\dim \range T = 3$.
-	However, $\dim \fbb^2 = 2$, which is less than $3$.
+	However, $\dim \FF^2 = 2$, which is less than $3$.
 	This is a contradiction, as the dimension of the range cannot exceed the dimension of the target space.
 	Therefore, no such linear map exists.
 \end{sol}
@@ -321,7 +321,7 @@
     \[
     	Tv = \alpha_1 w_1 + \cdots + \alpha_n w_n
     \]
-    for some scalars $\alpha_1, \ldots, \alpha_n \in \fbb$.
+    for some scalars $\alpha_1, \ldots, \alpha_n \in \FF$.
 	Consider the vector
     \[
     	u = v - (\alpha_1 v_1 + \cdots + \alpha_n v_n).
@@ -334,7 +334,7 @@
     \[
     	u = \beta_1 u_1 + \cdots + \beta_m u_m
     \]
-    for some scalars $\beta_1, \ldots, \beta_m \in \fbb$.
+    for some scalars $\beta_1, \ldots, \beta_m \in \FF$.
 	Thus,
     \[
     	v = u + (\alpha_1 v_1 + \cdots + \alpha_n v_n) = \beta_1 u_1 + \cdots + \beta_m u_m + \alpha_1 v_1 + \cdots + \alpha_n v_n,
@@ -528,7 +528,7 @@
 \begin{sol}
     Let $X = \set{v \in V : Tv \in U}$.
 	We first show that $X$ is a subspace of $V$.
-	Let $v_1, v_2 \in X$ and $\alpha, \beta \in \fbb$.
+	Let $v_1, v_2 \in X$ and $\alpha, \beta \in \FF$.
 	Then
     \[
     	T(\alpha v_1 + \beta v_2) = \alpha Tv_1 + \beta Tv_2.
@@ -544,7 +544,7 @@
     \[
         w = Tv = T\left(\sum_{i=1}^{n} \alpha_i v_i\right) = \sum_{i=1}^{n} \alpha_i Tv_i = \sum_{i=m+1}^{n} \alpha_i Tv_i
     \]
-    for scalars $\alpha_1, \ldots, \alpha_n \in \fbb$.
+    for scalars $\alpha_1, \ldots, \alpha_n \in \FF$.
     Then $Tv_{m+1}, \ldots, Tv_n$ span $U \cap \range T$.
     Additionally, if $\sum_{i=m+1}^{n} \alpha_i Tv_i = 0$, then
     \[
@@ -617,7 +617,7 @@
     \[
     	Tu = \alpha_1 v_1 + \cdots + \alpha_m v_m
     \]
-    for some scalars $\alpha_1, \ldots, \alpha_m \in \fbb$.
+    for some scalars $\alpha_1, \ldots, \alpha_m \in \FF$.
 	Applying $S$ to both sides, we have
     \[
     	STu = S(Tu) = S(\alpha_1 v_1 + \cdots + \alpha_m v_m) = \alpha_1 Sv_1 + \cdots + \alpha_m Sv_m.
@@ -637,7 +637,7 @@
     \begin{subexercises}
         \item Suppose $\dim V = 5$ and $S, T \in \lin{V}$ are such that $ST = 0$.
 	Prove that $\dim \range TS \leq 2$.
-        \item Give an example of $S, T \in \lin{\fbb^5}$ with $ST = 0$ and $\dim \range TS = 2$.
+        \item Give an example of $S, T \in \lin{\FF^5}$ with $ST = 0$ and $\dim \range TS = 2$.
     \end{subexercises}
 \end{exercise}
 
@@ -660,8 +660,8 @@
     \]
     which is a contradiction.
 	Therefore, $\dim \range TS \leq 2$.
-    \item Let $v_1, v_2, v_3, v_4, v_5$ be a basis of $\fbb^5$.
-	Define $S, T \in \lin{\fbb^5}$ by
+    \item Let $v_1, v_2, v_3, v_4, v_5$ be a basis of $\FF^5$.
+	Define $S, T \in \lin{\FF^5}$ by
     \[
     	Sv_1 = v_1, \quad Sv_2 = v_2, \quad Sv_3 = Sv_4 = Sv_5 = 0,
     \]
@@ -676,7 +676,7 @@
     	TSv_1 = T(Sv_1) = Tv_1 = v_3, \quad TSv_2 = T(Sv_2) = Tv_2 = v_4, \quad TSv_3 = TSv_4 = TSv_5 = 0.
     \]
     Therefore, $\range TS = \spn(v_3, v_4)$, which has dimension $2$.
-	Thus, we have constructed an example of $S, T \in \lin{\fbb^5}$ with $ST = 0$ and $\dim \range TS = 2$.
+	Thus, we have constructed an example of $S, T \in \lin{\FF^5}$ with $ST = 0$ and $\dim \range TS = 2$.
 \end{solenum}
 
 \begin{exercise}{3b25}
@@ -734,7 +734,7 @@
     \[
     	v = \alpha_1 v_1 + \cdots + \alpha_n v_n
     \]
-    for some scalars $\alpha_1, \ldots, \alpha_n \in \fbb$.
+    for some scalars $\alpha_1, \ldots, \alpha_n \in \FF$.
 	Applying $S$ and $TE$ to both sides, we have
     \[
     	Sv = \alpha_1 Sv_1 + \cdots + \alpha_n Sv_n = \alpha_1 Tu_1 + \cdots + \alpha_n Tu_n = T(\alpha_1 u_1 + \cdots + \alpha_n u_n) = TEv.
@@ -794,11 +794,11 @@
 \end{sol}
 
 \begin{exercise}{3b28}
-    Suppose $D \in \lin{\pcal(\rbb)}$ is such that $\deg Dp = (\deg p) - 1$ for every nonconstant polynomial $p \in \pcal(\rbb)$.
+    Suppose $D \in \lin{\PPP(\RR)}$ is such that $\deg Dp = (\deg p) - 1$ for every nonconstant polynomial $p \in \PPP(\RR)$.
 	Prove that $D$ is surjective.
     
-    \remark{Note that $\pcal(\rbb)$ is infinite-dimensional, so we cannot use the fundamental theorem of linear maps directly.
-	Instead, one should consider finite-dimensional subspaces of $\pcal(\rbb)$.}
+    \remark{Note that $\PPP(\RR)$ is infinite-dimensional, so we cannot use the fundamental theorem of linear maps directly.
+	Instead, one should consider finite-dimensional subspaces of $\PPP(\RR)$.}
 \end{exercise}
 
 \begin{sol}
@@ -807,8 +807,8 @@
     Consider the list $D(x), D(x^2), \ldots, D(x^{n+1})$.
     Since $x^k$ is nonconstant for each $k \in \set{1, \ldots, n+1}$, we have $\deg D(x^k) = k - 1$.
     Thus, $D(x), D(x^2), \ldots, D(x^{n+1})$ is a list of $n + 1$ polynomials with pairwise distinct degrees, which implies linear independence.
-    Since $\dim \pcal_n(\rbb) = n + 1$, this list is a basis for $\pcal_n(\rbb)$.
-    In particular, $p \in \pcal_n(\rbb)$, so there exist scalars $c_1, \ldots, c_{n+1} \in \rbb$ such that
+    Since $\dim \PPP_n(\RR) = n + 1$, this list is a basis for $\PPP_n(\RR)$.
+    In particular, $p \in \PPP_n(\RR)$, so there exist scalars $c_1, \ldots, c_{n+1} \in \RR$ such that
     \[
     	p = \sum_{k=1}^{n+1} c_k D(x^k) = D\!\left(\sum_{k=1}^{n+1} c_k x^k\right) \in \range D.
     \]
@@ -816,20 +816,20 @@
 \end{sol}
 
 \begin{exercise}*{3b29}
-    Suppose $p \in \pcal(\rbb)$.
-	Prove that there exists a polynomial $q \in \pcal(\rbb)$ such that $5q'' + 3q' = p$.
+    Suppose $p \in \PPP(\RR)$.
+	Prove that there exists a polynomial $q \in \PPP(\RR)$ such that $5q'' + 3q' = p$.
 \end{exercise}
 
 \begin{sol}
-    Define $D \in \lin{\pcal(\rbb)}$ by $Dq = 5q'' + 3q'$ for all $q \in \pcal(\rbb)$. For nonconstant $q$, we have $\deg Dq = \deg q - 1$. By \exref{3b28}, $D$ is surjective. Therefore, for any polynomial $p \in \pcal(\rbb)$, there exists a polynomial $q \in \pcal(\rbb)$ such that $Dq = p$, which means that $5q'' + 3q' = p$.
+    Define $D \in \lin{\PPP(\RR)}$ by $Dq = 5q'' + 3q'$ for all $q \in \PPP(\RR)$. For nonconstant $q$, we have $\deg Dq = \deg q - 1$. By \exref{3b28}, $D$ is surjective. Therefore, for any polynomial $p \in \PPP(\RR)$, there exists a polynomial $q \in \PPP(\RR)$ such that $Dq = p$, which means that $5q'' + 3q' = p$.
 \end{sol}
 
 \begin{exercise}{3b30}
-    Suppose $\phi \in \lin{V, \fbb}$ and $\phi \neq 0$.
+    Suppose $\phi \in \lin{V, \FF}$ and $\phi \neq 0$.
 	Suppose $u \in V$ is not in $\nul \phi$.
 	Prove that
     \[
-    	V = \nul \phi \oplus \set{au : a \in \fbb}.
+    	V = \nul \phi \oplus \set{au : a \in \FF}.
     \]
 \end{exercise}
 
@@ -856,21 +856,21 @@
     where $w \in \nul \phi$ and $au$ is a scalar multiple of $u$.
 	This shows that every vector in $V$ can be expressed as a sum of a vector in $\nul \phi$ and a scalar multiple of $u$, which implies that
     \[
-    	V = \nul \phi + \set{au : a \in \fbb}.
+    	V = \nul \phi + \set{au : a \in \FF}.
     \]
 
     Next, we need to show that the sum is direct.
-	Suppose $w \in \nul \phi \cap \set{au : a \in \fbb}$.
-	Then there exists a scalar $a \in \fbb$ such that $w = au$.
+	Suppose $w \in \nul \phi \cap \set{au : a \in \FF}$.
+	Then there exists a scalar $a \in \FF$ such that $w = au$.
 	Since $w \in \nul \phi$, we have
     \[
     	0 = \phi(w) = \phi(au) = a\phi(u).
     \]
     Since $\phi(u) \neq 0$, it follows that $a = 0$.
-	Therefore, $w = 0$, which shows that the intersection of $\nul \phi$ and $\set{au : a \in \fbb}$ is trivial.
+	Therefore, $w = 0$, which shows that the intersection of $\nul \phi$ and $\set{au : a \in \FF}$ is trivial.
 	Hence, the sum is direct, and we conclude that
     \[
-    	V = \nul \phi \oplus \set{au : a \in \fbb}. \qedhere
+    	V = \nul \phi \oplus \set{au : a \in \FF}. \qedhere
     \]
 \end{sol}
 
@@ -903,7 +903,7 @@
     \[
     	v = \alpha_1 x_1 + \cdots + \alpha_k x_k + \beta_1 v_1 + \cdots + \beta_m v_m
     \]
-    for some scalars $\alpha_1, \ldots, \alpha_k, \beta_1, \ldots, \beta_m \in \fbb$.
+    for some scalars $\alpha_1, \ldots, \alpha_k, \beta_1, \ldots, \beta_m \in \FF$.
 	Applying $T$ to both sides gives
     \[
     	Tv = \alpha_1 Tx_1 + \cdots + \alpha_k Tx_k + \beta_1 Tv_1 + \cdots + \beta_m Tv_m = 0 + \beta_1 y_1 + \cdots + \beta_m y_m.
@@ -918,14 +918,14 @@
 	Moreover, if $Tv = 0$, then $\beta_1 y_1 + \cdots + \beta_m y_m = 0$.
 	Since $y_1, \ldots, y_m$ are linearly independent, it follows that $\beta_1 = \cdots = \beta_m = 0$.
 	Thus, $v \in X$.
-	Additionally, if $v \in X$, then $v = \alpha_1 x_1 + \cdots + \alpha_k x_k$ for some scalars $\alpha_1, \ldots, \alpha_k \in \fbb$, and hence $Tv = 0$.
+	Additionally, if $v \in X$, then $v = \alpha_1 x_1 + \cdots + \alpha_k x_k$ for some scalars $\alpha_1, \ldots, \alpha_k \in \FF$, and hence $Tv = 0$.
 	Therefore, $\nul T = X$.
 	This shows that there exists a linear map $T \in \lin{V, W}$ such that $\nul T = X$ and $\range T = Y$.
 \end{sol}
 
 \begin{exercise}{3b32}
     Suppose $V$ is finite-dimensional with $\dim V > 1$.
-	Show that if $\phi: \lin{V} \to \fbb$ is a linear map such that $\phi(ST) = \phi(S)\phi(T)$ for all $S, T \in \lin{V}$, then $\phi = 0$.
+	Show that if $\phi: \lin{V} \to \FF$ is a linear map such that $\phi(ST) = \phi(S)\phi(T)$ for all $S, T \in \lin{V}$, then $\phi = 0$.
     
     \note{The description of the two-sided ideals of $\lin{V}$ given by \exref{3a17} might be useful.}
 \end{exercise}
@@ -947,65 +947,65 @@
 
 \begin{exercise}{3b33}
     Suppose that $V$ and $W$ are real vector spaces and $T \in \lin{V, W}$.
-	Define $T_\cbb: V_\cbb \to W_\cbb$ by
+	Define $T_\CC: V_\CC \to W_\CC$ by
     \[
-    	T_\cbb(u + iv) = Tu + iTv
+    	T_\CC(u + iv) = Tu + iTv
     \]
     for all $u, v \in V$.
     \begin{subexercises}
-        \item Show that $T_\cbb$ is a (complex) linear map from $V_\cbb$ to $W_\cbb$.
-        \item Show that $T_\cbb$ is injective if and only if $T$ is injective.
-        \item Show that $\range T_\cbb = W_\cbb$ if and only if $\range T = W$.
+        \item Show that $T_\CC$ is a (complex) linear map from $V_\CC$ to $W_\CC$.
+        \item Show that $T_\CC$ is injective if and only if $T$ is injective.
+        \item Show that $\range T_\CC = W_\CC$ if and only if $\range T = W$.
     \end{subexercises}
     
-    \note{See Exercise 8 in Section 1B for the definition of the complexification $V_\cbb$.
-	The linear map $T_\cbb$ is called the \textbf{complexification} of the linear map $T$.}
+    \note{See Exercise 8 in Section 1B for the definition of the complexification $V_\CC$.
+	The linear map $T_\CC$ is called the \textbf{complexification} of the linear map $T$.}
 \end{exercise}
 
 \begin{solenum}
-    \item Let $u + vi$ and $w + xi \in V_\cbb$.
-	Then for any $a + bi \in \cbb$, we have
+    \item Let $u + vi$ and $w + xi \in V_\CC$.
+	Then for any $a + bi \in \CC$, we have
     \begin{align*}
-        T_\cbb((a + bi)(u + vi) + (w + xi)) & = T_\cbb((au - bv + (av + bu)i) + (w + xi)) \\
+        T_\CC((a + bi)(u + vi) + (w + xi)) & = T_\CC((au - bv + (av + bu)i) + (w + xi)) \\
         & = T(au - bv + w) + iT(av + bu + x) \\
         & = aTu - bTv + Tw + i(aTv + bTu + Tx) \\
         & = (a + bi)(Tu + iTv) + (Tw + iTx) \\
-        & = (a + bi)T_\cbb(u + vi) + T_\cbb(w + xi).
+        & = (a + bi)T_\CC(u + vi) + T_\CC(w + xi).
     \end{align*}
-    Therefore, $T_\cbb$ is a complex linear map from $V_\cbb$ to $W_\cbb$.
-    \item Suppose $T_\cbb$ is injective.
+    Therefore, $T_\CC$ is a complex linear map from $V_\CC$ to $W_\CC$.
+    \item Suppose $T_\CC$ is injective.
 	Let $v \in V$ be such that $Tv = 0$.
 	Then
     \[
-    	T_\cbb(v + i0) = Tv + iT0 = 0 + i0 = 0.
+    	T_\CC(v + i0) = Tv + iT0 = 0 + i0 = 0.
     \]
-    Since $T_\cbb$ is injective, we have $v + i0 = 0$, which implies that $v = 0$.
+    Since $T_\CC$ is injective, we have $v + i0 = 0$, which implies that $v = 0$.
 	Therefore, $T$ is injective.
 
     Conversely, suppose $T$ is injective.
-	Let $u + iv \in V_\cbb$ be such that $T_\cbb(u + iv) = 0$.
+	Let $u + iv \in V_\CC$ be such that $T_\CC(u + iv) = 0$.
 	Then
     \[
     	Tu + iTv = 0.
     \]
     This implies that $Tu = 0$ and $Tv = 0$.
 	Since $T$ is injective, we have $u = 0$ and $v = 0$.
-	Therefore, $u + iv = 0$, and hence $T_\cbb$ is injective.
-    \item Suppose $\range T_\cbb = W_\cbb$.
+	Therefore, $u + iv = 0$, and hence $T_\CC$ is injective.
+    \item Suppose $\range T_\CC = W_\CC$.
 	Let $w \in W$.
-	Then $w + i0 \in W_\cbb$, and since $\range T_\cbb = W_\cbb$, there exists $u + iv \in V_\cbb$ such that
+	Then $w + i0 \in W_\CC$, and since $\range T_\CC = W_\CC$, there exists $u + iv \in V_\CC$ such that
     \[
-    	T_\cbb(u + iv) = Tu + iTv = w + i0.
+    	T_\CC(u + iv) = Tu + iTv = w + i0.
     \]
     This implies that $Tu = w$ and $Tv = 0$.
 	Therefore, $w \in \range T$, and hence $\range T = W$.
 
     Conversely, suppose $\range T = W$.
-	Let $w_1 + iw_2 \in W_\cbb$.
+	Let $w_1 + iw_2 \in W_\CC$.
 	Since $\range T = W$, there exist $u, v \in V$ such that $Tu = w_1$ and $Tv = w_2$.
 	Then
     \[
-    	T_\cbb(u + iv) = Tu + iTv = w_1 + iw_2.
+    	T_\CC(u + iv) = Tu + iTv = w_1 + iw_2.
     \]
-    Therefore, $w_1 + iw_2 \in \range T_\cbb$, and hence $\range T_\cbb = W_\cbb$.
+    Therefore, $w_1 + iw_2 \in \range T_\CC$, and hence $\range T_\CC = W_\CC$.
 \end{solenum}

@@ -14,7 +14,7 @@
 \end{sol}
 
 \begin{exercise}*{7f2}
-    Suppose that $T \in \lin{V}$ is self-adjoint or that $\fbb = \cbb$ and $T \in \lin{V}$ is normal.
+    Suppose that $T \in \lin{V}$ is self-adjoint or that $\FF = \CC$ and $T \in \lin{V}$ is normal.
     Prove that
     \[
         \norm{T} = \max\set{|\lambda| : \lambda \text{ is an eigenvalue of } T}.
@@ -47,7 +47,7 @@
 \begin{soliff}
     \rightimp Define $S = \norm{T}^2 I - T^\ast T$.
     By 7.5, $T^\ast T$ is self-adjoint.
-    Since $\norm{T}^2 \in \rbb$, $(\norm{T}^2 I)^\ast = \norm{T}^2 I$.
+    Since $\norm{T}^2 \in \RR$, $(\norm{T}^2 I)^\ast = \norm{T}^2 I$.
     Hence, $S$ is self-adjoint.
     For every $u \in V$, 7.88(c) gives
     \[
@@ -71,7 +71,7 @@
 \begin{sol}
     Suppose $u \in V$ with $\ip{u, v} = 0$.
     By \exref{7f3}, $T^\ast T v = \norm{T}^2 v$.
-    By the definition of the adjoint, the previous line, and 6.6(e), since $\norm{T}^2 \in \rbb$, we have
+    By the definition of the adjoint, the previous line, and 6.6(e), since $\norm{T}^2 \in \RR$, we have
     \[
         \ip{T u, T v} = \ip{u, T^\ast T v} = \ip{u, \norm{T}^2 v} = \norm{T}^2 \ip{u, v} = 0. \qedhere
     \]
@@ -204,7 +204,7 @@
 \end{sol}
 
 \begin{exercise}{7f11}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
     Prove that for every $\ep > 0$ there exists a diagonalizable operator $S \in \lin{V}$ such that $0 < \norm{T - S} < \ep$.
 
     \remark{Note that this exercise assumes $V \neq \set 0$, for otherwise, $\norm{T - S} = 0$ for every $S \in \lin{V}$.}
@@ -212,7 +212,7 @@
 
 \begin{sol}
     Let $\dim V = n$.
-    By Schur's theorem, since $\fbb = \cbb$, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\mcal(T)$ is upper triangular with respect to this basis with diagonal entries $\lambda_1, \ldots, \lambda_n$, which are the eigenvalues of $T$ by 5.41, possibly with repetitions.
+    By Schur's theorem, since $\FF = \CC$, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\MMM(T)$ is upper triangular with respect to this basis with diagonal entries $\lambda_1, \ldots, \lambda_n$, which are the eigenvalues of $T$ by 5.41, possibly with repetitions.
     Define $\delta_1 = \frac{\ep}{2}$.
     For $k = 2, \ldots, n$, choose $\delta_k \in [0, \frac{\ep}{2})$ such that
     \[
@@ -220,10 +220,10 @@
     \]
     Note that this construction is possible since $[0, \frac{\ep}{2})$ contains infinitely many real numbers, and only $k-1$ values are excluded for each $k \geq 2$.
     By the linear map lemma, we may construct an operator $D \in \lin{V}$ by $D e_k = \delta_k e_k$.
-    Then $\mcal(D, (e_1, \ldots, e_n))$ is diagonal with diagonal entries $\delta_1, \ldots, \delta_n$, which are its eigenvalues by 5.41.
+    Then $\MMM(D, (e_1, \ldots, e_n))$ is diagonal with diagonal entries $\delta_1, \ldots, \delta_n$, which are its eigenvalues by 5.41.
     
     Let $S = T + D$.
-    By 3.35, $\mcal(S, (e_1, \ldots, e_n))$ is upper triangular with diagonal entries $\lambda_1 + \delta_1, \ldots, \lambda_n + \delta_n$, which are distinct by construction.
+    By 3.35, $\MMM(S, (e_1, \ldots, e_n))$ is upper triangular with diagonal entries $\lambda_1 + \delta_1, \ldots, \lambda_n + \delta_n$, which are distinct by construction.
     Since these are $n$ distinct eigenvalues by 5.41, $S$ is diagonalizable by 5.58.
     By the complex spectral theorem, $D$ is normal since it has a diagonal matrix with respect to the orthonormal basis $e_1, \ldots, e_n$.
     By \exref{7f2}, and since $\delta_k \geq 0$ for all $k$,
@@ -314,15 +314,15 @@
 \end{sol}
 
 \begin{exercise}{7f15}
-    Define $T \in \lin{\fbb^3}$ by
+    Define $T \in \lin{\FF^3}$ by
     \[
         T(z_1, z_2, z_3) = (z_3, 2z_1, 3z_2).
     \]
-    Find (explicitly) a unitary operator $S \in \lin{\fbb^3}$ such that $T = S\sqrt{T^\ast T}$.
+    Find (explicitly) a unitary operator $S \in \lin{\FF^3}$ such that $T = S\sqrt{T^\ast T}$.
 \end{exercise}
 
 \begin{sol}
-    For any $(z_1, z_2, z_3), (w_1, w_2, w_3) \in \fbb^3$, 
+    For any $(z_1, z_2, z_3), (w_1, w_2, w_3) \in \FF^3$, 
     \begin{align*}
         \ip{T(z_1, z_2, z_3), (w_1, w_2, w_3)} &= \ip{(z_3, 2z_1, 3z_2), (w_1, w_2, w_3)} \\
         &= z_3\bar{w_1} + 2z_1\bar{w_2} + 3z_2\bar{w_3} \\
@@ -332,21 +332,21 @@
     \[
         T^\ast(w_1, w_2, w_3) = (2 w_2, 3 w_3, w_1), \quad T^\ast T(z_1, z_2, z_3) = (4z_1, 9z_2, z_3).
     \]
-    Let $R \in \lin{\fbb^3}$ be defined by $R(z_1, z_2, z_3) = (2z_1, 3z_2, z_3)$.
-    Then $\mcal(R)$ with respect to the standard orthonormal basis $e_1, e_2, e_3$ of $\fbb^3$ is diagonal with nonnegative diagonal entries $2, 3, 1$.
+    Let $R \in \lin{\FF^3}$ be defined by $R(z_1, z_2, z_3) = (2z_1, 3z_2, z_3)$.
+    Then $\MMM(R)$ with respect to the standard orthonormal basis $e_1, e_2, e_3$ of $\FF^3$ is diagonal with nonnegative diagonal entries $2, 3, 1$.
     By 7.38(c), $R$ is positive.
     Additionally, $R^2(z_1, z_2, z_3) = (4z_1, 9z_2, z_3) = T^\ast T(z_1, z_2, z_3)$, so $R^2 = T^\ast T$ and hence $R = \sqrt{T^\ast T}$ by 7.39.
     Moreover, $R\inv$ exists and is given by
     \[
         R\inv(z_1, z_2, z_3) = \left(\frac{z_1}{2}, \frac{z_2}{3}, z_3\right).
     \]
-    Define $S \in \lin{\fbb^3}$ by $S = TR\inv$.
+    Define $S \in \lin{\FF^3}$ by $S = TR\inv$.
     Then
     \[
         S(z_1, z_2, z_3) = T(R^{-1}(z_1, z_2, z_3)) = T\left(\frac{z_1}{2}, \frac{z_2}{3}, z_3\right) = (z_3, z_1, z_2).
     \]
     Observe that $S e_1 = e_2$, $S e_2 = e_3$, and $S e_3 = e_1$.
-    Since $e_2, e_3, e_1$ is an orthonormal basis of $\fbb^3$, $S$ is unitary by 7.53(d).
+    Since $e_2, e_3, e_1$ is an orthonormal basis of $\FF^3$, $S$ is unitary by 7.53(d).
     Because $S = TR\inv$, we have $T = SR = S\sqrt{T^\ast T}$.
 \end{sol}
 
@@ -368,7 +368,7 @@
     \[
         \ip{Sv, e_k} = \ip{v, S e_k} = \bar{\lambda_k} \ip{v, e_k} = \lambda_k \ip{v, e_k},
     \]
-    since $S$ is self-adjoint and $\lambda_k \in \rbb$ for all $k$.
+    since $S$ is self-adjoint and $\lambda_k \in \RR$ for all $k$.
     By 6.30(b) and (c),
     \[
         \ip{Sv, v} = \sum_{k=1}^n \ip{S v, e_k} \bar{\ip{v, e_k}} = \sum_{k=1}^n \lambda_k \abs{\ip{v, e_k}}^2 \geq \delta \sum_{k=1}^n \abs{\ip{v, e_k}}^2 = \delta \norm{v}^2.
@@ -384,12 +384,12 @@
 \begin{exercise}{7f17}
     Prove that if $u \in V$ and $\phi_u$ is the linear functional on $V$ defined by the equation $\phi_u(v) = \ip{v, u}$, then $\norm{\phi_u} = \norm{u}$.
 
-    \note{Here we are thinking of the scalar field $\fbb$ as an inner product space with $\ip{\alpha, \beta} = \alpha\bar{\beta}$ for all $\alpha, \beta \in \fbb$.
-    Thus, $\norm{\phi_u}$ means the norm of $\phi_u$ as a linear map from $V$ to $\fbb$.}
+    \note{Here we are thinking of the scalar field $\FF$ as an inner product space with $\ip{\alpha, \beta} = \alpha\bar{\beta}$ for all $\alpha, \beta \in \FF$.
+    Thus, $\norm{\phi_u}$ means the norm of $\phi_u$ as a linear map from $V$ to $\FF$.}
 \end{exercise}
 
 \begin{sol}
-    Observe that $\norm{\alpha} = \sqrt{\ip{\alpha, \alpha}} = \sqrt{\alpha \bar{\alpha}} = \abs{\alpha}$ for all $\alpha \in \fbb$.
+    Observe that $\norm{\alpha} = \sqrt{\ip{\alpha, \alpha}} = \sqrt{\alpha \bar{\alpha}} = \abs{\alpha}$ for all $\alpha \in \FF$.
     For any $v \in V$, the Cauchy--Schwarz inequality gives
     \[
         \abs{\phi_u(v)} = \abs{\ip{v, u}} \leq \norm{v}\,\norm{u}.
@@ -480,8 +480,8 @@
     \]
     so $(T^k)^\ast T^k = S^k$ for all positive integers $k$.
 
-    Observe that $S$ is positive by 7.64(a), so by 7.38(c), $\mcal(S)$ is diagonal with entries $\lambda_1, \ldots, \lambda_n \geq 0$ with respect to some orthonormal basis of $V$.
-    By 3.43, $\mcal(S^k)$ is also diagonal with entries $\lambda_1^k, \ldots, \lambda_n^k$ with respect to the same orthonormal basis of $V$, which are exactly the eigenvalues of $S^k$ by 5.41, so $S^k$ is positive by 7.38(c).
+    Observe that $S$ is positive by 7.64(a), so by 7.38(c), $\MMM(S)$ is diagonal with entries $\lambda_1, \ldots, \lambda_n \geq 0$ with respect to some orthonormal basis of $V$.
+    By 3.43, $\MMM(S^k)$ is also diagonal with entries $\lambda_1^k, \ldots, \lambda_n^k$ with respect to the same orthonormal basis of $V$, which are exactly the eigenvalues of $S^k$ by 5.41, so $S^k$ is positive by 7.38(c).
     By \exref{7f2} applied to $S^k$ and $S$, the nonnegativity of the eigenvalues of $S^k$, and the fact that $x \mapsto x^k$ is increasing on $[0, \infty)$, we have
     \[
         \norm{S^k} = \max_{1 \leq j \leq n} \lambda_j^k = \left(\max_{1 \leq j \leq n} \lambda_j\right)^k = \norm{S}^k.
@@ -829,7 +829,7 @@
 \end{sol}
 
 \begin{exercise}{7f31}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$ is normal.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$ is normal.
     Prove that there exists a unitary operator $S \in \lin{V}$ such that $T = S\sqrt{T^\ast T}$ and such that $S$ and $\sqrt{T^\ast T}$ both have diagonal matrices with respect to the same orthonormal basis of $V$.
 \end{exercise}
 
@@ -840,7 +840,7 @@
         T^\ast T e_k = \lambda_k T^\ast e_k = \lambda_k \bar{\lambda_k} e_k = |\lambda_k|^2 e_k.
     \]
     By the linear map lemma, there exists $R \in \lin{V}$ such that $R e_k = |\lambda_k| e_k$ for each $k$.
-    Then $\mcal(R, (e_1, \ldots, e_n))$ is diagonal with entries $|\lambda_1|, \ldots, |\lambda_n|$, so $R$ is positive by 7.38(c) and (a).
+    Then $\MMM(R, (e_1, \ldots, e_n))$ is diagonal with entries $|\lambda_1|, \ldots, |\lambda_n|$, so $R$ is positive by 7.38(c) and (a).
     Moreover, $R^2 e_k = |\lambda_k|^2 e_k = T^\ast T e_k$ for each $k$, so $R^2 = T^\ast T$ by the linear map lemma.
     Since $R$ is a positive square root of $T^\ast T$, we have $R = \sqrt{T^\ast T}$ by 7.39.
     By the linear map lemma again, there exists $S \in \lin{V}$ such that $S e_k = \mu_k e_k$, where
@@ -853,7 +853,7 @@
     \]
     Since each $S e_k = \mu_k e_k$ with $|\mu_k| = 1$, it follows that $S e_1, \ldots, S e_n$ is an orthonormal basis of $V$, so $S$ is unitary by 7.53(d).
     Moreover, $T e_k = \lambda_k e_k = \mu_k |\lambda_k| e_k = S R e_k$ for each $k$, so $T = S R = S \sqrt{T^\ast T}$ by the linear map lemma.
-    It now follows that $\mcal(S, (e_1, \ldots, e_n))$ is diagonal with entries $\mu_1, \ldots, \mu_n$, and $\mcal(\sqrt{T^\ast T}, (e_1, \ldots, e_n))$ is diagonal with entries $|\lambda_1|, \ldots, |\lambda_n|$, so $S$ and $\sqrt{T^\ast T}$ both have diagonal matrices with respect to the same orthonormal basis $e_1, \ldots, e_n$.
+    It now follows that $\MMM(S, (e_1, \ldots, e_n))$ is diagonal with entries $\mu_1, \ldots, \mu_n$, and $\MMM(\sqrt{T^\ast T}, (e_1, \ldots, e_n))$ is diagonal with entries $|\lambda_1|, \ldots, |\lambda_n|$, so $S$ and $\sqrt{T^\ast T}$ both have diagonal matrices with respect to the same orthonormal basis $e_1, \ldots, e_n$.
 \end{sol}
 
 \begin{exercise}{7f32}

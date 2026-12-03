@@ -15,7 +15,7 @@
 \end{sol}
 
 \begin{exercise}{1b2}
-    Suppose $a \in \fbb, v \in V$, and $av = 0$.
+    Suppose $a \in \FF, v \in V$, and $av = 0$.
 	Prove that $a = 0$ or $v = 0$.
 \end{exercise}
 
@@ -83,9 +83,9 @@
 \end{sol}
 
 \begin{exercise}{1b6}
-    Let $\infty$ and $-\infty$ denote two distinct objects, neither of which is in $\rbb$.
-	Define an addition and scalar multiplication on $\rbb \cup \set{\infty, -\infty}$ as you could guess from the notation.
-	Specifically, the sum and product of two real numbers is as usual, and for $t \in \rbb$, define
+    Let $\infty$ and $-\infty$ denote two distinct objects, neither of which is in $\RR$.
+	Define an addition and scalar multiplication on $\RR \cup \set{\infty, -\infty}$ as you could guess from the notation.
+	Specifically, the sum and product of two real numbers is as usual, and for $t \in \RR$, define
     \[
         t\infty = 
         \begin{cases}
@@ -106,13 +106,13 @@
         t + (-\infty) & = (-\infty) + t = (-\infty) + (-\infty) = -\infty, \\
         \infty + (-\infty) & = (-\infty) + \infty = 0.
     \end{align*}
-    With these operations of addition and scalar multiplication, is $\rbb \cup \set{\infty, -\infty}$ a vector space over $\rbb$?
+    With these operations of addition and scalar multiplication, is $\RR \cup \set{\infty, -\infty}$ a vector space over $\RR$?
 	Explain.
 \end{exercise}
 
 \begin{sol}
-    No, $\rbb \cup \set{\infty, -\infty}$ is not a vector space over $\rbb$ as it does not satisfy the associative property of addition.
-	Let $t \in \rbb \setminus \set 0$.
+    No, $\RR \cup \set{\infty, -\infty}$ is not a vector space over $\RR$ as it does not satisfy the associative property of addition.
+	Let $t \in \RR \setminus \set 0$.
 	Then
     \[
     	(t + \infty) + (-\infty) = \infty + (-\infty) = 0 \neq t = t + 0 = t + (\infty + (-\infty)). \qedhere
@@ -126,13 +126,13 @@
 \end{exercise}
 
 \begin{sol}
-    Let $f, g \in V^S$ and let $a \in \fbb$.
+    Let $f, g \in V^S$ and let $a \in \FF$.
     Define addition and scalar multiplication on $V^S$ by
     \[
         (f + g)(x) = f(x) + g(x), \quad (af)(x) = a(f(x)),
     \]
     for all $x \in S$.
-    We now verify the vector space axioms for $V^S$, where the following calculations repeatedly use the commutativity, associativity, and distributive properties of addition and scalar multiplication in $V$ and $\fbb$.
+    We now verify the vector space axioms for $V^S$, where the following calculations repeatedly use the commutativity, associativity, and distributive properties of addition and scalar multiplication in $V$ and $\FF$.
 
     \property{Commutativity} Let $f, g \in V^S$.
     Then for all $x \in S$,
@@ -141,7 +141,7 @@
     \]
     so $f + g = g + f$.
 
-    \property{Associativity} Let $f, g, h \in V^S$ and let $a, b \in \fbb$.
+    \property{Associativity} Let $f, g, h \in V^S$ and let $a, b \in \FF$.
     Then for all $x \in S$,
     \[
         ((f + g) + h)(x) = (f + g)(x) + h(x) = (f(x) + g(x)) + h(x) = f(x) + (g(x) + h(x)) = (f + (g + h))(x),
@@ -168,14 +168,14 @@
     \]
     so $f + (-f) = 0$.
 
-    \property{Multiplicative identity} Let $1 \in \fbb$ be the multiplicative identity in $\fbb$.
+    \property{Multiplicative identity} Let $1 \in \FF$ be the multiplicative identity in $\FF$.
     Then for all $f \in V^S$ and all $x \in S$,
     \[
         (1f)(x) = 1 \cdot f(x) = f(x),
     \]
     so $1f = f$.
 
-    \property{Distributive properties} Let $a, b \in \fbb$ and $f, g \in V^S$.
+    \property{Distributive properties} Let $a, b \in \FF$ and $f, g \in V^S$.
     Then for all $x \in S$,
     \[
         (a(f + g))(x) = a((f + g)(x)) = a(f(x) + g(x)) = af(x) + ag(x) = (af + ag)(x),
@@ -193,34 +193,34 @@
 \begin{exercise}{1b8}
     Suppose $V$ is a real vector space.
     \begin{itemize}
-        \item The \term{complexification} of $V$, denoted by $V_{\cbb}$, equals $V \times V$.
-	    An element of $V_{\cbb}$ is an ordered pair $(u, v)$, where $u, v \in V$, but we write this as $u + iv$.
-        \item Addition on $V_{\cbb}$ is defined by
+        \item The \term{complexification} of $V$, denoted by $V_{\CC}$, equals $V \times V$.
+	    An element of $V_{\CC}$ is an ordered pair $(u, v)$, where $u, v \in V$, but we write this as $u + iv$.
+        \item Addition on $V_{\CC}$ is defined by
         \[
         	(u_1 + iv_1) + (u_2 + iv_2) = (u_1 + u_2) + i(v_1 + v_2)
         \]
         for all $u_1, u_2, v_1, v_2 \in V$.
-        \item Complex scalar multiplication on $V_{\cbb}$ is defined by
+        \item Complex scalar multiplication on $V_{\CC}$ is defined by
         \[
         	(a + ib)(u + iv) = (au - bv) + i(av + bu)
         \]
-        for all $a, b \in \rbb$ and $u, v \in V$.
+        for all $a, b \in \RR$ and $u, v \in V$.
     \end{itemize}
-    Prove that with the definitions of addition and scalar multiplication as above, $V_{\cbb}$ is a complex vector space.
+    Prove that with the definitions of addition and scalar multiplication as above, $V_{\CC}$ is a complex vector space.
 
-    \note{Think of $V$ as a subset of $V_{\cbb}$ by identifying $u \in V$ with $u +i0$.
-    The construction of $V_{\cbb}$ from $V$ can then be thought of as generalizing the construction of $\cbb^n$ from $\rbb^n$.}
+    \note{Think of $V$ as a subset of $V_{\CC}$ by identifying $u \in V$ with $u +i0$.
+    The construction of $V_{\CC}$ from $V$ can then be thought of as generalizing the construction of $\CC^n$ from $\RR^n$.}
 \end{exercise}
 
 \begin{sol}
-    We prove that $V_{\cbb}$ is a complex vector space by verifying the vector space axioms.
+    We prove that $V_{\CC}$ is a complex vector space by verifying the vector space axioms.
 
-    \property{Commutativity} Let $u_1 + iv_1, u_2 + iv_2 \in V_{\cbb}$.
+    \property{Commutativity} Let $u_1 + iv_1, u_2 + iv_2 \in V_{\CC}$.
     Then
     \[
         (u_1 + iv_1) + (u_2 + iv_2) = (u_1 + u_2) + i(v_1 + v_2) = (u_2 + u_1) + i(v_2 + v_1) = (u_2 + iv_2) + (u_1 + iv_1).
     \]
-    \property{Associativity} Let $u_1 + iv_1, u_2 + iv_2, u_3 + iv_3 \in V_{\cbb}$ and let $a + ib, c + id \in \cbb$.
+    \property{Associativity} Let $u_1 + iv_1, u_2 + iv_2, u_3 + iv_3 \in V_{\CC}$ and let $a + ib, c + id \in \CC$.
     Then
     \begin{align*}
         ((u_1 + iv_1) + (u_2 + iv_2)) + (u_3 + iv_3) &= ((u_1 + u_2) + i(v_1 + v_2)) + (u_3 + iv_3) \\
@@ -237,26 +237,26 @@
         &= (a + ib)((c + id)(u_1 + iv_1)).
     \end{align*}
     \property{Additive identity} Let $0 \in V$ be the additive identity in $V$.
-    Then for any $u + iv \in V_{\cbb}$,
+    Then for any $u + iv \in V_{\CC}$,
     \[
         (0 + i0) + (u + iv) = (0 + u) + i(0 + v) = u + iv,
     \]
-    so $0 + i0$ is the additive identity in $V_{\cbb}$.
+    so $0 + i0$ is the additive identity in $V_{\CC}$.
     
-    \property{Additive inverse} Let $u + iv \in V_{\cbb}$.
+    \property{Additive inverse} Let $u + iv \in V_{\CC}$.
     Since $V$ is a vector space, both $u$ and $v$ have additive inverses $-u, -v \in V$, respectively.
     Then
     \[
         (u + iv) + ((-u) + i(-v)) = (u + (-u)) + i(v + (-v)) = 0 + i0,
     \]
-    so $(-u) + i(-v)$ is the additive inverse of $u + iv$ in $V_{\cbb}$.
+    so $(-u) + i(-v)$ is the additive inverse of $u + iv$ in $V_{\CC}$.
 
-    \property{Multiplicative identity} Write $1 = 1 + i0 \in \cbb$.
-    Then for any $u + iv \in V_{\cbb}$,
+    \property{Multiplicative identity} Write $1 = 1 + i0 \in \CC$.
+    Then for any $u + iv \in V_{\CC}$,
     \[
         (1 + i0)(u + iv) = (1 \cdot u - 0 \cdot v) + i(1 \cdot v + 0 \cdot u) = u + iv.
     \]
-    \property{Distributive properties} Let $u_1 + iv_1, u_2 + iv_2 \in V_{\cbb}$ and let $a + ib, c + id \in \cbb$.
+    \property{Distributive properties} Let $u_1 + iv_1, u_2 + iv_2 \in V_{\CC}$ and let $a + ib, c + id \in \CC$.
     Then
     \begin{align*}
         (a + ib)((u_1 + iv_1) + (u_2 + iv_2)) &= (a + ib)((u_1 + u_2) + i(v_1 + v_2)) \\
@@ -273,5 +273,5 @@
         &= (au_1 - bv_1 + i(av_1 + bu_1)) + (cu_1 - dv_1 + i(cv_1 + du_1)) \\
         &= (a + ib)(u_1 + iv_1) + (c + id)(u_1 + iv_1).
     \end{align*}
-    Therefore, $V_{\cbb}$ is a complex vector space.
+    Therefore, $V_{\CC}$ is a complex vector space.
 \end{sol}

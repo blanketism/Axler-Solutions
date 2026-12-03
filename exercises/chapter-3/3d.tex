@@ -233,11 +233,11 @@
     Suppose $V$ and $W$ are finite-dimensional and $U$ is a subspace of $V$.
 	Let
     \[
-    	\ecal = \set{T \in \lin{V, W} : U \subseteq \nul T}.
+    	\EEE = \set{T \in \lin{V, W} : U \subseteq \nul T}.
     \]
     \begin{subexercises}
-        \item Show that $\ecal$ is a subspace of $\lin{V, W}$.
-        \item Find a formula for $\dim \ecal$ in terms of $\dim V$, $\dim W$, and $\dim U$.
+        \item Show that $\EEE$ is a subspace of $\lin{V, W}$.
+        \item Find a formula for $\dim \EEE$ in terms of $\dim V$, $\dim W$, and $\dim U$.
     \end{subexercises}
     \hint{Define $\Phi: \lin{V, W} \to \lin{U, W}$ by $\Phi(T) = T|_U$.
 	What is $\nul \Phi$.
@@ -247,17 +247,17 @@
 \begin{solenum}
     \item Consider the zero map $0 \in \lin{V, W}$.
 	For this map, $U \subseteq \nul 0$ since $\nul 0 = V$.
-	Hence, $0 \in \ecal$, showing that $\ecal$ is non-empty.
-	To see that $\ecal$ is closed under addition and scalar multiplication, let $S, T \in \ecal$ and $\alpha \in \fbb$.
-	For any $u \in U$, we have $(S + T)u = Su + Tu = 0 + 0 = 0$, so $S + T \in \ecal$.
-	Similarly, $(\alpha T)u = \alpha (Tu) = \alpha \cdot 0 = 0$, so $\alpha T \in \ecal$.
-	Therefore, $\ecal$ is a subspace of $\lin{V, W}$.
+	Hence, $0 \in \EEE$, showing that $\EEE$ is non-empty.
+	To see that $\EEE$ is closed under addition and scalar multiplication, let $S, T \in \EEE$ and $\alpha \in \FF$.
+	For any $u \in U$, we have $(S + T)u = Su + Tu = 0 + 0 = 0$, so $S + T \in \EEE$.
+	Similarly, $(\alpha T)u = \alpha (Tu) = \alpha \cdot 0 = 0$, so $\alpha T \in \EEE$.
+	Therefore, $\EEE$ is a subspace of $\lin{V, W}$.
     \item Consider the linear map $\Phi: \lin{V, W} \to \lin{U, W}$ defined by $\Phi(T) = T|_U$.
 	Let $T \in \lin{V, W}$ such that $\Phi(T) = T|_U = 0$.
 	Then $T|_U = 0$ implies that for every $u \in U$, we have $Tu = 0$, i.e., $U \subseteq \nul T$.
-	Hence, $T \in \ecal$, showing that $\nul \Phi \subseteq \ecal$.
-	Conversely, if $T \in \ecal$, then $U \subseteq \nul T$, which means that $T|_U = 0$, i.e., $T \in \nul \Phi$.
-	Therefore, $\nul \Phi = \ecal$, and $\dim \ecal = \dim \nul \Phi$.
+	Hence, $T \in \EEE$, showing that $\nul \Phi \subseteq \EEE$.
+	Conversely, if $T \in \EEE$, then $U \subseteq \nul T$, which means that $T|_U = 0$, i.e., $T \in \nul \Phi$.
+	Therefore, $\nul \Phi = \EEE$, and $\dim \EEE = \dim \nul \Phi$.
     
     We now show that $\Phi$ is surjective.
 	Let $S \in \lin{U, W}$, and let $u_1, \ldots, u_m $ be a basis for $U$.
@@ -268,11 +268,11 @@
 	Therefore, $\dim \range \Phi = \dim \lin{U, W} = (\dim U)(\dim W)$.
 	By the fundamental theorem of linear maps,
     \[
-    	\dim \lin{V, W} = \dim \nul \Phi + \dim \range \Phi = \dim \ecal + (\dim U)(\dim W),
+    	\dim \lin{V, W} = \dim \nul \Phi + \dim \range \Phi = \dim \EEE + (\dim U)(\dim W),
     \]
     Observing that $\dim \lin{V, W} = (\dim V)(\dim W)$, we get
     \[
-    	\dim \ecal = (\dim V)(\dim W) - (\dim U)(\dim W) = (\dim V - \dim U)(\dim W). \qedhere
+    	\dim \EEE = (\dim V)(\dim W) - (\dim U)(\dim W) = (\dim V - \dim U)(\dim W). \qedhere
     \]
 \end{solenum}
 
@@ -361,14 +361,14 @@
 \end{sol}
 
 \begin{exercise}{3d16}
-    Prove that every linear map from $\fbb^{n, 1}$ to $\fbb^{m, 1}$ is given by a matrix multiplication.
-	In other words, prove that if $T \in \lin{\fbb^{n, 1}, \fbb^{m, 1}}$, then there exists an $m$-by-$n$ matrix $A$ such that $Tx = Ax$ for every $x \in \fbb^{n, 1}$.
+    Prove that every linear map from $\FF^{n, 1}$ to $\FF^{m, 1}$ is given by a matrix multiplication.
+	In other words, prove that if $T \in \lin{\FF^{n, 1}, \FF^{m, 1}}$, then there exists an $m$-by-$n$ matrix $A$ such that $Tx = Ax$ for every $x \in \FF^{n, 1}$.
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, \ldots, e_n$ be the standard basis of $\fbb^{n, 1}$.
-	Define the $k$-th column of $A$ to be $Te_k \in \fbb^{m, 1}$ for $k = 1, \ldots, n$.
-	Then for every $x \in \fbb^{n, 1}$, there exist scalars $\alpha_1, \ldots, \alpha_n$ such that
+    Let $e_1, \ldots, e_n$ be the standard basis of $\FF^{n, 1}$.
+	Define the $k$-th column of $A$ to be $Te_k \in \FF^{m, 1}$ for $k = 1, \ldots, n$.
+	Then for every $x \in \FF^{n, 1}$, there exist scalars $\alpha_1, \ldots, \alpha_n$ such that
     \[
     	x = \alpha_1 e_1 + \cdots + \alpha_n e_n.
     \]
@@ -377,49 +377,49 @@
     	Tx = \alpha_1 Te_1 + \cdots + \alpha_n Te_n = A x,
     \]
     where the last equality follows from the definition of matrix multiplication.
-	Hence, $Tx = Ax$ for every $x \in \fbb^{n, 1}$.
+	Hence, $Tx = Ax$ for every $x \in \FF^{n, 1}$.
 \end{sol}
 
 \begin{exercise}{3d17}
     Suppose $V$ is finite-dimensional and $S \in \lin{V}$.
-	Define $\acal \in \lin{\lin{V}}$ by
+	Define $\AAA \in \lin{\lin{V}}$ by
     \[
-    	\acal(T) = ST
+    	\AAA(T) = ST
     \]
     for $T \in \lin{V}$.
     \begin{subexercises}
-        \item Show that $\dim \nul \acal = (\dim V)(\dim \nul S)$.
-        \item Show that $\dim \range \acal = (\dim V)(\dim \range S)$.
+        \item Show that $\dim \nul \AAA = (\dim V)(\dim \nul S)$.
+        \item Show that $\dim \range \AAA = (\dim V)(\dim \range S)$.
     \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item Consider $T \in \nul \acal$.
-	Then $\acal(T) = ST = 0$, so $T$ is a linear map from $V$ to $\nul S$.
-	Conversely, if $T$ is a linear map from $V$ to $\nul S$, then $ST = 0$, so $T \in \nul \acal$.
-	Hence, $\nul \acal$ is the set of linear maps from $V$ to $\nul S$, and thus $\dim \nul \acal = (\dim V)(\dim \nul S)$.
+    \item Consider $T \in \nul \AAA$.
+	Then $\AAA(T) = ST = 0$, so $T$ is a linear map from $V$ to $\nul S$.
+	Conversely, if $T$ is a linear map from $V$ to $\nul S$, then $ST = 0$, so $T \in \nul \AAA$.
+	Hence, $\nul \AAA$ is the set of linear maps from $V$ to $\nul S$, and thus $\dim \nul \AAA = (\dim V)(\dim \nul S)$.
     \item By fundamental theorem of linear maps, we have
     \[
-    	\dim \lin{V} = \dim \nul \acal + \dim \range \acal.
+    	\dim \lin{V} = \dim \nul \AAA + \dim \range \AAA.
     \]
-    Since $\dim \lin{V} = (\dim V)^2$ and $\dim \nul \acal = (\dim V)(\dim \nul S)$, we get
+    Since $\dim \lin{V} = (\dim V)^2$ and $\dim \nul \AAA = (\dim V)(\dim \nul S)$, we get
     \[
-    	(\dim V)^2 = (\dim V)(\dim \nul S) + \dim \range \acal,
+    	(\dim V)^2 = (\dim V)(\dim \nul S) + \dim \range \AAA,
     \]
     which implies
     \[
-    	\dim \range \acal = (\dim V)^2 - (\dim V)(\dim \nul S) = (\dim V)(\dim \range S). \qedhere
+    	\dim \range \AAA = (\dim V)^2 - (\dim V)(\dim \nul S) = (\dim V)(\dim \range S). \qedhere
     \]
 \end{solenum}
 
 \begin{exercise}{3d18}
-    Show that $V$ and $\lin{\fbb, V}$ are isomorphic vector spaces.
+    Show that $V$ and $\lin{\FF, V}$ are isomorphic vector spaces.
 \end{exercise}
 
 \begin{sol}
-    Let $T : \lin{\fbb, V} \to V$ be defined by $T(\alpha) = \alpha(1)$ for $\alpha \in \lin{\fbb, V}$.
+    Let $T : \lin{\FF, V} \to V$ be defined by $T(\alpha) = \alpha(1)$ for $\alpha \in \lin{\FF, V}$.
 	We first show that $T$ is a linear map.
-	Let $\alpha, \beta \in \lin{\fbb, V}$ and $\lambda \in \fbb$.
+	Let $\alpha, \beta \in \lin{\FF, V}$ and $\lambda \in \FF$.
 	Then
     \[
     	T(\alpha + \beta) = (\alpha + \beta)(1) = \alpha(1) + \beta(1) = T\alpha + T\beta,
@@ -429,15 +429,15 @@
     	T(\lambda \alpha) = (\lambda \alpha)(1) = \lambda \alpha(1) = \lambda T\alpha.
     \]
     We now show that $T$ is an isomorphism.
-	To see injectivity, let $\alpha, \beta \in \lin{\fbb, V}$ such that $T\alpha = T\beta$.
+	To see injectivity, let $\alpha, \beta \in \lin{\FF, V}$ such that $T\alpha = T\beta$.
 	Then $\alpha(1) = \beta(1)$.
-	For any $x \in \fbb$, we have $\alpha(x) = x\alpha(1) = x\beta(1) = \beta(x)$, so $\alpha = \beta$.
+	For any $x \in \FF$, we have $\alpha(x) = x\alpha(1) = x\beta(1) = \beta(x)$, so $\alpha = \beta$.
 	Hence, $T$ is injective.
 
     To see surjectivity, let $v \in V$.
-	Define $\alpha \in \lin{\fbb, V}$ by $\alpha(x) = xv$ for $x \in \fbb$.
+	Define $\alpha \in \lin{\FF, V}$ by $\alpha(x) = xv$ for $x \in \FF$.
 	Then $T\alpha = \alpha(1) = v$, so $T$ is surjective.
-	Therefore, $T$ is an isomorphism, and thus $V$ and $\lin{\fbb, V}$ are isomorphic vector spaces.
+	Therefore, $T$ is an isomorphism, and thus $V$ and $\lin{\FF, V}$ are isomorphic vector spaces.
 \end{sol}
 
 \begin{exercise}*{3d19}
@@ -452,7 +452,7 @@
     Now suppose $\dim V \geq 2$.
 	For any bases $v_1, \ldots, v_n$ and $u_1, \ldots, u_n$ of $V$, we have
     \[
-    	\mcal(T, (v_1, \ldots, v_n)) = \mcal(T, (u_1, \ldots, u_n)).
+    	\MMM(T, (v_1, \ldots, v_n)) = \MMM(T, (u_1, \ldots, u_n)).
     \]
     Hence, we can declare that their matrix is just some $A$.
 	We now consider the basis $v_1 + v_2, v_2, \ldots, v_n$, which yields the same matrix $A$.
@@ -493,28 +493,28 @@
 	Continuing this process, we conclude all off-diagonal entries are 0, and all diagonal entries are equal, i.e., $A$ is a scalar multiple of the identity matrix.
 
     Conversely, suppose $T$ is a scalar multiple of the identity operator.
-	Then there exists some $\lambda \in \fbb$ such that $T = \lambda I$.
+	Then there exists some $\lambda \in \FF$ such that $T = \lambda I$.
 	For any basis of $V$, the matrix representation of $T$ with respect to that basis is the diagonal matrix with $\lambda$ on the diagonal.
 	Hence, $T$ has the same matrix with respect to every basis of $V$.
 \end{sol}
 
 \begin{exercise}*{3d20}
-    Suppose $q \in \pcal(\rbb)$.
-	Prove that there exists a polynomial $p \in \pcal(\rbb)$ such that
+    Suppose $q \in \PPP(\RR)$.
+	Prove that there exists a polynomial $p \in \PPP(\RR)$ such that
     \[
     	q(x) = (x^2 + x) p''(x) + 2x p'(x) + p(3)
     \]
-    for all $x \in \rbb$.
+    for all $x \in \RR$.
 \end{exercise}
 
 \begin{sol}
-    Let $T : \pcal_n(\rbb) \to \pcal_n(\rbb)$ be defined by
+    Let $T : \PPP_n(\RR) \to \PPP_n(\RR)$ be defined by
     \[
     	Tp = (x^2 + x) p'' + 2x p' + p(3)
     \]
-    for $p \in \pcal_n(\rbb)$.
+    for $p \in \PPP_n(\RR)$.
 	We first show that $T$ is a linear map.
-	Let $p, q \in \pcal_n(\rbb)$ and $\alpha \in \rbb$.
+	Let $p, q \in \PPP_n(\RR)$ and $\alpha \in \RR$.
 	Then
     \[
     	T(p + q) = (x^2 + x) (p + q)'' + 2x (p + q)' + (p + q)(3) = Tp + Tq,
@@ -523,9 +523,9 @@
     \[
     	T(\alpha p) = (x^2 + x) (\alpha p)'' + 2x (\alpha p)' + (\alpha p)(3) = \alpha Tp.
     \]
-    Then $T \in \lin{\pcal_n(\rbb)}$.
+    Then $T \in \lin{\PPP_n(\RR)}$.
 	We now show that $T$ is invertible.
-	To see injectivity, let $p \in \pcal_n(\rbb)$ such that $Tp = 0$.
+	To see injectivity, let $p \in \PPP_n(\RR)$ such that $Tp = 0$.
 	Then
     \[
     	(x^2 + x) p'' + 2x p' + p(3) = 0.
@@ -541,20 +541,20 @@
 	Moreover, $2xp'$ has coefficient $2m a_m$.
 	Since $\deg p \geq 2$, then $m \geq 2$, so the total coefficient of $x^m$ is $a_m m(m - 1) + 2m a_m = a_m m(m - 1 + 2) = a_m m(m + 1)$.
 	Since this is nonzero for $a_m \neq 0$, we get a contradiction with the right-hand side being a constant.
-        \item If $\deg p = 1$, then $p(x) = ax + b$ for some $a, b \in \rbb$.
+        \item If $\deg p = 1$, then $p(x) = ax + b$ for some $a, b \in \RR$.
 	Then $p''(x) = 0$ and $p'(x) = a$, so the left-hand side is $2ax$.
 	Since the right-hand side is a constant, this is a contradiction.
-        \item If $\deg p = 0$, then $p(x) = c$ for some $c \in \rbb$.
+        \item If $\deg p = 0$, then $p(x) = c$ for some $c \in \RR$.
 	Then $p''(x) = 0$ and $p'(x) = 0$, so the left-hand side is 0, and the right-hand side is $p(3) = c$.
 	Hence, $c = 0$, and thus $p = 0$.
 	Therefore, $T$ is injective.
     \end{itemize}
-    Since $T$ is injective and $\pcal_n(\rbb)$ is finite-dimensional, then $T$ is surjective, hence invertible.
-	Then there does exist some $p \in \pcal_n(\rbb)$ such that $Tp = q$.
+    Since $T$ is injective and $\PPP_n(\RR)$ is finite-dimensional, then $T$ is surjective, hence invertible.
+	Then there does exist some $p \in \PPP_n(\RR)$ such that $Tp = q$.
 \end{sol}
 
 \begin{exercise}{3d21}
-    Suppose $n$ is a positive integer and $A_{j, k} \in \fbb$ for all $j, k = 1, \ldots, n$.
+    Suppose $n$ is a positive integer and $A_{j, k} \in \FF$ for all $j, k = 1, \ldots, n$.
 	Prove that the following are equivalent (note that in both parts below, the number of equations equals the number of variables).
     \begin{subexercises}
         \item The trivial solution $x_1 = \cdots = x_n = 0$ is the only solution to the homogeneous system of equations
@@ -563,7 +563,7 @@
             \vdots \\
             \sum_{k = 1}^{n} A_{n, k} x_k & = 0
         \end{align*}
-        \item For every $c_1, \ldots, c_n \in \fbb$, there exists a solution to the system of equations
+        \item For every $c_1, \ldots, c_n \in \FF$, there exists a solution to the system of equations
         \begin{align*}
             \sum_{k = 1}^{n} A_{1, k} x_k & = c_1 \\
             \vdots \\
@@ -573,15 +573,15 @@
 \end{exercise}
 
 \begin{solenum}
-    \item Suppose the trivial solution $0 \in \fbb^{n, 1}$ is the only solution to the homogeneous system of equations.
-	Then $\nul T = \set 0$, where $T : \fbb^{n, 1} \to \fbb^{n, 1}$ is defined by $Tx = Ax$ for $x \in \fbb^{n, 1}$.
+    \item Suppose the trivial solution $0 \in \FF^{n, 1}$ is the only solution to the homogeneous system of equations.
+	Then $\nul T = \set 0$, where $T : \FF^{n, 1} \to \FF^{n, 1}$ is defined by $Tx = Ax$ for $x \in \FF^{n, 1}$.
 	Since $\nul T = \set 0$, then $T$ is injective.
-	Since $\fbb^{n, 1}$ is finite-dimensional, then $T$ is surjective, hence invertible.
-	Then for every $c_1, \ldots, c_n \in \fbb$, there exists some $x \in \fbb^{n, 1}$ such that $Tx = c$, where $c$ is the column vector with entries $c_1, \ldots, c_n$.
+	Since $\FF^{n, 1}$ is finite-dimensional, then $T$ is surjective, hence invertible.
+	Then for every $c_1, \ldots, c_n \in \FF$, there exists some $x \in \FF^{n, 1}$ such that $Tx = c$, where $c$ is the column vector with entries $c_1, \ldots, c_n$.
 	Hence, there exists a solution to the system of equations.
-    \item Suppose for every $c_1, \ldots, c_n \in \fbb$, there exists a solution to the system of equations.
-	Then $T : \fbb^{n, 1} \to \fbb^{n, 1}$ defined by $Tx = Ax$ for $x \in \fbb^{n, 1}$ is surjective.
-	Since $\fbb^{n, 1}$ is finite-dimensional, then $T$ is injective.
+    \item Suppose for every $c_1, \ldots, c_n \in \FF$, there exists a solution to the system of equations.
+	Then $T : \FF^{n, 1} \to \FF^{n, 1}$ defined by $Tx = Ax$ for $x \in \FF^{n, 1}$ is surjective.
+	Since $\FF^{n, 1}$ is finite-dimensional, then $T$ is injective.
 	Hence, the trivial solution is the only solution to the homogeneous system of equations.
 \end{solenum}
 
@@ -589,17 +589,17 @@
     Suppose $T \in \lin{V}$ and $v_1, \ldots, v_n$ is a basis of $V$.
 	Prove that
     \[
-    	\mcal(T, (v_1, \ldots, v_n))~\text{is invertible} \iff T~\text{is invertible}.
+    	\MMM(T, (v_1, \ldots, v_n))~\text{is invertible} \iff T~\text{is invertible}.
     \]
 \end{exercise}
 
 \begin{sol}
-    Suppose $\mcal(T, (v_1, \ldots, v_n))$ is invertible.
-	Then there exists some $A \in \fbb^{n, n}$ such that $A\mcal(T, (v_1, \ldots, v_n)) = I$.
+    Suppose $\MMM(T, (v_1, \ldots, v_n))$ is invertible.
+	Then there exists some $A \in \FF^{n, n}$ such that $A\MMM(T, (v_1, \ldots, v_n)) = I$.
 	Let $U$ be the linear map from $V$ to $V$ whose matrix with respect to the basis $v_1, \ldots, v_n$ is $A$.
 	Then
     \[
-    	\mcal(UT, (v_1, \ldots, v_n)) = \mcal(U, (v_1, \ldots, v_n))\mcal(T, (v_1, \ldots, v_n)) = A\mcal(T, (v_1, \ldots, v_n)) = I.
+    	\MMM(UT, (v_1, \ldots, v_n)) = \MMM(U, (v_1, \ldots, v_n))\MMM(T, (v_1, \ldots, v_n)) = A\MMM(T, (v_1, \ldots, v_n)) = I.
     \]
     Then $UT$ is the identity operator, and thus $T$ is injective.
 	Since $V$ is finite-dimensional, then $T$ is surjective, hence invertible.
@@ -607,9 +607,9 @@
     Suppose $T$ is invertible.
 	Then $T\inv$ exists, and we have
     \[
-    	\mcal(T\inv T, (v_1, \ldots, v_n)) = \mcal(T\inv, (v_1, \ldots, v_n))\mcal(T, (v_1, \ldots, v_n)) = I.
+    	\MMM(T\inv T, (v_1, \ldots, v_n)) = \MMM(T\inv, (v_1, \ldots, v_n))\MMM(T, (v_1, \ldots, v_n)) = I.
     \]
-    Hence, $\mcal(T, (v_1, \ldots, v_n))$ is invertible.
+    Hence, $\MMM(T, (v_1, \ldots, v_n))$ is invertible.
 \end{sol}
 
 \begin{exercise}{3d23}
@@ -617,13 +617,13 @@
 	Let $T \in \lin{V}$ be such that $Tv_k = u_k$ for each $k = 1, \ldots, n$.
 	Prove that
     \[
-    	\mcal(T, (v_1, \ldots, v_n)) = \mcal(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n)).
+    	\MMM(T, (v_1, \ldots, v_n)) = \MMM(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n)).
     \]
 \end{exercise}
 
 \begin{sol}
-    By definition, column $k$ of $\mcal(T, (v_1, \ldots, v_n))$ is $Tv_k = u_k$ with respect to the basis $v_1, \ldots, v_n$.
-	Similarly, column $k$ of $\mcal(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n))$ is also $u_k$ with respect to the basis $v_1, \ldots, v_n$.
+    By definition, column $k$ of $\MMM(T, (v_1, \ldots, v_n))$ is $Tv_k = u_k$ with respect to the basis $v_1, \ldots, v_n$.
+	Similarly, column $k$ of $\MMM(I, (u_1, \ldots, u_n), (v_1, \ldots, v_n))$ is also $u_k$ with respect to the basis $v_1, \ldots, v_n$.
 \end{sol}
 
 \begin{exercise}{3d24}
@@ -632,15 +632,15 @@
 \end{exercise}
 
 \begin{sol}
-    Let $T : \fbb^{n, 1} \to \fbb^{n, 1}$ be defined by $Tx = Ax$ for $x \in \fbb^{n, 1}$.
+    Let $T : \FF^{n, 1} \to \FF^{n, 1}$ be defined by $Tx = Ax$ for $x \in \FF^{n, 1}$.
 	Since $AB = I$, then $T$ is surjective.
-	Since $\fbb^{n, 1}$ is finite-dimensional, surjectivity implies injectivity.
+	Since $\FF^{n, 1}$ is finite-dimensional, surjectivity implies injectivity.
 	Hence, $T$ is invertible, and $T(Bx) = x = T(T\inv x)$.
-	Then $Bx = T\inv x$ for every $x \in \fbb^{n, 1}$.
+	Then $Bx = T\inv x$ for every $x \in \FF^{n, 1}$.
 	Therefore,
     \[
     	BAx = B(Tx) = T\inv (Tx) = x
     \]
-    for every $x \in \fbb^{n, 1}$.
+    for every $x \in \FF^{n, 1}$.
 	Hence, $BA = I$.
 \end{sol}

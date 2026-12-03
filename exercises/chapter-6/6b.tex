@@ -5,7 +5,7 @@
     \[
         \norm{a_1 e_1 + \cdots + a_m e_m}^2 = |a_1|^2 + \cdots + |a_m|^2
     \]
-    for all $a_1, \ldots, a_m \in \fbb$.
+    for all $a_1, \ldots, a_m \in \FF$.
     Show that $e_1, \ldots, e_m$ is an orthonormal list.
 
     \note{This exercise provides a converse to 6.24.}
@@ -21,11 +21,11 @@
     If $a_k = 0$, then $\ip{e_j, e_j} = \norm{e_j}^2 = 1$ for all $j$.
     Otherwise, let $|a_k| = 1$ so that $\norm{e_j + a_k e_k}^2 = 1 + |a_k|^2 = 2$.
 
-    If $\fbb = \rbb$, then
+    If $\FF = \RR$, then
     \[
         \ip{e_j, e_k} = \frac{1}{4} (\norm{e_j + e_k}^2 - \norm{e_j - e_k}^2) = \frac{1}{4} (2 - 2) = 0
     \]
-    by \exref{6a26}. If $\fbb = \cbb$, then
+    by \exref{6a26}. If $\FF = \CC$, then
     \[
         \ip{e_j, e_k} = \frac{1}{4}(\norm{e_j + e_k}^2 - \norm{e_j - e_k}^2 + \norm{e_j + i e_k}^2i - \norm{e_j - i e_k}^2i) = \frac{1}{4}(2 - 2 + 2i - 2i) = 0
     \]
@@ -35,13 +35,13 @@
 
 \begin{exercise}{6b2}
     \begin{subexercises}
-        \item Suppose $\theta \in \rbb$.
+        \item Suppose $\theta \in \RR$.
         Show that both
         \[
             (\cos\theta, \sin\theta),\, (-\sin\theta, \cos\theta) \quad \text{and} \quad (\cos\theta, \sin\theta),\, (\sin\theta, -\cos\theta)
         \]
-        are orthonormal bases of $\rbb^2$.
-        \item Show that each orthonormal basis of $\rbb^2$ is of the form given by one of the two possibilities in (a).
+        are orthonormal bases of $\RR^2$.
+        \item Show that each orthonormal basis of $\RR^2$ is of the form given by one of the two possibilities in (a).
     \end{subexercises}
 \end{exercise}
 
@@ -52,16 +52,16 @@
     \[
         \ip{v_1, v_2} = -\cos\theta\sin\theta + \sin\theta\cos\theta = 0.
     \]
-    Since $v_1, v_2$ is an orthonormal list of two vectors in $\rbb^2$, it is an orthonormal basis of $\rbb^2$.
+    Since $v_1, v_2$ is an orthonormal list of two vectors in $\RR^2$, it is an orthonormal basis of $\RR^2$.
     Similarly, let $w_1 = (\cos\theta, \sin\theta)$ and $w_2 = (\sin\theta, -\cos\theta)$.
     Then $\norm{w_1}^2 = \cos^2\theta + \sin^2\theta = 1$ and $\norm{w_2}^2 = \sin^2\theta + \cos^2\theta = 1$.
     Again,
     \[
         \ip{w_1, w_2} = \cos\theta\sin\theta - \sin\theta\cos\theta = 0.
     \]
-    Since $w_1, w_2$ is an orthonormal list of two vectors in $\rbb^2$, it is an orthonormal basis of $\rbb^2$.
-    \item Suppose $u_1, u_2$ is an orthonormal basis of $\rbb^2$.
-    If $u_1 = (x_1, y_1)$, then $\norm{u_1}^2 = x_1^2 + y_1^2 = 1$, so there exists $\theta \in \rbb$ such that $x_1 = \cos\theta$ and $y_1 = \sin\theta$.
+    Since $w_1, w_2$ is an orthonormal list of two vectors in $\RR^2$, it is an orthonormal basis of $\RR^2$.
+    \item Suppose $u_1, u_2$ is an orthonormal basis of $\RR^2$.
+    If $u_1 = (x_1, y_1)$, then $\norm{u_1}^2 = x_1^2 + y_1^2 = 1$, so there exists $\theta \in \RR$ such that $x_1 = \cos\theta$ and $y_1 = \sin\theta$.
     If $u_2 = (x_2, y_2)$, then $\norm{u_2}^2 = x_2^2 + y_2^2 = 1$ and $\ip{u_1, u_2} = x_1x_2 + y_1y_2 = 0$.
     We now solve the system of equations
     \[
@@ -159,7 +159,7 @@
 \end{sol}
 
 \begin{exercise}{6b5}
-    Suppose $f : [-\pi, \pi] \to \rbb$ is continuous.
+    Suppose $f : [-\pi, \pi] \to \RR$ is continuous.
     For each nonnegative integer $k$, define
     \[
         a_k = \frac{1}{\sqrt{\pi}} \int_{-\pi}^{\pi} f(x) \cos(kx)\dd x \quad \text{and} \quad b_k = \frac{1}{\sqrt{\pi}} \int_{-\pi}^{\pi} f(x) \sin(kx)\dd x.
@@ -168,7 +168,7 @@
     \[
         \frac{a_0^2}{2} + \sum_{k=1}^{\infty} (a_k^2 + b_k^2) \leq \int_{-\pi}^{\pi} f^2.
     \]
-    \note{The inequality above is actually an equality for all continuous functions $f : [-\pi, \pi] \to \rbb$.
+    \note{The inequality above is actually an equality for all continuous functions $f : [-\pi, \pi] \to \RR$.
     However, proving that this inequality is an equality involves Fourier series techniques beyond the scope of this book.}
 \end{exercise}
 
@@ -239,12 +239,12 @@
 \end{solenum}
 
 \begin{exercise}{6b7}
-    Suppose $T \in \lin{\rbb^3}$ has an upper-triangular matrix with respect to the basis $(1, 0, 0)$, $(1, 1, 1)$, $(1, 1, 2)$.
-    Find an orthonormal basis of $\rbb^3$ with respect to which $T$ has an upper-triangular matrix.
+    Suppose $T \in \lin{\RR^3}$ has an upper-triangular matrix with respect to the basis $(1, 0, 0)$, $(1, 1, 1)$, $(1, 1, 2)$.
+    Find an orthonormal basis of $\RR^3$ with respect to which $T$ has an upper-triangular matrix.
 \end{exercise}
 
 \begin{sol}
-    Using the Gram--Schmidt procedure, we can produce an orthonormal basis of $\rbb^3$ from the given basis.
+    Using the Gram--Schmidt procedure, we can produce an orthonormal basis of $\RR^3$ from the given basis.
     Let $v_1 = (1, 0, 0), v_2 = (1, 1, 1), v_3 = (1, 1, 2)$.
     Set $f_1 = v_1 = (1, 0, 0)$, so $\norm{f_1}^2 = 1^2 + 0^2 + 0^2 = 1$.
     Then
@@ -257,23 +257,23 @@
         f_3 = v_3 - \frac{\ip{v_3, f_1}}{\norm{f_1}^2}f_1 - \frac{\ip{v_3, f_2}}{\norm{f_2}^2}f_2 = (1, 1, 2) - (1, 0, 0) - \frac{3}{2}(0, 1, 1) = \left(0, -\frac{1}{2}, \frac{1}{2}\right)
     \]
     with $\norm{f_3}^2 = 0^2 + (-\frac{1}{2})^2 + (\frac{1}{2})^2 = \frac{1}{2}$.
-    Then the orthonormal basis of $\rbb^3$ is
+    Then the orthonormal basis of $\RR^3$ is
     \[
         e_1 = \frac{f_1}{\norm{f_1}} = (1, 0, 0), \quad
         e_2 = \frac{f_2}{\norm{f_2}} = \frac{1}{\sqrt{2}}(0, 1, 1), \quad
         e_3 = \frac{f_3}{\norm{f_3}} = \sqrt{2}\left(0, -\frac{1}{2}, \frac{1}{2}\right) = \left(0, -\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}\right).
     \]
     By the Gram--Schmidt procedure, we know $\spn(e_1, \ldots, e_k) = \spn(v_1, \ldots, v_k)$ for each $k = 1, 2, 3$.
-    Since $\mcal(T, (v_1, v_2, v_3))$ is upper-triangular, $\spn(v_1, \ldots, v_k)$ is invariant under $T$ for each $k = 1, 2, 3$.
-    Hence, $\spn(e_1, \ldots, e_k)$ is invariant under $T$ for each $k = 1, 2, 3$, so $\mcal(T, (e_1, e_2, e_3))$ is upper-triangular.
+    Since $\MMM(T, (v_1, v_2, v_3))$ is upper-triangular, $\spn(v_1, \ldots, v_k)$ is invariant under $T$ for each $k = 1, 2, 3$.
+    Hence, $\spn(e_1, \ldots, e_k)$ is invariant under $T$ for each $k = 1, 2, 3$, so $\MMM(T, (e_1, e_2, e_3))$ is upper-triangular.
 \end{sol}
 
 \begin{exercise}{6b8}
-    Make $\pcal_2(\rbb)$ into an inner product space by defining $\ip{p, q} = \int_0^1 pq$ for all $p, q \in \pcal_2(\rbb)$.
+    Make $\PPP_2(\RR)$ into an inner product space by defining $\ip{p, q} = \int_0^1 pq$ for all $p, q \in \PPP_2(\RR)$.
     \begin{subexercises}
-        \item Apply the Gram--Schmidt procedure to the basis $1, x, x^2$ to produce an orthonormal basis of $\pcal_2(\rbb)$.
-        \item The differentiation operator (the operator that takes $p$ to $p'$) on $\pcal_2(\rbb)$ has an upper-triangular matrix with respect to the basis $1, x, x^2$, which is not an orthonormal basis.
-        Find the matrix of the differentiation operator on $\pcal_2(\rbb)$ with respect to the orthonormal basis produced in (a) and verify that this matrix is upper triangular, as expected from the proof of 6.37.
+        \item Apply the Gram--Schmidt procedure to the basis $1, x, x^2$ to produce an orthonormal basis of $\PPP_2(\RR)$.
+        \item The differentiation operator (the operator that takes $p$ to $p'$) on $\PPP_2(\RR)$ has an upper-triangular matrix with respect to the basis $1, x, x^2$, which is not an orthonormal basis.
+        Find the matrix of the differentiation operator on $\PPP_2(\RR)$ with respect to the orthonormal basis produced in (a) and verify that this matrix is upper triangular, as expected from the proof of 6.37.
     \end{subexercises}
 \end{exercise}
 
@@ -290,15 +290,15 @@
         f_3 = v_3 - \frac{\ip{v_3, f_1}}{\norm{f_1}^2}f_1 - \frac{\ip{v_3, f_2}}{\norm{f_2}^2}f_2 = x^2 - \int_0^1 x^2 \cdot 1 \dd x - 12\left(\int_0^1 x^2\left(x - \frac{1}{2}\right) \dd x\right)\left(x - \frac{1}{2}\right) = x^2 - x + \frac{1}{6}
     \]
     with $\norm{f_3}^2 = \int_0^1 (x^2 - x + \frac{1}{6})^2 \dd x = \frac{1}{180}$.
-    Then the orthonormal basis of $\pcal_2(\rbb)$ is
+    Then the orthonormal basis of $\PPP_2(\RR)$ is
     \[
         e_1 = \frac{f_1}{\norm{f_1}} = 1, \quad
         e_2 = \frac{f_2}{\norm{f_2}} = 2\sqrt{3}\left(x - \frac{1}{2}\right), \quad
         e_3 = \frac{f_3}{\norm{f_3}} = 6\sqrt{5}\left(x^2 - x + \frac{1}{6}\right).
     \]
-    \item The differentiation operator $D$ on $\pcal_2(\rbb)$ has the following matrix with respect to the basis $1, x, x^2$:
+    \item The differentiation operator $D$ on $\PPP_2(\RR)$ has the following matrix with respect to the basis $1, x, x^2$:
     \[
-        \mcal(D, (1, x, x^2)) =
+        \MMM(D, (1, x, x^2)) =
         \begin{pmatrix}
             0 & 1 & 0 \\
             0 & 0 & 2 \\
@@ -313,7 +313,7 @@
     \end{align*}
     Hence, the matrix of $D$ with respect to the orthonormal basis $e_1, e_2, e_3$ is
     \[
-        \mcal(D, (e_1, e_2, e_3)) =
+        \MMM(D, (e_1, e_2, e_3)) =
         \begin{pmatrix}
             0 & 2\sqrt{3} & 0 \\
             0 & 0 & 2\sqrt{15} \\
@@ -364,12 +364,12 @@
 \end{sol}
 
 \begin{exercise}{6b11}
-    Find a polynomial $q \in \pcal_2(\rbb)$ such that $p\left(\tfrac{1}{2}\right) = \int_0^1 pq$ for every $p \in \pcal_2(\rbb)$.
+    Find a polynomial $q \in \PPP_2(\RR)$ such that $p\left(\tfrac{1}{2}\right) = \int_0^1 pq$ for every $p \in \PPP_2(\RR)$.
 \end{exercise}
 
 \begin{sol}
-    The map $p \mapsto p(\frac{1}{2})$ is a linear functional on $\pcal_2(\rbb)$.
-    By the Riesz representation theorem, there exists a unique $q \in \pcal_2(\rbb)$ such that $p(\frac{1}{2}) = \ip{p, q}$ for every $p \in \pcal_2(\rbb)$, given by
+    The map $p \mapsto p(\frac{1}{2})$ is a linear functional on $\PPP_2(\RR)$.
+    By the Riesz representation theorem, there exists a unique $q \in \PPP_2(\RR)$ such that $p(\frac{1}{2}) = \ip{p, q}$ for every $p \in \PPP_2(\RR)$, given by
     \[
         q = e_1\!\left(\tfrac{1}{2}\right)e_1 + e_2\!\left(\tfrac{1}{2}\right)e_2 + e_3\!\left(\tfrac{1}{2}\right)e_3,
     \]
@@ -387,19 +387,19 @@
 \end{sol}
 
 \begin{exercise}{6b12}
-    Find a polynomial $q \in \pcal_2(\rbb)$ such that
+    Find a polynomial $q \in \PPP_2(\RR)$ such that
     \[
         \int_0^1 p(x) \cos(\pi x)\dd x = \int_0^1 pq
     \]
-    for every $p \in \pcal_2(\rbb)$.
+    for every $p \in \PPP_2(\RR)$.
 \end{exercise}
 
 \begin{sol}
-    By the Riesz representation theorem, there exists a unique $q \in \pcal_2(\rbb)$ such that
+    By the Riesz representation theorem, there exists a unique $q \in \PPP_2(\RR)$ such that
     \[
         \int_0^1 p(x) \cos(\pi x)\dd x = \ip{p, q} = \int_0^1 pq
     \]
-    for every $p \in \pcal_2(\rbb)$, given by
+    for every $p \in \PPP_2(\RR)$, given by
     \[
         q = \ip{e_1, \cos(\pi x)}e_1 + \ip{e_2, \cos(\pi x)}e_2 + \ip{e_3, \cos(\pi x)}e_3,
     \]
@@ -507,12 +507,12 @@
 \end{sol}
 
 \begin{exercise}{6b17}
-    Suppose $\fbb = \cbb$ and $V$ is finite-dimensional.
+    Suppose $\FF = \CC$ and $V$ is finite-dimensional.
     Prove that if $T$ is an operator on $V$ such that $1$ is the only eigenvalue of $T$ and $\norm{Tv} \leq \norm{v}$ for all $v \in V$, then $T$ is the identity operator.
 \end{exercise}
 
 \begin{sol}
-    By Schur's theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\mcal(T)$ is upper-triangular.
+    By Schur's theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\MMM(T)$ is upper-triangular.
     Since $1$ is the only eigenvalue of $T$, the diagonal entries are all $1$, so
     \[
         Te_k = e_k + \sum_{i=1}^{k-1} a_{i,k} e_i
@@ -533,7 +533,7 @@
 
 \begin{sol}
     Let $U = \spn(u_1, \ldots, u_m)$.
-    Since $u_1, \ldots, u_m$ is a basis of $U$, there exists a unique linear functional $f : U \to \fbb$ satisfying $f(u_k) = 1$ for all $k \in \set{1, \ldots, m}$.
+    Since $u_1, \ldots, u_m$ is a basis of $U$, there exists a unique linear functional $f : U \to \FF$ satisfying $f(u_k) = 1$ for all $k \in \set{1, \ldots, m}$.
     Because $U$ is a finite-dimensional inner product space (with the inner product inherited from $V$), the Riesz representation theorem provides a unique $v \in U$ such that $f(u) = \ip{u, v}$ for all $u \in U$.
     In particular, $\ip{u_k, v} = f(u_k) = 1$ for all $k$.
 \end{sol}
@@ -551,7 +551,7 @@
 \end{exercise}
 
 \begin{sol}
-    For each $k \in \{1, \ldots, n\}$, since $v_1, \ldots, v_n$ is a basis of $V$, there is a unique linear functional $f_k : V \to \fbb$ satisfying $f_k(v_j) = \delta_{jk}$ for all $j \in \{1, \ldots, n\}$.
+    For each $k \in \{1, \ldots, n\}$, since $v_1, \ldots, v_n$ is a basis of $V$, there is a unique linear functional $f_k : V \to \FF$ satisfying $f_k(v_j) = \delta_{jk}$ for all $j \in \{1, \ldots, n\}$.
     By the Riesz representation theorem, there exists a unique $u_k \in V$ such that $f_k(v) = \ip{v, u_k}$ for all $v \in V$.
     In particular, $\ip{v_j, u_k} = f_k(v_j) = \delta_{jk}$.
     The list $u_1, \ldots, u_n$ is linearly independent because if $c_1 u_1 + \cdots + c_n u_n = 0$, then for each $j$,
@@ -563,15 +563,15 @@
 \end{sol}
 
 \begin{exercise}{6b20}
-    Suppose $\fbb = \cbb$, $V$ is finite-dimensional, and $\ecal \subseteq \lin{V}$ is such that $ST = TS$ for all $S, T \in \ecal$.
-    Prove that there is an orthonormal basis of $V$ with respect to which every element of $\ecal$ has an upper-triangular matrix.
+    Suppose $\FF = \CC$, $V$ is finite-dimensional, and $\EEE \subseteq \lin{V}$ is such that $ST = TS$ for all $S, T \in \EEE$.
+    Prove that there is an orthonormal basis of $V$ with respect to which every element of $\EEE$ has an upper-triangular matrix.
 
     \note{This exercise strengthens \exref{5e9}(b) (in the context of inner product spaces) by asserting that the basis in that exercise can be chosen to be orthonormal.}
 \end{exercise}
 
 \begin{sol}
-    By \exref{5e9}(b), there exists a basis $v_1, \ldots, v_n$ of $V$ such that every element of $\ecal$ has an upper-triangular matrix with respect to this basis.
-    Equivalently, every $T \in \ecal$ satisfies $T(\spn(v_1, \ldots, v_k)) \subseteq \spn(v_1, \ldots, v_k)$ for each $k \in \{1, \ldots, n\}$.
+    By \exref{5e9}(b), there exists a basis $v_1, \ldots, v_n$ of $V$ such that every element of $\EEE$ has an upper-triangular matrix with respect to this basis.
+    Equivalently, every $T \in \EEE$ satisfies $T(\spn(v_1, \ldots, v_k)) \subseteq \spn(v_1, \ldots, v_k)$ for each $k \in \{1, \ldots, n\}$.
 
     Apply the Gram--Schmidt procedure to $v_1, \ldots, v_n$ to obtain an orthonormal basis $e_1, \ldots, e_n$ of $V$.
     By the key property of Gram--Schmidt,
@@ -579,16 +579,16 @@
         \spn(e_1, \ldots, e_k) = \spn(v_1, \ldots, v_k)
     \]
     for each $k$.
-    Hence, every $T \in \ecal$ still satisfies $T(\spn(e_1, \ldots, e_k)) \subseteq \spn(e_1, \ldots, e_k)$ for each $k$, which means every element of $\ecal$ has an upper-triangular matrix with respect to the orthonormal basis $e_1, \ldots, e_n$.
+    Hence, every $T \in \EEE$ still satisfies $T(\spn(e_1, \ldots, e_k)) \subseteq \spn(e_1, \ldots, e_k)$ for each $k$, which means every element of $\EEE$ has an upper-triangular matrix with respect to the orthonormal basis $e_1, \ldots, e_n$.
 \end{sol}
 
 \begin{exercise}{6b21}
-    Suppose $\fbb = \cbb$, $V$ is finite-dimensional, $T \in \lin{V}$, and all eigenvalues of $T$ have absolute value less than $1$.
+    Suppose $\FF = \CC$, $V$ is finite-dimensional, $T \in \lin{V}$, and all eigenvalues of $T$ have absolute value less than $1$.
     Let $\ep > 0$.
     Prove that there exists a positive integer $m$ such that $\norm{T^m v} \leq \ep\norm{v}$ for every $v \in V$.
 
     \remark{This exercise is quite difficult with a long solution.
-    A high level overview is this: Schur's theorem gives an orthonormal basis of $V$ with respect to which $\mcal(T)$ is upper-triangular.
+    A high level overview is this: Schur's theorem gives an orthonormal basis of $V$ with respect to which $\MMM(T)$ is upper-triangular.
     This reduces the problem to showing each basis vector is contracted by $T^m$ for sufficiently large $m$, which is done by induction on the index of the basis vector.
     The final step is to use the triangle inequality to show that $T^m$ contracts every vector in $V$.}
 \end{exercise}
@@ -596,7 +596,7 @@
 \begin{sol}
     If $V = \set 0$, then the result holds trivially.
     Otherwise, assume $V \neq \set 0$, and let $\dim V = n \geq 1$.
-    By Schur's theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\mcal(T)$ is upper-triangular whose diagonal entries are the eigenvalues of $T$.
+    By Schur's theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\MMM(T)$ is upper-triangular whose diagonal entries are the eigenvalues of $T$.
     Let $\lambda_1, \ldots, \lambda_n$ be the eigenvalues of $T$, so $|\lambda_j| < 1$ for each $j$.
     Write $Te_j = \lambda_j e_j + v_j$ for each $j$, where $v_j \in \spn(e_1, \ldots, e_{j-1})$ and $v_1 = 0$.
     Let
@@ -699,8 +699,8 @@
     \[
         |a_{k,j} - a_{m,j}| = |\ip{v_k - v_m, e_j}| \leq \norm{v_k - v_m},
     \]
-    so each coordinate sequence $(a_{k,j})_{k \geq 1}$ is Cauchy in $\fbb$.
-    Since $\fbb$ is complete, each $(a_{k,j})$ converges to some $a_j \in \fbb$.
+    so each coordinate sequence $(a_{k,j})_{k \geq 1}$ is Cauchy in $\FF$.
+    Since $\FF$ is complete, each $(a_{k,j})$ converges to some $a_j \in \FF$.
     Define $v = a_1 e_1 + \cdots + a_n e_n \in V$.
     Since $e_1, \ldots, e_n$ is orthonormal,
     \[

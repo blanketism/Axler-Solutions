@@ -29,7 +29,7 @@
     \[
         \sum_{j=0}^{m-1} \lambda_j T^j v = 0
     \]
-    for some scalars $\lambda_0, \ldots, \lambda_{m-1} \in \fbb$, where not all $\lambda_j$ are zero.
+    for some scalars $\lambda_0, \ldots, \lambda_{m-1} \in \FF$, where not all $\lambda_j$ are zero.
     Let $k$ be the smallest index such that $\lambda_k \neq 0$.
     Applying $T^{m-1-k}$ to both sides gives
     \[
@@ -64,7 +64,7 @@
 \end{sol}
 
 \begin{exercise}{8a4}
-    Suppose $T \in \lin{V}$, $\lambda \in \fbb$, and $m$ is a positive integer such that the minimal polynomial of $T$ is a polynomial multiple of $(z - \lambda)^m$.
+    Suppose $T \in \lin{V}$, $\lambda \in \FF$, and $m$ is a positive integer such that the minimal polynomial of $T$ is a polynomial multiple of $(z - \lambda)^m$.
     Prove that
     \[
         \dim \nul(T - \lambda I)^m \geq m.
@@ -73,7 +73,7 @@
 
 \begin{sol}
     Let $p$ be the minimal polynomial of $T$.
-    By assumption, $p(z) = (z - \lambda)^m q(z)$ for some $q \in \pcal(\fbb)$, which is monic since $p$ and $(z - \lambda)^m$ are monic.
+    By assumption, $p(z) = (z - \lambda)^m q(z)$ for some $q \in \PPP(\FF)$, which is monic since $p$ and $(z - \lambda)^m$ are monic.
     We claim that for each $k = 1, \ldots, m$,
     \[
         \nul(T - \lambda I)^{k-1} \subsetneq \nul(T - \lambda I)^k.
@@ -208,7 +208,7 @@
 \end{sol}
 
 \begin{exercise}{8a10}
-    Define $T \in \lin{\cbb^2}$ by $T(w, z) = (z, 0)$.
+    Define $T \in \lin{\CC^2}$ by $T(w, z) = (z, 0)$.
     Find all generalized eigenvectors of $T$.
 \end{exercise}
 
@@ -216,23 +216,23 @@
     Observe that $T^2(w, z) = T(z, 0) = (0, 0)$, so $T^2 = 0$, and hence $T$ is nilpotent.
     By 8.17(a), the only eigenvalue of $T$ is $0$.
     Therefore, every generalized eigenvector of $T$ corresponds to $0$.
-    For every nonzero $v \in \cbb^2$, we have $T^2 v = 0$, so $v$ is a generalized eigenvector of $T$ corresponding to $0$.
+    For every nonzero $v \in \CC^2$, we have $T^2 v = 0$, so $v$ is a generalized eigenvector of $T$ corresponding to $0$.
 \end{sol}
 
 \begin{exercise}{8a11}
     Suppose that $T \in \lin{V}$.
-    Prove that there is a basis of $V$ consisting of generalized eigenvectors of $T$ if and only if the minimal polynomial of $T$ equals $(z - \lambda_1) \cdots (z - \lambda_m)$ for some $\lambda_1, \ldots, \lambda_m \in \fbb$.
+    Prove that there is a basis of $V$ consisting of generalized eigenvectors of $T$ if and only if the minimal polynomial of $T$ equals $(z - \lambda_1) \cdots (z - \lambda_m)$ for some $\lambda_1, \ldots, \lambda_m \in \FF$.
 
-    \hint{Assume $\fbb = \rbb$ because the case $\fbb = \cbb$ follows from 5.27(b) and 8.9.}
+    \hint{Assume $\FF = \RR$ because the case $\FF = \CC$ follows from 5.27(b) and 8.9.}
 
     \note{This exercise states that the condition for there to be a basis of $V$ consisting of generalized eigenvectors of $T$ is the same as the condition for there to be a basis with respect to which $T$ has an upper-triangular matrix (see 5.44). \\
     \textbf{Caution:} If $T$ has an upper-triangular matrix with respect to a basis $v_1, \ldots, v_n$ of $V$, then $v_1$ is an eigenvector of $T$, but it is not necessarily true that $v_2, \ldots, v_n$ are generalized eigenvectors of $T$.}
 \end{exercise}
 
 \begin{sol}
-    If $\fbb = \cbb$, the result follows from 5.27(b) and 8.9, so we may assume $\fbb = \rbb$.
+    If $\FF = \CC$, the result follows from 5.27(b) and 8.9, so we may assume $\FF = \RR$.
 
-    We first claim that a monic $q_0 \in \pcal(\fbb)$ that divides $q(z) = (z - \mu_1) \cdots (z - \mu_m)$ for some $\mu_1, \ldots, \mu_m \in \fbb$ is a product of linear factors, each of the form $z - \mu_k$ for some $k$.
+    We first claim that a monic $q_0 \in \PPP(\FF)$ that divides $q(z) = (z - \mu_1) \cdots (z - \mu_m)$ for some $\mu_1, \ldots, \mu_m \in \FF$ is a product of linear factors, each of the form $z - \mu_k$ for some $k$.
     Write $q = q_0r$, and factor $q_0$ and $r$ by 4.16. By the uniqueness in 4.16, $q_0$ consists of linear factors of the form $z - \mu_k$.
     
     Now, let $n = \dim V$ and let $p$ be the minimal polynomial of $T$.
@@ -248,7 +248,7 @@
     By 5.29, $p$ divides $s$, so the preliminary claim implies that $p$ is a product of linear factors, each of the form $z - \nu_\ell$ for some $\ell$.
 
     \leftimp We proceed by strong induction on $n$.
-    Suppose $p(z) = (z - \lambda_1) \cdots (z - \lambda_m)$ for some $\lambda_1, \ldots, \lambda_m \in \fbb$.
+    Suppose $p(z) = (z - \lambda_1) \cdots (z - \lambda_m)$ for some $\lambda_1, \ldots, \lambda_m \in \FF$.
     Suppose the result holds for all operators on all vector spaces of dimension less than $n$ whose minimal polynomial is a product of linear factors.
     Let $U = \range(T - \lambda_1 I)^n$, so $V = \nul(T - \lambda_1 I)^n \oplus U$ by 8.4.
     
@@ -265,19 +265,19 @@
 
 \begin{exercise}{8a12}
     Suppose $T \in \lin{V}$ is such that every nonzero vector in $V$ is a generalized eigenvector of $T$.
-    Prove that there exists $\lambda \in \fbb$ such that $T - \lambda I$ is nilpotent.
+    Prove that there exists $\lambda \in \FF$ such that $T - \lambda I$ is nilpotent.
 \end{exercise}
 
 \begin{sol}
     Let $v \in V$ be a nonzero vector, and let $\dim V = n$.
-    By 8.1 and 8.3, $\nul(T - \alpha I)^k \subseteq \nul(T - \alpha I)^n$ for all $\alpha \in \fbb$ and positive integers $k$.
-    By hypothesis, $v$ is a generalized eigenvector of $T$ corresponding to some eigenvalue $\lambda \in \fbb$.
+    By 8.1 and 8.3, $\nul(T - \alpha I)^k \subseteq \nul(T - \alpha I)^n$ for all $\alpha \in \FF$ and positive integers $k$.
+    By hypothesis, $v$ is a generalized eigenvector of $T$ corresponding to some eigenvalue $\lambda \in \FF$.
     We claim that every nonzero vector in $V$ is a generalized eigenvector of $T$ corresponding to the same eigenvalue $\lambda$.
 
     Suppose some nonzero $u \in V$ is not a generalized eigenvector of $T$ corresponding to $\lambda$.
-    By hypothesis and 8.11, $u$ corresponds to a unique eigenvalue $\mu \in \fbb$, where $\mu \neq \lambda$ by choice of $u$.
+    By hypothesis and 8.11, $u$ corresponds to a unique eigenvalue $\mu \in \FF$, where $\mu \neq \lambda$ by choice of $u$.
     By 8.12, the list $v, u$ is linearly independent, so $v + u$ is a nonzero vector in $V$.
-    By hypothesis and 8.11 again, $v + u$ is a generalized eigenvector of $T$ corresponding to a unique eigenvalue $\nu \in \fbb$.
+    By hypothesis and 8.11 again, $v + u$ is a generalized eigenvector of $T$ corresponding to a unique eigenvalue $\nu \in \FF$.
     If $\nu = \lambda$, then $u = (v + u) - v \in \nul(T - \lambda I)^n$, which contradicts 8.11, since $u$ corresponds to $\mu \neq \lambda$.
     If $\nu = \mu$, then $v = (v + u) - u \in \nul(T - \mu I)^n$, which contradicts 8.11, since $v$ corresponds to $\lambda \neq \mu$.
     Thus, $\nu \neq \lambda$ and $\nu \neq \mu$, whence the list $v, u, v + u$ is linearly independent by 8.12, which is a contradiction since $v + u \in \spn(v, u)$.
@@ -312,10 +312,10 @@
 \end{sol}
 
 \begin{exercise}{8a15}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
     Prove that $T$ is diagonalizable if and only if every generalized eigenvector of $T$ is an eigenvector of $T$.
 
-    \note{For $\fbb = \cbb$, this exercise adds another equivalence to the list of conditions for diagonalizability in 5.55.}
+    \note{For $\FF = \CC$, this exercise adds another equivalence to the list of conditions for diagonalizability in 5.55.}
 \end{exercise}
 
 \begin{soliff}
@@ -346,7 +346,7 @@
 \end{exercise}
 
 \begin{solenum}
-    \item Let $V = \fbb^2$ and define $S, T \in \lin{V}$ by $S(x, y) = (y, 0)$ and $T(x, y) = (0, x)$.
+    \item Let $V = \FF^2$ and define $S, T \in \lin{V}$ by $S(x, y) = (y, 0)$ and $T(x, y) = (0, x)$.
     Then $S^2(x, y) = S(y, 0) = (0, 0)$ and $T^2(x, y) = T(0, x) = (0, 0)$, so $S^2 = T^2 = 0$, which shows that $S$ and $T$ are nilpotent.
     Moreover,
     \[
@@ -471,23 +471,23 @@
 \end{sol}
 
 \begin{exercise}{8a22}
-    Suppose $T \in \lin{\cbb^5}$ is such that $\range T^4 \neq \range T^5$.
+    Suppose $T \in \lin{\CC^5}$ is such that $\range T^4 \neq \range T^5$.
     Prove that $T$ is nilpotent.
 \end{exercise}
 
 \begin{sol}
     By \exref{8a9} with $m=4$, $\nul T^4 \neq \nul T^5$.
-    Since $\dim(\cbb^5) = 5$, \exref{8a21} yields that $T$ is nilpotent.
+    Since $\dim(\CC^5) = 5$, \exref{8a21} yields that $T$ is nilpotent.
 \end{sol}
 
 \begin{exercise}{8a23}
     Give an example of an operator $T$ on a finite-dimensional real vector space such that $0$ is the only eigenvalue of $T$ but $T$ is not nilpotent.
 
-    \note{This exercise shows that (b) in 8.17 does not hold without the hypothesis that $\fbb = \cbb$.}
+    \note{This exercise shows that (b) in 8.17 does not hold without the hypothesis that $\FF = \CC$.}
 \end{exercise}
 
 \begin{sol}
-    Define $T \in \lin{\rbb^3}$ by $T(x, y, z) = (0, -z, y)$.
+    Define $T \in \lin{\RR^3}$ by $T(x, y, z) = (0, -z, y)$.
     Since $T(1, 0, 0) = (0, 0, 0)$, it follows that $0$ is an eigenvalue of $T$.
     Suppose $(x, y, z)$ is an eigenvector of $T$ with eigenvalue $\lambda$.
     Then $T(x, y, z) = \lambda(x, y, z)$ gives
@@ -499,7 +499,7 @@
         \end{cases}
     \]
     The two equations $\lambda y = -z$ and $\lambda z = y$ imply $(\lambda^2 + 1)y = 0$.
-    Since $\lambda \in \rbb$, we have $\lambda^2 + 1 \neq 0$, so $y = 0$, whence $z = -\lambda y = 0$.
+    Since $\lambda \in \RR$, we have $\lambda^2 + 1 \neq 0$, so $y = 0$, whence $z = -\lambda y = 0$.
     Since $(x, y, z)$ is an eigenvector, it is nonzero, so $x \neq 0$, and the first equation $\lambda x = 0$ forces $\lambda = 0$.
     Thus, $0$ is the only eigenvalue of $T$.
     Moreover, $T^3(0, 1, 0) = T^2(0, 0, 1) = T(0, -1, 0) = (0, 0, -1) \neq (0, 0, 0)$, so $T^3 \neq 0$, and hence $T$ is not nilpotent by 8.16.
@@ -510,12 +510,12 @@
 \end{exercise}
 
 \begin{solenum}
-    \item Let $e_1, \ldots, e_4$ be the standard basis of $\fbb^4$.
+    \item Let $e_1, \ldots, e_4$ be the standard basis of $\FF^4$.
     Then $T e_1 = e_3$ and $T e_2 = e_4$, while $T e_3 = T e_4 = 0$, so a basis of $\nul T$ is $e_3, e_4$.
-    Since $\nul T^2 = \fbb^4$ by the example, we can extend the basis of $\nul T$ to a basis $e_3, e_4, e_1, e_2$ of $\fbb^4$.
+    Since $\nul T^2 = \FF^4$ by the example, we can extend the basis of $\nul T$ to a basis $e_3, e_4, e_1, e_2$ of $\FF^4$.
     Therefore,
     \[
-        \mcal(T, (e_3, e_4, e_1, e_2)) = 
+        \MMM(T, (e_3, e_4, e_1, e_2)) = 
         \begin{pmatrix}
             0 & 0 & 1 & 0 \\
             0 & 0 & 0 & 1 \\
@@ -523,20 +523,20 @@
             0 & 0 & 0 & 0
         \end{pmatrix}.
     \]
-    \item Let $T \in \lin{\fbb^3}$ be the operator whose matrix with respect to the standard basis is the matrix $A$ given in the example, and consider $v = (0, 1, 0)$.
+    \item Let $T \in \lin{\FF^3}$ be the operator whose matrix with respect to the standard basis is the matrix $A$ given in the example, and consider $v = (0, 1, 0)$.
     Then $Tv = (9, 9, 0)$, the second column of $A$, and $T^2 v = T(9, 9, 0) = (54, 18, 36) \neq 0$.
     Lastly, $T^3v = 0$ since $A^3 = 0$ as given in the example.
-    By \exref{8a2}, the vectors $v, Tv, T^2v$ are linearly independent, and hence form a basis of $\fbb^3$ by 2.38.
+    By \exref{8a2}, the vectors $v, Tv, T^2v$ are linearly independent, and hence form a basis of $\FF^3$ by 2.38.
     Therefore,
     \[
-        \mcal(T, (T^2v, Tv, v)) = 
+        \MMM(T, (T^2v, Tv, v)) = 
         \begin{pmatrix}
             0 & 1 & 0 \\
             0 & 0 & 1 \\
             0 & 0 & 0
         \end{pmatrix}.
     \]
-    \item Consider the standard basis of $\pcal_m(\rbb)$, and let $D$ be the differentiation operator.
+    \item Consider the standard basis of $\PPP_m(\RR)$, and let $D$ be the differentiation operator.
     Then $D 1 = 0$ and $D x^k = k x^{k-1}$ for $k = 1, \ldots, m$.
     Therefore, the matrix of $D$ with respect to the standard basis has entries $1, 2, \ldots, m$ directly above the diagonal and $0$ elsewhere.
 \end{solenum}

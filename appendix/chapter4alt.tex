@@ -8,7 +8,7 @@ This solution comes from a calculus perspective, using the intermediate value th
     Let $p(x)$ be a polynomial of odd degree with real coefficients.
 	As $x \to \infty$, $p(x) \to \infty$ or $p(x) \to -\infty$ depending on the leading coefficient.
 	Similarly, as $x \to -\infty$, $p(x) \to -\infty$ or $p(x) \to \infty$.
-	By the intermediate value theorem, since $p(x)$ is continuous and takes on both positive and negative values, there must exist some $x \in \rbb$ such that $p(x) = 0$.
+	By the intermediate value theorem, since $p(x)$ is continuous and takes on both positive and negative values, there must exist some $x \in \RR$ such that $p(x) = 0$.
 	Therefore, $p$ has a real zero.
 \end{proof}
 
@@ -23,12 +23,12 @@ This solution examines the roots of the polynomial $p$ and how they contribute t
     \[
     	p(z) = \alpha(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_n),
     \]
-    where $\alpha \in \cbb$ and $\lambda_1, \lambda_2, \ldots, \lambda_n \in \cbb$ are the roots of $p$.
+    where $\alpha \in \CC$ and $\lambda_1, \lambda_2, \ldots, \lambda_n \in \CC$ are the roots of $p$.
 	Then
     \[
     	q(z) = p(z) \bar{p(\bar{z})} = \alpha(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_n) \cdot \bar{\alpha} (z - \bar{\lambda_1}) (z - \bar{\lambda_2}) \cdots (z - \bar{\lambda_n}).
     \]
-    Note that the product contains the term $\alpha\bar\alpha = |\alpha|^2 \in \rbb$, as well as the pairs
+    Note that the product contains the term $\alpha\bar\alpha = |\alpha|^2 \in \RR$, as well as the pairs
     \[
     	(z - \lambda_i)(z - \bar{\lambda_i}) = z^2 - 2\Re(\lambda_i) z + |\lambda_i|^2.
     \]

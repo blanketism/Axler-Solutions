@@ -1,9 +1,9 @@
 \section{Vector Spaces}
 
-\subsection{\texorpdfstring{$\rbb^n$ and $\cbb^n$}{Rn and Cn}}
+\subsection{\texorpdfstring{$\RR^n$ and $\CC^n$}{Rn and Cn}}
 
 \begin{exercise}{1a1}
-    Show that $\alpha + \beta = \beta + \alpha$ for all $\alpha, \beta \in \cbb$.
+    Show that $\alpha + \beta = \beta + \alpha$ for all $\alpha, \beta \in \CC$.
 \end{exercise}
 
 \begin{sol}
@@ -18,7 +18,7 @@
 \end{sol}
 
 \begin{exercise}{1a2}
-    Show that $(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma)$ for all $\alpha, \beta, \gamma \in \cbb$.
+    Show that $(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma)$ for all $\alpha, \beta, \gamma \in \CC$.
 \end{exercise}
 
 \begin{sol}
@@ -34,7 +34,7 @@
 \end{sol}
 
 \begin{exercise}{1a3}
-    Show that $(\alpha\beta)\gamma = \alpha(\beta\gamma)$ for all $\alpha, \beta, \gamma \in \cbb$.
+    Show that $(\alpha\beta)\gamma = \alpha(\beta\gamma)$ for all $\alpha, \beta, \gamma \in \CC$.
 \end{exercise}
 
 \begin{sol}
@@ -51,7 +51,7 @@
 \end{sol}
 
 \begin{exercise}{1a4}
-    Show that $\gamma(\alpha + \beta) = \gamma\alpha + \gamma\beta$ for all $\alpha, \beta, \gamma \in \cbb$.
+    Show that $\gamma(\alpha + \beta) = \gamma\alpha + \gamma\beta$ for all $\alpha, \beta, \gamma \in \CC$.
 \end{exercise}
 
 \begin{sol}
@@ -68,7 +68,7 @@
 \end{sol}
 
 \begin{exercise}{1a5}
-    Show that for every $\alpha \in \cbb$, there exists a unique $\beta \in \cbb$ such that $\alpha + \beta = 0$.
+    Show that for every $\alpha \in \CC$, there exists a unique $\beta \in \CC$ such that $\alpha + \beta = 0$.
 \end{exercise}
 
 \begin{sol}
@@ -77,7 +77,7 @@
     \[
         \alpha + \beta = (a + bi) + (-a - bi) = (a - a) + (b - b)i = 0 + 0i = 0.
     \]
-    If $\gamma \in \cbb$ is such that $\alpha + \gamma = 0$, then \exref{1a1} and \exref{1a2} give
+    If $\gamma \in \CC$ is such that $\alpha + \gamma = 0$, then \exref{1a1} and \exref{1a2} give
     \[
         \gamma = \gamma + 0 = \gamma + (\alpha + \beta) = (\gamma + \alpha) + \beta = 0 + \beta = \beta.
     \]
@@ -85,13 +85,13 @@
 \end{sol}
 
 \begin{exercise}{1a6}
-    Show that for every $\alpha \in \cbb$ with $\alpha \neq 0$, there exists a unique $\beta \in \cbb$ such that $\alpha\beta = 1$.
+    Show that for every $\alpha \in \CC$ with $\alpha \neq 0$, there exists a unique $\beta \in \CC$ such that $\alpha\beta = 1$.
 \end{exercise}
 
 \begin{sol}
     Let $\alpha = a + bi$ be such that $\alpha \neq 0$, so at least one of $a$ or $b$ is nonzero.
     Then $a^2 + b^2 \neq 0$.
-    Let $\beta \in \cbb$ be given by
+    Let $\beta \in \CC$ be given by
     \[
         \beta = \frac{a}{a^2 + b^2} + \frac{-b}{a^2 + b^2}i.
     \]
@@ -99,7 +99,7 @@
     \[
         \alpha\beta = (a + bi)\left(\frac{a}{a^2 + b^2} + \frac{-b}{a^2 + b^2}i\right) = \frac{(a + bi)(a - bi)}{a^2 + b^2} = \frac{a^2 + b^2}{a^2 + b^2} = 1.
     \]
-    Moreover, if $\gamma \in \cbb$ is such that $\alpha\gamma = 1$, then using \exref{1a3} gives
+    Moreover, if $\gamma \in \CC$ is such that $\alpha\gamma = 1$, then using \exref{1a3} gives
     \[
         \gamma = \gamma \cdot 1 = \gamma(\alpha\beta) = (\gamma\alpha)\beta = 1 \cdot \beta = \beta.
     \]
@@ -135,7 +135,7 @@
 \end{sol}
 
 \begin{exercise}{1a9}
-    Find $x \in \rbb^4$ such that
+    Find $x \in \RR^4$ such that
     \[
     	(4, -3, 1, 7) + 2x = (5, 9, -6, 8).
     \]
@@ -149,7 +149,7 @@
 \end{sol}
 
 \begin{exercise}{1a10}
-    Explain why there does not exist $\lambda \in \cbb$ such that
+    Explain why there does not exist $\lambda \in \CC$ such that
     \[
     	\lambda(2 - 3i, 5 + 4i, -6 + 7i) = (12 - 5i, 7 + 22i, -32 - 9i).
     \]
@@ -164,11 +164,11 @@
 \end{sol}
 
 \begin{exercise}{1a11}
-    Show that $(x + y) + z = x + (y + z)$ for all $x, y, z \in \fbb^n$.
+    Show that $(x + y) + z = x + (y + z)$ for all $x, y, z \in \FF^n$.
 \end{exercise}
 
 \begin{sol}
-    Let $x = (x_1, \dots, x_n), y = (y_1, \dots, y_n), z = (z_1, \dots, z_n) \in \fbb^n$.
+    Let $x = (x_1, \dots, x_n), y = (y_1, \dots, y_n), z = (z_1, \dots, z_n) \in \FF^n$.
     Then
     \begin{align*}
         (x + y) + z &= (x_1 + y_1, \dots, x_n + y_n) + (z_1, \dots, z_n) \\
@@ -179,11 +179,11 @@
 \end{sol}
 
 \begin{exercise}{1a12}
-    Show that $(ab)x = a(bx)$ for all $a, b \in \fbb$ and $x \in \fbb^n$.
+    Show that $(ab)x = a(bx)$ for all $a, b \in \FF$ and $x \in \FF^n$.
 \end{exercise}
 
 \begin{sol}
-    Let $a, b \in \fbb$ and let $x = (x_1, \dots, x_n) \in \fbb^n$.
+    Let $a, b \in \FF$ and let $x = (x_1, \dots, x_n) \in \FF^n$.
     Then
     \begin{align*}
         (ab)x &= (ab)(x_1, \dots, x_n) \\
@@ -195,11 +195,11 @@
 \end{sol}
 
 \begin{exercise}{1a13}
-    Show that $1x = x$ for all $x \in \fbb^n$.
+    Show that $1x = x$ for all $x \in \FF^n$.
 \end{exercise}
 
 \begin{sol}
-    Let $x = (x_1, \dots, x_n) \in \fbb^n$.
+    Let $x = (x_1, \dots, x_n) \in \FF^n$.
     Then
     \begin{align*}
         1x &= 1(x_1, \dots, x_n) \\
@@ -209,11 +209,11 @@
 \end{sol}
 
 \begin{exercise}{1a14}
-    Show that $\lambda(x + y) = \lambda x + \lambda y$ for all $\lambda \in \fbb$ and $x, y \in \fbb^n$.
+    Show that $\lambda(x + y) = \lambda x + \lambda y$ for all $\lambda \in \FF$ and $x, y \in \FF^n$.
 \end{exercise}
 
 \begin{sol}
-    Let $\lambda \in \fbb$ and let $x = (x_1, \dots, x_n), y = (y_1, \dots, y_n) \in \fbb^n$.
+    Let $\lambda \in \FF$ and let $x = (x_1, \dots, x_n), y = (y_1, \dots, y_n) \in \FF^n$.
     Then
     \begin{align*}
         \lambda(x + y) &= \lambda(x_1 + y_1, \dots, x_n + y_n) \\
@@ -225,11 +225,11 @@
 \end{sol}
 
 \begin{exercise}{1a15}
-    Show that $(a + b)x = ax + bx$ for all $a, b \in \fbb$ and $x \in \fbb^n$.
+    Show that $(a + b)x = ax + bx$ for all $a, b \in \FF$ and $x \in \FF^n$.
 \end{exercise}
 
 \begin{sol}
-    Let $a, b \in \fbb$ and let $x = (x_1, \dots, x_n) \in \fbb^n$.
+    Let $a, b \in \FF$ and let $x = (x_1, \dots, x_n) \in \FF^n$.
     Then
     \begin{align*}
         (a + b)x &= (a + b)(x_1, \dots, x_n) \\

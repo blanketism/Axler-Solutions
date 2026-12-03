@@ -14,7 +14,7 @@
     \]
     The $\ell$th map $u_\ell \mapsto \beta_{k_1, \ldots, k_m}(u_1, \ldots, u_m)$ is linear because it is the product of $\phi_{k_\ell}(u_\ell)$, which is linear in $u_\ell$, and the other factors, which are independent of $u_\ell$.
     Therefore, $\beta_{k_1, \ldots, k_m}$ is $m$-linear.
-    We claim that the list $\bcal = (\beta_{k_1, \ldots, k_m})_{(k_1, \ldots, k_m) \in \set{1, \ldots, n}^m}$ forms a basis of $V\mlnset{m}$.
+    We claim that the list $\BBB = (\beta_{k_1, \ldots, k_m})_{(k_1, \ldots, k_m) \in \set{1, \ldots, n}^m}$ forms a basis of $V\mlnset{m}$.
 
     Indeed, suppose there are scalars $c_{k_1, \ldots, k_m}$ such that
     \[
@@ -30,7 +30,7 @@
         \sum_{(k_1, \ldots, k_m) \in \set{1, \ldots, n}^m} c_{k_1, \ldots, k_m} \beta_{k_1, \ldots, k_m}(v_{p_1}, \ldots, v_{p_m}) = 0,
     \]
     which simplifies to $c_{p_1, \ldots, p_m} = 0$.
-    Since $(p_1, \ldots, p_m)$ was arbitrary, it follows that all $c_{k_1, \ldots, k_m} = 0$, proving that $\bcal$ is a linearly independent list of length $n^m$.
+    Since $(p_1, \ldots, p_m)$ was arbitrary, it follows that all $c_{k_1, \ldots, k_m} = 0$, proving that $\BBB$ is a linearly independent list of length $n^m$.
     Moreover, let $\beta \in V\mlnset{m}$ and $u_1, \ldots, u_m \in V$ be arbitrary.
     By 3.114, we may write each $u_\ell$ as $u_\ell = \sum_{t=1}^n \phi_t(u_\ell) v_t$ for $\ell = 1, \ldots, m$.
     Using the multilinearity of $\beta$ and the fact that $\phi_{t_1}(u_1) \cdots \phi_{t_m}(u_m) = \beta_{t_1, \ldots, t_m}(u_1, \ldots, u_m)$, we have
@@ -41,22 +41,22 @@
     \[
         \beta = \sum_{t_1, \ldots, t_m = 1}^n \beta(v_{t_1}, \ldots, v_{t_m}) \beta_{t_1, \ldots, t_m}.
     \]
-    Hence, $\bcal$ spans $V\mlnset{m}$, and thus $\bcal$ is a basis of $V\mlnset{m}$ with $\dim V\mlnset{m} = n^m = (\dim V)^m$.
+    Hence, $\BBB$ spans $V\mlnset{m}$, and thus $\BBB$ is a basis of $V\mlnset{m}$ with $\dim V\mlnset{m} = n^m = (\dim V)^m$.
 \end{sol}
 
 \begin{exercise}{9b2}
-    Suppose $n \geq 3$ and $\alpha \colon \fbb^n \times \fbb^n \times \fbb^n \to \fbb$ is defined by
+    Suppose $n \geq 3$ and $\alpha \colon \FF^n \times \FF^n \times \FF^n \to \FF$ is defined by
     \begin{align*}
         &\alpha((x_1, \ldots, x_n), (y_1, \ldots, y_n), (z_1, \ldots, z_n)) \\
         &\quad = x_1 y_2 z_3 - x_2 y_1 z_3 - x_3 y_2 z_1 - x_1 y_3 z_2 + x_3 y_1 z_2 + x_2 y_3 z_1.
     \end{align*}
-    Show that $\alpha$ is an alternating $3$-linear form on $\fbb^n$.
+    Show that $\alpha$ is an alternating $3$-linear form on $\FF^n$.
 \end{exercise}
 
 \begin{sol}
     Observe that the map $(x_1, \ldots, x_n) \mapsto x_i$ is linear for each $i = 1, \ldots, n$, so each term in the definition of $\alpha$ is a product of three linear maps, one in each slot.
     Since each product is $3$-linear and a linear combination of $3$-linear maps is $3$-linear, it follows that $\alpha$ is $3$-linear.
-    Let $x, y, z \in \fbb^n$ be arbitrary with $x = (x_1, \ldots, x_n)$, $y = (y_1, \ldots, y_n)$, and $z = (z_1, \ldots, z_n)$.
+    Let $x, y, z \in \FF^n$ be arbitrary with $x = (x_1, \ldots, x_n)$, $y = (y_1, \ldots, y_n)$, and $z = (z_1, \ldots, z_n)$.
     Then
     \begin{align*}
         \alpha(x, x, z) &= x_1 x_2 z_3 - x_2 x_1 z_3 - x_3 x_2 z_1 - x_1 x_3 z_2 + x_3 x_1 z_2 + x_2 x_3 z_1 = 0 \\
@@ -101,7 +101,7 @@
 \end{exercise}
 
 \begin{sol}
-    Take $V = \fbb^4$ and let $U$ be the set in question.
+    Take $V = \FF^4$ and let $U$ be the set in question.
     By 9.37, $\dim V\mlnalt{4} = 1$, so there exists a nonzero $\alpha \in V\mlnalt{4}$.
     Let $(x_1, x_2, x_3, x_4) \in V^4$ be such that $\alpha(x_1, x_2, x_3, x_4) \neq 0$.
     Applying 3.10 to the maps $v \mapsto \alpha(x_1, x_2, x_3, v)$ and $v \mapsto \alpha(v, 0, 0, x_4)$, we see that $\alpha(x_1, x_2, x_3, 0) = 0 = \alpha(0, 0, 0, x_4)$, so $(x_1, x_2, x_3, 0), (0, 0, 0, x_4) \in U$.
@@ -158,18 +158,18 @@
 \end{sol}
 
 \begin{exercise}{9b7}
-    Give an example of a nonzero alternating $2$-linear form $\alpha$ on $\rbb^3$ and a linearly independent list $v_1, v_2$ in $\rbb^3$ such that $\alpha(v_1, v_2) = 0$.
+    Give an example of a nonzero alternating $2$-linear form $\alpha$ on $\RR^3$ and a linearly independent list $v_1, v_2$ in $\RR^3$ such that $\alpha(v_1, v_2) = 0$.
 
     \note{This exercise shows that 9.39 can fail if the hypothesis that $n = \dim V$ is deleted.}
 \end{exercise}
 
 \begin{sol}
-    Let $x = (x_1, x_2, x_3)$ and $y = (y_1, y_2, y_3)$ be vectors in $\rbb^3$, let $e_1, e_2, e_3$ be the standard basis of $\rbb^3$, and define
+    Let $x = (x_1, x_2, x_3)$ and $y = (y_1, y_2, y_3)$ be vectors in $\RR^3$, let $e_1, e_2, e_3$ be the standard basis of $\RR^3$, and define
     \[
         \alpha(x, y) = x_1 y_2 - x_2 y_1.
     \]
     With $y$ fixed, $\alpha(x, y)$ is a linear function of $x$, and with $x$ fixed, $\alpha(x, y)$ is a linear function of $y$, so $\alpha$ is bilinear.
-    Moreover, $\alpha(x, x) = x_1x_2 - x_2x_1 = 0$ for all $x \in \rbb^3$, so $\alpha$ is alternating.
+    Moreover, $\alpha(x, x) = x_1x_2 - x_2x_1 = 0$ for all $x \in \RR^3$, so $\alpha$ is alternating.
     Because $\alpha(e_1, e_2) = 1\cdot 1 - 0\cdot 0 = 1 \neq 0$, we see that $\alpha$ is nonzero.
-    Finally, $v_1 = e_1$ and $v_2 = e_3$ form a linearly independent list in $\rbb^3$, and $\alpha(v_1, v_2) = \alpha(e_1, e_3) = 0$.
+    Finally, $v_1 = e_1$ and $v_2 = e_3$ form a linearly independent list in $\RR^3$, and $\alpha(v_1, v_2) = \alpha(e_1, e_3) = 0$.
 \end{sol}

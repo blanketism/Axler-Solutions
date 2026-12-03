@@ -1,12 +1,12 @@
 \subsection{Commuting Operators}
 
 \begin{exercise}{5e1}
-    Give an example of two commuting operators $S, T$ on $\fbb^4$ such that there is a subspace of $\fbb^4$ that is invariant under $S$ but not under $T$ and there is a subspace of $\fbb^4$ that is invariant under $T$ but not under $S$.
+    Give an example of two commuting operators $S, T$ on $\FF^4$ such that there is a subspace of $\FF^4$ that is invariant under $S$ but not under $T$ and there is a subspace of $\FF^4$ that is invariant under $T$ but not under $S$.
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\fbb^4$.
-    Consider the operators $S, T \in \lin{\fbb^4}$ defined by
+    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\FF^4$.
+    Consider the operators $S, T \in \lin{\FF^4}$ defined by
     \[
         S(x, y, z, w) = (0, x, 0, 0) \quad \text{and} \quad T(x, y, z, w) = (0, 0, x, 0).
     \]
@@ -21,41 +21,41 @@
 \end{sol}
 
 \begin{exercise}{5e2}
-    Suppose $\ecal$ is a subset of $\lin{V}$ and every element of $\ecal$ is diagonalizable.
-    Prove that there exists a basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix if and only if every pair of elements of $\ecal$ commutes.
+    Suppose $\EEE$ is a subset of $\lin{V}$ and every element of $\EEE$ is diagonalizable.
+    Prove that there exists a basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix if and only if every pair of elements of $\EEE$ commutes.
     
-    \note{This exercise extends 5.76, which considers the case in which $\ecal$ contains only two elements.
-    For this exercise, $\ecal$ may contain any number of elements, and $\ecal$ may even be an infinite set.}
+    \note{This exercise extends 5.76, which considers the case in which $\EEE$ contains only two elements.
+    For this exercise, $\EEE$ may contain any number of elements, and $\EEE$ may even be an infinite set.}
 \end{exercise}
 
 \begin{sol}
-    Suppose there exists a basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix.
-    Then every pair of elements of $\ecal$ commutes, since diagonal matrices commute.
+    Suppose there exists a basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix.
+    Then every pair of elements of $\EEE$ commutes, since diagonal matrices commute.
 
-    Conversely, suppose every pair of elements of $\ecal$ commutes.
+    Conversely, suppose every pair of elements of $\EEE$ commutes.
     We proceed by induction on $\dim V$.
-    If $\dim V = 0$, then $\emptyset$ is a basis, every element of $\ecal$ has empty matrix representation, and every pair of elements of $\ecal$ commutes.
+    If $\dim V = 0$, then $\emptyset$ is a basis, every element of $\EEE$ has empty matrix representation, and every pair of elements of $\EEE$ commutes.
     If $\dim V = 1$, then every operator on $V$ is diagonalizable and has a diagonal matrix with respect to any basis of $V$.
     Now suppose $\dim V > 1$ and the statement holds for all vector spaces of dimension less than $\dim V$.
-    If every element of $\ecal$ is a scalar multiple of the identity operator, then every element of $\ecal$ has a diagonal matrix with respect to any basis of $V$.
-    Otherwise, there exists an operator $S \in \ecal$ that is not a scalar multiple of the identity operator.
+    If every element of $\EEE$ is a scalar multiple of the identity operator, then every element of $\EEE$ has a diagonal matrix with respect to any basis of $V$.
+    Otherwise, there exists an operator $S \in \EEE$ that is not a scalar multiple of the identity operator.
     Decompose $V$ into a direct sum of eigenspaces of $S$:
     \[
         V = E(\lambda_1, S) \oplus \cdots \oplus E(\lambda_m, S),
     \]
     where $\lambda_1, \ldots, \lambda_m$ are the distinct eigenvalues of $S$.
-    Since every element of $\ecal$ commutes with $S$, each eigenspace $E(\lambda_i, S)$ is invariant under every element of $\ecal$.
+    Since every element of $\EEE$ commutes with $S$, each eigenspace $E(\lambda_i, S)$ is invariant under every element of $\EEE$.
     Since $S$ is not a scalar multiple of the identity, $m \geq 2$, so $\dim E(\lambda_i, S) < \dim V$ for each $i$.
-    For any $T \in \ecal$, Theorem 5.62 implies that the minimal polynomial of $T$ is a product of distinct linear factors.
+    For any $T \in \EEE$, Theorem 5.62 implies that the minimal polynomial of $T$ is a product of distinct linear factors.
     Since the minimal polynomial of $T|_{E(\lambda_i, S)}$ divides the minimal polynomial of $T$, it follows that $T|_{E(\lambda_i, S)}$ is diagonalizable.
-    Furthermore, any pair of elements of $\ecal$ commutes on $E(\lambda_i, S)$ since they commute on $V$ and $E(\lambda_i, S)$ is invariant.
-    By the induction hypothesis, for each $i$ there exists a basis of $E(\lambda_i, S)$ with respect to which every restricted element of $\ecal$ has a diagonal matrix.
-    Concatenating these bases gives a basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix.
+    Furthermore, any pair of elements of $\EEE$ commutes on $E(\lambda_i, S)$ since they commute on $V$ and $E(\lambda_i, S)$ is invariant.
+    By the induction hypothesis, for each $i$ there exists a basis of $E(\lambda_i, S)$ with respect to which every restricted element of $\EEE$ has a diagonal matrix.
+    Concatenating these bases gives a basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix.
 \end{sol}
 
 \begin{exercise}{5e3}
     Suppose $S, T \in \lin{V}$ are such that $ST = TS$.
-    Suppose $p \in \pcal(\fbb)$.
+    Suppose $p \in \PPP(\FF)$.
     \begin{subexercises}
         \item Prove that $\nul p(S)$ is invariant under $T$.
         \item Prove that $\range p(S)$ is invariant under $T$.
@@ -73,7 +73,7 @@
     \]
     so $S^{n+1} T = TS^{n+1}$.
     This completes the induction, so $S^n T = TS^n$ for any nonnegative integer $n$.
-    Using this result, it follows that $p(S)T = Tp(S)$ for any polynomial $p \in \pcal(\fbb)$.
+    Using this result, it follows that $p(S)T = Tp(S)$ for any polynomial $p \in \PPP(\FF)$.
     \begin{subexercises}
         \item Suppose $v \in \nul p(S)$.
         Then $p(S)v = 0$, so
@@ -173,7 +173,7 @@
 
 \begin{exercise}{5e6}
     Suppose $V$ is a finite-dimensional complex vector space and $S, T \in \lin{V}$ commute.
-    Prove that there exist $\alpha, \lambda \in \cbb$ such that
+    Prove that there exist $\alpha, \lambda \in \CC$ such that
     \[
         \range(S - \alpha I) + \range(T - \lambda I) \neq V.
     \]
@@ -181,14 +181,14 @@
 
 \begin{sol}
     Assume $V \neq \set 0$.
-    Since $V$ is finite-dimensional and over $\cbb$, $S$ has an eigenvalue $\alpha \in \cbb$.
+    Since $V$ is finite-dimensional and over $\CC$, $S$ has an eigenvalue $\alpha \in \CC$.
     Let $W = \range(S - \alpha I)$.
     Since $\nul(S - \alpha I) \neq \set 0$, the fundamental theorem of linear maps gives $W \neq V$, so $V/W$ is a nonzero complex finite-dimensional space.
     Since $ST = TS$, the subspace $W$ is invariant under $T$: for $w = (S - \alpha I)u \in W$,
     \[
         Tw = T(S - \alpha I)u = (S - \alpha I)Tu \in W.
     \]
-    Thus, the quotient operator $T/W \in \lin{V/W}$ is well-defined and has an eigenvalue $\lambda \in \cbb$.
+    Thus, the quotient operator $T/W \in \lin{V/W}$ is well-defined and has an eigenvalue $\lambda \in \CC$.
 
     Suppose for contradiction that $W + \range(T - \lambda I) = V$.
     For every $v \in V$, write $v = w + (T - \lambda I)u$ with $w \in W$ and $u \in V$.
@@ -215,68 +215,68 @@
     Since $V$ is complex and each $E(\lambda_i, S)$ is invariant under $T$, there exists a basis of $E(\lambda_i, S)$ with respect to which $T|_{E(\lambda_i, S)}$ has an upper-triangular matrix by Theorem 5.44.
     Let $\beta_i$ be such a basis of $E(\lambda_i, S)$, and let $\beta$ be the union of the $\beta_i$.
     Since $V = E(\lambda_1, S) \oplus \cdots \oplus E(\lambda_m, S)$, $\beta$ is a basis of $V$.
-    Moreover, each basis vector in $\beta_i$ is an eigenvector of $S$, so $\mcal(S, \beta)$ is diagonal.
+    Moreover, each basis vector in $\beta_i$ is an eigenvector of $S$, so $\MMM(S, \beta)$ is diagonal.
     Lastly, for each $v \in \beta_i$, $Tv \in E(\lambda_i, S) = \spn(\beta_i)$.
-    By choice of $\beta_i$, $\mcal(T|_{E(\lambda_i, S)}, \beta_i)$ is upper-triangular, so $\mcal(T, \beta)$ is upper-triangular.
+    By choice of $\beta_i$, $\MMM(T|_{E(\lambda_i, S)}, \beta_i)$ is upper-triangular, so $\MMM(T, \beta)$ is upper-triangular.
 \end{sol}
 
 \begin{exercise}{5e8}
-    Suppose $m = 3$ in Example 5.72 and $D_x, D_y$ are the commuting partial differentiation operators on $\pcal_3(\rbb^2)$ from that example.
-    Find a basis of $\pcal_3(\rbb^2)$ with respect to which $D_x$ and $D_y$ each have an upper-triangular matrix.
+    Suppose $m = 3$ in Example 5.72 and $D_x, D_y$ are the commuting partial differentiation operators on $\PPP_3(\RR^2)$ from that example.
+    Find a basis of $\PPP_3(\RR^2)$ with respect to which $D_x$ and $D_y$ each have an upper-triangular matrix.
 \end{exercise}
 
 \begin{sol}
-    Consider the basis $1, x, y, x^2, xy, y^2, x^3, x^2y, xy^2, y^3$ of $\pcal_3(\rbb^2)$.
+    Consider the basis $1, x, y, x^2, xy, y^2, x^3, x^2y, xy^2, y^3$ of $\PPP_3(\RR^2)$.
     Enumerate the basis vectors as $v_1, \ldots, v_{10}$ in the order given.
-    Then $D_x v_j \in \spn(v_1, \ldots, v_{j-1})$ and $D_y v_j \in \spn(v_1, \ldots, v_{j-1})$ for each $j = 1, \ldots, 10$, so $\mcal(D_x)$ and $\mcal(D_y)$ are upper-triangular with respect to this basis.
+    Then $D_x v_j \in \spn(v_1, \ldots, v_{j-1})$ and $D_y v_j \in \spn(v_1, \ldots, v_{j-1})$ for each $j = 1, \ldots, 10$, so $\MMM(D_x)$ and $\MMM(D_y)$ are upper-triangular with respect to this basis.
 \end{sol}
 
 \begin{exercise}{5e9}
     Suppose $V$ is a finite-dimensional nonzero complex vector space.
-    Suppose that $\ecal \subseteq \lin{V}$ is such that $S$ and $T$ commute for all $S, T \in \ecal$.
+    Suppose that $\EEE \subseteq \lin{V}$ is such that $S$ and $T$ commute for all $S, T \in \EEE$.
     \begin{subexercises}
-        \item Prove that there is a vector in $V$ that is an eigenvector for every element of $\ecal$.
-        \item Prove that there is a basis of $V$ with respect to which every element of $\ecal$ has an upper-triangular matrix.
+        \item Prove that there is a vector in $V$ that is an eigenvector for every element of $\EEE$.
+        \item Prove that there is a basis of $V$ with respect to which every element of $\EEE$ has an upper-triangular matrix.
     \end{subexercises}
-    \note{This exercise extends 5.78 and 5.80, which consider the case in which $\ecal$ contains only two elements.
-    For this exercise, $\ecal$ may contain any number of elements, and $\ecal$ may even be an infinite set.}
+    \note{This exercise extends 5.78 and 5.80, which consider the case in which $\EEE$ contains only two elements.
+    For this exercise, $\EEE$ may contain any number of elements, and $\EEE$ may even be an infinite set.}
 \end{exercise}
 
 \begin{solenum}
-    \item Let $T \in \ecal$.
+    \item Let $T \in \EEE$.
     We proceed by induction on $\dim V$.
-    For the base case $\dim V = 1$, every nonzero vector in $V$ is an eigenvector for every element of $\ecal$.
+    For the base case $\dim V = 1$, every nonzero vector in $V$ is an eigenvector for every element of $\EEE$.
     Now suppose $\dim V > 1$ and the statement holds for all complex vector spaces of dimension less than $\dim V$.
-    If $\ecal = \emptyset$, then any nonzero vector in $V$ is an eigenvector for every element of $\ecal$.
-    Since $V$ is complex and finite-dimensional, $T$ has an eigenvalue $\lambda \in \cbb$.
-    By \exref{5e3}, $E(\lambda, T)$ is invariant under every element of $\ecal$.
+    If $\EEE = \emptyset$, then any nonzero vector in $V$ is an eigenvector for every element of $\EEE$.
+    Since $V$ is complex and finite-dimensional, $T$ has an eigenvalue $\lambda \in \CC$.
+    By \exref{5e3}, $E(\lambda, T)$ is invariant under every element of $\EEE$.
 
     If $E(\lambda, T) = V$, then $T = \lambda I$, so every nonzero vector is an eigenvector of $T$.
-    If all elements of $\ecal$ are scalar multiples of the identity, then every nonzero vector is an eigenvector for every element of $\ecal$.
-    Otherwise, there exists an operator $S \in \ecal$ that is not a scalar multiple of the identity.
+    If all elements of $\EEE$ are scalar multiples of the identity, then every nonzero vector is an eigenvector for every element of $\EEE$.
+    Otherwise, there exists an operator $S \in \EEE$ that is not a scalar multiple of the identity.
     Let $\mu$ be an eigenvalue of $S$.
-    Then $E(\mu, S)$ is a nonzero proper subspace of $V$ that is invariant under every element of $\ecal$ by \exref{5e3}, so $\dim E(\mu, S) < \dim V$.
-    The restrictions $\set{R|_{E(\mu, S)} : R \in \ecal}$ pairwise commute because for any $R_1, R_2 \in \ecal$,
+    Then $E(\mu, S)$ is a nonzero proper subspace of $V$ that is invariant under every element of $\EEE$ by \exref{5e3}, so $\dim E(\mu, S) < \dim V$.
+    The restrictions $\set{R|_{E(\mu, S)} : R \in \EEE}$ pairwise commute because for any $R_1, R_2 \in \EEE$,
     \[
         R_1|_{E(\mu, S)} \, R_2|_{E(\mu, S)} = (R_1 R_2)|_{E(\mu, S)} = (R_2 R_1)|_{E(\mu, S)} = R_2|_{E(\mu, S)} \, R_1|_{E(\mu, S)}.
     \]
-    By the inductive hypothesis, there exists a nonzero $v \in E(\mu, S)$ that is an eigenvector for every restriction, hence for every element of $\ecal$.
+    By the inductive hypothesis, there exists a nonzero $v \in E(\mu, S)$ that is an eigenvector for every restriction, hence for every element of $\EEE$.
     \item We proceed by induction on $\dim V$.
     For the base case $\dim V = 1$, every operator on $V$ has an upper-triangular matrix with respect to any basis of $V$.
     Now suppose $\dim V > 1$ and the statement holds for all complex vector spaces of dimension less than $\dim V$.
-    By part (a), there exists a nonzero $v_1 \in V$ that is an eigenvector for every element of $\ecal$.
+    By part (a), there exists a nonzero $v_1 \in V$ that is an eigenvector for every element of $\EEE$.
     Let $U = \spn(v_1)$.
-    Since $v_1$ is an eigenvector for every element of $\ecal$, $U$ is invariant under every element of $\ecal$, so the quotient operators $\set{T / U : T \in \ecal}$ on $V / U$ are well-defined.
-    For any $S, T \in \ecal$,
+    Since $v_1$ is an eigenvector for every element of $\EEE$, $U$ is invariant under every element of $\EEE$, so the quotient operators $\set{T / U : T \in \EEE}$ on $V / U$ are well-defined.
+    For any $S, T \in \EEE$,
     \[
         (S / U)(T / U) = (ST) / U = (TS) / U = (T / U)(S / U),
     \]
     so the quotient operators pairwise commute.
     Since $\dim(V / U) = \dim V - 1$, the inductive hypothesis gives a basis $v_2 + U, \ldots, v_n + U$ of $V / U$ with respect to which every $T / U$ has an upper-triangular matrix.
     Then $v_1, v_2, \ldots, v_n$ is a basis of $V$.
-    For any $T \in \ecal$, $Tv_1 \in \spn(v_1)$ since $v_1$ is an eigenvector of $T$.
+    For any $T \in \EEE$, $Tv_1 \in \spn(v_1)$ since $v_1$ is an eigenvector of $T$.
     For $k \geq 2$, $T / U$ being upper-triangular gives $(T / U)(v_k + U) \in \spn(v_2 + U, \ldots, v_k + U)$, so $Tv_k \in \spn(v_1, v_2, \ldots, v_k)$.
-    Hence, every element of $\ecal$ has an upper-triangular matrix with respect to $v_1, \ldots, v_n$.
+    Hence, every element of $\EEE$ has an upper-triangular matrix with respect to $v_1, \ldots, v_n$.
 \end{solenum}
 
 \begin{exercise}{5e10}
@@ -286,11 +286,11 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the operators $S, T \in \lin{\rbb^2}$ defined by
+    Consider the operators $S, T \in \lin{\RR^2}$ defined by
     \[
         S(x, y) = (-y, x) \quad \text{and} \quad T(x, y) = (y, -x).
     \]
     Since both are rotation operators, they commute.
-    Neither $S$ nor $T$ has any real eigenvalues since no nonzero vector in $\rbb^2$ is a scalar multiple of its image under either operator.
+    Neither $S$ nor $T$ has any real eigenvalues since no nonzero vector in $\RR^2$ is a scalar multiple of its image under either operator.
     However, $S + T$ is the zero operator, which has eigenvalue $0$, and $ST = I$, which has eigenvalue $1$.
 \end{sol}

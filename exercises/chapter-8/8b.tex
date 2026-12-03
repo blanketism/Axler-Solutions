@@ -1,12 +1,12 @@
 \subsection{Generalized Eigenspace Decomposition}
 
 \begin{exercise}{8b1}
-    Define $T \in \lin{\cbb^2}$ by $T(w, z) = (-z, w)$.
+    Define $T \in \lin{\CC^2}$ by $T(w, z) = (-z, w)$.
     Find the generalized eigenspaces corresponding to the distinct eigenvalues of $T$.
 \end{exercise}
 
 \begin{sol}
-    If $T(w, z) = \lambda(w, z)$ for $\lambda \in \cbb$ and nonzero $(w, z) \in \cbb^2$, then $-z = \lambda w$ and $w = \lambda z$.
+    If $T(w, z) = \lambda(w, z)$ for $\lambda \in \CC$ and nonzero $(w, z) \in \CC^2$, then $-z = \lambda w$ and $w = \lambda z$.
     Together, these equations imply $(\lambda^2 + 1)z = 0$.
     Since $z \neq 0$, for otherwise $w = 0$, we must have $\lambda^2 + 1 = 0$, whence $\lambda = \pm i$.
     If $\lambda = i$, then $-z = i w$, so $E(i, T) = \spn((i, 1))$.
@@ -21,7 +21,7 @@
 
 \begin{exercise}{8b2}
     Suppose $T \in \lin{V}$ is invertible.
-    Prove that $G(\lambda, T) = G\left(\tfrac{1}{\lambda}, T\inv\right)$ for every $\lambda \in \fbb$ with $\lambda \neq 0$.
+    Prove that $G(\lambda, T) = G\left(\tfrac{1}{\lambda}, T\inv\right)$ for every $\lambda \in \FF$ with $\lambda \neq 0$.
 \end{exercise}
 
 \begin{sol}
@@ -110,13 +110,13 @@
 \begin{sol}
     Let $n = \dim V$.
     Let $p$ be the minimal polynomial of $T$.
-    By 5.27(a), $\lambda$ is a zero of $p$, so applying 4.6 repeatedly gives $p(z) = (z - \lambda)^k q(z)$ for some positive integer $k$ and some $q \in \pcal(\fbb)$ with $q(\lambda) \neq 0$.  
+    By 5.27(a), $\lambda$ is a zero of $p$, so applying 4.6 repeatedly gives $p(z) = (z - \lambda)^k q(z)$ for some positive integer $k$ and some $q \in \PPP(\FF)$ with $q(\lambda) \neq 0$.  
     Let $G = G(\lambda, T)$ and $U = \range(T - \lambda I)^n$.
     By 8.4, $V = G \oplus U$, and both $G$ and $U$ are invariant under $T$ by 5.18.
     Because $(T - \lambda I)^n|_G = 0$ by 8.20, there exists a smallest positive integer $m$ such that $(T - \lambda I)^m|_G = 0$.
     We claim that $m = k$.
 
-    \rightineq By 5.29, the minimal polynomial $r$ of $T|_G$ divides $(z - \lambda)^m$, so by 4.13 if $\fbb = \cbb$ or 4.16 if $\fbb = \rbb$, we have $r(z) = (z - \lambda)^{m'}$ for some $m' \leq m$.
+    \rightineq By 5.29, the minimal polynomial $r$ of $T|_G$ divides $(z - \lambda)^m$, so by 4.13 if $\FF = \CC$ or 4.16 if $\FF = \RR$, we have $r(z) = (z - \lambda)^{m'}$ for some $m' \leq m$.
     Because $\lambda$ is an eigenvalue of $T$, we have $\set{0} \neq E(\lambda, T) \subseteq G$.
     It follows that $r \neq 1$, so $m' \geq 1$.
     The minimality of $m$ gives $m' = m$, so the minimal polynomial of $T|_G$ is $(z - \lambda)^m$.
@@ -163,12 +163,12 @@
     \]
     if and only if the minimal polynomial of $T$ equals $(z - \lambda_1)^{k_1} \cdots (z - \lambda_m)^{k_m}$ for some positive integers $k_1, \ldots, k_m$.
 
-    \note{The case $\fbb = \cbb$ follows immediately from 5.27(b) and the generalized eigenspace decomposition (8.22); thus this exercise is interesting only when $\fbb = \rbb$.}
+    \note{The case $\FF = \CC$ follows immediately from 5.27(b) and the generalized eigenspace decomposition (8.22); thus this exercise is interesting only when $\FF = \RR$.}
 \end{exercise}
 
 \begin{soliff}
     \rightimp By 3.94 and 2.42, taking bases of all the $G(\lambda_j, T)$ gives a basis of $V$ consisting of generalized eigenvectors of $T$.
-    By \exref{8a11}, the minimal polynomial $p$ of $T$ is $p(z) = (z - \mu_1) \cdots (z - \mu_M)$ for $\mu_1, \ldots, \mu_M \in \fbb$.
+    By \exref{8a11}, the minimal polynomial $p$ of $T$ is $p(z) = (z - \mu_1) \cdots (z - \mu_M)$ for $\mu_1, \ldots, \mu_M \in \FF$.
     By 5.27(a), $\set{\mu_1, \ldots, \mu_M} = \set{\lambda_1, \ldots, \lambda_m}$, so each $\lambda_j$ appears with some positive exponent $k_j$.
     Grouping together the factors corresponding to the same $\lambda_j$ gives the desired form $(z - \lambda_1)^{k_1} \cdots (z - \lambda_m)^{k_m}$.
 
@@ -181,7 +181,7 @@
 \end{soliff}
 
 \begin{exercise}{8b9}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
     Prove that there exist $D, N \in \lin{V}$ such that $T = D + N$, the operator $D$ is diagonalizable, $N$ is nilpotent, and $DN = ND$.
 \end{exercise}
 
@@ -228,26 +228,26 @@
 \end{sol}
 
 \begin{exercise}{8b11}
-    Give an example of an operator on $\cbb^4$ whose characteristic polynomial equals $(z - 7)^2 (z - 8)^2$.
+    Give an example of an operator on $\CC^4$ whose characteristic polynomial equals $(z - 7)^2 (z - 8)^2$.
 \end{exercise}
 
 \begin{sol}
-    Define $T \in \lin{\cbb^4}$ by $T(z_1, z_2, z_3, z_4) = (7 z_1, 7 z_2, 8 z_3, 8 z_4)$.
-    Then $\mcal(T)$ with respect to the standard basis is diagonal with diagonal entries $7, 7, 8, 8$.
+    Define $T \in \lin{\CC^4}$ by $T(z_1, z_2, z_3, z_4) = (7 z_1, 7 z_2, 8 z_3, 8 z_4)$.
+    Then $\MMM(T)$ with respect to the standard basis is diagonal with diagonal entries $7, 7, 8, 8$.
     By 5.41, the eigenvalues of $T$ are $7, 8$, each with multiplicity $2$ by 8.31.
     Hence, the characteristic polynomial of $T$ is $(z - 7)^2 (z - 8)^2$.
 \end{sol}
 
 \begin{exercise}{8b12}
-    Give an example of an operator on $\cbb^4$ whose characteristic polynomial equals $(z - 1)(z - 5)^3$ and whose minimal polynomial equals $(z - 1)(z - 5)^2$.
+    Give an example of an operator on $\CC^4$ whose characteristic polynomial equals $(z - 1)(z - 5)^3$ and whose minimal polynomial equals $(z - 1)(z - 5)^2$.
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\cbb^4$.
-    Consider the operator $T \in \lin{\cbb^4}$ defined by $T(z_1, z_2, z_3, z_4) = (z_1, 5z_2 + z_3, 5z_3, 5z_4)$.
+    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\CC^4$.
+    Consider the operator $T \in \lin{\CC^4}$ defined by $T(z_1, z_2, z_3, z_4) = (z_1, 5z_2 + z_3, 5z_3, 5z_4)$.
     Then the matrix of $T$ with respect to the standard basis is
     \[
-        \mcal(T) = 
+        \MMM(T) = 
         \begin{pmatrix}
             1 & 0 & 0 & 0 \\
             0 & 5 & 1 & 0 \\
@@ -266,15 +266,15 @@
 \end{sol}
 
 \begin{exercise}{8b13}
-    Give an example of an operator on $\cbb^4$ whose characteristic and minimal polynomials both equal $z(z - 1)^2(z - 3)$.
+    Give an example of an operator on $\CC^4$ whose characteristic and minimal polynomials both equal $z(z - 1)^2(z - 3)$.
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\cbb^4$.
-    Consider the operator $T \in \lin{\cbb^4}$ defined by $T(z_1, z_2, z_3, z_4) = (0, z_2 + z_3, z_3, 3 z_4)$.
+    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\CC^4$.
+    Consider the operator $T \in \lin{\CC^4}$ defined by $T(z_1, z_2, z_3, z_4) = (0, z_2 + z_3, z_3, 3 z_4)$.
     Then the matrix of $T$ with respect to the standard basis is
     \[
-        \mcal(T) = 
+        \MMM(T) = 
         \begin{pmatrix}
             0 & 0 & 0 & 0 \\
             0 & 1 & 1 & 0 \\
@@ -290,32 +290,32 @@
 \end{sol}
 
 \begin{exercise}{8b14}
-    Give an example of an operator on $\cbb^4$ whose characteristic polynomial equals $z(z - 1)^2(z - 3)$ and whose minimal polynomial equals $z(z - 1)(z - 3)$.
+    Give an example of an operator on $\CC^4$ whose characteristic polynomial equals $z(z - 1)^2(z - 3)$ and whose minimal polynomial equals $z(z - 1)(z - 3)$.
 \end{exercise}
 
 \begin{sol}
-    Let $T \in \lin{\cbb^4}$ be defined by $T(z_1, z_2, z_3, z_4) = (0, z_2, z_3, 3 z_4)$.
-    Then $\mcal(T)$ with respect to the standard basis is diagonal with diagonal entries $0, 1, 1, 3$.
+    Let $T \in \lin{\CC^4}$ be defined by $T(z_1, z_2, z_3, z_4) = (0, z_2, z_3, 3 z_4)$.
+    Then $\MMM(T)$ with respect to the standard basis is diagonal with diagonal entries $0, 1, 1, 3$.
     By 5.41, the eigenvalues of $T$ are $0, 1, 3$, with $0$ and $3$ having multiplicity $1$ and $1$ having multiplicity $2$ by 8.31.
     Therefore, the characteristic polynomial of $T$ is $z(z - 1)^2(z - 3)$.
-    Since $\mcal(T)$ is diagonal, $T$ is diagonalizable, so the minimal polynomial of $T$ has distinct linear factors by 5.62, and hence the minimal polynomial of $T$ is $z(z - 1)(z - 3)$ by 5.27(a).
+    Since $\MMM(T)$ is diagonal, $T$ is diagonalizable, so the minimal polynomial of $T$ has distinct linear factors by 5.62, and hence the minimal polynomial of $T$ is $z(z - 1)(z - 3)$ by 5.27(a).
 \end{sol}
 
 \begin{exercise}{8b15}
-    Let $T$ be the operator on $\cbb^4$ defined by $T(z_1, z_2, z_3, z_4) = (0, z_1, z_2, z_3)$.
+    Let $T$ be the operator on $\CC^4$ defined by $T(z_1, z_2, z_3, z_4) = (0, z_1, z_2, z_3)$.
     Find the characteristic polynomial and the minimal polynomial of $T$.
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\cbb^4$.
+    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\CC^4$.
     Observe that $T e_k = e_{k+1}$ for $k = 1, 2, 3$ and $T e_4 = 0$, so $T^4 = 0$, and hence $T$ is nilpotent.
-    By 8.17(a), $0$ is the only eigenvalue of $T$, and $\dim \nul T^4 = \dim \cbb^4 = 4$, so the multiplicity of $0$ is $4$ by 8.23, and hence the characteristic polynomial of $T$ is $z^4$.
+    By 8.17(a), $0$ is the only eigenvalue of $T$, and $\dim \nul T^4 = \dim \CC^4 = 4$, so the multiplicity of $0$ is $4$ by 8.23, and hence the characteristic polynomial of $T$ is $z^4$.
     Moreover, 8.18(b) implies that the minimal polynomial of $T$ is $z^m$ for some positive integer $m$.
     By 5.29, $m \leq 4$, and since $T^3 e_1 = e_4 \neq 0$, we must have $m \geq 4$, so $m = 4$, and hence the minimal polynomial of $T$ is $z^4$.
 \end{sol}
 
 \begin{exercise}{8b16}
-    Let $T$ be the operator on $\cbb^6$ defined by
+    Let $T$ be the operator on $\CC^6$ defined by
     \[
         T(z_1, z_2, z_3, z_4, z_5, z_6) = (0, z_1, z_2, 0, z_4, 0).
     \]
@@ -323,16 +323,16 @@
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, \ldots, e_6$ be the standard basis of $\cbb^6$.
+    Let $e_1, \ldots, e_6$ be the standard basis of $\CC^6$.
     Observe that $T e_k = e_{k+1}$ for $k = 1, 2, 4$ and $T e_j = 0$ for $j = 3, 5, 6$.
     Hence, $T^3 = 0$, and $T$ is nilpotent.
-    By 8.17(a), $0$ is the only eigenvalue of $T$, and $\dim \nul T^6 = \dim \cbb^6 = 6$, so the multiplicity of $0$ is $6$ by 8.23, and hence the characteristic polynomial of $T$ is $z^6$.
+    By 8.17(a), $0$ is the only eigenvalue of $T$, and $\dim \nul T^6 = \dim \CC^6 = 6$, so the multiplicity of $0$ is $6$ by 8.23, and hence the characteristic polynomial of $T$ is $z^6$.
     Moreover, 8.18(b) implies that the minimal polynomial of $T$ is $z^m$ for some positive integer $m$.
     By 5.29, $m \leq 3$, and since $T^2 e_1 = e_3 \neq 0$, we must have $m \geq 3$, so $m = 3$, and hence the minimal polynomial of $T$ is $z^3$.
 \end{sol}
 
 \begin{exercise}{8b17}
-    Suppose $\fbb = \cbb$ and $P \in \lin{V}$ is such that $P^2 = P$.
+    Suppose $\FF = \CC$ and $P \in \lin{V}$ is such that $P^2 = P$.
     Prove that the characteristic polynomial of $P$ is $z^m (z - 1)^n$, where $m = \dim \nul P$ and $n = \dim \range P$.
 \end{exercise}
 
@@ -381,7 +381,7 @@
 \end{sol}
 
 \begin{exercise}{8b19}
-    Suppose $\fbb = \cbb$ and $S \in \lin{V}$ is a unitary operator.
+    Suppose $\FF = \CC$ and $S \in \lin{V}$ is a unitary operator.
     Prove that the constant term in the characteristic polynomial of $S$ has absolute value $1$.
 \end{exercise}
 
@@ -392,7 +392,7 @@
 \end{sol}
 
 \begin{exercise}*{8b20}
-    Suppose that $\fbb = \cbb$ and $V_1, \ldots, V_m$ are nonzero subspaces of $V$ such that
+    Suppose that $\FF = \CC$ and $V_1, \ldots, V_m$ are nonzero subspaces of $V$ such that
     \[
         V = V_1 \oplus \cdots \oplus V_m.
     \]
@@ -404,13 +404,13 @@
 \begin{sol}
     Let $q$ be the characteristic polynomial of $T$.
     For each $k$, let $n_k = \dim V_k$.
-    Since each $V_k$ is nonzero and complex, 5.47 yields a basis $v_{k, 1}, \ldots, v_{k, n_k}$ of $V_k$ with respect to which $\mcal(T|_{V_k})$ is upper triangular.
-    For each $V_k$, denote the diagonal entries of $\mcal(T|_{V_k})$ by $d_{k, j}$ for $j = 1, \ldots, n_k$.
-    Let $\bcal$ be the list obtained by concatenating the bases of the $V_k$.
+    Since each $V_k$ is nonzero and complex, 5.47 yields a basis $v_{k, 1}, \ldots, v_{k, n_k}$ of $V_k$ with respect to which $\MMM(T|_{V_k})$ is upper triangular.
+    For each $V_k$, denote the diagonal entries of $\MMM(T|_{V_k})$ by $d_{k, j}$ for $j = 1, \ldots, n_k$.
+    Let $\BBB$ be the list obtained by concatenating the bases of the $V_k$.
     By 3.94, the sum of $n_k$ over all $k$ equals $\dim V$.
-    Additionally, $\bcal$ spans $V$, so it is a basis of $V$ by 2.42.
-    Because $\mcal(T|_{V_k})$ is upper triangular for each $k$, 5.39(c) yields $T v_{k, j} \in \spn(v_{k, 1}, \ldots, v_{k, j})$ for each $j = 1, \ldots, n_k$.
-    Moreover, $\spn(v_{k, 1}, \ldots, v_{k, j}) \subseteq \spn(v_{1, 1}, \ldots, v_{1, n_1}, \ldots, v_{k, 1}, \ldots, v_{k, j})$, so $\mcal(T, \bcal)$ is upper triangular by 5.39(c), where the diagonal entries are precisely the $d_{k, j}$.
+    Additionally, $\BBB$ spans $V$, so it is a basis of $V$ by 2.42.
+    Because $\MMM(T|_{V_k})$ is upper triangular for each $k$, 5.39(c) yields $T v_{k, j} \in \spn(v_{k, 1}, \ldots, v_{k, j})$ for each $j = 1, \ldots, n_k$.
+    Moreover, $\spn(v_{k, 1}, \ldots, v_{k, j}) \subseteq \spn(v_{1, 1}, \ldots, v_{1, n_1}, \ldots, v_{k, 1}, \ldots, v_{k, j})$, so $\MMM(T, \BBB)$ is upper triangular by 5.39(c), where the diagonal entries are precisely the $d_{k, j}$.
     By 5.41, 8.31, and 8.26 applied to $T$ and $T|_{V_k}$ for each $k$, we obtain
     \[
         q = \prod_{k=1}^m \prod_{j=1}^{n_k} (z - d_{k, j}) = \prod_{k=1}^m p_k. \qedhere
@@ -418,17 +418,17 @@
 \end{sol}
 
 \begin{exercise}{8b21}
-    Suppose $p, q \in \pcal(\cbb)$ are monic polynomials with the same zeros and $q$ is a polynomial multiple of $p$.
-    Prove that there exists $T \in \lin{\cbb^{\deg q}}$ such that the characteristic polynomial of $T$ is $q$ and the minimal polynomial of $T$ is $p$.
+    Suppose $p, q \in \PPP(\CC)$ are monic polynomials with the same zeros and $q$ is a polynomial multiple of $p$.
+    Prove that there exists $T \in \lin{\CC^{\deg q}}$ such that the characteristic polynomial of $T$ is $q$ and the minimal polynomial of $T$ is $p$.
 
     \note{This exercise implies that every monic polynomial is the characteristic polynomial of some operator.}
 \end{exercise}
 
 \begin{sol}
-    Since $\cbb^{\deg q} \neq \set 0$, we have $\deg q \geq 1$, so $q$ has a zero by 4.12.
+    Since $\CC^{\deg q} \neq \set 0$, we have $\deg q \geq 1$, so $q$ has a zero by 4.12.
     Since $p$ and $q$ have the same zeros, $p$ also has a zero.
-    Write $q = p r$ for some $r \in \pcal(\cbb)$, and factor $r$ by the fundamental theorem of algebra.
-    By uniqueness of factorization in $\pcal(\cbb)$, we can write
+    Write $q = p r$ for some $r \in \PPP(\CC)$, and factor $r$ by the fundamental theorem of algebra.
+    By uniqueness of factorization in $\PPP(\CC)$, we can write
     \[
         q(z) = \prod_{k=1}^n (z - \lambda_k)^{m_k}, \quad
         p(z) = \prod_{k=1}^n (z - \lambda_k)^{\ell_k},
@@ -436,9 +436,9 @@
     where $\lambda_1, \ldots, \lambda_n$ are the distinct zeros of $q$.
     Moreover, all $m_k$ and $\ell_k$ are positive integers since $p$ and $q$ have zeros at $\lambda_k$, and we have $\ell_k \leq m_k$ for each $k$ since $q$ is a polynomial multiple of $p$.
     Note that $\deg q = \sum_{k=1}^n m_k$.
-    Let $e_1, \ldots, e_{\deg q}$ be the standard basis of $\cbb^{\deg q}$, and split it into blocks of sizes $m_1, \ldots, m_n$ corresponding to the distinct zeros $\lambda_1, \ldots, \lambda_n$ of $q$.
-    For each $\lambda_k$, let $v_{k, 1}, \ldots, v_{k, m_k}$ be the ordered subset of the standard basis of $\cbb^{\deg q}$ as described above.
-    By the linear map lemma, there exists a unique linear map $T \in \lin{\cbb^{\deg q}}$ such that
+    Let $e_1, \ldots, e_{\deg q}$ be the standard basis of $\CC^{\deg q}$, and split it into blocks of sizes $m_1, \ldots, m_n$ corresponding to the distinct zeros $\lambda_1, \ldots, \lambda_n$ of $q$.
+    For each $\lambda_k$, let $v_{k, 1}, \ldots, v_{k, m_k}$ be the ordered subset of the standard basis of $\CC^{\deg q}$ as described above.
+    By the linear map lemma, there exists a unique linear map $T \in \lin{\CC^{\deg q}}$ such that
     \[
         T v_{k, j} = 
         \begin{cases}
@@ -502,28 +502,28 @@
 \end{sol}
 
 \begin{exercise}{8b23}
-    Suppose $\fbb = \rbb$, $T \in \lin{V}$, and $\lambda \in \cbb$.
+    Suppose $\FF = \RR$, $T \in \lin{V}$, and $\lambda \in \CC$.
     \begin{subexercises}
-        \item Show that $u + iv \in G(\lambda, T_{\cbb})$ if and only if $u - iv \in G(\bar{\lambda}, T_{\cbb})$.
-        \item Show that the multiplicity of $\lambda$ as an eigenvalue of $T_{\cbb}$ equals the multiplicity of $\bar{\lambda}$ as an eigenvalue of $T_{\cbb}$.
-        \item Use (b) and the result about the sum of the multiplicities (8.25) to show that if $\dim V$ is an odd number, then $T_{\cbb}$ has a real eigenvalue.
-        \item Use (c) and the result about real eigenvalues of $T_{\cbb}$ (\exref{5a17}) to show that if $\dim V$ is an odd number, then $T$ has an eigenvalue (thus giving an alternative proof of 5.34).
+        \item Show that $u + iv \in G(\lambda, T_{\CC})$ if and only if $u - iv \in G(\bar{\lambda}, T_{\CC})$.
+        \item Show that the multiplicity of $\lambda$ as an eigenvalue of $T_{\CC}$ equals the multiplicity of $\bar{\lambda}$ as an eigenvalue of $T_{\CC}$.
+        \item Use (b) and the result about the sum of the multiplicities (8.25) to show that if $\dim V$ is an odd number, then $T_{\CC}$ has a real eigenvalue.
+        \item Use (c) and the result about real eigenvalues of $T_{\CC}$ (\exref{5a17}) to show that if $\dim V$ is an odd number, then $T$ has an eigenvalue (thus giving an alternative proof of 5.34).
     \end{subexercises}
 
-    \note{See \exref{3b33} for the definition of the complexification $T_{\cbb}$.}
+    \note{See \exref{3b33} for the definition of the complexification $T_{\CC}$.}
 \end{exercise}
 
 \begin{sol}
-    Define $C : V_{\cbb} \to V_{\cbb}$ by $C(u + iv) = u - iv$ for $u, v \in V$.
-    We claim that $C$ is additive, conjugate linear, satisfies $C^2 = I$, and commutes with $T_{\cbb}$.
-    To see additivity, let $u_1 + iv_1, u_2 + iv_2 \in V_{\cbb}$. Then
+    Define $C : V_{\CC} \to V_{\CC}$ by $C(u + iv) = u - iv$ for $u, v \in V$.
+    We claim that $C$ is additive, conjugate linear, satisfies $C^2 = I$, and commutes with $T_{\CC}$.
+    To see additivity, let $u_1 + iv_1, u_2 + iv_2 \in V_{\CC}$. Then
     \begin{align*}
         C((u_1 + iv_1) + (u_2 + iv_2)) &= C((u_1 + u_2) + i(v_1 + v_2)) \\
         &= (u_1 + u_2) - i(v_1 + v_2) \\
         &= (u_1 - iv_1) + (u_2 - iv_2) \\
         &= C(u_1 + iv_1) + C(u_2 + iv_2).
     \end{align*}
-    To see conjugate linearity, let $\alpha = a + bi \in \cbb$ and $u + iv \in V_{\cbb}$. Then
+    To see conjugate linearity, let $\alpha = a + bi \in \CC$ and $u + iv \in V_{\CC}$. Then
     \begin{align*}
         C(\alpha(u + iv)) &= C((a + bi)(u + iv)) \\
         &= C((au - bv) + i(av + bu)) \\
@@ -534,19 +534,19 @@
     Moreover, $C^2(u + iv) = C(u - iv) = u + iv$, so $C^2 = I$.
     Finally,
     \[
-        C T_{\cbb}(u + iv) = C(Tu + iTv) = Tu - iTv = T_{\cbb}(u - iv) = T_{\cbb} C(u + iv),
+        C T_{\CC}(u + iv) = C(Tu + iTv) = Tu - iTv = T_{\CC}(u - iv) = T_{\CC} C(u + iv),
     \]
-    so $C$ commutes with $T_{\cbb}$.
+    so $C$ commutes with $T_{\CC}$.
     \begin{subexercises}
-        \item Since $C$ commutes with $T_{\cbb}$ and $C(\lambda(u + iv)) = \bar{\lambda} C(u + iv)$ for any $u + iv \in V_{\cbb}$, we have $C(T_{\cbb} - \lambda I) = (T_{\cbb} - \bar{\lambda} I) C$.
-        Then for any positive integer $k$, it follows by induction that $C(T_{\cbb} - \lambda I)^k = (T_{\cbb} - \bar{\lambda} I)^k C$.
-        By definition, $u + iv \in G(\lambda, T_{\cbb})$ if and only if $(T_{\cbb} - \lambda I)^k (u + iv) = 0$ for some positive integer $k$.
-        Moreover, $C^2 = I$ implies that $C$ is injective, and additivity gives $C0 = 0$, so for any positive integer $k$, $(T_{\cbb} - \lambda I)^k (u + iv) = 0$ if and only if $(T_{\cbb} - \bar{\lambda} I)^k C(u + iv) = 0$.
-        Since $C(u + iv) = u - iv$, we have $(T_{\cbb} - \bar{\lambda} I)^k (u - iv) = 0$ for some $k$ if and only if $u - iv \in G(\bar{\lambda}, T_{\cbb})$.
-        \item Suppose $v_1, \ldots, v_m$ is a basis of $G(\lambda, T_{\cbb})$.
-        By part (a), $C v_j \in G(\bar\lambda, T_{\cbb})$ for each $j = 1, \ldots, m$.
-        We claim that $C v_1, \ldots, C v_m$ is a basis of $G(\bar\lambda, T_{\cbb})$.
-        To see this, suppose there are scalars $\alpha_1, \ldots, \alpha_m \in \cbb$ such that
+        \item Since $C$ commutes with $T_{\CC}$ and $C(\lambda(u + iv)) = \bar{\lambda} C(u + iv)$ for any $u + iv \in V_{\CC}$, we have $C(T_{\CC} - \lambda I) = (T_{\CC} - \bar{\lambda} I) C$.
+        Then for any positive integer $k$, it follows by induction that $C(T_{\CC} - \lambda I)^k = (T_{\CC} - \bar{\lambda} I)^k C$.
+        By definition, $u + iv \in G(\lambda, T_{\CC})$ if and only if $(T_{\CC} - \lambda I)^k (u + iv) = 0$ for some positive integer $k$.
+        Moreover, $C^2 = I$ implies that $C$ is injective, and additivity gives $C0 = 0$, so for any positive integer $k$, $(T_{\CC} - \lambda I)^k (u + iv) = 0$ if and only if $(T_{\CC} - \bar{\lambda} I)^k C(u + iv) = 0$.
+        Since $C(u + iv) = u - iv$, we have $(T_{\CC} - \bar{\lambda} I)^k (u - iv) = 0$ for some $k$ if and only if $u - iv \in G(\bar{\lambda}, T_{\CC})$.
+        \item Suppose $v_1, \ldots, v_m$ is a basis of $G(\lambda, T_{\CC})$.
+        By part (a), $C v_j \in G(\bar\lambda, T_{\CC})$ for each $j = 1, \ldots, m$.
+        We claim that $C v_1, \ldots, C v_m$ is a basis of $G(\bar\lambda, T_{\CC})$.
+        To see this, suppose there are scalars $\alpha_1, \ldots, \alpha_m \in \CC$ such that
         \[
             \sum_{j=1}^m \alpha_j C v_j = 0.
         \]
@@ -555,18 +555,18 @@
             C\left(\sum_{j=1}^m \alpha_j C v_j\right) = \sum_{j=1}^m \bar{\alpha_j} C^2 v_j = \sum_{j=1}^m \bar{\alpha_j} v_j = C0 = 0.
         \]
         By the linear independence of $v_1, \ldots, v_m$, we must have $\bar{\alpha_1} = \cdots = \bar{\alpha_m} = 0$, hence $\alpha_1 = \cdots = \alpha_m = 0$.
-        Moreover, for any $w \in G(\bar\lambda, T_{\cbb})$, we have $C w \in G(\lambda, T_{\cbb})$ by part (a), so $C w = \sum_{j=1}^m \beta_j v_j$ for some $\beta_j \in \cbb$, hence
+        Moreover, for any $w \in G(\bar\lambda, T_{\CC})$, we have $C w \in G(\lambda, T_{\CC})$ by part (a), so $C w = \sum_{j=1}^m \beta_j v_j$ for some $\beta_j \in \CC$, hence
         \[
             w = C(C w) = C\left( \sum_{j=1}^m \beta_j v_j \right) = \sum_{j=1}^m \bar{\beta_j} C v_j.
         \]
-        Therefore, $C v_1, \ldots, C v_m$ is a basis of $G(\bar\lambda, T_{\cbb})$, whence $\dim G(\bar\lambda, T_{\cbb}) = \dim G(\lambda, T_{\cbb})$.
-        Thus, $\lambda$ is an eigenvalue of $T_{\cbb}$ if and only if $\bar\lambda$ is an eigenvalue of $T_{\cbb}$.
-        \item By \exref{2b11}, $\dim V_{\cbb} = \dim V$.
-        Then $V_{\cbb}$ is nonzero with odd dimension, so we may apply 8.25 to $T_{\cbb}$ to conclude that $\dim V_{\cbb} = \sum_{\mu} d_\mu$, where $\mu$ ranges over the eigenvalues of $T_{\cbb}$ and $d_\mu$ is the multiplicity of $\mu$.
+        Therefore, $C v_1, \ldots, C v_m$ is a basis of $G(\bar\lambda, T_{\CC})$, whence $\dim G(\bar\lambda, T_{\CC}) = \dim G(\lambda, T_{\CC})$.
+        Thus, $\lambda$ is an eigenvalue of $T_{\CC}$ if and only if $\bar\lambda$ is an eigenvalue of $T_{\CC}$.
+        \item By \exref{2b11}, $\dim V_{\CC} = \dim V$.
+        Then $V_{\CC}$ is nonzero with odd dimension, so we may apply 8.25 to $T_{\CC}$ to conclude that $\dim V_{\CC} = \sum_{\mu} d_\mu$, where $\mu$ ranges over the eigenvalues of $T_{\CC}$ and $d_\mu$ is the multiplicity of $\mu$.
         Note that for nonreal eigenvalues $\mu$, we have $\mu \neq \bar\mu$.
         By part (b), $d_\mu = d_{\bar\mu}$ for each nonreal eigenvalue $\mu$, so the sum of the multiplicities of nonreal eigenvalues is even.
-        Since $\dim V_{\cbb}$ is odd, there must be at least one real eigenvalue of $T_{\cbb}$.
-        \item By (c), $T_{\cbb}$ has a real eigenvalue $\nu \in \rbb$.
+        Since $\dim V_{\CC}$ is odd, there must be at least one real eigenvalue of $T_{\CC}$.
+        \item By (c), $T_{\CC}$ has a real eigenvalue $\nu \in \RR$.
         By \exref{5a17}, $\nu$ is an eigenvalue of $T$. \qedhere
     \end{subexercises}
 \end{sol}

@@ -22,7 +22,7 @@
 \end{soliff}
 
 \begin{exercise}{7b2}
-    Suppose $\fbb = \cbb$.
+    Suppose $\FF = \CC$.
     Suppose $T \in \lin{V}$ is normal and has only one eigenvalue.
     Prove that $T$ is a scalar multiple of the identity operator.
 \end{exercise}
@@ -35,7 +35,7 @@
 \end{sol}
 
 \begin{exercise}{7b3}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$ is normal.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$ is normal.
     Prove that the set of eigenvalues of $T$ is contained in $\set{0, 1}$ if and only if there is a subspace $U$ of $V$ such that $T = P_U$.
 \end{exercise}
 
@@ -53,7 +53,7 @@
     which shows that $T = P_U$.
 
     \leftimp If $T = P_U$, then by \exref{7a20}, we know $P_U^2 = P_U$.
-    If $Tv = \lambda v$ for some $\lambda \in \cbb$ and $v \neq 0$, then $\lambda^2v = \lambda v$.
+    If $Tv = \lambda v$ for some $\lambda \in \CC$ and $v \neq 0$, then $\lambda^2v = \lambda v$.
     This yields $\lambda^2 = \lambda$, so $\lambda \in \set{0, 1}$.
 \end{soliff}
 
@@ -80,14 +80,14 @@
 \end{soliff}
 
 \begin{exercise}{7b5}
-    Prove or give a counterexample: If $T \in \lin{\cbb^3}$ is a diagonalizable operator, then $T$ is normal (with respect to the usual inner product).
+    Prove or give a counterexample: If $T \in \lin{\CC^3}$ is a diagonalizable operator, then $T$ is normal (with respect to the usual inner product).
 \end{exercise}
 
 \begin{sol}
     This is false.
-    Consider $T \in \lin{\cbb^3}$ with matrix
+    Consider $T \in \lin{\CC^3}$ with matrix
     \[
-        \mcal(T) = 
+        \MMM(T) = 
         \begin{pmatrix}
             1 & 1 & 0 \\
             0 & 2 & 0 \\
@@ -118,12 +118,12 @@
 \end{exercise}
 
 \begin{sol}
-    Consider $T \in \lin{\cbb^2}$ defined by $T(z_1, z_2) = (z_2, 0)$.
+    Consider $T \in \lin{\CC^2}$ defined by $T(z_1, z_2) = (z_2, 0)$.
     Then $T^2 = 0$, so $T^9 = T^8 = 0$, but $T^2 = 0 \neq T$.
 \end{sol}
 
 \begin{exercise}{7b8}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
     Prove that $T$ is normal if and only if every eigenvector of $T$ is also an eigenvector of $T^\ast$.
 \end{exercise}
 
@@ -139,7 +139,7 @@
     By the inductive hypothesis, $A_{i, k} = 0$ for all $i < k$.
     Hence, $T e_k = A_{k, k} e_k$, so $e_k$ is an eigenvector of $T$.
     By hypothesis, $e_k$ is an eigenvector of $T^\ast$, say $T^\ast e_k = \lambda e_k$.
-    Since $\mcal(T^\ast) = A^\ast$, this gives
+    Since $\MMM(T^\ast) = A^\ast$, this gives
     \[
         T^\ast e_k = \sum_{j=1}^n \bar{A_{k, j}} e_j = \lambda e_k,
     \]
@@ -148,8 +148,8 @@
 \end{soliff}
 
 \begin{exercise}{7b9}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
-    Prove that $T$ is normal if and only if there exists a polynomial $p \in \pcal(\cbb)$ such that $T^\ast = p(T)$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
+    Prove that $T$ is normal if and only if there exists a polynomial $p \in \PPP(\CC)$ such that $T^\ast = p(T)$.
 \end{exercise}
 
 \begin{soliff}
@@ -158,14 +158,14 @@
     If $T$ is normal, then by the complex spectral theorem, there exists an orthonormal basis of $V$ consisting of eigenvectors of $T$.
     Let $e_1, \ldots, e_n$ be such a basis, and let $\lambda_1, \ldots, \lambda_n$ be the corresponding eigenvalues.
     Of the eigenvalues, let $\mu_1, \ldots, \mu_m$ be the distinct ones.
-    By \exref{4-7}, there exists a polynomial $p \in \pcal(\cbb)$ such that $p(\mu_i) = \bar{\mu_i}$ for all $i \in \set{1, \ldots, m}$.
+    By \exref{4-7}, there exists a polynomial $p \in \PPP(\CC)$ such that $p(\mu_i) = \bar{\mu_i}$ for all $i \in \set{1, \ldots, m}$.
     Since each eigenvalue $\lambda_i$ is equal to some $\mu_j$, we have $p(\lambda_i) = \bar{\lambda_i}$ for all $i$.
     Because $T$ is normal and $T e_i = \lambda_i e_i$, we have $T^\ast e_i = \bar{\lambda_i} e_i$ by 7.21(e).
     Also, $p(T) e_i = p(\lambda_i) e_i = \bar{\lambda_i} e_i$.
     Hence, $T^\ast e_i = p(T) e_i$ for all $i$.
     Since $T^\ast$ and $p(T)$ agree on a basis of $V$, we have $T^\ast = p(T)$ by the linear map lemma.
 
-    \leftimp Suppose $T^\ast = p(T)$ for some polynomial $p \in \pcal(\cbb)$.
+    \leftimp Suppose $T^\ast = p(T)$ for some polynomial $p \in \PPP(\CC)$.
     Since $T$ commutes with $p(T)$, we have $T T^\ast = T p(T) = p(T) T = T^\ast T$, so $T$ is normal.
 \end{soliff}
 
@@ -180,7 +180,7 @@
 \begin{sol}
     Let $T \in \lin{V}$ be normal.
     By the complex spectral theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \ldots, \lambda_n$.
-    For each $i$, the fundamental theorem of algebra applied to the polynomial $z^2 - \lambda_i$ asserts the existence of $\mu_i \in \cbb$ such that $\mu_i^2 = \lambda_i$.
+    For each $i$, the fundamental theorem of algebra applied to the polynomial $z^2 - \lambda_i$ asserts the existence of $\mu_i \in \CC$ such that $\mu_i^2 = \lambda_i$.
     Let $S \in \lin{V}$ be the operator defined by $S e_i = \mu_i e_i$ for all $i$.
     Then
     \[
@@ -198,7 +198,7 @@
 
 \begin{sol}
     Let $T \in \lin{V}$ be self-adjoint.
-    By 7.29 (for $\fbb = \rbb$) or 7.31 (for $\fbb = \cbb$ by normality of $T$), there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \ldots, \lambda_n \in \fbb$.
+    By 7.29 (for $\FF = \RR$) or 7.31 (for $\FF = \CC$ by normality of $T$), there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \ldots, \lambda_n \in \FF$.
     By 7.12, these eigenvalues $\lambda_1, \ldots, \lambda_n$ are real.
     For each $i$, the polynomial $z^3 - \lambda_i$ has a real root $\mu_i$.
     Let $S \in \lin{V}$ be the operator defined by $S e_i = \mu_i e_i$ for all $i$.
@@ -226,19 +226,19 @@
 \end{sol}
 
 \begin{exercise}{7b13}
-    Without using the complex spectral theorem, use the version of Schur's theorem that applies to two commuting operators (take $\ecal = \set{T, T^\ast}$ in \exref{6b20}) to give a different proof that if $\fbb = \cbb$ and $T \in \lin{V}$ is normal, then $T$ has a diagonal matrix with respect to some orthonormal basis of $V$.
+    Without using the complex spectral theorem, use the version of Schur's theorem that applies to two commuting operators (take $\EEE = \set{T, T^\ast}$ in \exref{6b20}) to give a different proof that if $\FF = \CC$ and $T \in \lin{V}$ is normal, then $T$ has a diagonal matrix with respect to some orthonormal basis of $V$.
 \end{exercise}
 
 \begin{sol}
     Normality of $T$ implies that $T$ and $T^\ast$ commute.
     By \exref{6b20}, there exists an orthonormal basis of $V$ with respect to which both $T$ and $T^\ast$ have upper-triangular matrices.
-    By 7.9, $\mcal(T^\ast) = \mcal(T)^\ast$.
-    Since $\mcal(T)^\ast$ is upper-triangular, $\mcal(T)$ must be lower-triangular.
-    This forces $\mcal(T)$ to be diagonal.
+    By 7.9, $\MMM(T^\ast) = \MMM(T)^\ast$.
+    Since $\MMM(T)^\ast$ is upper-triangular, $\MMM(T)$ must be lower-triangular.
+    This forces $\MMM(T)$ to be diagonal.
 \end{sol}
 
 \begin{exercise}*{7b14}
-    Suppose $\fbb = \rbb$ and $T \in \lin{V}$.
+    Suppose $\FF = \RR$ and $T \in \lin{V}$.
     Prove that $T$ is self-adjoint if and only if all pairs of eigenvectors corresponding to distinct eigenvalues of $T$ are orthogonal and $V = E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T)$, where $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T$.
 
     \remark{This exercise adds another characterization to the real spectral theorem, where $T$ is self-adjoint if and only if the eigenvectors corresponding to distinct eigenvalues are orthogonal and $V$ decomposes as the direct sum of its eigenspaces.
@@ -259,7 +259,7 @@
 \end{soliff}
 
 \begin{exercise}*{7b15}
-    Suppose $\fbb = \cbb$ and $T \in \lin{V}$.
+    Suppose $\FF = \CC$ and $T \in \lin{V}$.
     Prove that $T$ is normal if and only if all pairs of eigenvectors corresponding to distinct eigenvalues of $T$ are orthogonal and $V = E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T)$, where $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T$.
 
     \remark{This has the same remark as \exref{7b14} but in the context of the complex spectral theorem.
@@ -272,58 +272,58 @@
 \end{sol}
 
 \begin{exercise}{7b16}
-    Suppose $\fbb = \cbb$ and $\ecal \subseteq \lin{V}$.
-    Prove that there is an orthonormal basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix if and only if $S$ and $T$ are commuting normal operators for all $S, T \in \ecal$.
+    Suppose $\FF = \CC$ and $\EEE \subseteq \lin{V}$.
+    Prove that there is an orthonormal basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix if and only if $S$ and $T$ are commuting normal operators for all $S, T \in \EEE$.
 
     \note{This exercise extends the complex spectral theorem to the context of a collection of commuting normal operators.}
 \end{exercise}
 
 \begin{soliff}
-    \rightimp By assumption, there exists an orthonormal basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix.
-    For each $T \in \ecal$, the diagonal matrix $\mcal(T)$ commutes with its conjugate transpose $\mcal(T)^\ast$.
-    By 7.9, we know $\mcal(T^\ast) = \mcal(T)^\ast$, so $\mcal(T)$ commutes with $\mcal(T^\ast)$, which implies that $T$ is normal.
-    By 3.43, for all $S, T \in \ecal$, we have
+    \rightimp By assumption, there exists an orthonormal basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix.
+    For each $T \in \EEE$, the diagonal matrix $\MMM(T)$ commutes with its conjugate transpose $\MMM(T)^\ast$.
+    By 7.9, we know $\MMM(T^\ast) = \MMM(T)^\ast$, so $\MMM(T)$ commutes with $\MMM(T^\ast)$, which implies that $T$ is normal.
+    By 3.43, for all $S, T \in \EEE$, we have
     \[
-        \mcal(ST) = \mcal(S)\mcal(T) = \mcal(T)\mcal(S) = \mcal(TS),
+        \MMM(ST) = \MMM(S)\MMM(T) = \MMM(T)\MMM(S) = \MMM(TS),
     \]
     so $ST = TS$.
 
-    \leftimp Taking $S = T$ in the hypothesis gives that each $T \in \ecal$ is normal.
-    By \exref{7b12} (Fuglede's theorem), for all $S, T \in \ecal$, $S T^\ast = T^\ast S$.
+    \leftimp Taking $S = T$ in the hypothesis gives that each $T \in \EEE$ is normal.
+    By \exref{7b12} (Fuglede's theorem), for all $S, T \in \EEE$, $S T^\ast = T^\ast S$.
     Then
     \[
         S^\ast T^\ast = (T S)^\ast = (S T)^\ast = T^\ast S^\ast,
     \]
     so $S^\ast$ and $T^\ast$ commute.
-    Letting $\ecal^\ast = \set{T^\ast : T \in \ecal}$, we see that $\ecal \cup \ecal^\ast$ is a set of commuting operators.
-    By \exref{6b20}, there exists an orthonormal basis of $V$ with respect to which every element of $\ecal \cup \ecal^\ast$ has an upper-triangular matrix.
-    For each $T \in \ecal$, both $\mcal(T)$ and $\mcal(T^\ast)$ are upper-triangular, and $\mcal(T^\ast) = \mcal(T)^\ast$ by 7.9.
-    Hence, $\mcal(T)$ is both upper-triangular and lower-triangular, which implies that $\mcal(T)$ is diagonal.
-    Therefore, there exists an orthonormal basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix.
+    Letting $\EEE^\ast = \set{T^\ast : T \in \EEE}$, we see that $\EEE \cup \EEE^\ast$ is a set of commuting operators.
+    By \exref{6b20}, there exists an orthonormal basis of $V$ with respect to which every element of $\EEE \cup \EEE^\ast$ has an upper-triangular matrix.
+    For each $T \in \EEE$, both $\MMM(T)$ and $\MMM(T^\ast)$ are upper-triangular, and $\MMM(T^\ast) = \MMM(T)^\ast$ by 7.9.
+    Hence, $\MMM(T)$ is both upper-triangular and lower-triangular, which implies that $\MMM(T)$ is diagonal.
+    Therefore, there exists an orthonormal basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix.
 \end{soliff}
 
 \begin{exercise}{7b17}
-    Suppose $\fbb = \rbb$ and $\ecal \subseteq \lin{V}$.
-    Prove that there is an orthonormal basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix if and only if $S$ and $T$ are commuting self-adjoint operators for all $S, T \in \ecal$.
+    Suppose $\FF = \RR$ and $\EEE \subseteq \lin{V}$.
+    Prove that there is an orthonormal basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix if and only if $S$ and $T$ are commuting self-adjoint operators for all $S, T \in \EEE$.
     
     \note{This exercise extends the real spectral theorem to the context of a collection of commuting self-adjoint operators.}
 \end{exercise}
 
 \begin{soliff}
-    \rightimp Fix an orthonormal basis of $V$ with respect to which every element of $\ecal$ has a diagonal matrix.
-    For any $T \in \ecal$, the matrix of $T$ with respect to this orthonormal basis is diagonal.
-    Moreover, 7.9 shows that $\mcal(T^\ast) = \mcal(T)^\ast = \mcal(T)$.
+    \rightimp Fix an orthonormal basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix.
+    For any $T \in \EEE$, the matrix of $T$ with respect to this orthonormal basis is diagonal.
+    Moreover, 7.9 shows that $\MMM(T^\ast) = \MMM(T)^\ast = \MMM(T)$.
     Since the matrices are equal and over the same orthonormal basis, it follows that $T = T^\ast$, so $T$ is self-adjoint.
-    Additionally, for any $S, T \in \ecal$, the matrices of $S$ and $T$ with respect to this orthonormal basis are diagonal, and diagonal matrices commute.
+    Additionally, for any $S, T \in \EEE$, the matrices of $S$ and $T$ with respect to this orthonormal basis are diagonal, and diagonal matrices commute.
     A similar argument from \exref{7b16} shows that $ST = TS$.
 
     \leftimp We proceed by strong induction on $\dim V = n$.
     If $n = 0$, the empty list is an orthonormal basis of $V$, and the statement holds trivially.
     Now assume that the result holds for any real inner product space of dimension less than $n$ and every collection of commuting self-adjoint operators on it.
-    If every $T \in \ecal$ is some scalar multiple of the identity, then any orthonormal basis of $V$ will diagonalize every element of $\ecal$, and the statement holds.
-    In particular, this holds even with $\ecal = \emptyset$.
+    If every $T \in \EEE$ is some scalar multiple of the identity, then any orthonormal basis of $V$ will diagonalize every element of $\EEE$, and the statement holds.
+    In particular, this holds even with $\EEE = \emptyset$.
 
-    Otherwise, choose $T \in \ecal$ that is not a scalar multiple of the identity.
+    Otherwise, choose $T \in \EEE$ that is not a scalar multiple of the identity.
     Let $\lambda_1, \ldots, \lambda_m$ be the distinct eigenvalues of $T$.
     By the real spectral theorem and \exref{7b14}, we may write
     \[
@@ -334,31 +334,31 @@
     Therefore, $m \geq 2$.
     For any $i$, nontriviality of each eigenspace implies that $\dim E(\lambda_i, T) = n - \sum_{j \neq i} \dim E(\lambda_j, T) \leq n - 1$.
 
-    We now claim that each eigenspace $E(\lambda_i, T)$ is invariant under every $S \in \ecal$.
-    To see this, let $v \in E(\lambda_i, T)$ and $S \in \ecal$.
+    We now claim that each eigenspace $E(\lambda_i, T)$ is invariant under every $S \in \EEE$.
+    To see this, let $v \in E(\lambda_i, T)$ and $S \in \EEE$.
     Then
     \[
         T(Sv) = S(Tv) = S(\lambda_i v) = \lambda_i (Sv),
     \]
     so $Sv \in E(\lambda_i, T)$.
-    Hence, each eigenspace $E(\lambda_i, T)$ is invariant under every $S \in \ecal$.
+    Hence, each eigenspace $E(\lambda_i, T)$ is invariant under every $S \in \EEE$.
 
-    Now consider each eigenspace under the inner product inherited from $V$, and let $\ecal_i = \set{S|_{E(\lambda_i, T)} : S \in \ecal}$.
+    Now consider each eigenspace under the inner product inherited from $V$, and let $\EEE_i = \set{S|_{E(\lambda_i, T)} : S \in \EEE}$.
     For any $u, w \in E(\lambda_i, T)$,
     \[
         \ip{S|_{E(\lambda_i, T)} u, w} = \ip{Su, w} = \ip{u, Sw} = \ip{u, S|_{E(\lambda_i, T)} w}
     \]
     so that each $S|_{E(\lambda_i, T)}$ is a self-adjoint operator on $E(\lambda_i, T)$.
-    Furthermore, for any $S|_{E(\lambda_i, T)}, R|_{E(\lambda_i, T)} \in \ecal_i$, we have
+    Furthermore, for any $S|_{E(\lambda_i, T)}, R|_{E(\lambda_i, T)} \in \EEE_i$, we have
     \[
         S|_{E(\lambda_i, T)} R|_{E(\lambda_i, T)} = (SR)|_{E(\lambda_i, T)} = (RS)|_{E(\lambda_i, T)} = R|_{E(\lambda_i, T)} S|_{E(\lambda_i, T)},
     \]
-    so $\ecal_i$ is a commuting family of self-adjoint operators on $E(\lambda_i, T)$.
-    Then the induction hypothesis applies to $E(\lambda_i, T)$ and $\ecal_i$, so there exists an orthonormal basis of $E(\lambda_i, T)$ with respect to which every element of $\ecal_i$ has a diagonal matrix.
+    so $\EEE_i$ is a commuting family of self-adjoint operators on $E(\lambda_i, T)$.
+    Then the induction hypothesis applies to $E(\lambda_i, T)$ and $\EEE_i$, so there exists an orthonormal basis of $E(\lambda_i, T)$ with respect to which every element of $\EEE_i$ has a diagonal matrix.
     By \exref{7b14}, concatenating these bases gives an orthonormal basis of $V$ since the eigenspaces are pairwise orthogonal, and $V$ is the direct sum of these eigenspaces.
-    Now let $S \in \ecal$.
+    Now let $S \in \EEE$.
     For each basis vector $e$ in this orthonormal basis, there exists an $i$ such that $e$ is one of the basis vectors of $E(\lambda_i, T)$.
-    Since $\mcal(S|_{E(\lambda_i, T)})$ is diagonal with respect to the chosen orthonormal basis of $E(\lambda_i, T)$, it follows that $S e = \mu_e e$ for some $\mu_e \in \rbb$.
+    Since $\MMM(S|_{E(\lambda_i, T)})$ is diagonal with respect to the chosen orthonormal basis of $E(\lambda_i, T)$, it follows that $S e = \mu_e e$ for some $\mu_e \in \RR$.
     Therefore, the matrix of $S$ with respect to this orthonormal basis is diagonal.
 \end{soliff}
 
@@ -373,9 +373,9 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the real inner product space $V = \rbb^2$ and the operator $T \in \lin{V}$ whose matrix with respect to the standard basis is
+    Consider the real inner product space $V = \RR^2$ and the operator $T \in \lin{V}$ whose matrix with respect to the standard basis is
     \[
-        \mcal(T) = 
+        \MMM(T) = 
         \begin{pmatrix}
             0 & -1 \\
             1 & 0
@@ -500,13 +500,13 @@
 \end{sol}
 
 \begin{exercise}{7b22}
-    Give an example of an operator $T \in \lin{\cbb^3}$ such that $2$ and $3$ are the only eigenvalues of $T$ and $T^2 - 5T + 6I \neq 0$.
+    Give an example of an operator $T \in \lin{\CC^3}$ such that $2$ and $3$ are the only eigenvalues of $T$ and $T^2 - 5T + 6I \neq 0$.
 \end{exercise}
 
 \begin{sol}
-    Consider $T \in \lin{\cbb^3}$ with matrix representation
+    Consider $T \in \lin{\CC^3}$ with matrix representation
     \[
-        \mcal(T) = 
+        \MMM(T) = 
         \begin{pmatrix}
             2 & 1 & 0 \\
             0 & 2 & 0 \\
@@ -521,7 +521,7 @@
 \end{sol}
 
 \begin{exercise}{7b23}
-    Suppose $T \in \lin{V}$ is self-adjoint, $\lambda \in \fbb$, and $\ep > 0$.
+    Suppose $T \in \lin{V}$ is self-adjoint, $\lambda \in \FF$, and $\ep > 0$.
     Suppose there exists $v \in V$ such that $\norm{v} = 1$ and
     \[
         \norm{Tv - \lambda v} < \ep.
@@ -532,10 +532,10 @@
 \end{exercise}
 
 \begin{sol}
-    If $\fbb = \rbb$, the real spectral theorem guarantees an orthonormal basis of eigenvectors. 
-    If $\fbb = \cbb$, then $T$ is normal, since $T$ is self-adjoint, and the complex spectral theorem guarantees an orthonormal basis of eigenvectors.
+    If $\FF = \RR$, the real spectral theorem guarantees an orthonormal basis of eigenvectors. 
+    If $\FF = \CC$, then $T$ is normal, since $T$ is self-adjoint, and the complex spectral theorem guarantees an orthonormal basis of eigenvectors.
     In either case, we obtain an orthonormal basis of eigenvectors $e_1, \ldots, e_n$ of $T$ with corresponding eigenvalues $\lambda_1, \ldots, \lambda_n$.
-    Hence, we may write $v = \sum_{i=1}^n \alpha_i e_i$ for scalars $\alpha_1, \ldots, \alpha_n \in \fbb$.
+    Hence, we may write $v = \sum_{i=1}^n \alpha_i e_i$ for scalars $\alpha_1, \ldots, \alpha_n \in \FF$.
     Since the basis is orthonormal and $\norm{v} = 1$, we have $\sum_{i=1}^n |\alpha_i|^2 = 1$.
     Then
     \[
@@ -560,9 +560,9 @@
 \begin{exercise}{7b24}
     Suppose $U$ is a finite-dimensional vector space and $T \in \lin{U}$.
     \begin{subexercises}
-        \item Suppose $\fbb = \rbb$.
+        \item Suppose $\FF = \RR$.
         Prove that $T$ is diagonalizable if and only if there is a basis of $U$ such that the matrix of $T$ with respect to this basis equals its transpose.
-        \item Suppose $\fbb = \cbb$.
+        \item Suppose $\FF = \CC$.
         Prove that $T$ is diagonalizable if and only if there is a basis of $U$ such that the matrix of $T$ with respect to this basis commutes with its conjugate transpose.
     \end{subexercises}
     \note{This exercise adds another equivalence to the list of conditions equivalent to diagonalizability in 5.55.}
@@ -572,12 +572,12 @@
     Since $U$ is only assumed to be a finite-dimensional vector space, we require an inner product to discuss orthonormality in the \leftimp direction of both parts.
     Hence, we prove the following lemma: there exists an inner product on $U$ that makes any basis $e_1, \ldots, e_n$ orthonormal.
 
-    Let $f_1, \ldots, f_n$ denote the standard basis of $\fbb^n$, and equip $\fbb^n$ with the Euclidean inner product.
-    Define $\phi \in \lin{U, \fbb^n}$ to be the unique linear map
+    Let $f_1, \ldots, f_n$ denote the standard basis of $\FF^n$, and equip $\FF^n$ with the Euclidean inner product.
+    Define $\phi \in \lin{U, \FF^n}$ to be the unique linear map
     \[
         \phi(e_i) = f_i \quad \text{for } i = 1, \ldots, n.
     \]
-    Then for any $u \in U$ and scalars $\alpha_1, \ldots, \alpha_n \in \fbb$ such that $u = \sum_{i=1}^n \alpha_i e_i$, we have $\phi(u) = \sum_{i=1}^n \alpha_i f_i$.
+    Then for any $u \in U$ and scalars $\alpha_1, \ldots, \alpha_n \in \FF$ such that $u = \sum_{i=1}^n \alpha_i e_i$, we have $\phi(u) = \sum_{i=1}^n \alpha_i f_i$.
     Additionally, if $\phi(u) = 0$, then $\alpha_i = 0$ for each $i$ so that $u = 0$.
     Hence, $\phi$ is injective.
     As in \exref{6a2}, applied verbatim to a linear map rather than a linear operator, we may define an inner product on $U$ as
@@ -593,25 +593,25 @@
 
         \leftimp Suppose there is a basis $e_1', \ldots, e_n'$ of $U$ such that the matrix of $T$ with respect to $e_1', \ldots, e_n'$ equals its transpose.
         By the lemma, there exists an inner product on $U$ that makes the basis $e_1', \ldots, e_n'$ orthonormal.
-        Let $\mcal(T)$ denote the matrix of $T$ with respect to the basis $e_1', \ldots, e_n'$; similarly for $\mcal(T^\ast)$.
-        By 7.9, $\mcal(T^\ast) = \mcal(T)^\ast$, and since all entries of $\mcal(T)$ are real, $\mcal(T)^\ast = \mcal(T)\trans$.
-        Moreover, the hypothesis gives $\mcal(T)\trans = \mcal(T)$.
-        Therefore, $\mcal(T^\ast) = \mcal(T)$ so that $T$ is self-adjoint.
+        Let $\MMM(T)$ denote the matrix of $T$ with respect to the basis $e_1', \ldots, e_n'$; similarly for $\MMM(T^\ast)$.
+        By 7.9, $\MMM(T^\ast) = \MMM(T)^\ast$, and since all entries of $\MMM(T)$ are real, $\MMM(T)^\ast = \MMM(T)\trans$.
+        Moreover, the hypothesis gives $\MMM(T)\trans = \MMM(T)$.
+        Therefore, $\MMM(T^\ast) = \MMM(T)$ so that $T$ is self-adjoint.
         By the real spectral theorem, $T$ has a diagonal matrix with respect to some orthonormal basis, hence $T$ is diagonalizable.
         \item \rightimp Suppose $T$ is diagonalizable.
         Then there exists a basis $v_1, \ldots, v_n$ of $U$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \ldots, \lambda_n$.
         By definition, $Tv_i = \lambda_i v_i$ for each $i = 1, \ldots, n$.
-        Let $A = \mcal(T, (v_1, \ldots, v_n))$ so that $A$ is a diagonal matrix with diagonal entries $\lambda_1, \ldots, \lambda_n$.
+        Let $A = \MMM(T, (v_1, \ldots, v_n))$ so that $A$ is a diagonal matrix with diagonal entries $\lambda_1, \ldots, \lambda_n$.
         It follows that $A^\ast$ is also a diagonal matrix with diagonal entries $\bar{\lambda_1}, \ldots, \bar{\lambda_n}$.
         Since diagonal matrices commute, we have $AA^\ast = A^\ast A$.
 
         \leftimp Suppose there is a basis $e_1'', \ldots, e_n''$ of $U$ such that the matrix of $T$ with respect to $e_1'', \ldots, e_n''$ commutes with its conjugate transpose.
         By the lemma, there exists an inner product on $U$ that makes the basis $e_1'', \ldots, e_n''$ orthonormal.
-        For any $S \in \lin{U}$, let $\mcal(S)$ denote the matrix of $S$ with respect to the basis $e_1'', \ldots, e_n''$.
-        By 7.9, $\mcal(T^\ast) = \mcal(T)^\ast$, and the hypothesis gives $\mcal(T)\mcal(T)^\ast = \mcal(T)^\ast \mcal(T)$.
+        For any $S \in \lin{U}$, let $\MMM(S)$ denote the matrix of $S$ with respect to the basis $e_1'', \ldots, e_n''$.
+        By 7.9, $\MMM(T^\ast) = \MMM(T)^\ast$, and the hypothesis gives $\MMM(T)\MMM(T)^\ast = \MMM(T)^\ast \MMM(T)$.
         By 3.43, we have
         \[
-            \mcal(TT^\ast) = \mcal(T) \mcal(T^\ast) = \mcal(T) \mcal(T)^\ast = \mcal(T)^\ast \mcal(T) = \mcal(T^\ast) \mcal(T) = \mcal(T^\ast T),
+            \MMM(TT^\ast) = \MMM(T) \MMM(T^\ast) = \MMM(T) \MMM(T)^\ast = \MMM(T)^\ast \MMM(T) = \MMM(T^\ast) \MMM(T) = \MMM(T^\ast T),
         \]
         so $TT^\ast = T^\ast T$, and hence $T$ is normal.
         By the complex spectral theorem, $T$ has a diagonal matrix with respect to some orthonormal basis of $U$, hence $T$ is diagonalizable. \qedhere
