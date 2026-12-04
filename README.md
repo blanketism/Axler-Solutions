@@ -1,6 +1,6 @@
 # Axler Linear Algebra Solutions Guide
 
-A structured set of LaTeX-based solutions for selected exercises from Sheldon Axler's linear algebra text.
+A structured set of LaTeX-based solutions for all exercises from Sheldon Axler's *Linear Algebra Done Right*, 4th ed.
 
 ## Purpose
 
@@ -36,3 +36,10 @@ Use this material responsibly:
 ## Feedback
 
 Corrections, suggestions, and clarity improvements are welcome.
+
+## License
+
+The solutions in this repository are licensed under the
+[Creative Commons Attribution 4.0 International License](LICENSE.txt) (CC BY 4.0).
+Exercise statements are reproduced, with minor typographical changes, from Sheldon Axler, *Linear Algebra Done Right*, 4th ed. (Springer, 2024), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+They are not covered by this repository's license and may not be used commercially.
