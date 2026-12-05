@@ -1,45 +1,62 @@
-# Axler Linear Algebra Solutions Guide
+# Sheldon Axler's _Linear Algebra Done Right_ Unofficial Solutions Manual
 
-A structured set of LaTeX-based solutions for all exercises from Sheldon Axler's *Linear Algebra Done Right*, 4th ed.
+[📄 Latest Build](https://blanketism.github.io/Axler-Solutions/axler-ladr-exercises.pdf)
 
-## Purpose
+An unofficial, community-driven LaTeX solutions manual for Sheldon Axler's _Linear Algebra Done Right_, Fourth Edition.
 
-This repository is designed for students who are reading Axler and want:
-
-- clear, written solution strategies
-- concise mathematical exposition
-- a chapter-by-chapter reference while studying
-
-The goal is to support learning, not replace independent problem solving.
-
-## How To Use This Guide Effectively
+## How to Use
 
 - Attempt each exercise on your own first.
-- Compare your reasoning with the solution here.
-- Focus on method and structure, not just final answers.
-- Rework difficult problems after reading the solution.
-
-## Repository Structure
-
-- `axler_lin_alg.tex`: main LaTeX document
-- `exercises/`: chapter-specific solution files
-- `appendix/`: contains alternate solutions
+- Focus on your methods and structure, not just the final answer.
+- Compare your reasoning with the solution.
+  If there are differences, try to understand why.
 
 ## Academic Integrity
 
-Use this material responsibly:
+This material is to be used responsibly:
 
-- do not submit these solutions as your own coursework
-- use the writeups to check understanding and fill conceptual gaps
-- cite this repository if your institution requires attribution
+- Do not submit these solutions as your own coursework.
+- The write-ups are provided only to supplement understanding.
+- Respect your instructor's policies regarding external reference material.
+- This guide is unofficial and may contain errors.
+  Verify each step yourself before relying on it.
 
-## Feedback
+## Repository Contents
 
-Corrections, suggestions, and clarity improvements are welcome.
+- `.githooks/`: contains `prepare-commit-msg` for automated commit messages.
+- `.github/workflows/`: contains the workflow that compiles the manual and deploys it to GitHub Pages.
+- `exercises/`: solution files, organized by chapter and section.
+- `exercises-alternate/`: alternate solutions to exercises, including those provided by community contributors.
+- `extra-text/`: contains `preface.tex`, the introduction to the manual.
+- `axler-ladr-exercises.tex`: main `.tex` file to be compiled.
 
-## License
+## Building
 
-The solutions in this repository are licensed under the
-[Creative Commons Attribution 4.0 International License](LICENSE.txt) (CC BY 4.0).
-Exercise statements are reproduced, with minor typographical changes, from Sheldon Axler, *Linear Algebra Done Right*, 4th ed. (Springer, 2024), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The PDF is built automatically on every push to `main`.
+To build the project locally, you will need the `.cls` and `.sty` files from [base-tex-files](https://github.com/blanketism/base-tex-files).
+
+## Contributing
+
+Corrections, suggestions, and improvements are more than welcome.
+The main channels of communication are [Discord](https://discord.gg/qecQk37vfm), [Reddit](https://www.reddit.com/user/ansv9a8fdh3/), and GitHub [issues](https://github.com/blanketism/Axler-Solutions/issues) and [pull requests](https://github.com/blanketism/Axler-Solutions/pulls).
+If you are going through GitHub:
+
+- For issues, title the issue with the relevant exercise number.
+  In the body, describe the incorrect argument, and include a corrected one if you have it.
+- For pull requests, rewrite the incorrect solution in the relevant `.tex` file, and I will update it to use my macros.
+
+Thank you to those who offer their time and resources for further development of the manual.
+
+## License, Attribution and Disclaimer
+
+The solutions in this repository are licensed under the [Creative Commons Attribution 4.0 International License](LICENSE.txt) (CC BY 4.0).
+
+Exercise statements are reproduced, with minor typographical changes, from Sheldon Axler, _Linear Algebra Done Right_, 4th ed. (Springer, 2024), licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 They are not covered by this repository's license and may not be used commercially.
+Because the compiled PDF contains these statements, the PDF as a whole may not be used commercially either.
+
+This is an independent educational project intended solely as a study aid.
+It is not affiliated with, sponsored by, or endorsed by the author or the publisher.
+The materials are provided "as is," without warranty of any kind regarding mathematical accuracy or completeness.
+
+© 2026 blanketism
