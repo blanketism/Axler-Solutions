@@ -355,12 +355,12 @@
 
 \begin{exercise}{6a18}
     \begin{subexercises}
-        \item Suppose $f: [1, \infty) \to [0, \infty)$ is continuous.
+        \item Suppose $f \colon [1, \infty) \to [0, \infty)$ is continuous.
         Show that
         \[
             \left(\int_1^{\infty} f\right)^2 \leq \int_1^{\infty} x^2(f(x))^2 \dd x.
         \]
-        \item For which continuous functions $f: [1, \infty) \to [0, \infty)$ is the inequality in (a) an equality with both sides finite?
+        \item For which continuous functions $f \colon [1, \infty) \to [0, \infty)$ is the inequality in (a) an equality with both sides finite?
     \end{subexercises}
 \end{exercise}
 
@@ -630,7 +630,7 @@
 \begin{exercise}{6a28}
     A norm on a vector space $U$ is a function
     \[
-        \norm{\cdot} : U \to [0, \infty)
+        \norm{\cdot} \colon U \to [0, \infty)
     \]
     such that $\norm{u} = 0$ if and only if $u = 0$, $\norm{\alpha u} = |\alpha|\,\norm{u}$ for all $\alpha \in \FF$ and all $u \in U$, and $\norm{u + v} \leq \norm{u} + \norm{v}$ for all $u, v \in U$.
     Prove that a norm satisfying the parallelogram equality comes from an inner product (in other words, show that if $\norm{\cdot}$ is a norm on $U$ satisfying the parallelogram equality, then there is an inner product $\ip{\cdot, \cdot}$ on $U$ such that $\norm{u} = \ip{u, u}^{1/2}$ for all $u \in U$).
@@ -946,7 +946,7 @@
         Show that $\ip{f'(t), f(t)} = 0$ for every $t \in \RR$.
         \item Interpret the result in (b) geometrically in terms of the tangent vector to a curve lying on a sphere in $\RR^n$ centered at the origin.
     \end{subexercises}
-    \note{A function $f: \RR \to \RR^n$ is called differentiable if there exist differentiable functions $f_1, \ldots, f_n$ from $\RR$ to $\RR$ such that $f(t) = (f_1(t), \ldots, f_n(t))$ for each $t \in \RR$.
+    \note{A function $f \colon \RR \to \RR^n$ is called differentiable if there exist differentiable functions $f_1, \ldots, f_n$ from $\RR$ to $\RR$ such that $f(t) = (f_1(t), \ldots, f_n(t))$ for each $t \in \RR$.
     Furthermore, for each $t \in \RR$, the derivative $f'(t) \in \RR^n$ is defined by $f'(t) = (f_1'(t), \ldots, f_n'(t))$.}
 \end{exercise}
 

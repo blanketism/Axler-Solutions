@@ -116,7 +116,7 @@
 \end{exercise}
 
 \begin{sol}
-    Define a map $\Phi: (V_1 \times \cdots \times V_m)' \to V_1' \times \cdots \times V_m'$ by
+    Define a map $\Phi \colon (V_1 \times \cdots \times V_m)' \to V_1' \times \cdots \times V_m'$ by
     \[
     	\Phi(\phi) = (\phi_1, \ldots, \phi_m),
     \]
@@ -144,7 +144,7 @@
 
 \begin{exercise}{3f8}
     Suppose $v_1, \ldots, v_n$ is a basis of $V$ and $\phi_1, \ldots, \phi_n$ is the dual basis of $V'$.
-	Define $\Gamma: V \to \FF^n$ and $\Lambda: \FF^n \to V$ by
+	Define $\Gamma \colon V \to \FF^n$ and $\Lambda \colon \FF^n \to V$ by
     \[
     	\Gamma(v) = (\phi_1(v), \ldots, \phi_n(v)) \quad \text{and} \quad \Lambda(a_1, \ldots, a_n) = a_1 v_1 + \cdots + a_n v_n.
     \]
@@ -318,7 +318,7 @@
 \end{sol}
 
 \begin{exercise}{3f14}
-    Define $T: \RR^3 \to \RR^2$ by
+    Define $T \colon \RR^3 \to \RR^2$ by
     \[
     	T(x, y, z) = (4x + 5y + 6z, 7x + 8y + 9z).
     \]
@@ -348,7 +348,7 @@
 \end{solenum}
 
 \begin{exercise}{3f15}
-    Define $T: \PPP(\RR) \to \PPP(\RR)$ by
+    Define $T \colon \PPP(\RR) \to \PPP(\RR)$ by
     \[
     	(Tp)(x) = x^2 p(x) + p''(x)
     \]
@@ -440,7 +440,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $\Phi: \lin{V, W} \to \lin{W', V'}$ be the map defined by $\Phi(T) = T'$.
+    Let $\Phi \colon \lin{V, W} \to \lin{W', V'}$ be the map defined by $\Phi(T) = T'$.
 	We need to show that $\Phi$ is linear, injective, and surjective.
 
     Linearity: For $T_1, T_2 \in \lin{V, W}$ and $a \in \FF$, we have
@@ -607,7 +607,7 @@
 
 \begin{exercise}{3f24}
     Suppose $V$ is finite-dimensional and $v_1, \ldots, v_m \in V$.
-	Define a linear map $\Gamma: V' \to \FF^m$ by $\Gamma(\phi) = (\phi(v_1), \ldots, \phi(v_m))$.
+	Define a linear map $\Gamma \colon V' \to \FF^m$ by $\Gamma(\phi) = (\phi(v_1), \ldots, \phi(v_m))$.
     \begin{subexercises}
         \item Prove that $v_1, \ldots, v_m$ spans $V$ if and only if $\Gamma$ is injective.
         \item Prove that $v_1, \ldots, v_m$ is linearly independent if and only if $\Gamma$ is surjective.
@@ -644,7 +644,7 @@
 
 \begin{exercise}{3f25}
     Suppose $V$ is finite-dimensional and $\phi_1, \ldots, \phi_m \in V'$.
-	Define a linear map $\Gamma: V \to \FF^m$ by $\Gamma(v) = (\phi_1(v), \ldots, \phi_m(v))$.
+	Define a linear map $\Gamma \colon V \to \FF^m$ by $\Gamma(v) = (\phi_1(v), \ldots, \phi_m(v))$.
     \begin{subexercises}
         \item Prove that $\phi_1, \ldots, \phi_m$ spans $V'$ if and only if $\Gamma$ is injective.
         \item Prove that $\phi_1, \ldots, \phi_m$ is linearly independent if and only if $\Gamma$ is surjective.
@@ -797,7 +797,7 @@
 
 \begin{sol}
     Let $\phi_1, \ldots, \phi_n$ be a basis of $V'$.
-	From \exref{3f25}, there exists a map $\Gamma : V \to \FF^n$ that is an isomorphism, since $\phi_1, \ldots, \phi_n$ is a basis for $V'$.
+	From \exref{3f25}, there exists a map $\Gamma \colon V \to \FF^n$ that is an isomorphism, since $\phi_1, \ldots, \phi_n$ is a basis for $V'$.
 	Let $e_1, \ldots, e_n$ be the standard basis of $\FF^n$.
 	Since $\Gamma$ is an isomorphism, there exist $v_1, \ldots, v_n \in V$ such that $\Gamma(v_i) = e_i$ for each $i = 1, \ldots, n$.
 	We claim that $v_1, \ldots, v_n$ is a basis of $V$ whose dual basis is $\phi_1, \ldots, \phi_n$.
@@ -821,7 +821,7 @@
 
 \begin{exercise}{3f31}
     Suppose $U$ is a subspace of $V$.
-	Let $i: U \to V$ be the inclusion map defined by $i(u) = u$.
+	Let $i \colon U \to V$ be the inclusion map defined by $i(u) = u$.
 	Thus, $i' \in \lin{V', U'}$.
     \begin{subexercises}
         \item Show that $\nul i' = U^0$.
@@ -852,14 +852,14 @@
     Since $\range i'$ is a subspace of $U'$ and has the same dimension, we conclude that $\range i' = U'$, as desired.
     \item From part (a), we have $\nul i' = U^0$.
 	Then we know that $V' / U^0$ is isomorphic to $\range i'$.
-	Then the induced map $\tilde{i'}: V' / U^0 \to \range i'$ defined by $\tilde{i'}(\phi + U^0) = i'(\phi)$ is an isomorphism.
+	Then the induced map $\tilde{i'} \colon V' / U^0 \to \range i'$ defined by $\tilde{i'}(\phi + U^0) = i'(\phi)$ is an isomorphism.
 	Since $\range i' = U'$ by part (b), we conclude that $i'$ induces an isomorphism from $V' / U^0$ onto $U'$, as desired.
 \end{solenum}
 
 \begin{exercise}{3f32}
     The \textbf{double dual space} of $V$, denoted by $V''$, is defined to be the dual space of $V'$.
 	In other words, $V'' = (V')'$.
-	Define $\Lambda: V \to V''$ by
+	Define $\Lambda \colon V \to V''$ by
     \[
     	(\Lambda v)(\phi) = \phi(v)
     \]
@@ -909,7 +909,7 @@
 
 \begin{exercise}{3f33}
     Suppose $U$ is a subspace of $V$.
-	Let $\pi: V \to V / U$ be the usual quotient map.
+	Let $\pi \colon V \to V / U$ be the usual quotient map.
 	Thus, $\pi' \in \lin{(V / U)', V'}$.
     \begin{subexercises}
         \item Show that $\pi'$ is injective.
@@ -929,7 +929,7 @@
     
     To see the other inclusion, let $\psi \in U^0$.
 	We want to find $\phi \in (V / U)'$ such that $\pi'(\phi) = \psi$.
-	Define $\phi: V / U \to \FF$ by $\phi(v + U) = \psi(v)$ for each $v \in V$.
+	Define $\phi \colon V / U \to \FF$ by $\phi(v + U) = \psi(v)$ for each $v \in V$.
 	We need to check that $\phi$ is well-defined.
 	If $v + U = w + U$, then $v - w \in U$, so $\psi(v - w) = 0$, which implies that $\psi(v) = \psi(w)$.
 	Hence, $\phi$ is well-defined.
@@ -942,6 +942,6 @@
 	Hence, $U^0 \subseteq \range \pi'$, and we conclude that $\range \pi' = U^0$.
     \item From part (a), we have $\pi'$ is injective.
 	From part (b), we have $\range \pi' = U^0$.
-	Then the induced map $\tilde{\pi'}: (V / U)' \to U^0$ defined by $\tilde{\pi'}(\phi) = \pi'(\phi)$ is an isomorphism.
+	Then the induced map $\tilde{\pi'} \colon (V / U)' \to U^0$ defined by $\tilde{\pi'}(\phi) = \pi'(\phi)$ is an isomorphism.
 	Hence, $\pi'$ is an isomorphism from $(V / U)'$ onto $U^0$, as desired.
 \end{solenum}

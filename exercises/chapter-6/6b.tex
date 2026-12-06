@@ -159,7 +159,7 @@
 \end{sol}
 
 \begin{exercise}{6b5}
-    Suppose $f : [-\pi, \pi] \to \RR$ is continuous.
+    Suppose $f \colon [-\pi, \pi] \to \RR$ is continuous.
     For each nonnegative integer $k$, define
     \[
         a_k = \frac{1}{\sqrt{\pi}} \int_{-\pi}^{\pi} f(x) \cos(kx)\dd x \quad \text{and} \quad b_k = \frac{1}{\sqrt{\pi}} \int_{-\pi}^{\pi} f(x) \sin(kx)\dd x.
@@ -168,7 +168,7 @@
     \[
         \frac{a_0^2}{2} + \sum_{k=1}^{\infty} (a_k^2 + b_k^2) \leq \int_{-\pi}^{\pi} f^2.
     \]
-    \note{The inequality above is actually an equality for all continuous functions $f : [-\pi, \pi] \to \RR$.
+    \note{The inequality above is actually an equality for all continuous functions $f \colon [-\pi, \pi] \to \RR$.
     However, proving that this inequality is an equality involves Fourier series techniques beyond the scope of this book.}
 \end{exercise}
 
@@ -533,7 +533,7 @@
 
 \begin{sol}
     Let $U = \spn(u_1, \ldots, u_m)$.
-    Since $u_1, \ldots, u_m$ is a basis of $U$, there exists a unique linear functional $f : U \to \FF$ satisfying $f(u_k) = 1$ for all $k \in \set{1, \ldots, m}$.
+    Since $u_1, \ldots, u_m$ is a basis of $U$, there exists a unique linear functional $f \colon U \to \FF$ satisfying $f(u_k) = 1$ for all $k \in \set{1, \ldots, m}$.
     Because $U$ is a finite-dimensional inner product space (with the inner product inherited from $V$), the Riesz representation theorem provides a unique $v \in U$ such that $f(u) = \ip{u, v}$ for all $u \in U$.
     In particular, $\ip{u_k, v} = f(u_k) = 1$ for all $k$.
 \end{sol}
@@ -551,7 +551,7 @@
 \end{exercise}
 
 \begin{sol}
-    For each $k \in \{1, \ldots, n\}$, since $v_1, \ldots, v_n$ is a basis of $V$, there is a unique linear functional $f_k : V \to \FF$ satisfying $f_k(v_j) = \delta_{jk}$ for all $j \in \{1, \ldots, n\}$.
+    For each $k \in \{1, \ldots, n\}$, since $v_1, \ldots, v_n$ is a basis of $V$, there is a unique linear functional $f_k \colon V \to \FF$ satisfying $f_k(v_j) = \delta_{jk}$ for all $j \in \{1, \ldots, n\}$.
     By the Riesz representation theorem, there exists a unique $u_k \in V$ such that $f_k(v) = \ip{v, u_k}$ for all $v \in V$.
     In particular, $\ip{v_j, u_k} = f_k(v_j) = \delta_{jk}$.
     The list $u_1, \ldots, u_n$ is linearly independent because if $c_1 u_1 + \cdots + c_n u_n = 0$, then for each $j$,

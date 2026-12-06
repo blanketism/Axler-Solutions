@@ -402,7 +402,7 @@
 	It follows that $u = 0$ as well, proving that the sum is direct.
 	Therefore, $V = U \oplus W$.
 
-    Consider the map $T : V \to U \times (V/U)$ given by $Tv = (u, v + U)$, where $v = u + w$ with $u \in U$ and $w \in W$.
+    Consider the map $T \colon V \to U \times (V/U)$ given by $Tv = (u, v + U)$, where $v = u + w$ with $u \in U$ and $w \in W$.
 	This map is well-defined because the decomposition $v = u + w$ is unique.
 	It is linear, injective, and surjective, hence an isomorphism.
 	Therefore, $V \cong U \times (V/U)$.
@@ -479,7 +479,7 @@
 
 \begin{sol}
     Since $\dim V / U = \dim \FF = 1$, there exists some isomorphism $\psi \in \lin{V /U, \FF}$.
-	Let $\pi: V \to V / U$ be the quotient map.
+	Let $\pi \colon V \to V / U$ be the quotient map.
 	Define $\phi = \psi \circ \pi \in \lin{V, \FF}$.
 	Suppose $\phi(v) = 0$.
 	Then $\psi(\pi(v)) = 0$, which implies $\pi(v) = 0$ since $\psi$ is an isomorphism.
@@ -498,7 +498,7 @@
 
 \begin{solenum}
     \item Suppose $W$ is a finite-dimensional subspace of $V$ and $V = U + W$.
-	Let $\pi: V \to V / U$ be the quotient map, and consider the restriction $\pi|_W : W \to V / U$.
+	Let $\pi \colon V \to V / U$ be the quotient map, and consider the restriction $\pi|_W \colon W \to V / U$.
 	To see that $\range(\pi|_W) = V / U$, note that for any $v + U \in V / U$, we can write $v = u + w$ for some $u \in U$ and $w \in W$.
 	Then $\pi(v) = \pi(u + w) = \pi(u) + \pi(w) = 0 + \pi(w) = \pi(w)$, so $v + U = \pi(w) \in \range(\pi|_W)$.
 	Hence, $\range(\pi|_W) = V / U$.
@@ -552,7 +552,7 @@
 	Then for any $u \in U$, we have $T(u) = S(\pi(u)) = S(0) = 0$, so $U \subseteq \nul T$.
 
     Conversely, suppose $U \subseteq \nul T$.
-	Define $S: V / U \to W$ by $S(v + U) = T(v)$.
+	Define $S \colon V / U \to W$ by $S(v + U) = T(v)$.
 	This is well-defined because if $v + U = v' + U$, then $v - v' \in U \subseteq \nul T$, so $T(v) = T(v')$.
 	It is straightforward to check that $S$ is linear and that $T = S \circ \pi$.
 \end{sol}

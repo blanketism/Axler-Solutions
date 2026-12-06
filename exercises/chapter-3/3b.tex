@@ -690,7 +690,7 @@
 
 \begin{sol}
     Suppose $\nul S \subseteq \nul T$.
-	Define a linear map $R: \range S \to W$ by $R(Sv) = Tv$ for all $v \in V$.
+	Define a linear map $R \colon \range S \to W$ by $R(Sv) = Tv$ for all $v \in V$.
 	We need to show that $R$ is well-defined.
 	Suppose $Sv_1 = Sv_2$ for some $v_1, v_2 \in V$.
 	Then $S(v_1 - v_2) = 0$, which implies that $v_1 - v_2 \in \nul S$.
@@ -925,7 +925,7 @@
 
 \begin{exercise}{3b32}
     Suppose $V$ is finite-dimensional with $\dim V > 1$.
-	Show that if $\phi: \lin{V} \to \FF$ is a linear map such that $\phi(ST) = \phi(S)\phi(T)$ for all $S, T \in \lin{V}$, then $\phi = 0$.
+	Show that if $\phi \colon \lin{V} \to \FF$ is a linear map such that $\phi(ST) = \phi(S)\phi(T)$ for all $S, T \in \lin{V}$, then $\phi = 0$.
     
     \note{The description of the two-sided ideals of $\lin{V}$ given by \exref{3a17} might be useful.}
 \end{exercise}
@@ -947,7 +947,7 @@
 
 \begin{exercise}{3b33}
     Suppose that $V$ and $W$ are real vector spaces and $T \in \lin{V, W}$.
-	Define $T_\CC: V_\CC \to W_\CC$ by
+	Define $T_\CC \colon V_\CC \to W_\CC$ by
     \[
     	T_\CC(u + iv) = Tu + iTv
     \]

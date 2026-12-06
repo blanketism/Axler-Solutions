@@ -205,7 +205,7 @@
 \end{sol}
 
 \begin{exercise}{3d9}
-    Suppose $V$ is finite-dimensional and $T: V \to W$ is a surjective linear map of $V$ onto $W$.
+    Suppose $V$ is finite-dimensional and $T \colon V \to W$ is a surjective linear map of $V$ onto $W$.
 	Prove that there is a subspace $U$ of $V$ such that $T|_U$ is an isomorphism of $U$ onto $W$.
     
     \note{Here $T|_U$ means the function $T$ restricted to $U$.
@@ -239,7 +239,7 @@
         \item Show that $\EEE$ is a subspace of $\lin{V, W}$.
         \item Find a formula for $\dim \EEE$ in terms of $\dim V$, $\dim W$, and $\dim U$.
     \end{subexercises}
-    \hint{Define $\Phi: \lin{V, W} \to \lin{U, W}$ by $\Phi(T) = T|_U$.
+    \hint{Define $\Phi \colon \lin{V, W} \to \lin{U, W}$ by $\Phi(T) = T|_U$.
 	What is $\nul \Phi$.
 	What is $\range \Phi$?}
 \end{exercise}
@@ -252,7 +252,7 @@
 	For any $u \in U$, we have $(S + T)u = Su + Tu = 0 + 0 = 0$, so $S + T \in \EEE$.
 	Similarly, $(\alpha T)u = \alpha (Tu) = \alpha \cdot 0 = 0$, so $\alpha T \in \EEE$.
 	Therefore, $\EEE$ is a subspace of $\lin{V, W}$.
-    \item Consider the linear map $\Phi: \lin{V, W} \to \lin{U, W}$ defined by $\Phi(T) = T|_U$.
+    \item Consider the linear map $\Phi \colon \lin{V, W} \to \lin{U, W}$ defined by $\Phi(T) = T|_U$.
 	Let $T \in \lin{V, W}$ such that $\Phi(T) = T|_U = 0$.
 	Then $T|_U = 0$ implies that for every $u \in U$, we have $Tu = 0$, i.e., $U \subseteq \nul T$.
 	Hence, $T \in \EEE$, showing that $\nul \Phi \subseteq \EEE$.
@@ -417,7 +417,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $T : \lin{\FF, V} \to V$ be defined by $T(\alpha) = \alpha(1)$ for $\alpha \in \lin{\FF, V}$.
+    Let $T \colon \lin{\FF, V} \to V$ be defined by $T(\alpha) = \alpha(1)$ for $\alpha \in \lin{\FF, V}$.
 	We first show that $T$ is a linear map.
 	Let $\alpha, \beta \in \lin{\FF, V}$ and $\lambda \in \FF$.
 	Then
@@ -508,7 +508,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $T : \PPP_n(\RR) \to \PPP_n(\RR)$ be defined by
+    Let $T \colon \PPP_n(\RR) \to \PPP_n(\RR)$ be defined by
     \[
     	Tp = (x^2 + x) p'' + 2x p' + p(3)
     \]
@@ -574,13 +574,13 @@
 
 \begin{solenum}
     \item Suppose the trivial solution $0 \in \FF^{n, 1}$ is the only solution to the homogeneous system of equations.
-	Then $\nul T = \set 0$, where $T : \FF^{n, 1} \to \FF^{n, 1}$ is defined by $Tx = Ax$ for $x \in \FF^{n, 1}$.
+	Then $\nul T = \set 0$, where $T \colon \FF^{n, 1} \to \FF^{n, 1}$ is defined by $Tx = Ax$ for $x \in \FF^{n, 1}$.
 	Since $\nul T = \set 0$, then $T$ is injective.
 	Since $\FF^{n, 1}$ is finite-dimensional, then $T$ is surjective, hence invertible.
 	Then for every $c_1, \ldots, c_n \in \FF$, there exists some $x \in \FF^{n, 1}$ such that $Tx = c$, where $c$ is the column vector with entries $c_1, \ldots, c_n$.
 	Hence, there exists a solution to the system of equations.
     \item Suppose for every $c_1, \ldots, c_n \in \FF$, there exists a solution to the system of equations.
-	Then $T : \FF^{n, 1} \to \FF^{n, 1}$ defined by $Tx = Ax$ for $x \in \FF^{n, 1}$ is surjective.
+	Then $T \colon \FF^{n, 1} \to \FF^{n, 1}$ defined by $Tx = Ax$ for $x \in \FF^{n, 1}$ is surjective.
 	Since $\FF^{n, 1}$ is finite-dimensional, then $T$ is injective.
 	Hence, the trivial solution is the only solution to the homogeneous system of equations.
 \end{solenum}
@@ -632,7 +632,7 @@
 \end{exercise}
 
 \begin{sol}
-    Let $T : \FF^{n, 1} \to \FF^{n, 1}$ be defined by $Tx = Ax$ for $x \in \FF^{n, 1}$.
+    Let $T \colon \FF^{n, 1} \to \FF^{n, 1}$ be defined by $Tx = Ax$ for $x \in \FF^{n, 1}$.
 	Since $AB = I$, then $T$ is surjective.
 	Since $\FF^{n, 1}$ is finite-dimensional, surjectivity implies injectivity.
 	Hence, $T$ is invertible, and $T(Bx) = x = T(T\inv x)$.

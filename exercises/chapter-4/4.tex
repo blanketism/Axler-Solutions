@@ -60,7 +60,7 @@
 
 \begin{exercise}{4-3}
     Suppose $V$ is a complex vector space and $\phi \in V'$.
-	Define $\sigma: V \to \RR$ by $\sigma(v) = \Re \phi(v)$ for each $v \in V$.
+	Define $\sigma \colon V \to \RR$ by $\sigma(v) = \Re \phi(v)$ for each $v \in V$.
 	Show that
     \[
     	\phi(v) = \sigma(v) - i\sigma(iv)
@@ -142,7 +142,7 @@
 \end{exercise}
 
 \begin{sol}
-    Consider the linear map $T: \PPP_m(\FF) \to \FF^{m + 1}$ defined by
+    Consider the linear map $T \colon \PPP_m(\FF) \to \FF^{m + 1}$ defined by
     \[
     	T(p) = (p(z_1), \ldots, p(z_{m + 1})).
     \]
@@ -180,7 +180,7 @@
 \end{sol}
 
 \begin{exercise}{4-10}
-    For $p \in \PPP(\RR)$, define $Tp: \RR \to \RR$ by
+    For $p \in \PPP(\RR)$, define $Tp \colon \RR \to \RR$ by
     \[
         (Tp)(x) =
         \begin{cases}
@@ -189,7 +189,7 @@
         \end{cases}
     \]
     for each $x \in \RR$.
-	Show that $Tp \in \PPP(\RR)$ for every polynomial $p \in \PPP(\RR)$ and also show that $T: \PPP(\RR) \to \PPP(\RR)$ is a linear map.
+	Show that $Tp \in \PPP(\RR)$ for every polynomial $p \in \PPP(\RR)$ and also show that $T \colon \PPP(\RR) \to \PPP(\RR)$ is a linear map.
 \end{exercise}
 
 \begin{sol}
@@ -215,7 +215,7 @@
 
 \begin{exercise}*{4-11}
     Suppose $p \in \PPP(\CC)$.
-	Define $q: \CC \to \CC$ by
+	Define $q \colon \CC \to \CC$ by
     \[
     	q(z) = p(z) \bar{p(\bar{z})}.
     \]
@@ -272,7 +272,7 @@
     Now let $r \in \PPP(\FF)$.
 	By the division algorithm for polynomials, there exist unique polynomials $q_0 \in \PPP(\FF)$ and $s \in \PPP(\FF)$ with $\deg s < \deg p$ such that $r = pq_0 + s$.
 	This shows that every polynomial in $\PPP(\FF)$ can be written as an element of $U$ plus a polynomial of degree less than $\deg p$.
-	Consider the map $T : \PPP_{\deg p - 1}(\FF) \to \PPP(\FF) / U$ defined by $T(s) = s + U$.
+	Consider the map $T \colon \PPP_{\deg p - 1}(\FF) \to \PPP(\FF) / U$ defined by $T(s) = s + U$.
 	This map is linear and surjective, and $\nul T$ is trivial since if $s + U = U$, then $s \in U$, which implies $s = pq$ for some $q \in \PPP(\FF)$.
 	Then
     \[
@@ -291,7 +291,7 @@
     	rp + sq = 1.
     \]
     \begin{subexercises}
-        \item Define $T: \PPP_{n-1}(\CC) \times \PPP_{m-1}(\CC) \to \PPP_{m+n-1}(\CC)$ by
+        \item Define $T \colon \PPP_{n-1}(\CC) \times \PPP_{m-1}(\CC) \to \PPP_{m+n-1}(\CC)$ by
         \[
         	T(r, s) = rp + sq.
         \]
