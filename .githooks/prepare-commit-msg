@@ -5,101 +5,213 @@ import subprocess
 import sys
 from collections import defaultdict
 
-EXERCISE_RE = re.compile(r"\\begin\{exercise\}[\{\[]([^}\]]+)[\}\]]")
-UNLABELED_RE = re.compile(r"\\begin\{exercise\}(?![\{\[])")
+# \begin{exercise}[*][!][Title]{1a5}: flags in either order, optional title
+EXERCISE_RE = re.compile(r"\\begin\{exercise\}[*!]*(?:\[[^\]]*\])?\{([^}]+)\}")
+EXERCISE_ANY_RE = re.compile(r"\\begin\{exercise\}")
+EXERCISE_END_RE = re.compile(r"\\end\{exercise\}")
 SOL_START_RE = re.compile(r"\\begin\{(?:sol|solenum|solitem|soliff)\}")
 SOL_END_RE = re.compile(r"\\end\{(?:sol|solenum|solitem|soliff)\}")
-EXERCISE_END_RE = re.compile(r"\\end\{exercise\}")
 
-APEX_START_RE = re.compile(r"\\begin\{apex\}[\{\[]([^}\]]+)[\}\]]")
-APEX_END_RE = re.compile(r"\\end\{apex\}")
+# Alternate solutions: \appendixex{1a5} followed by contributor environments,
+# up to the next \appendixex or sectioning command.
+APPENDIX_RE = re.compile(r"\\appendixex\{([^}]+)\}")
+SECTION_RE = re.compile(r"\\(?:sub)*section\b|\\chapter\b")
+
+MAIN_DIR = "exercises/"
+APPENDIX_DIR = "exercises-alternate/"
+
+ALLOWED_SOURCES = ("", "template", "message")
+PRIORITY = ("fix", "add", "stub")  # subject prefix when a commit mixes kinds
+
+
+def _natural(s):
+    return tuple((0, int(t)) if t.isdigit() else (1, t)
+                 for t in re.findall(r"\d+|\D+", s))
 
 
 def chapter_key(label):
-    return label.split(".")[0] if "." in label else label[0]
+    # 1a5 -> 1, 4-11 -> 4
+    m = re.match(r"\d+", label)
+    return m[0] if m else label
 
 
-def sort_key(label):
-    if "." in label:
-        return tuple(int(x) for x in label.split("."))
-    # Axler format: 1A5
-    return (int(label[0]), label[1], int(label[2:]))
+def _has_text(content):
+    s = content.strip()
+    return bool(s) and not s.startswith("%")
+
+
+def _drop_noop_pairs(lines):
+    # A missing newline at end of file makes git show the last line as
+    # removed and re-added unchanged; treat such pairs as context.
+    lines = [l for l in lines if not l.startswith("\\ No newline")]
+    out, i = [], 0
+    while i < len(lines):
+        if (lines[i].startswith("-") and not lines[i].startswith("---")
+                and i + 1 < len(lines) and lines[i + 1].startswith("+")
+                and not lines[i + 1].startswith("+++")
+                and lines[i][1:] == lines[i + 1][1:]):
+            out.append(" " + lines[i][1:])
+            i += 2
+        else:
+            out.append(lines[i])
+            i += 1
+    return out
 
 
 def collect_edits(diff_text):
-    found = defaultdict(set)
-    found_appendix = defaultdict(set)
-    current_file = current_exercise = current_apex = None
-    in_solution = in_apex = False
+    # per label: did it exist before, was it touched, old/new sol non-empty
+    exs = defaultdict(lambda: {"existed": False, "changed": False,
+                               "old_body": False, "new_body": False})
+    appendix = set()
+    current_file = None
+    label = None        # main files: exercise the current lines belong to
+    region = None       # main files: "statement", "sol" or None
+    apex = None         # appendix files: \appendixex label in effect
+    warned = set()
 
-    for line in diff_text.splitlines():
-        if line.startswith("+++ b/"):
-            current_file = line[6:]
-            current_exercise = current_apex = None
-            in_solution = in_apex = False
+    def warn(msg):
+        if (current_file, msg) not in warned:
+            print(f"Warning: {msg} in {current_file}", file=sys.stderr)
+            warned.add((current_file, msg))
+
+    for line in _drop_noop_pairs(diff_text.splitlines()):
+        if line.startswith("+++ "):
+            current_file = line[6:] if line.startswith("+++ b/") else None
+            label = region = apex = None
             continue
-        if line.startswith(("@@", "---", "diff ")):
+        if line.startswith(("@@", "---", "diff ", "index ", "new file",
+                            "deleted file", "similarity", "rename ")):
+            continue
+        if current_file is None:
             continue
 
+        mark = line[:1] if line[:1] in "+- " else " "
         content = line[1:] if line[:1] in "+- " else line
 
-        if UNLABELED_RE.search(content):
-            print(f"Warning: unlabeled exercise in {current_file}", file=sys.stderr)
+        if current_file.startswith(APPENDIX_DIR):
+            if m := APPENDIX_RE.search(content):
+                apex = m[1].strip()
+            elif SECTION_RE.search(content):
+                apex = None
+            if apex and mark != " " and _has_text(content):
+                appendix.add(apex)
+            continue
+
+        if not current_file.startswith(MAIN_DIR):
+            continue
 
         if m := EXERCISE_RE.search(content):
-            current_exercise = m[1]
-            in_solution = False
-        elif SOL_START_RE.search(content):
-            in_solution = True
-        elif SOL_END_RE.search(content) or EXERCISE_END_RE.search(content):
-            in_solution = False
-        elif m := APEX_START_RE.search(content):
-            current_apex = m[1]
-            in_apex = True
-        elif APEX_END_RE.search(content):
-            in_apex = False
-        elif line.startswith("+") and in_solution and current_exercise:
-            found[chapter_key(current_exercise)].add(current_exercise)
-        elif line.startswith("+") and in_apex and current_apex:
-            found_appendix[chapter_key(current_apex)].add(current_apex)
+            label = m[1].strip()
+            region = "statement"
+            ex = exs[label]
+            if mark in " -":
+                ex["existed"] = True
+            if mark != " ":
+                ex["changed"] = True  # new title or flag counts
+            continue
+        if EXERCISE_ANY_RE.search(content):
+            warn("unlabeled exercise")
+            label = region = None
+            continue
+        if EXERCISE_END_RE.search(content):
+            if label and mark != " ":
+                exs[label]["changed"] = True
+            region = None
+            continue
+        if SOL_START_RE.search(content):
+            if label is None:
+                warn("sol with no exercise before it")
+            region = "sol"
+            if label and mark != " ":
+                exs[label]["changed"] = True
+            continue
+        if SOL_END_RE.search(content):
+            if label and mark != " ":
+                exs[label]["changed"] = True
+            region = None
+            continue
 
-    return found, found_appendix
+        if label is None or region is None:
+            continue
+        ex = exs[label]
+        if mark != " ":
+            ex["changed"] = True
+        if region == "sol" and _has_text(content):
+            if mark in " -":
+                ex["old_body"] = True
+            if mark in " +":
+                ex["new_body"] = True
+
+    found = defaultdict(set)  # kind -> labels
+    for lbl, ex in exs.items():
+        if not ex["changed"]:
+            continue
+        if not ex["existed"]:
+            kind = "add" if ex["new_body"] else "stub"
+        elif not ex["old_body"] and ex["new_body"]:
+            kind = "add"  # a stub got filled in
+        else:
+            kind = "fix"
+        found[kind].add(lbl)
+    return found, appendix
 
 
-def _section(prefix, found):
-    chapters = sorted(found, key=lambda ch: (int(ch) if ch.isdigit() else ch))
-    subject = f"{prefix}: chapter{'s' if len(chapters) > 1 else ''} {', '.join(chapters)}\n\n"
-    body = "\n".join(
-        ", ".join(sorted(found[ch], key=sort_key))
-        for ch in chapters
-    )
-    return subject + body
+def _chapters(labels):
+    chs = sorted({chapter_key(l) for l in labels}, key=_natural)
+    return f"chapter{'s' if len(chs) > 1 else ''} {', '.join(chs)}"
 
 
-def build_message(found, found_appendix):
+def _by_chapter(labels):
+    by_ch = defaultdict(set)
+    for l in labels:
+        by_ch[chapter_key(l)].add(l)
+    return "\n".join(", ".join(sorted(by_ch[c], key=_natural))
+                     for c in sorted(by_ch, key=_natural))
+
+
+def build_message(found, appendix):
     parts = []
-    if found:
-        parts.append(_section("fix", found))
-    if found_appendix:
-        parts.append(_section("appendix", found_appendix))
+    kinds = [k for k in PRIORITY if found.get(k)]
+    if kinds:
+        every = set().union(*found.values())
+        subject = f"{kinds[0]}: {_chapters(every)}\n\n"
+        if len(kinds) == 1:
+            body = _by_chapter(every)
+        else:
+            print(f"prepare-commit-msg: commit mixes {', '.join(kinds)}; "
+                  "consider splitting it", file=sys.stderr)
+            body = "\n".join(f"{k}: {', '.join(sorted(found[k], key=_natural))}"
+                             for k in kinds)
+        parts.append(subject + body)
+    if appendix:
+        parts.append(f"appendix: {_chapters(appendix)}\n\n{_by_chapter(appendix)}")
     return "\n\n".join(parts)
 
 
 def main():
     msg_file = sys.argv[1]
     source = sys.argv[2] if len(sys.argv) > 2 else ""
-    if source not in ("", "template"):
+    if source not in ALLOWED_SOURCES:
         return
 
-    diff = subprocess.run(
-        ["git", "diff", "--cached", "-U999999", "--", "*.tex"],
-        capture_output=True, text=True
-    ).stdout
+    with open(msg_file, encoding="utf-8", errors="replace") as f:
+        existing = [ln for ln in f.read().splitlines()
+                    if ln.strip() and not ln.lstrip().startswith("#")]
+    if existing:
+        return
 
-    found, found_appendix = collect_edits(diff)
-    if found or found_appendix:
-        with open(msg_file, "w") as f:
-            f.write(build_message(found, found_appendix))
+    result = subprocess.run(
+        ["git", "diff", "--cached", "-U999999", "--", "*.tex"],
+        capture_output=True, encoding="utf-8", errors="replace",
+    )
+    if result.returncode != 0:
+        print(f"prepare-commit-msg: git diff failed:\n{result.stderr}", file=sys.stderr)
+        return
+
+    found, appendix = collect_edits(result.stdout)
+    if found or appendix:
+        with open(msg_file, "w", encoding="utf-8", newline="\n") as f:
+            f.write(build_message(found, appendix))
 
 
 if __name__ == "__main__":
