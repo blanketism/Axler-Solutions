@@ -1,649 +1,649 @@
 \subsection{Isometries, Unitary Operators, and Matrix Factorization}
 
 \begin{exercise}{7d1}
-    Suppose $\dim V \geq 2$ and $S \in \lin{V, W}$.
-    Prove that $S$ is an isometry if and only if $S e_1, S e_2$ is an orthonormal list in $W$ for every orthonormal list $e_1, e_2$ of length two in $V$.
+  Suppose $\dim V \geq 2$ and $S \in \lin{V, W}$.
+  Prove that $S$ is an isometry if and only if $S e_1, S e_2$ is an orthonormal list in $W$ for every orthonormal list $e_1, e_2$ of length two in $V$.
 \end{exercise}
 
 \begin{soliff}
-    \rightimp Let $S$ be an isometry, and let $e_1, e_2$ be an orthonormal list of length two in $V$.
-    By 7.49(c), $\ip{S e_i, S e_j} = \ip{e_i, e_j}$ for all $i, j \in \set{1, 2}$, so $S e_1, S e_2$ is an orthonormal list in $W$.
+  \rightimp Let $S$ be an isometry, and let $e_1, e_2$ be an orthonormal list of length two in $V$.
+  By 7.49(c), $\ip{S e_i, S e_j} = \ip{e_i, e_j}$ for all $i, j \in \set{1, 2}$, so $S e_1, S e_2$ is an orthonormal list in $W$.
 
-    \leftimp Let $u \in V$ with $\norm{u} = 1$.
-    By 6.36 and $\dim V \geq 2$, extend $u$ to an orthonormal list $u, v$ of length two in $V$.
-    By hypothesis, $S u, S v$ is an orthonormal list in $W$; in particular, $\norm{S u} = 1$.
-    Now let $x \in V$.
-    If $x = 0$, then $\norm{S x} = 0 = \norm{x}$.
-    Otherwise, $\frac{x}{\norm{x}}$ has norm $1$.
-    Then
-    \[
-        \norm{S x} = \norm*{S\left(\frac{x}{\norm{x}}\right)} \norm{x}
-        = \norm{x}.
-    \]
-    Hence, $S$ preserves norms so that $S$ is an isometry.
+  \leftimp Let $u \in V$ with $\norm{u} = 1$.
+  By 6.36 and $\dim V \geq 2$, extend $u$ to an orthonormal list $u, v$ of length two in $V$.
+  By hypothesis, $S u, S v$ is an orthonormal list in $W$; in particular, $\norm{S u} = 1$.
+  Now let $x \in V$.
+  If $x = 0$, then $\norm{S x} = 0 = \norm{x}$.
+  Otherwise, $\frac{x}{\norm{x}}$ has norm $1$.
+  Then
+  \[
+    \norm{S x} = \norm*{S\left(\frac{x}{\norm{x}}\right)} \norm{x}
+    = \norm{x}.
+  \]
+  Hence, $S$ preserves norms so that $S$ is an isometry.
 \end{soliff}
 
 \begin{exercise}{7d2}
-    Suppose $T \in \lin{V, W}$ and $T \neq 0$.
-    Prove that $T$ is a scalar multiple of an isometry if and only if $T$ preserves orthogonality.
+  Suppose $T \in \lin{V, W}$ and $T \neq 0$.
+  Prove that $T$ is a scalar multiple of an isometry if and only if $T$ preserves orthogonality.
 
-    \note{The phrase ``$T$ preserves orthogonality'' means that $\ip{T u, T v} = 0$ for all $u, v \in V$ such that $\ip{u, v} = 0$.}
+  \note{The phrase ``$T$ preserves orthogonality'' means that $\ip{T u, T v} = 0$ for all $u, v \in V$ such that $\ip{u, v} = 0$.}
 \end{exercise}
 
 \begin{soliff}
-    \rightimp Let $T = \lambda S$, where $\lambda \in \FF$ and $S \in \lin{V, W}$ is an isometry.
-    Then for any $u, v \in V$ such that $\ip{u, v} = 0$, we have
-    \[
-        \ip{T u, T v} = \ip{\lambda S u, \lambda S v}
-        = \lambda \overline{\lambda} \ip{S u, S v}
-        = |\lambda|^2 \ip{S u, S v}
-        = |\lambda|^2 \ip{u, v}
-        = 0
-    \]
-    by 7.49(c).
-    Hence, $T$ preserves orthogonality.
+  \rightimp Let $T = \lambda S$, where $\lambda \in \FF$ and $S \in \lin{V, W}$ is an isometry.
+  Then for any $u, v \in V$ such that $\ip{u, v} = 0$, we have
+  \[
+    \ip{T u, T v} = \ip{\lambda S u, \lambda S v}
+    = \lambda \overline{\lambda} \ip{S u, S v}
+    = |\lambda|^2 \ip{S u, S v}
+    = |\lambda|^2 \ip{u, v}
+    = 0
+  \]
+  by 7.49(c).
+  Hence, $T$ preserves orthogonality.
 
-    \leftimp Since $T \neq 0$, $V \neq \set 0$.
-    Let $e_1, \ldots, e_n$ be an orthonormal basis of $V$, where $n = \dim V \geq 1$.
-    For $j, k \in \set{1, \ldots, n}$ with $j \neq k$, we have $\ip{e_j, e_k} = 0$, so by assumption $\ip{T e_j, T e_k} = 0$.
-    Since $\norm{e_j} = \norm{e_k}$ and $\ip{e_k, e_j} = \ip{e_j, e_k} = 0$, it follows that $\ip{e_j + e_k, e_j - e_k} = 0$.
-    Therefore,
-    \[
-        0 = \ip{T(e_j + e_k), T(e_j - e_k)}
-        = \ip{T e_j + T e_k, T e_j - T e_k}
-        = \ip{T e_j, T e_j} - \ip{T e_k, T e_k}
-        = \norm{T e_j}^2 - \norm{T e_k}^2,
-    \]
-    where $\ip{T e_j, T e_k} = \ip{T e_k, T e_j} = 0$ for $j \neq k$.
-    Hence, $\norm{T e_j} = \norm{T e_k}$ for all $j, k \in \set{1, \ldots, n}$.
-    Let $\lambda = \norm{T e_1}$.
-    Then $\norm{T e_j} = \lambda$ for all $j = 1, \ldots, n$.
-    If $\lambda = 0$, then $T e_j = 0$ for all $j$, so $T = 0$ on a basis.
-    This implies $T = 0$, which contradicts the assumption that $T \neq 0$.
-    Hence, $\lambda > 0$.
-    Define $S = \frac{1}{\lambda} T$.
-    Then $\norm{S e_j} = 1$ for all $j = 1, \ldots, n$.
-    Moreover,
-    \[
-        \ip{S e_j, S e_k} = \ip*{\frac{1}{\lambda}T e_j, \frac{1}{\lambda} T e_k}
-        = \frac{1}{\lambda^2} \ip{T e_j, T e_k}
-        = 0
-    \]
-    for $j \neq k$.
-    Hence, $S e_1, \ldots, S e_n$ is an orthonormal list in $W$, and by 7.49(d), $S$ is an isometry.
-    Therefore, $T = \lambda S$ is a scalar multiple of an isometry.
+  \leftimp Since $T \neq 0$, $V \neq \set 0$.
+  Let $e_1, \ldots, e_n$ be an orthonormal basis of $V$, where $n = \dim V \geq 1$.
+  For $j, k \in \set{1, \ldots, n}$ with $j \neq k$, we have $\ip{e_j, e_k} = 0$, so by assumption $\ip{T e_j, T e_k} = 0$.
+  Since $\norm{e_j} = \norm{e_k}$ and $\ip{e_k, e_j} = \ip{e_j, e_k} = 0$, it follows that $\ip{e_j + e_k, e_j - e_k} = 0$.
+  Therefore,
+  \[
+    0 = \ip{T(e_j + e_k), T(e_j - e_k)}
+    = \ip{T e_j + T e_k, T e_j - T e_k}
+    = \ip{T e_j, T e_j} - \ip{T e_k, T e_k}
+    = \norm{T e_j}^2 - \norm{T e_k}^2,
+  \]
+  where $\ip{T e_j, T e_k} = \ip{T e_k, T e_j} = 0$ for $j \neq k$.
+  Hence, $\norm{T e_j} = \norm{T e_k}$ for all $j, k \in \set{1, \ldots, n}$.
+  Let $\lambda = \norm{T e_1}$.
+  Then $\norm{T e_j} = \lambda$ for all $j = 1, \ldots, n$.
+  If $\lambda = 0$, then $T e_j = 0$ for all $j$, so $T = 0$ on a basis.
+  This implies $T = 0$, which contradicts the assumption that $T \neq 0$.
+  Hence, $\lambda > 0$.
+  Define $S = \frac{1}{\lambda} T$.
+  Then $\norm{S e_j} = 1$ for all $j = 1, \ldots, n$.
+  Moreover,
+  \[
+    \ip{S e_j, S e_k} = \ip*{\frac{1}{\lambda}T e_j, \frac{1}{\lambda} T e_k}
+    = \frac{1}{\lambda^2} \ip{T e_j, T e_k}
+    = 0
+  \]
+  for $j \neq k$.
+  Hence, $S e_1, \ldots, S e_n$ is an orthonormal list in $W$, and by 7.49(d), $S$ is an isometry.
+  Therefore, $T = \lambda S$ is a scalar multiple of an isometry.
 \end{soliff}
 
 \begin{exercise}{7d3}
-    \begin{subexercises}
-        \item Show that the product of two unitary operators on $V$ is a unitary operator.
-        \item Show that the inverse of a unitary operator on $V$ is a unitary operator.
-    \end{subexercises}
+  \begin{subexercises}
+    \item Show that the product of two unitary operators on $V$ is a unitary operator.
+    \item Show that the inverse of a unitary operator on $V$ is a unitary operator.
+  \end{subexercises}
 
-    \note{This exercise shows that the set of unitary operators on $V$ is a group, where the group operation is the usual product of two operators.}
+  \note{This exercise shows that the set of unitary operators on $V$ is a group, where the group operation is the usual product of two operators.}
 \end{exercise}
 
 \begin{solenum}
-    \item Let $T_1$ and $T_2$ be unitary operators on $V$.
-    By 7.5(d) and 7.53(b), we have
-    \[
-        (T_1 T_2)^\ast (T_1 T_2) = T_2^\ast T_1^\ast T_1 T_2
-        = T_2^\ast T_2
-        = I, \quad 
-        (T_1 T_2)(T_1 T_2)^\ast = T_1 T_2 T_2^\ast T_1^\ast
-        = T_1 I T_1^\ast
-        = T_1 T_1^\ast
-        = I.
-    \]
-    Hence, $T_1 T_2$ is a unitary operator by 7.53(b).
-    \item Let $T$ be a unitary operator on $V$.
-    By 7.53(c), $T\inv = T^\ast$, and $T^\ast$ is unitary by 7.53(f).
+  \item Let $T_1$ and $T_2$ be unitary operators on $V$.
+  By 7.5(d) and 7.53(b), we have
+  \[
+    (T_1 T_2)^\ast (T_1 T_2) = T_2^\ast T_1^\ast T_1 T_2
+    = T_2^\ast T_2
+    = I, \quad 
+    (T_1 T_2)(T_1 T_2)^\ast = T_1 T_2 T_2^\ast T_1^\ast
+    = T_1 I T_1^\ast
+    = T_1 T_1^\ast
+    = I.
+  \]
+  Hence, $T_1 T_2$ is a unitary operator by 7.53(b).
+  \item Let $T$ be a unitary operator on $V$.
+  By 7.53(c), $T\inv = T^\ast$, and $T^\ast$ is unitary by 7.53(f).
 \end{solenum}
 
 \begin{exercise}{7d4}
-    Suppose $\FF = \CC$ and $A, B \in \lin{V}$ are self-adjoint.
-    Show that $A + i B$ is unitary if and only if $A B = B A$ and $A^2 + B^2 = I$.
+  Suppose $\FF = \CC$ and $A, B \in \lin{V}$ are self-adjoint.
+  Show that $A + i B$ is unitary if and only if $A B = B A$ and $A^2 + B^2 = I$.
 \end{exercise}
 
 \begin{sol}
-    Let $T = A + i B$.
-    By 7.5(a), (b), and the fact that $A$ and $B$ are self-adjoint, we have $T^\ast = A - i B$.
-    Therefore,
-    \[
-        T T^\ast = A^2 + B^2 + i(B A - A B), \quad T^\ast T = A^2 + B^2 + i(A B - B A).
-    \]
-    \rightimp Suppose $T$ is unitary.
-    By 7.53(b), $T T^\ast = T^\ast T = I$.
-    Then
-    \[
-        T T^\ast - T^\ast T = i(B A - A B) - i(A B - B A)
-        = 2i(B A - A B)
-        = 0,
-    \]
-    so $A B = B A$.
-    Moreover, $T T^\ast = I$ implies $A^2 + B^2 + i(B A - A B) = I$, and since $A B = B A$, this simplifies to $A^2 + B^2 = I$.
+  Let $T = A + i B$.
+  By 7.5(a), (b), and the fact that $A$ and $B$ are self-adjoint, we have $T^\ast = A - i B$.
+  Therefore,
+  \[
+    T T^\ast = A^2 + B^2 + i(B A - A B), \quad T^\ast T = A^2 + B^2 + i(A B - B A).
+  \]
+  \rightimp Suppose $T$ is unitary.
+  By 7.53(b), $T T^\ast = T^\ast T = I$.
+  Then
+  \[
+    T T^\ast - T^\ast T = i(B A - A B) - i(A B - B A)
+    = 2i(B A - A B)
+    = 0,
+  \]
+  so $A B = B A$.
+  Moreover, $T T^\ast = I$ implies $A^2 + B^2 + i(B A - A B) = I$, and since $A B = B A$, this simplifies to $A^2 + B^2 = I$.
 
-    \leftimp Suppose $A B = B A$ and $A^2 + B^2 = I$.
-    Substituting these into either $T T^\ast$ or $T^\ast T$, we get
-    \[
-        T T^\ast = T^\ast T
-        = A^2 + B^2
-        = I.
-    \]
-    Hence, $T$ is unitary by 7.53(b).
+  \leftimp Suppose $A B = B A$ and $A^2 + B^2 = I$.
+  Substituting these into either $T T^\ast$ or $T^\ast T$, we get
+  \[
+    T T^\ast = T^\ast T
+    = A^2 + B^2
+    = I.
+  \]
+  Hence, $T$ is unitary by 7.53(b).
 \end{sol}
 
 \begin{exercise}{7d5}
-    Suppose $S \in \lin{V}$.
-    Prove that the following are equivalent.
-    \begin{subexercises}
-        \item $S$ is a self-adjoint unitary operator.
-        \item $S = 2P - I$ for some orthogonal projection $P$ on $V$.
-        \item There exists a subspace $U$ of $V$ such that $S u = u$ for every $u \in U$ and $S w = -w$ for every $w \in U^\perp$.
-    \end{subexercises}
+  Suppose $S \in \lin{V}$.
+  Prove that the following are equivalent.
+  \begin{subexercises}
+    \item $S$ is a self-adjoint unitary operator.
+    \item $S = 2P - I$ for some orthogonal projection $P$ on $V$.
+    \item There exists a subspace $U$ of $V$ such that $S u = u$ for every $u \in U$ and $S w = -w$ for every $w \in U^\perp$.
+  \end{subexercises}
 \end{exercise}
 
 \begin{sol}
-    \leavevmode
+  \leavevmode
 
-    \noindent\fbox{(a) $\Rightarrow$ (b)}
-    Suppose $S$ is a self-adjoint unitary operator.
-    Then $S = S^\ast$.
-    By 7.53(b), $S^\ast S = S S^\ast = I$, so $S^2 = I$.
-    Let $P = \frac{1}{2}(S + I)$.
-    By 7.5(a), (b), and (e), $P$ is self-adjoint with
-    \[
-        P^2 = \left(\frac{1}{2}(S + I)\right)^2
-        = \frac{1}{4}(S^2 + 2S + I)
-        = \frac{1}{4}(I + 2S + I)
-        = \frac{1}{2}(S + I)
-        = P.
-    \]
-    Since $P$ is self-adjoint and $P^2 = P$, \exref{7a20} gives that $P$ is an orthogonal projection.
-    Then $S = 2P - I$.
+  \noindent\fbox{(a) $\Rightarrow$ (b)}
+  Suppose $S$ is a self-adjoint unitary operator.
+  Then $S = S^\ast$.
+  By 7.53(b), $S^\ast S = S S^\ast = I$, so $S^2 = I$.
+  Let $P = \frac{1}{2}(S + I)$.
+  By 7.5(a), (b), and (e), $P$ is self-adjoint with
+  \[
+    P^2 = \left(\frac{1}{2}(S + I)\right)^2
+    = \frac{1}{4}(S^2 + 2S + I)
+    = \frac{1}{4}(I + 2S + I)
+    = \frac{1}{2}(S + I)
+    = P.
+  \]
+  Since $P$ is self-adjoint and $P^2 = P$, \exref{7a20} gives that $P$ is an orthogonal projection.
+  Then $S = 2P - I$.
 
-    \noindent\fbox{(b) $\Rightarrow$ (c)}
-    Suppose $S = 2P - I$ for some orthogonal projection $P$ onto a subspace $U$ of $V$.
-    By 6.57, $P u = u$ for $u \in U$, and $P w = 0$ for $w \in U^\perp$.
-    Hence,
-    \[
-        S u = (2P - I) u
-        = 2P u - u
-        = 2u - u
-        = u, \quad S w = (2P - I) w = 2P w - w = 0 - w = -w
-    \]
-    for $u \in U$ and $w \in U^\perp$.
+  \noindent\fbox{(b) $\Rightarrow$ (c)}
+  Suppose $S = 2P - I$ for some orthogonal projection $P$ onto a subspace $U$ of $V$.
+  By 6.57, $P u = u$ for $u \in U$, and $P w = 0$ for $w \in U^\perp$.
+  Hence,
+  \[
+    S u = (2P - I) u
+    = 2P u - u
+    = 2u - u
+    = u, \quad S w = (2P - I) w = 2P w - w = 0 - w = -w
+  \]
+  for $u \in U$ and $w \in U^\perp$.
 
-    \noindent\fbox{(c) $\Rightarrow$ (a)}
-    Suppose there exists a subspace $U$ of $V$ such that $S u = u$ for every $u \in U$ and $S w = -w$ for every $w \in U^\perp$.
-    Since $V$ is finite-dimensional, so is $U$.
-    Let $P$ be the orthogonal projection onto $U$.
-    For any $v \in V$, write $v = u + w$ with $u \in U$ and $w \in U^\perp$ by 6.49.
-    By 6.57(b) and (c),
-    \[
-        (2P - I) v = (2P - I)(u + w)
-        = 2P(u + w) - (u + w)
-        = 2u - (u + w)
-        = u - w
-        = S u + S w
-        = S v.
-    \]
-    Hence, $S = 2P - I$.
-    By \exref{7a20}, $P$ is self-adjoint.
-    It follows that $S^\ast = 2P^\ast - I = 2P - I = S$ by 7.5.
-    By 6.57, $P^2 = P$, so
-    \[
-        S^2 = (2P - I)^2
-        = 4P^2 - 4P + I
-        = 4P - 4P + I
-        = I
-    \]
-    Therefore, $S S^\ast = S^\ast S = S^2 = I$, and $S$ is a self-adjoint unitary operator by 7.53(b).
+  \noindent\fbox{(c) $\Rightarrow$ (a)}
+  Suppose there exists a subspace $U$ of $V$ such that $S u = u$ for every $u \in U$ and $S w = -w$ for every $w \in U^\perp$.
+  Since $V$ is finite-dimensional, so is $U$.
+  Let $P$ be the orthogonal projection onto $U$.
+  For any $v \in V$, write $v = u + w$ with $u \in U$ and $w \in U^\perp$ by 6.49.
+  By 6.57(b) and (c),
+  \[
+    (2P - I) v = (2P - I)(u + w)
+    = 2P(u + w) - (u + w)
+    = 2u - (u + w)
+    = u - w
+    = S u + S w
+    = S v.
+  \]
+  Hence, $S = 2P - I$.
+  By \exref{7a20}, $P$ is self-adjoint.
+  It follows that $S^\ast = 2P^\ast - I = 2P - I = S$ by 7.5.
+  By 6.57, $P^2 = P$, so
+  \[
+    S^2 = (2P - I)^2
+    = 4P^2 - 4P + I
+    = 4P - 4P + I
+    = I
+  \]
+  Therefore, $S S^\ast = S^\ast S = S^2 = I$, and $S$ is a self-adjoint unitary operator by 7.53(b).
 \end{sol}
 
 \begin{exercise}{7d6}
-    Suppose $T_1, T_2$ are both normal operators on $\FF^3$ with $2, 5, 7$ as eigenvalues.
-    Prove that there exists a unitary operator $S \in \lin{\FF^3}$ such that $T_1 = S^\ast T_2 S$.
+  Suppose $T_1, T_2$ are both normal operators on $\FF^3$ with $2, 5, 7$ as eigenvalues.
+  Prove that there exists a unitary operator $S \in \lin{\FF^3}$ such that $T_1 = S^\ast T_2 S$.
 \end{exercise}
 
 \begin{sol}
-    Let $e_2, e_5, e_7$ and $f_2, f_5, f_7$ be unit eigenvectors of $T_1$ and $T_2$ corresponding to the eigenvalues $2, 5, 7$, respectively.
-    By 7.22, each list is an orthonormal list in $\FF^3$.
-    By 6.28, each list is an orthonormal basis of $\FF^3$.
-    By the linear map lemma, there exists a linear operator $S \in \lin{\FF^3}$ such that $S e_2 = f_2$, $S e_5 = f_5$, and $S e_7 = f_7$.
-    By 7.53(d), $S$ is unitary, and $S^\ast = S\inv$ by 7.53(c).
-    For each $k \in \set{2, 5, 7}$, we have $T_1 e_k = k e_k$ and $T_2 f_k = k f_k$, so
-    \[
-        S^\ast T_2 S e_k = S^\ast T_2 f_k
-        = S^\ast (k f_k)
-        = k S^\ast f_k
-        = k S\inv f_k
-        = k e_k
-        = T_1 e_k.
-    \]
-    Since $T_1$ and $S^\ast T_2 S$ agree on an orthonormal basis of $\FF^3$, we have $T_1 = S^\ast T_2 S$ by the linear map lemma.
+  Let $e_2, e_5, e_7$ and $f_2, f_5, f_7$ be unit eigenvectors of $T_1$ and $T_2$ corresponding to the eigenvalues $2, 5, 7$, respectively.
+  By 7.22, each list is an orthonormal list in $\FF^3$.
+  By 6.28, each list is an orthonormal basis of $\FF^3$.
+  By the linear map lemma, there exists a linear operator $S \in \lin{\FF^3}$ such that $S e_2 = f_2$, $S e_5 = f_5$, and $S e_7 = f_7$.
+  By 7.53(d), $S$ is unitary, and $S^\ast = S\inv$ by 7.53(c).
+  For each $k \in \set{2, 5, 7}$, we have $T_1 e_k = k e_k$ and $T_2 f_k = k f_k$, so
+  \[
+    S^\ast T_2 S e_k = S^\ast T_2 f_k
+    = S^\ast (k f_k)
+    = k S^\ast f_k
+    = k S\inv f_k
+    = k e_k
+    = T_1 e_k.
+  \]
+  Since $T_1$ and $S^\ast T_2 S$ agree on an orthonormal basis of $\FF^3$, we have $T_1 = S^\ast T_2 S$ by the linear map lemma.
 \end{sol}
 
 \begin{exercise}{7d7}
-    Give an example of two self-adjoint operators $T_1, T_2 \in \lin{\FF^4}$ such that the eigenvalues of both operators are $2, 5, 7$, but there does not exist a unitary operator $S \in \lin{\FF^4}$ such that $T_1 = S^\ast T_2 S$.
-    Be sure to explain why there is no unitary operator with the required property.
+  Give an example of two self-adjoint operators $T_1, T_2 \in \lin{\FF^4}$ such that the eigenvalues of both operators are $2, 5, 7$, but there does not exist a unitary operator $S \in \lin{\FF^4}$ such that $T_1 = S^\ast T_2 S$.
+  Be sure to explain why there is no unitary operator with the required property.
 \end{exercise}
 
 \begin{sol}
-    Let $e_1, e_2, e_3, e_4$ be the standard basis of $\FF^4$, which is an orthonormal basis.
-    Consider the operators $T_1, T_2 \in \lin{\FF^4}$ whose matrix representations with respect to $e_1, e_2, e_3, e_4$ are diagonal with diagonal entries $2, 2, 5, 7$ and $2, 5, 5, 7$, respectively.
-    By 7.9, both operators are self-adjoint since real diagonal matrices equal their conjugate transposes.
-    By 5.41, the eigenvalues of $T_1$ and $T_2$ are exactly $2, 5, 7$.
-    Note that $E(2, T_1) = \nul(T_1 - 2I) = \spn(e_1, e_2)$ and $E(2, T_2) = \nul(T_2 - 2I) = \spn(e_1)$.
+  Let $e_1, e_2, e_3, e_4$ be the standard basis of $\FF^4$, which is an orthonormal basis.
+  Consider the operators $T_1, T_2 \in \lin{\FF^4}$ whose matrix representations with respect to $e_1, e_2, e_3, e_4$ are diagonal with diagonal entries $2, 2, 5, 7$ and $2, 5, 5, 7$, respectively.
+  By 7.9, both operators are self-adjoint since real diagonal matrices equal their conjugate transposes.
+  By 5.41, the eigenvalues of $T_1$ and $T_2$ are exactly $2, 5, 7$.
+  Note that $E(2, T_1) = \nul(T_1 - 2I) = \spn(e_1, e_2)$ and $E(2, T_2) = \nul(T_2 - 2I) = \spn(e_1)$.
 
-    Now suppose $S \in \lin{\FF^4}$ is a unitary operator such that $T_1 = S^\ast T_2 S$.
-    By 7.53(c), $S^\ast = S\inv$.
-    Then $S T_1 = S(S^\ast T_2 S) = (S S\inv) T_2 S = T_2 S$.
-    For any $v \in E(2, T_1)$, we have $T_1 v = 2 v$.
-    Thus,
-    \[
-        T_2 (S v) = S (T_1 v)
-        = S(2 v)
-        = 2 S v,
-    \]
-    which shows that $S$ maps $E(2, T_1)$ into $E(2, T_2)$.
-    Moreover, $\dim E(2, T_1) = 2$ and $\dim E(2, T_2) = 1$.
-    By 3.22, $S|_{E(2, T_1)}$ cannot be injective, and therefore $S$ cannot be injective.
-    Since a unitary operator must be invertible by 7.53(c), this is a contradiction.
-    Hence, no such unitary operator exists.
+  Now suppose $S \in \lin{\FF^4}$ is a unitary operator such that $T_1 = S^\ast T_2 S$.
+  By 7.53(c), $S^\ast = S\inv$.
+  Then $S T_1 = S(S^\ast T_2 S) = (S S\inv) T_2 S = T_2 S$.
+  For any $v \in E(2, T_1)$, we have $T_1 v = 2 v$.
+  Thus,
+  \[
+    T_2 (S v) = S (T_1 v)
+    = S(2 v)
+    = 2 S v,
+  \]
+  which shows that $S$ maps $E(2, T_1)$ into $E(2, T_2)$.
+  Moreover, $\dim E(2, T_1) = 2$ and $\dim E(2, T_2) = 1$.
+  By 3.22, $S|_{E(2, T_1)}$ cannot be injective, and therefore $S$ cannot be injective.
+  Since a unitary operator must be invertible by 7.53(c), this is a contradiction.
+  Hence, no such unitary operator exists.
 \end{sol}
 
 \begin{exercise}{7d8}
-    Prove or give a counterexample: If $S \in \lin{V}$ and there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\norm{S e_k} = 1$ for each $e_k$, then $S$ is a unitary operator.
+  Prove or give a counterexample: If $S \in \lin{V}$ and there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\norm{S e_k} = 1$ for each $e_k$, then $S$ is a unitary operator.
 \end{exercise}
 
 \begin{sol}
-    The statement is false in general.
-    Consider $V = \FF^2$ with the standard orthonormal basis $e_1, e_2$.
-    Define $S \in \lin{V}$ by $S e_1 = S e_2 = e_1$.
-    Then $\norm{S e_1} = \norm{S e_2} = 1$, but $S$ is not unitary since $S(e_1 - e_2) = 0$, which shows that $S$ is not injective and therefore not invertible.
+  The statement is false in general.
+  Consider $V = \FF^2$ with the standard orthonormal basis $e_1, e_2$.
+  Define $S \in \lin{V}$ by $S e_1 = S e_2 = e_1$.
+  Then $\norm{S e_1} = \norm{S e_2} = 1$, but $S$ is not unitary since $S(e_1 - e_2) = 0$, which shows that $S$ is not injective and therefore not invertible.
 \end{sol}
 
 \begin{exercise}{7d9}
-    Suppose $\FF = \CC$ and $T \in \lin{V}$.
-    Suppose every eigenvalue of $T$ has absolute value $1$ and $\norm{T v} \leq \norm{v}$ for every $v \in V$.
-    Prove that $T$ is a unitary operator.
+  Suppose $\FF = \CC$ and $T \in \lin{V}$.
+  Suppose every eigenvalue of $T$ has absolute value $1$ and $\norm{T v} \leq \norm{v}$ for every $v \in V$.
+  Prove that $T$ is a unitary operator.
 \end{exercise}
 
 \begin{sol}
-    If $V = \set 0$, then $T$ is trivially unitary.
-    Otherwise, $V \neq \set 0$, so by Schur's theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\MMM(T)$ is upper triangular with respect to this basis; call this matrix $A$.
-    Then for each $k = 1, \ldots, n$, $T e_k = \sum_{j=1}^k A_{j, k} e_j$.
-    By 5.41, the diagonal entries $A_{k, k}$ are the eigenvalues of $T$, so $|A_{k, k}| = 1$ for each $k = 1, \ldots, n$.
-    By 6.24 and the hypothesis,
-    \[
-        1 \geq \norm{T e_k}^2
-        = \sum_{j=1}^k |A_{j, k}|^2
-        = |A_{k, k}|^2 + \sum_{j=1}^{k-1} |A_{j, k}|^2
-        = 1 + \sum_{j=1}^{k-1} |A_{j, k}|^2,
-    \]
-    which implies $0 \geq \sum_{j=1}^{k-1} |A_{j, k}|^2$.
-    Then $A_{j, k} = 0$ for all $j < k$, so $A$ is diagonal, and $T e_k = A_{k, k} e_k$ for each $k = 1, \ldots, n$.
-    It follows that $e_1, \ldots, e_n$ is an orthonormal basis of eigenvectors of $T$ with eigenvalues of absolute value $1$.
-    By 7.55, $T$ is unitary.
+  If $V = \set 0$, then $T$ is trivially unitary.
+  Otherwise, $V \neq \set 0$, so by Schur's theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ such that $\MMM(T)$ is upper triangular with respect to this basis; call this matrix $A$.
+  Then for each $k = 1, \ldots, n$, $T e_k = \sum_{j=1}^k A_{j, k} e_j$.
+  By 5.41, the diagonal entries $A_{k, k}$ are the eigenvalues of $T$, so $|A_{k, k}| = 1$ for each $k = 1, \ldots, n$.
+  By 6.24 and the hypothesis,
+  \[
+    1 \geq \norm{T e_k}^2
+    = \sum_{j=1}^k |A_{j, k}|^2
+    = |A_{k, k}|^2 + \sum_{j=1}^{k-1} |A_{j, k}|^2
+    = 1 + \sum_{j=1}^{k-1} |A_{j, k}|^2,
+  \]
+  which implies $0 \geq \sum_{j=1}^{k-1} |A_{j, k}|^2$.
+  Then $A_{j, k} = 0$ for all $j < k$, so $A$ is diagonal, and $T e_k = A_{k, k} e_k$ for each $k = 1, \ldots, n$.
+  It follows that $e_1, \ldots, e_n$ is an orthonormal basis of eigenvectors of $T$ with eigenvalues of absolute value $1$.
+  By 7.55, $T$ is unitary.
 \end{sol}
 
 \begin{exercise}{7d10}
-    Suppose $\FF = \CC$ and $T \in \lin{V}$ is a self-adjoint operator such that $\norm{T v} \leq \norm{v}$ for all $v \in V$.
-    \begin{subexercises}
-        \item Show that $I - T^2$ is a positive operator.
-        \item Show that $T + i\sqrt{I - T^2}$ is a unitary operator.
-    \end{subexercises}
+  Suppose $\FF = \CC$ and $T \in \lin{V}$ is a self-adjoint operator such that $\norm{T v} \leq \norm{v}$ for all $v \in V$.
+  \begin{subexercises}
+    \item Show that $I - T^2$ is a positive operator.
+    \item Show that $T + i\sqrt{I - T^2}$ is a unitary operator.
+  \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item By 7.5, $I - T^2$ is self-adjoint.
-    Then for any $v \in V$,
-    \[
-        \ip{(I - T^2)v, v} = \ip{v, v} - \ip{T^2 v, v}
-        = \ip{v, v} - \ip{T v, T^\ast v}
-        = \ip{v, v} - \ip{T v, T v}
-        = \norm{v}^2 - \norm{T v}^2
-        \geq 0,
-    \]
-    where the final inequality follows from $\norm{T v} \leq \norm{v}$ for all $v \in V$.
-    Hence, $I - T^2$ is a positive operator.
-    \item Let $B = \sqrt{I - T^2}$.
-    By part (a) and 7.39, $B$ is a positive self-adjoint operator.
-    By \exref{7c17}, there exists a polynomial $p$ such that $B = p(I - T^2)$, where $p$ has real coefficients.
-    Since $T$ commutes with $I - T^2$, it commutes with $B$.
-    Moreover,
-    \[
-        T^2 + B^2 = T^2 + (I - T^2)
-        = I.
-    \]
-    By \exref{7d4} \leftimp with $A = T$ and $B$ as above, $T + i B$ is a unitary operator.
+  \item By 7.5, $I - T^2$ is self-adjoint.
+  Then for any $v \in V$,
+  \[
+    \ip{(I - T^2)v, v} = \ip{v, v} - \ip{T^2 v, v}
+    = \ip{v, v} - \ip{T v, T^\ast v}
+    = \ip{v, v} - \ip{T v, T v}
+    = \norm{v}^2 - \norm{T v}^2
+    \geq 0,
+  \]
+  where the final inequality follows from $\norm{T v} \leq \norm{v}$ for all $v \in V$.
+  Hence, $I - T^2$ is a positive operator.
+  \item Let $B = \sqrt{I - T^2}$.
+  By part (a) and 7.39, $B$ is a positive self-adjoint operator.
+  By \exref{7c17}, there exists a polynomial $p$ such that $B = p(I - T^2)$, where $p$ has real coefficients.
+  Since $T$ commutes with $I - T^2$, it commutes with $B$.
+  Moreover,
+  \[
+    T^2 + B^2 = T^2 + (I - T^2)
+    = I.
+  \]
+  By \exref{7d4} \leftimp with $A = T$ and $B$ as above, $T + i B$ is a unitary operator.
 \end{solenum}
 
 \begin{exercise}{7d11}
-    Suppose $S \in \lin{V}$.
-    Prove that $S$ is a unitary operator if and only if
-    \[
-        \set{S v : v \in V \text{ and } \norm{v} \leq 1}
-        = \set{v \in V : \norm{v} \leq 1}.
-    \]
+  Suppose $S \in \lin{V}$.
+  Prove that $S$ is a unitary operator if and only if
+  \[
+    \set{S v : v \in V \text{ and } \norm{v} \leq 1}
+    = \set{v \in V : \norm{v} \leq 1}.
+  \]
 \end{exercise}
 
 \begin{sol}
-    Consider the set $\BBB = \set{v \in V : \norm{v} \leq 1}$.
-    For any $T \in \lin{V}$, let $T(\BBB) = \set{T v : v \in \BBB}$.
-    Now, if $T$ is such that $T(\BBB) \subseteq \BBB$, then $\norm{T v} \leq 1$ for all $v \in \BBB$.
-    If $v = 0$, then $\norm{T0} = 0 = \norm{0}$.
-    If $v \neq 0$, then
-    \[
-        \frac{\norm{T v}}{\norm{v}} = \norm*{T\left(\frac{v}{\norm{v}}\right)}
-        \leq 1.
-    \]
-    Hence, $\norm{T v} \leq \norm{v}$ for all $v \in V$.
+  Consider the set $\BBB = \set{v \in V : \norm{v} \leq 1}$.
+  For any $T \in \lin{V}$, let $T(\BBB) = \set{T v : v \in \BBB}$.
+  Now, if $T$ is such that $T(\BBB) \subseteq \BBB$, then $\norm{T v} \leq 1$ for all $v \in \BBB$.
+  If $v = 0$, then $\norm{T0} = 0 = \norm{0}$.
+  If $v \neq 0$, then
+  \[
+    \frac{\norm{T v}}{\norm{v}} = \norm*{T\left(\frac{v}{\norm{v}}\right)}
+    \leq 1.
+  \]
+  Hence, $\norm{T v} \leq \norm{v}$ for all $v \in V$.
 
-    \rightimp Suppose $S$ is a unitary operator.
-    Then $S$ is also an isometry, so $S(\BBB) \subseteq \BBB$.
-    By \exref{7d3}(b), $S\inv$ is also unitary.
-    Then for any $u \in \BBB$, $S\inv u \in \BBB$.
-    Therefore, $u = S(S\inv u) \in S(\BBB)$, so $S(\BBB) = \BBB$.
+  \rightimp Suppose $S$ is a unitary operator.
+  Then $S$ is also an isometry, so $S(\BBB) \subseteq \BBB$.
+  By \exref{7d3}(b), $S\inv$ is also unitary.
+  Then for any $u \in \BBB$, $S\inv u \in \BBB$.
+  Therefore, $u = S(S\inv u) \in S(\BBB)$, so $S(\BBB) = \BBB$.
 
-    \leftimp Now suppose $S(\BBB) = \BBB$.
-    Let $w \in V$, and write $w = \norm{w} w_0$ for some $w_0 \in \BBB$.
-    Since $\BBB = S(\BBB)$, there exists $v_0 \in \BBB$ such that $w_0 = S v_0$.
-    Hence, $w = \norm{w} S v_0 = S(\norm{w} v_0)$, so $w \in \range S$.
-    Therefore, $S$ is surjective, and hence invertible by 3.65.
-    Also, if $u \in \BBB$, then $u = S v$ for some $v \in \BBB$.
-    Hence, $v = S\inv u \in \BBB$, so $S\inv(\BBB) \subseteq \BBB$.
-    Applying the preliminary result from the beginning of the solution to $S$ and $S\inv$, we get $\norm{S x} \leq \norm{x}$ and $\norm{x} = \norm{S\inv (S x)} \leq \norm{S x}$, so $\norm{S x} = \norm{x}$ for all $x \in V$.
-    Therefore, $S$ is an isometry, and since it is also invertible, it is unitary.
+  \leftimp Now suppose $S(\BBB) = \BBB$.
+  Let $w \in V$, and write $w = \norm{w} w_0$ for some $w_0 \in \BBB$.
+  Since $\BBB = S(\BBB)$, there exists $v_0 \in \BBB$ such that $w_0 = S v_0$.
+  Hence, $w = \norm{w} S v_0 = S(\norm{w} v_0)$, so $w \in \range S$.
+  Therefore, $S$ is surjective, and hence invertible by 3.65.
+  Also, if $u \in \BBB$, then $u = S v$ for some $v \in \BBB$.
+  Hence, $v = S\inv u \in \BBB$, so $S\inv(\BBB) \subseteq \BBB$.
+  Applying the preliminary result from the beginning of the solution to $S$ and $S\inv$, we get $\norm{S x} \leq \norm{x}$ and $\norm{x} = \norm{S\inv (S x)} \leq \norm{S x}$, so $\norm{S x} = \norm{x}$ for all $x \in V$.
+  Therefore, $S$ is an isometry, and since it is also invertible, it is unitary.
 \end{sol}
 
 \begin{exercise}{7d12}
-    Prove or give a counterexample: If $S \in \lin{V}$ is invertible and $\norm{S\inv v} = \norm{S v}$ for every $v \in V$, then $S$ is unitary.
+  Prove or give a counterexample: If $S \in \lin{V}$ is invertible and $\norm{S\inv v} = \norm{S v}$ for every $v \in V$, then $S$ is unitary.
 
-    \remark{The solution below uses 2 and $\frac{1}{2}$, but replacing them with $\lambda$ and $\frac{1}{\lambda}$ for any nonzero $\lambda \in \FF$ with $|\lambda| \neq 1$ gives a similar counterexample.}
+  \remark{The solution below uses 2 and $\frac{1}{2}$, but replacing them with $\lambda$ and $\frac{1}{\lambda}$ for any nonzero $\lambda \in \FF$ with $|\lambda| \neq 1$ gives a similar counterexample.}
 \end{exercise}
 
 \begin{sol}
-    The statement is false.
-    Consider $\FF^2$ with the Euclidean inner product, and let $S \in \lin{\FF^2}$ be defined by $S(x, y) = (2y, \frac{1}{2}x)$.
-    Then
-    \[
-        S^2(x, y) = S\left(2y, \frac{1}{2}x\right)
-        = \left(2 \cdot \frac{1}{2} x, \frac{1}{2} \cdot 2 y\right)
-        = (x, y).
-    \]
-    Hence, $S$ is invertible with $S\inv = S$.
-    Then $\norm{S\inv(x, y)} = \norm{S(x, y)}$ for all $(x, y) \in \FF^2$.
-    However, $\norm{S(0, 1)} = 2 \neq 1 = \norm{(0, 1)}$.
-    Therefore, $S$ is not unitary.
+  The statement is false.
+  Consider $\FF^2$ with the Euclidean inner product, and let $S \in \lin{\FF^2}$ be defined by $S(x, y) = (2y, \frac{1}{2}x)$.
+  Then
+  \[
+    S^2(x, y) = S\left(2y, \frac{1}{2}x\right)
+    = \left(2 \cdot \frac{1}{2} x, \frac{1}{2} \cdot 2 y\right)
+    = (x, y).
+  \]
+  Hence, $S$ is invertible with $S\inv = S$.
+  Then $\norm{S\inv(x, y)} = \norm{S(x, y)}$ for all $(x, y) \in \FF^2$.
+  However, $\norm{S(0, 1)} = 2 \neq 1 = \norm{(0, 1)}$.
+  Therefore, $S$ is not unitary.
 \end{sol}
 
 \begin{exercise}{7d13}
-    Explain why the columns of a square matrix of complex numbers form an orthonormal list in $\CC^n$ if and only if the rows of the matrix form an orthonormal list in $\CC^n$.
+  Explain why the columns of a square matrix of complex numbers form an orthonormal list in $\CC^n$ if and only if the rows of the matrix form an orthonormal list in $\CC^n$.
 \end{exercise}
 
 \begin{sol}
-    Let $Q$ be an $n$-by-$n$ matrix with complex entries.
-    Define $T \in \lin{\CC^n}$ by $T v = Q v$ for all $v \in \CC^n$.
-    Moreover, let $\CC^n$ have the Euclidean inner product.
-    If $e_1, \ldots, e_n$ denotes the standard (orthonormal) basis of $\CC^n$, then $T e_k$ is the $k$th column of $Q$.
-    Hence, $\MMM(T) = Q$ with respect to $e_1, \ldots, e_n$.
-    Then
-    \begin{align*}
-        Q \text{ has orthonormal columns} &\iff T e_1, \ldots, T e_n \text{ is an orthonormal list} \\
-        &\iff T e_1, \ldots, T e_n \text{ is an orthonormal basis by 6.28} \\
-        &\iff T \text{ is unitary by 7.53(d)} \\
-        &\iff \text{the rows of $\MMM(T) = Q$ form an orthonormal basis by 7.53(e)} \\
-        &\iff \text{the rows of $Q$ form an orthonormal list by 6.28}. \qedhere
-    \end{align*}
+  Let $Q$ be an $n$-by-$n$ matrix with complex entries.
+  Define $T \in \lin{\CC^n}$ by $T v = Q v$ for all $v \in \CC^n$.
+  Moreover, let $\CC^n$ have the Euclidean inner product.
+  If $e_1, \ldots, e_n$ denotes the standard (orthonormal) basis of $\CC^n$, then $T e_k$ is the $k$th column of $Q$.
+  Hence, $\MMM(T) = Q$ with respect to $e_1, \ldots, e_n$.
+  Then
+  \begin{align*}
+    Q \text{ has orthonormal columns} &\iff T e_1, \ldots, T e_n \text{ is an orthonormal list} \\
+    &\iff T e_1, \ldots, T e_n \text{ is an orthonormal basis by 6.28} \\
+    &\iff T \text{ is unitary by 7.53(d)} \\
+    &\iff \text{the rows of $\MMM(T) = Q$ form an orthonormal basis by 7.53(e)} \\
+    &\iff \text{the rows of $Q$ form an orthonormal list by 6.28}. \qedhere
+  \end{align*}
 \end{sol}
 
 \begin{exercise}{7d14}
-    Suppose $v \in V$ with $\norm{v} = 1$ and $b \in \FF$.
-    Also suppose $\dim V \geq 2$.
-    Prove that there exists a unitary operator $S \in \lin{V}$ such that $\ip{S v, v} = b$ if and only if $|b| \leq 1$.
+  Suppose $v \in V$ with $\norm{v} = 1$ and $b \in \FF$.
+  Also suppose $\dim V \geq 2$.
+  Prove that there exists a unitary operator $S \in \lin{V}$ such that $\ip{S v, v} = b$ if and only if $|b| \leq 1$.
 \end{exercise}
 
 \begin{soliff}
-    \rightimp Note that $\norm{S v} = \norm{v} = 1$ since $S$ is unitary.
-    By the Cauchy--Schwarz inequality, $|b| = |\ip{S v, v}| \leq \norm{S v}\,\norm{v} = 1$.
+  \rightimp Note that $\norm{S v} = \norm{v} = 1$ since $S$ is unitary.
+  By the Cauchy--Schwarz inequality, $|b| = |\ip{S v, v}| \leq \norm{S v}\,\norm{v} = 1$.
 
-    \leftimp Suppose $|b| \leq 1$.
-    By 6.36, we may extend $v$ to an orthonormal basis $v, u, e_3, \ldots, e_n$ of $V$, which has length $\dim V \geq 2$.
-    Let $\beta = \sqrt{1 - |b|^2}$.
-    By the linear map lemma, there exists an operator $S \in \lin{V}$ such that
-    \[
-        S v = b v + \beta u, \quad S u = -\beta v + \bar b u, \quad S e_k = e_k \text{ for } k \geq 3.
-    \]
-    Then
-    \[
-        \norm{S v}^2 = \norm{b v + \beta u}^2
-        = |b|^2 \norm{v}^2 + |\beta|^2 \norm{u}^2
-        = |b|^2 + (1 - |b|^2)
-        = 1,
-    \]
-    and
-    \[
-        \norm{S u}^2 = \norm{-\beta v + \bar b u}^2
-        = |\beta|^2 \norm{v}^2 + |b|^2 \norm{u}^2
-        = (1 - |b|^2) + |b|^2
-        = 1.
-    \]
-    Moreover, noting that $\bar{\bar b} = b$, we have
-    \[
-        \ip{S v, S u} = \ip{b v + \beta u, -\beta v + \bar b u}
-        = b(-\beta) \ip{v, v} + b^2 \ip{v, u} - \beta^2 \ip{u, v} + \beta b \ip{u, u}
-        = -b\beta + \beta b
-        = 0.
-    \]
-    Lastly, $S v, S u \in \spn(v, u)$, which is orthogonal to all $e_k$ for $k \geq 3$.
-    Then the list $S v, S u, S e_3, \ldots, S e_n$ is an orthonormal basis of $V$ by 6.28, so $S$ is unitary by 7.53(d).
-    Finally,
-    \[
-        \ip{S v, v} = \ip{b v + \beta u, v}
-        = b \ip{v, v} + \beta \ip{u, v}
-        = b. \qedhere
-    \]
+  \leftimp Suppose $|b| \leq 1$.
+  By 6.36, we may extend $v$ to an orthonormal basis $v, u, e_3, \ldots, e_n$ of $V$, which has length $\dim V \geq 2$.
+  Let $\beta = \sqrt{1 - |b|^2}$.
+  By the linear map lemma, there exists an operator $S \in \lin{V}$ such that
+  \[
+    S v = b v + \beta u, \quad S u = -\beta v + \bar b u, \quad S e_k = e_k \text{ for } k \geq 3.
+  \]
+  Then
+  \[
+    \norm{S v}^2 = \norm{b v + \beta u}^2
+    = |b|^2 \norm{v}^2 + |\beta|^2 \norm{u}^2
+    = |b|^2 + (1 - |b|^2)
+    = 1,
+  \]
+  and
+  \[
+    \norm{S u}^2 = \norm{-\beta v + \bar b u}^2
+    = |\beta|^2 \norm{v}^2 + |b|^2 \norm{u}^2
+    = (1 - |b|^2) + |b|^2
+    = 1.
+  \]
+  Moreover, noting that $\bar{\bar b} = b$, we have
+  \[
+    \ip{S v, S u} = \ip{b v + \beta u, -\beta v + \bar b u}
+    = b(-\beta) \ip{v, v} + b^2 \ip{v, u} - \beta^2 \ip{u, v} + \beta b \ip{u, u}
+    = -b\beta + \beta b
+    = 0.
+  \]
+  Lastly, $S v, S u \in \spn(v, u)$, which is orthogonal to all $e_k$ for $k \geq 3$.
+  Then the list $S v, S u, S e_3, \ldots, S e_n$ is an orthonormal basis of $V$ by 6.28, so $S$ is unitary by 7.53(d).
+  Finally,
+  \[
+    \ip{S v, v} = \ip{b v + \beta u, v}
+    = b \ip{v, v} + \beta \ip{u, v}
+    = b. \qedhere
+  \]
 \end{soliff}
 
 \begin{exercise}{7d15}
-    Suppose $T$ is a unitary operator on $V$ such that $T - I$ is invertible.
-    \begin{subexercises}
-        \item Prove that $(T + I)(T - I)\inv$ is a skew operator (meaning that it equals the negative of its adjoint).
-        \item Prove that if $\FF = \CC$, then $i(T + I)(T - I)\inv$ is a self-adjoint operator.
-    \end{subexercises}
+  Suppose $T$ is a unitary operator on $V$ such that $T - I$ is invertible.
+  \begin{subexercises}
+    \item Prove that $(T + I)(T - I)\inv$ is a skew operator (meaning that it equals the negative of its adjoint).
+    \item Prove that if $\FF = \CC$, then $i(T + I)(T - I)\inv$ is a self-adjoint operator.
+  \end{subexercises}
 
-    \note{The function $z \mapsto i(z + 1)(z - 1)\inv$ maps the unit circle in $\CC$ (except for the point $1$) to $\RR$.
-    Thus (b) illustrates the analogy between the unitary operators and the unit circle in $\CC$, along with the analogy between the self-adjoint operators and $\RR$.}
+  \note{The function $z \mapsto i(z + 1)(z - 1)\inv$ maps the unit circle in $\CC$ (except for the point $1$) to $\RR$.
+  Thus (b) illustrates the analogy between the unitary operators and the unit circle in $\CC$, along with the analogy between the self-adjoint operators and $\RR$.}
 \end{exercise}
 
 \begin{sol}
-    Define $A = (T + I)(T - I)\inv$.
-    Observe that $T + I = (T - I) + 2I$.
-    Then $A = I + 2(T - I)\inv$.
-    \begin{subexercises}
-        \item By 7.5, $A^\ast = I + 2(T^\ast - I)\inv$.
-        By 7.53(c), $T^\ast = T\inv$, so $T^\ast - I = -T\inv(T - I)$, and
-        \[
-            (T^\ast - I)\inv = -(T - I)\inv T
-            = -(T - I)\inv((T - I) + I)
-            = -I - (T - I)\inv.
-        \]
-        Therefore, $A^\ast = -I - 2(T - I)\inv = -A$.
-        \item Using 7.5(b) and part (a), $(i A)^\ast = \bar\imath A^\ast = (-i)(-A) = i A$. \qedhere
-    \end{subexercises}
+  Define $A = (T + I)(T - I)\inv$.
+  Observe that $T + I = (T - I) + 2I$.
+  Then $A = I + 2(T - I)\inv$.
+  \begin{subexercises}
+    \item By 7.5, $A^\ast = I + 2(T^\ast - I)\inv$.
+    By 7.53(c), $T^\ast = T\inv$, so $T^\ast - I = -T\inv(T - I)$, and
+    \[
+      (T^\ast - I)\inv = -(T - I)\inv T
+      = -(T - I)\inv((T - I) + I)
+      = -I - (T - I)\inv.
+    \]
+    Therefore, $A^\ast = -I - 2(T - I)\inv = -A$.
+    \item Using 7.5(b) and part (a), $(i A)^\ast = \bar\imath A^\ast = (-i)(-A) = i A$. \qedhere
+  \end{subexercises}
 \end{sol}
 
 \begin{exercise}{7d16}
-    Suppose $\FF = \CC$ and $T \in \lin{V}$ is self-adjoint.
-    Prove that $(T + i I)(T - i I)\inv$ is a unitary operator and $1$ is not an eigenvalue of this operator.
+  Suppose $\FF = \CC$ and $T \in \lin{V}$ is self-adjoint.
+  Prove that $(T + i I)(T - i I)\inv$ is a unitary operator and $1$ is not an eigenvalue of this operator.
 \end{exercise}
 
 \begin{sol}
-    Observe that every eigenvalue of $T$ is real by 7.12.
-    Therefore, neither $i$ nor $-i$ is an eigenvalue of $T$ so that $T - i I$ and $T + i I$ are invertible.
-    Define $S = (T + i I)(T - i I)\inv$.
-    By 7.5, $(T + i I)^\ast = T^\ast - i I = T - i I$ and $((T - i I)\inv)^\ast = ((T - i I)^\ast)\inv = (T + i I)\inv$.
-    Thus,
-    \[
-        S^\ast = (T + i I)\inv (T - i I).
-    \]
-    Because $T - i I$ and $T + i I$ commute,
-    \[
-        S^\ast S = (T + i I)\inv (T - i I) (T + i I)(T - i I)\inv
-        = I,
-    \]
-    showing that $S$ is an isometry on $V$ by 7.49(b), whence $S$ is unitary.
+  Observe that every eigenvalue of $T$ is real by 7.12.
+  Therefore, neither $i$ nor $-i$ is an eigenvalue of $T$ so that $T - i I$ and $T + i I$ are invertible.
+  Define $S = (T + i I)(T - i I)\inv$.
+  By 7.5, $(T + i I)^\ast = T^\ast - i I = T - i I$ and $((T - i I)\inv)^\ast = ((T - i I)^\ast)\inv = (T + i I)\inv$.
+  Thus,
+  \[
+    S^\ast = (T + i I)\inv (T - i I).
+  \]
+  Because $T - i I$ and $T + i I$ commute,
+  \[
+    S^\ast S = (T + i I)\inv (T - i I) (T + i I)(T - i I)\inv
+    = I,
+  \]
+  showing that $S$ is an isometry on $V$ by 7.49(b), whence $S$ is unitary.
 
-    Now, suppose $S x = x$ for some $x \in V$.
-    By definition of $S$, $(T + i I)(T - i I)\inv x = x$, so $(T + i I)y = x$ where $y = (T - i I)\inv x$.
-    Since $x = (T - i I)y$, we have $(T + i I)y = (T - i I)y$, so $2i y = 0$, and hence $y = 0$.
-    Therefore, $x = (T - i I)y = 0$, showing that $1$ is not an eigenvalue of $S$.
+  Now, suppose $S x = x$ for some $x \in V$.
+  By definition of $S$, $(T + i I)(T - i I)\inv x = x$, so $(T + i I)y = x$ where $y = (T - i I)\inv x$.
+  Since $x = (T - i I)y$, we have $(T + i I)y = (T - i I)y$, so $2i y = 0$, and hence $y = 0$.
+  Therefore, $x = (T - i I)y = 0$, showing that $1$ is not an eigenvalue of $S$.
 \end{sol}
 
 \begin{exercise}{7d17}
-    Explain why the characterizations of unitary matrices given by 7.57 hold.
+  Explain why the characterizations of unitary matrices given by 7.57 hold.
 \end{exercise}
 
 \begin{sol}
-    Let $Q$ be an $n$-by-$n$ matrix.
-    Define $T \in \lin{\FF^n}$ by $T v = Q v$ for all $v \in \FF^n$, so $\MMM(T) = Q$ with respect to the standard basis of $\FF^n$, which is orthonormal with respect to the Euclidean inner product.
+  Let $Q$ be an $n$-by-$n$ matrix.
+  Define $T \in \lin{\FF^n}$ by $T v = Q v$ for all $v \in \FF^n$, so $\MMM(T) = Q$ with respect to the standard basis of $\FF^n$, which is orthonormal with respect to the Euclidean inner product.
 
-    \noindent\fbox{(a) $\Leftrightarrow$ (c)} Since $T v = Q v$ for all $v \in \FF^n$, (c) states precisely that $T$ is an isometry.
-    By the equivalence of 7.49(a) and (e), $T$ is an isometry if and only if the columns of $\MMM(T) = Q$ are orthonormal, which is (a) by definition.
+  \noindent\fbox{(a) $\Leftrightarrow$ (c)} Since $T v = Q v$ for all $v \in \FF^n$, (c) states precisely that $T$ is an isometry.
+  By the equivalence of 7.49(a) and (e), $T$ is an isometry if and only if the columns of $\MMM(T) = Q$ are orthonormal, which is (a) by definition.
 
-    \noindent\fbox{(a) $\Leftrightarrow$ $Q^\ast Q = I$, (b) $\Leftrightarrow$ $Q Q^\ast = I$} For $j, k \in \set{1, \ldots, n}$, consider the $j, k$th entry of both $Q^\ast Q$ and $Q Q^\ast$.
-    By 3.46 and the definition of the conjugate transpose, we have
-    \[
-        (Q^\ast Q)_{j, k} = \sum_{\ell=1}^n \bar{Q_{\ell, j}} Q_{\ell, k}
-        = \ip{Q_{\cdot, k}, Q_{\cdot, j}}, \quad
-        (Q Q^\ast)_{j, k} = \sum_{\ell=1}^n Q_{j, \ell} \bar{Q_{k, \ell}}
-        = \ip{Q_{j, \cdot}, Q_{k, \cdot}}.
-    \]
-    Note that $Q_{j, \cdot}$ and $Q_{k, \cdot}$ are treated as vectors in $\FF^n$.
-    Therefore, $Q^\ast Q = I$ if and only if the columns of $Q$ are orthonormal, which is (a), and $Q Q^\ast = I$ if and only if the rows of $Q$ are orthonormal, which is (b).
+  \noindent\fbox{(a) $\Leftrightarrow$ $Q^\ast Q = I$, (b) $\Leftrightarrow$ $Q Q^\ast = I$} For $j, k \in \set{1, \ldots, n}$, consider the $j, k$th entry of both $Q^\ast Q$ and $Q Q^\ast$.
+  By 3.46 and the definition of the conjugate transpose, we have
+  \[
+    (Q^\ast Q)_{j, k} = \sum_{\ell=1}^n \bar{Q_{\ell, j}} Q_{\ell, k}
+    = \ip{Q_{\cdot, k}, Q_{\cdot, j}}, \quad
+    (Q Q^\ast)_{j, k} = \sum_{\ell=1}^n Q_{j, \ell} \bar{Q_{k, \ell}}
+    = \ip{Q_{j, \cdot}, Q_{k, \cdot}}.
+  \]
+  Note that $Q_{j, \cdot}$ and $Q_{k, \cdot}$ are treated as vectors in $\FF^n$.
+  Therefore, $Q^\ast Q = I$ if and only if the columns of $Q$ are orthonormal, which is (a), and $Q Q^\ast = I$ if and only if the rows of $Q$ are orthonormal, which is (b).
 
-    \noindent\fbox{$Q^\ast Q = I \Leftrightarrow Q Q^\ast = I$} By 7.9 and 3.43, $\MMM(T^\ast T) = Q^\ast Q$ and $\MMM(T T^\ast) = Q Q^\ast$.
-    Then $Q^\ast Q = I$ if and only if $T^\ast T = I$, and $Q Q^\ast = I$ if and only if $T T^\ast = I$.
-    By 3.68, $T^\ast T = I$ if and only if $T T^\ast = I$.
-    Therefore, $Q^\ast Q = I$ if and only if $Q Q^\ast = I$, so each condition is equivalent to (d).
+  \noindent\fbox{$Q^\ast Q = I \Leftrightarrow Q Q^\ast = I$} By 7.9 and 3.43, $\MMM(T^\ast T) = Q^\ast Q$ and $\MMM(T T^\ast) = Q Q^\ast$.
+  Then $Q^\ast Q = I$ if and only if $T^\ast T = I$, and $Q Q^\ast = I$ if and only if $T T^\ast = I$.
+  By 3.68, $T^\ast T = I$ if and only if $T T^\ast = I$.
+  Therefore, $Q^\ast Q = I$ if and only if $Q Q^\ast = I$, so each condition is equivalent to (d).
 
-    This shows that (a) is equivalent to (c) and that (a) is equivalent to (d), which is equivalent to (b).
+  This shows that (a) is equivalent to (c) and that (a) is equivalent to (d), which is equivalent to (b).
 \end{sol}
 
 \begin{exercise}{7d18}
-    A square matrix $A$ is called \term{symmetric} if it equals its transpose.
-    Prove that if $A$ is a symmetric matrix with real entries, then there exists a unitary matrix $Q$ with real entries such that $Q^\ast A Q$ is a diagonal matrix.
+  A square matrix $A$ is called \term{symmetric} if it equals its transpose.
+  Prove that if $A$ is a symmetric matrix with real entries, then there exists a unitary matrix $Q$ with real entries such that $Q^\ast A Q$ is a diagonal matrix.
 \end{exercise}
 
 \begin{sol}
-    Let $A$ be a symmetric $n$-by-$n$ matrix with real entries.
-    Define $T \in \lin{\RR^n}$ by $T v = A v$ for all $v \in \RR^n$, so $\MMM(T) = A$ with respect to the standard orthonormal basis of $\RR^n$.
-    Since $A$ is real and symmetric, $A^\ast = A\trans = A$.
-    Then $\MMM(T^\ast) = A^\ast = A = \MMM(T)$, so $T$ is self-adjoint by 7.9.
-    By the real spectral theorem, there exists an orthonormal basis $f_1, \ldots, f_n$ of $\RR^n$ such that $T f_k = \lambda_k f_k$ for some real numbers $\lambda_1, \ldots, \lambda_n$.
+  Let $A$ be a symmetric $n$-by-$n$ matrix with real entries.
+  Define $T \in \lin{\RR^n}$ by $T v = A v$ for all $v \in \RR^n$, so $\MMM(T) = A$ with respect to the standard orthonormal basis of $\RR^n$.
+  Since $A$ is real and symmetric, $A^\ast = A\trans = A$.
+  Then $\MMM(T^\ast) = A^\ast = A = \MMM(T)$, so $T$ is self-adjoint by 7.9.
+  By the real spectral theorem, there exists an orthonormal basis $f_1, \ldots, f_n$ of $\RR^n$ such that $T f_k = \lambda_k f_k$ for some real numbers $\lambda_1, \ldots, \lambda_n$.
 
-    Define $Q$ to be the matrix whose columns are the vectors $f_1, \ldots, f_n$.
-    Moreover, let $D$ be the diagonal matrix with entries $\lambda_1, \ldots, \lambda_n$ on its diagonal.
-    By definition, $Q$ is a matrix with real entries and orthonormal columns, so it is unitary.
-    Moreover, the $k$th column of $A Q$ is $A f_k = T f_k = \lambda_k f_k$, which is also the $k$th column of $Q D$ for each $k = 1, \ldots, n$.
-    Hence, $A Q = Q D$.
-    By 7.57(d), $Q^\ast Q = I$, so $Q^\ast A Q = Q^\ast Q D = D$.
+  Define $Q$ to be the matrix whose columns are the vectors $f_1, \ldots, f_n$.
+  Moreover, let $D$ be the diagonal matrix with entries $\lambda_1, \ldots, \lambda_n$ on its diagonal.
+  By definition, $Q$ is a matrix with real entries and orthonormal columns, so it is unitary.
+  Moreover, the $k$th column of $A Q$ is $A f_k = T f_k = \lambda_k f_k$, which is also the $k$th column of $Q D$ for each $k = 1, \ldots, n$.
+  Hence, $A Q = Q D$.
+  By 7.57(d), $Q^\ast Q = I$, so $Q^\ast A Q = Q^\ast Q D = D$.
 \end{sol}
 
 \begin{exercise}{7d19}
-    Suppose $n$ is a positive integer.
-    For this exercise, we adopt the notation that a typical element $z$ of $\CC^n$ is denoted by $z = (z_0, z_1, \ldots, z_{n-1})$.
-    Define linear functionals $\omega_0, \omega_1, \ldots, \omega_{n-1}$ on $\CC^n$ by
+  Suppose $n$ is a positive integer.
+  For this exercise, we adopt the notation that a typical element $z$ of $\CC^n$ is denoted by $z = (z_0, z_1, \ldots, z_{n-1})$.
+  Define linear functionals $\omega_0, \omega_1, \ldots, \omega_{n-1}$ on $\CC^n$ by
+  \[
+    \omega_j(z_0, z_1, \ldots, z_{n-1}) = \frac{1}{\sqrt{n}} \sum_{m=0}^{n-1} z_m e^{-2\pi i j m/n}.
+  \]
+  The \term{discrete Fourier transform} is the operator $\FFF \colon \CC^n \to \CC^n$ defined by
+  \[
+    \FFF z = (\omega_0(z), \omega_1(z), \ldots, \omega_{n-1}(z)).
+  \]
+  \begin{subexercises}
+    \item Show that $\FFF$ is a unitary operator on $\CC^n$.
+    \item Show that if $(z_0, \ldots, z_{n-1}) \in \CC^n$ and $z_n$ is defined to equal $z_0$, then
     \[
-        \omega_j(z_0, z_1, \ldots, z_{n-1}) = \frac{1}{\sqrt{n}} \sum_{m=0}^{n-1} z_m e^{-2\pi i j m/n}.
+      \FFF\inv(z_0, z_1, \ldots, z_{n-1}) = \FFF(z_n, z_{n-1}, \ldots, z_1).
     \]
-    The \term{discrete Fourier transform} is the operator $\FFF \colon \CC^n \to \CC^n$ defined by
-    \[
-        \FFF z = (\omega_0(z), \omega_1(z), \ldots, \omega_{n-1}(z)).
-    \]
-    \begin{subexercises}
-        \item Show that $\FFF$ is a unitary operator on $\CC^n$.
-        \item Show that if $(z_0, \ldots, z_{n-1}) \in \CC^n$ and $z_n$ is defined to equal $z_0$, then
-        \[
-            \FFF\inv(z_0, z_1, \ldots, z_{n-1}) = \FFF(z_n, z_{n-1}, \ldots, z_1).
-        \]
-        \item Show that $\FFF^4 = I$.
-    \end{subexercises}
+    \item Show that $\FFF^4 = I$.
+  \end{subexercises}
 
-    \note{The discrete Fourier transform has many important applications in data analysis.
-    The usual Fourier transform involves expressions of the form $\int_{-\infty}^{\infty} f(x) e^{-2\pi i t x}\, d x$ for complex-valued integrable functions $f$ defined on $\RR$.}
+  \note{The discrete Fourier transform has many important applications in data analysis.
+  The usual Fourier transform involves expressions of the form $\int_{-\infty}^{\infty} f(x) e^{-2\pi i t x}\, d x$ for complex-valued integrable functions $f$ defined on $\RR$.}
 \end{exercise}
 
 \begin{sol}
-    Let $e_0, e_1, \ldots, e_{n-1}$ be the standard orthonormal basis of $\CC^n$, so the $j$th component of $\FFF e_k$ is
+  Let $e_0, e_1, \ldots, e_{n-1}$ be the standard orthonormal basis of $\CC^n$, so the $j$th component of $\FFF e_k$ is
+  \[
+    \omega_j(e_k) = \frac{1}{\sqrt{n}} \sum_{p=0}^{n-1} (e_k)_p e^{-2\pi i j p/n}
+    = \frac{1}{\sqrt{n}} e^{-2\pi i j k/n},
+  \]
+  where $(e_k)_p = \delta_{pk}$.
+  \begin{subexercises}
+    \item Let $m, k \in \set{0, 1, \ldots, n-1}$.
+    Then
     \[
-        \omega_j(e_k) = \frac{1}{\sqrt{n}} \sum_{p=0}^{n-1} (e_k)_p e^{-2\pi i j p/n}
-        = \frac{1}{\sqrt{n}} e^{-2\pi i j k/n},
+      \ip{\FFF e_m, \FFF e_k} = \sum_{j=0}^{n-1} \omega_j(e_m) \bar{\omega_j(e_k)}
+      = \sum_{j=0}^{n-1} \frac{1}{\sqrt{n}} e^{-2\pi i j m/n} \cdot \frac{1}{\sqrt{n}} e^{2\pi i j k/n}
+      = \frac{1}{n} \sum_{j=0}^{n-1} e^{2\pi i j(k-m)/n}.
     \]
-    where $(e_k)_p = \delta_{pk}$.
-    \begin{subexercises}
-        \item Let $m, k \in \set{0, 1, \ldots, n-1}$.
-        Then
-        \[
-            \ip{\FFF e_m, \FFF e_k} = \sum_{j=0}^{n-1} \omega_j(e_m) \bar{\omega_j(e_k)}
-            = \sum_{j=0}^{n-1} \frac{1}{\sqrt{n}} e^{-2\pi i j m/n} \cdot \frac{1}{\sqrt{n}} e^{2\pi i j k/n}
-            = \frac{1}{n} \sum_{j=0}^{n-1} e^{2\pi i j(k-m)/n}.
-        \]
-        If $m = k$, then $\ip{\FFF e_m, \FFF e_k} = 1$.
-        Otherwise, let $\zeta = e^{2\pi i (k-m)/n}$.
-        Then $\zeta^n = 1$ and $\zeta \neq 1$, since $0 < |k-m| < n$.
-        Therefore,
-        \[
-            \ip{\FFF e_m, \FFF e_k} = \frac{1}{n} \sum_{j=0}^{n-1} \zeta^j
-            = \frac{1}{n} \cdot \frac{1 - \zeta^n}{1-\zeta}
-            = 0.
-        \]
-        Hence, $\FFF e_0, \ldots, \FFF e_{n-1}$ is an orthonormal list in $\CC^n$.
-        By 6.28, $\FFF e_0, \ldots, \FFF e_{n-1}$ is an orthonormal basis of $\CC^n$, so $\FFF$ is unitary on $\CC^n$ by 7.53(d).
-        \item Define $R \in \lin{\CC^n}$ by $R(z_0, z_1, \ldots, z_{n-1}) = (z_{n-1}, z_{n-2}, \ldots, z_0)$.
-        Then for any $z \in \CC^n$ and $j \in \set{0, \ldots, n - 1}$,
-        \[
-            (\FFF^2 z)_j = \frac{1}{\sqrt n}\sum_{m=0}^{n-1} (\FFF z)_m e^{-2\pi i j m/n}
-            = \frac 1n \sum_{m=0}^{n-1} \sum_{k=0}^{n-1} z_k e^{-2\pi i m(k+j)/n}
-            = \sum_{k=0}^{n-1} z_k \left( \frac 1n \sum_{m=0}^{n-1} e^{-2\pi i m(k+j)/n} \right)
-        \]
-        where $r_k = e^{-2\pi i (k+j)/n}$.
-        Observe that $0 \leq k+j \leq 2n-2$, so $r_k \neq 1$ unless $k+j = 0$ or $k+j = n$ in which case the inner sum evaluates to 1.
-        Otherwise, we have $r_k \neq 1$ and $r_k^n = 1$, so
-        \[
-            \frac 1n \sum_{m=0}^{n-1} r_k^m = \frac 1n \cdot \frac{1 - r_k^n}{1-r_k}
-            = 0.
-        \]
-        Observe that for $k \in \set{0, \ldots, n-1}$, one such $k$ exists for which $k+j = 0$ or $k+j = n$, namely $k = 0$ if $j = 0$ or $k = n-j$ if $1 \leq j \leq n-1$.
-        Hence, $(\FFF^2 z)_0 = z_0$ and for $j \geq 1$, $(\FFF^2 z)_j = z_{n-j}$, whereupon $\FFF^2 z = R z$.
-        Since $R$ fixes the $0$th coordinate and reverses the $j$th and $(n-j)$th coordinates for $j \geq 1$, $R$ is its own inverse, i.e., $R^2 = I$.
-        From this, we get $\FFF(\FFF R) = \FFF^2 R = R^2 = I$.
-        By 3.68, $(\FFF R)\FFF = I$, and hence $\FFF\inv = \FFF R$.
-        Because $z_n = z_0$,
-        \[
-            \FFF\inv(z_0, z_1, \ldots, z_{n-1}) = (\FFF R)(z_0, z_1, \ldots, z_{n-1})
-            = \FFF(z_0, z_{n-1}, \ldots, z_1).
-        \]
-        \item By part (b), $\FFF^2 = R$ and $R^2 = I$, so $\FFF^4 = R^2 = I$. \qedhere
-    \end{subexercises}
+    If $m = k$, then $\ip{\FFF e_m, \FFF e_k} = 1$.
+    Otherwise, let $\zeta = e^{2\pi i (k-m)/n}$.
+    Then $\zeta^n = 1$ and $\zeta \neq 1$, since $0 < |k-m| < n$.
+    Therefore,
+    \[
+      \ip{\FFF e_m, \FFF e_k} = \frac{1}{n} \sum_{j=0}^{n-1} \zeta^j
+      = \frac{1}{n} \cdot \frac{1 - \zeta^n}{1-\zeta}
+      = 0.
+    \]
+    Hence, $\FFF e_0, \ldots, \FFF e_{n-1}$ is an orthonormal list in $\CC^n$.
+    By 6.28, $\FFF e_0, \ldots, \FFF e_{n-1}$ is an orthonormal basis of $\CC^n$, so $\FFF$ is unitary on $\CC^n$ by 7.53(d).
+    \item Define $R \in \lin{\CC^n}$ by $R(z_0, z_1, \ldots, z_{n-1}) = (z_{n-1}, z_{n-2}, \ldots, z_0)$.
+    Then for any $z \in \CC^n$ and $j \in \set{0, \ldots, n - 1}$,
+    \[
+      (\FFF^2 z)_j = \frac{1}{\sqrt n}\sum_{m=0}^{n-1} (\FFF z)_m e^{-2\pi i j m/n}
+      = \frac 1n \sum_{m=0}^{n-1} \sum_{k=0}^{n-1} z_k e^{-2\pi i m(k+j)/n}
+      = \sum_{k=0}^{n-1} z_k \left( \frac 1n \sum_{m=0}^{n-1} e^{-2\pi i m(k+j)/n} \right)
+    \]
+    where $r_k = e^{-2\pi i (k+j)/n}$.
+    Observe that $0 \leq k+j \leq 2n-2$, so $r_k \neq 1$ unless $k+j = 0$ or $k+j = n$ in which case the inner sum evaluates to 1.
+    Otherwise, we have $r_k \neq 1$ and $r_k^n = 1$, so
+    \[
+      \frac 1n \sum_{m=0}^{n-1} r_k^m = \frac 1n \cdot \frac{1 - r_k^n}{1-r_k}
+      = 0.
+    \]
+    Observe that for $k \in \set{0, \ldots, n-1}$, one such $k$ exists for which $k+j = 0$ or $k+j = n$, namely $k = 0$ if $j = 0$ or $k = n-j$ if $1 \leq j \leq n-1$.
+    Hence, $(\FFF^2 z)_0 = z_0$ and for $j \geq 1$, $(\FFF^2 z)_j = z_{n-j}$, whereupon $\FFF^2 z = R z$.
+    Since $R$ fixes the $0$th coordinate and reverses the $j$th and $(n-j)$th coordinates for $j \geq 1$, $R$ is its own inverse, i.e., $R^2 = I$.
+    From this, we get $\FFF(\FFF R) = \FFF^2 R = R^2 = I$.
+    By 3.68, $(\FFF R)\FFF = I$, and hence $\FFF\inv = \FFF R$.
+    Because $z_n = z_0$,
+    \[
+      \FFF\inv(z_0, z_1, \ldots, z_{n-1}) = (\FFF R)(z_0, z_1, \ldots, z_{n-1})
+      = \FFF(z_0, z_{n-1}, \ldots, z_1).
+    \]
+    \item By part (b), $\FFF^2 = R$ and $R^2 = I$, so $\FFF^4 = R^2 = I$. \qedhere
+  \end{subexercises}
 \end{sol}
 
 \begin{exercise}{7d20}
-    Suppose $A$ is a square matrix with linearly independent columns.
-    Prove that there exist unique matrices $R$ and $Q$ such that $R$ is lower triangular with only positive numbers on its diagonal, $Q$ is unitary, and $A = R Q$.
+  Suppose $A$ is a square matrix with linearly independent columns.
+  Prove that there exist unique matrices $R$ and $Q$ such that $R$ is lower triangular with only positive numbers on its diagonal, $Q$ is unitary, and $A = R Q$.
 \end{exercise}
 
 \begin{sol}
-    Since $A$ is $n$-by-$n$ and has linearly independent columns, $\colrank A = n$.
-    By 3.57, $\rowrank A = \colrank A = n$, so the rows of $A$ are linearly independent as well.
-    Since the columns of $A^\ast$ are the conjugate transposes of the rows of $A$, the columns of $A^\ast$ are linearly independent.
-    By 7.58, there exist unique matrices $Q_1$ and $R_1$ such that $Q_1$ is unitary, $R_1$ is upper triangular with positive diagonal entries, and $A^\ast = Q_1 R_1$.
-    Taking conjugate transposes gives $A = R_1^\ast Q_1^\ast$, where $R_1^\ast$ is lower triangular with the same positive diagonal entries as $R_1$, and $Q_1^\ast$ is unitary by 7.57(d).
-    Let $R = R_1^\ast$ and $Q = Q_1^\ast$, so $A = R Q$ where $R$ and $Q$ have the desired properties.
+  Since $A$ is $n$-by-$n$ and has linearly independent columns, $\colrank A = n$.
+  By 3.57, $\rowrank A = \colrank A = n$, so the rows of $A$ are linearly independent as well.
+  Since the columns of $A^\ast$ are the conjugate transposes of the rows of $A$, the columns of $A^\ast$ are linearly independent.
+  By 7.58, there exist unique matrices $Q_1$ and $R_1$ such that $Q_1$ is unitary, $R_1$ is upper triangular with positive diagonal entries, and $A^\ast = Q_1 R_1$.
+  Taking conjugate transposes gives $A = R_1^\ast Q_1^\ast$, where $R_1^\ast$ is lower triangular with the same positive diagonal entries as $R_1$, and $Q_1^\ast$ is unitary by 7.57(d).
+  Let $R = R_1^\ast$ and $Q = Q_1^\ast$, so $A = R Q$ where $R$ and $Q$ have the desired properties.
 
-    To see uniqueness of $R$ and $Q$, suppose $A = R Q = R_0 Q_0$ where $R_0$ is lower triangular with positive diagonal entries and $Q_0$ is unitary.
-    Taking conjugate transposes again yields $A^\ast = Q^\ast R^\ast = Q_0^\ast R_0^\ast$, where $R^\ast$ and $R_0^\ast$ are upper triangular with positive diagonal entries and $Q^\ast$ and $Q_0^\ast$ are unitary.
-    By the uniqueness part of 7.58, we must have $R^\ast = R_0^\ast$ and $Q^\ast = Q_0^\ast$, which implies $R = R_0$ and $Q = Q_0$.
+  To see uniqueness of $R$ and $Q$, suppose $A = R Q = R_0 Q_0$ where $R_0$ is lower triangular with positive diagonal entries and $Q_0$ is unitary.
+  Taking conjugate transposes again yields $A^\ast = Q^\ast R^\ast = Q_0^\ast R_0^\ast$, where $R^\ast$ and $R_0^\ast$ are upper triangular with positive diagonal entries and $Q^\ast$ and $Q_0^\ast$ are unitary.
+  By the uniqueness part of 7.58, we must have $R^\ast = R_0^\ast$ and $Q^\ast = Q_0^\ast$, which implies $R = R_0$ and $Q = Q_0$.
 \end{sol}

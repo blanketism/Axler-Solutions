@@ -11,38 +11,38 @@
 \appendixex{2a20}
 
 \begin{me}
-    Since $p_k(2) = 0$ for each $k \in \set{0, \ldots, m}$, we have
-    \[
-        p_k(x) = (x - 2)q_k(x)
-    \]
-    for some polynomial $q_k(x) \in \PPP_{m-1}(\FF)$.
-    Then we may write
-    \[
-        p_0(x), p_1(x), \ldots, p_m(x) = (x - 2)q_0(x), (x - 2)q_1(x), \ldots, (x - 2)q_m(x).
-    \]
-    Since $\PPP_{m - 1}(\FF)$ can be spanned by the $m$ polynomials $1, x, \ldots, x^{m-1}$, the list of $m + 1$ polynomials $q_0, q_1, \ldots, q_m$ must be linearly dependent.
-    Thus, there exist scalars $\alpha_0, \ldots, \alpha_m$, not all zero, such that
-    \[
-        \alpha_0 q_0(x) + \cdots + \alpha_m q_m(x) = 0.
-    \]
-    Then we may write
-    \[
-        \alpha_0 p_0(x) + \cdots + \alpha_m p_m(x) = (x - 2)(\alpha_0 q_0(x) + \cdots + \alpha_m q_m(x))
-        = 0.
-    \]
-    Since not all the scalars $\alpha_0, \ldots, \alpha_m$ are zero, this shows that $p_0, p_1, \ldots, p_m$ is linearly dependent in $\PPP_m(\FF)$.
+  Since $p_k(2) = 0$ for each $k \in \set{0, \ldots, m}$, we have
+  \[
+    p_k(x) = (x - 2)q_k(x)
+  \]
+  for some polynomial $q_k(x) \in \PPP_{m-1}(\FF)$.
+  Then we may write
+  \[
+    p_0(x), p_1(x), \ldots, p_m(x) = (x - 2)q_0(x), (x - 2)q_1(x), \ldots, (x - 2)q_m(x).
+  \]
+  Since $\PPP_{m - 1}(\FF)$ can be spanned by the $m$ polynomials $1, x, \ldots, x^{m-1}$, the list of $m + 1$ polynomials $q_0, q_1, \ldots, q_m$ must be linearly dependent.
+  Thus, there exist scalars $\alpha_0, \ldots, \alpha_m$, not all zero, such that
+  \[
+    \alpha_0 q_0(x) + \cdots + \alpha_m q_m(x) = 0.
+  \]
+  Then we may write
+  \[
+    \alpha_0 p_0(x) + \cdots + \alpha_m p_m(x) = (x - 2)(\alpha_0 q_0(x) + \cdots + \alpha_m q_m(x))
+    = 0.
+  \]
+  Since not all the scalars $\alpha_0, \ldots, \alpha_m$ are zero, this shows that $p_0, p_1, \ldots, p_m$ is linearly dependent in $\PPP_m(\FF)$.
 \end{me}
 
 \appendixex{2c8}
 
 \begin{csp}
-    Let $S=\operatorname{span}(v_1+w, \dots, v_m+w)$.
-    Since each $v_i=(v_i+w)-w$, we have
-    \[
-        S+\operatorname{span}(w)=\operatorname{span}(v_1, \dots, v_m,w).
-    \]
-    Since $v_1$, $\dots$, $v_m$ are linearly independent, we have
-    \[
-        m \leq \dim \left(S+\operatorname{span}(w) \right) \leq \dim S+\dim \operatorname{span}(w) \leq \dim S+1 \implies \dim S \geq m-1. \qedhere
-    \]
+  Let $S=\operatorname{span}(v_1+w, \dots, v_m+w)$.
+  Since each $v_i=(v_i+w)-w$, we have
+  \[
+    S+\operatorname{span}(w)=\operatorname{span}(v_1, \dots, v_m,w).
+  \]
+  Since $v_1$, $\dots$, $v_m$ are linearly independent, we have
+  \[
+    m \leq \dim \left(S+\operatorname{span}(w) \right) \leq \dim S+\dim \operatorname{span}(w) \leq \dim S+1 \implies \dim S \geq m-1. \qedhere
+  \]
 \end{csp}

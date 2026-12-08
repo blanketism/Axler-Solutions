@@ -1,611 +1,611 @@
 \subsection{Subspaces}
 
 \begin{lemma}{1}
-    Let $U$ be a subspace of $V$.
-    Suppose $\phi \in \FF^U$ satisfies
+  Let $U$ be a subspace of $V$.
+  Suppose $\phi \in \FF^U$ satisfies
+  \[
+    \phi(u + v) = \phi(u) + \phi(v) \quad \text{and} \quad \phi(a u) = a\phi(u)
+  \]
+  for all $u, v \in U$ and $a \in \FF$.
+  Then for any $b \in \FF$, the set $\set{u \in U : \phi(u) = b}$ is a subspace of $V$ if and only if $b = 0$.
+  \begin{proof}
+    Let $U_b = \set{u \in U : \phi(u) = b}$.
+    Then $\phi(0) = \phi(0 + 0) = \phi(0) + \phi(0)$, so $\phi(0) = 0$.
+
+    \rightimp Suppose $U_b$ is a subspace of $V$.
+    By 1.34, $0 \in U_b$, so $b = \phi(0) = 0$.
+
+    \leftimp Suppose $b = 0$.
+    Then $0 \in U_0$.
+    Let $u, v \in U_0$ and let $a \in \FF$.
+    Then
     \[
-        \phi(u + v) = \phi(u) + \phi(v) \quad \text{and} \quad \phi(a u) = a\phi(u)
+      \phi(u + v) = \phi(u) + \phi(v)
+      = 0 + 0
+      = 0,
     \]
-    for all $u, v \in U$ and $a \in \FF$.
-    Then for any $b \in \FF$, the set $\set{u \in U : \phi(u) = b}$ is a subspace of $V$ if and only if $b = 0$.
-    \begin{proof}
-        Let $U_b = \set{u \in U : \phi(u) = b}$.
-        Then $\phi(0) = \phi(0 + 0) = \phi(0) + \phi(0)$, so $\phi(0) = 0$.
-
-        \rightimp Suppose $U_b$ is a subspace of $V$.
-        By 1.34, $0 \in U_b$, so $b = \phi(0) = 0$.
-
-        \leftimp Suppose $b = 0$.
-        Then $0 \in U_0$.
-        Let $u, v \in U_0$ and let $a \in \FF$.
-        Then
-        \[
-            \phi(u + v) = \phi(u) + \phi(v)
-            = 0 + 0
-            = 0,
-        \]
-        and
-        \[
-            \phi(a u) = a \phi(u)
-            = a0
-            = 0.
-        \]
-        Hence, $u + v \in U_0$ and $a u \in U_0$, so $U_0$ is closed under addition and scalar multiplication.
-        Therefore, $U_0$ is a subspace of $V$ by 1.34.
-    \end{proof}
+    and
+    \[
+      \phi(a u) = a \phi(u)
+      = a0
+      = 0.
+    \]
+    Hence, $u + v \in U_0$ and $a u \in U_0$, so $U_0$ is closed under addition and scalar multiplication.
+    Therefore, $U_0$ is a subspace of $V$ by 1.34.
+  \end{proof}
 \end{lemma}
 
 \begin{exercise}{1c1}
-    For each of the following subsets of $\FF^3$, determine whether it is a subspace of $\FF^3$.
-    \begin{subexercises}
-        \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 + 2x_2 + 3x_3 = 0}$
-        \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 + 2x_2 + 3x_3 = 4}$
-        \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 x_2 x_3 = 0}$
-        \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 = 5x_3}$
-    \end{subexercises}
+  For each of the following subsets of $\FF^3$, determine whether it is a subspace of $\FF^3$.
+  \begin{subexercises}
+    \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 + 2x_2 + 3x_3 = 0}$
+    \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 + 2x_2 + 3x_3 = 4}$
+    \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 x_2 x_3 = 0}$
+    \item $\set{(x_1, x_2, x_3) \in \FF^3 : x_1 = 5x_3}$
+  \end{subexercises}
 \end{exercise}
 
 \begin{sol}
-    Let $U$ be the subset of $\FF^3$ in question, and note that addition and scalar multiplication in $\FF^3$ are defined componentwise.
-    Therefore, every $\phi$ below satisfies $\phi(u + v) = \phi(u) + \phi(v)$ and $\phi(a u) = a\phi(u)$ for all $u, v \in \FF^3$ and $a \in \FF$.
-    \begin{subexercises}
-        \item Let $\phi \colon \FF^3 \to \FF$ be defined by $\phi(x_1, x_2, x_3) = x_1 + 2x_2 + 3x_3$, so $U = \set{(x_1, x_2, x_3) \in \FF^3 : \phi(x_1, x_2, x_3) = 0}$.
-        By \autoref{lem:1}, $U$ is a subspace of $\FF^3$.
-        \item Take the same $\phi$ as in part (a), so $U = \set{(x_1, x_2, x_3) \in \FF^3 : \phi(x_1, x_2, x_3) = 4}$.
-        Since $4 \neq 0$, \autoref{lem:1} gives that $U$ is not a subspace of $\FF^3$.
-        \item Because $1 \cdot 0 \cdot 0 = 0$ and $0 \cdot 1 \cdot 1 = 0$, $(1, 0, 0), (0, 1, 1) \in U$.
-        However, $(1, 0, 0) + (0, 1, 1) = (1, 1, 1) \notin U$ since $1 \cdot 1 \cdot 1 \neq 0$.
-        Therefore, $U$ is not closed under addition, so $U$ is not a subspace of $\FF^3$ by 1.34.
-        \item Let $\phi \colon \FF^3 \to \FF$ be defined by $\phi(x_1, x_2, x_3) = x_1 - 5x_3$, so $U = \set{(x_1, x_2, x_3) \in \FF^3 : \phi(x_1, x_2, x_3) = 0}$.
-        By \autoref{lem:1}, $U$ is a subspace of $\FF^3$. \qedhere
-    \end{subexercises}
+  Let $U$ be the subset of $\FF^3$ in question, and note that addition and scalar multiplication in $\FF^3$ are defined componentwise.
+  Therefore, every $\phi$ below satisfies $\phi(u + v) = \phi(u) + \phi(v)$ and $\phi(a u) = a\phi(u)$ for all $u, v \in \FF^3$ and $a \in \FF$.
+  \begin{subexercises}
+    \item Let $\phi \colon \FF^3 \to \FF$ be defined by $\phi(x_1, x_2, x_3) = x_1 + 2x_2 + 3x_3$, so $U = \set{(x_1, x_2, x_3) \in \FF^3 : \phi(x_1, x_2, x_3) = 0}$.
+    By \autoref{lem:1}, $U$ is a subspace of $\FF^3$.
+    \item Take the same $\phi$ as in part (a), so $U = \set{(x_1, x_2, x_3) \in \FF^3 : \phi(x_1, x_2, x_3) = 4}$.
+    Since $4 \neq 0$, \autoref{lem:1} gives that $U$ is not a subspace of $\FF^3$.
+    \item Because $1 \cdot 0 \cdot 0 = 0$ and $0 \cdot 1 \cdot 1 = 0$, $(1, 0, 0), (0, 1, 1) \in U$.
+    However, $(1, 0, 0) + (0, 1, 1) = (1, 1, 1) \notin U$ since $1 \cdot 1 \cdot 1 \neq 0$.
+    Therefore, $U$ is not closed under addition, so $U$ is not a subspace of $\FF^3$ by 1.34.
+    \item Let $\phi \colon \FF^3 \to \FF$ be defined by $\phi(x_1, x_2, x_3) = x_1 - 5x_3$, so $U = \set{(x_1, x_2, x_3) \in \FF^3 : \phi(x_1, x_2, x_3) = 0}$.
+    By \autoref{lem:1}, $U$ is a subspace of $\FF^3$. \qedhere
+  \end{subexercises}
 \end{sol}
 
 \begin{exercise}{1c2}
-    Verify all assertions about subspaces in Example 1.35.
+  Verify all assertions about subspaces in Example 1.35.
 \end{exercise}
 
 \begin{sol}
-    Let $U$ be the subset in question.
-    \begin{subexercises}
-        \item Let $\phi \colon \FF^4 \to \FF$ be defined by $\phi(x_1, x_2, x_3, x_4) = x_3 - 5x_4$, so $U = \set{(x_1, x_2, x_3, x_4) \in \FF^4 : \phi(x_1, x_2, x_3, x_4) = b}$.
-        Since addition and scalar multiplication in $\FF^4$ are defined componentwise, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $U$ is a subspace of $\FF^4$ if and only if $b = 0$.
-        \item The zero function is continuous, so $0 \in U$.
-        Let $f, g \in U$ and let $a \in \RR$.
-        Then $f + g$ and $a f$ are continuous on $[0, 1]$, so $f + g, a f \in U$.
-        Therefore, $U$ is a subspace of $\RR^{[0, 1]}$ by 1.34.
-        \item The zero function is differentiable on $\RR$, so $0 \in U$.
-        Let $f, g \in U$ and let $a \in \RR$.
-        Then $f + g$ and $a f$ are differentiable on $\RR$, so $f + g, a f \in U$.
-        Therefore, $U$ is a subspace of $\RR^{\RR}$ by 1.34.
-        \item Let $W$ be the set of differentiable real-valued functions on $(0, 3)$.
-        By the argument in part (c) with $(0, 3)$ in place of $\RR$, $W$ is a subspace of $\RR^{(0, 3)}$.
-        Define $\phi \colon W \to \RR$ by $\phi(f) = f'(2)$, so $U = \set{f \in W : \phi(f) = b}$.
-        Since differentiation is additive and homogeneous, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $U$ is a subspace of $\RR^{(0, 3)}$ if and only if $b = 0$.
-        \item The zero sequence $0 = (0, 0, \ldots)$ has limit $0$, so $0 \in U$.
-        Let $z, w \in U$ and let $a \in \CC$.
-        Then $z + w \to 0 + 0 = 0$ and $a z \to a \cdot 0 = 0$, so $z + w, a z \in U$.
-        Therefore, $U$ is a subspace of $\CC^{\infty}$ by 1.34. \qedhere
-    \end{subexercises}
+  Let $U$ be the subset in question.
+  \begin{subexercises}
+    \item Let $\phi \colon \FF^4 \to \FF$ be defined by $\phi(x_1, x_2, x_3, x_4) = x_3 - 5x_4$, so $U = \set{(x_1, x_2, x_3, x_4) \in \FF^4 : \phi(x_1, x_2, x_3, x_4) = b}$.
+    Since addition and scalar multiplication in $\FF^4$ are defined componentwise, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $U$ is a subspace of $\FF^4$ if and only if $b = 0$.
+    \item The zero function is continuous, so $0 \in U$.
+    Let $f, g \in U$ and let $a \in \RR$.
+    Then $f + g$ and $a f$ are continuous on $[0, 1]$, so $f + g, a f \in U$.
+    Therefore, $U$ is a subspace of $\RR^{[0, 1]}$ by 1.34.
+    \item The zero function is differentiable on $\RR$, so $0 \in U$.
+    Let $f, g \in U$ and let $a \in \RR$.
+    Then $f + g$ and $a f$ are differentiable on $\RR$, so $f + g, a f \in U$.
+    Therefore, $U$ is a subspace of $\RR^{\RR}$ by 1.34.
+    \item Let $W$ be the set of differentiable real-valued functions on $(0, 3)$.
+    By the argument in part (c) with $(0, 3)$ in place of $\RR$, $W$ is a subspace of $\RR^{(0, 3)}$.
+    Define $\phi \colon W \to \RR$ by $\phi(f) = f'(2)$, so $U = \set{f \in W : \phi(f) = b}$.
+    Since differentiation is additive and homogeneous, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $U$ is a subspace of $\RR^{(0, 3)}$ if and only if $b = 0$.
+    \item The zero sequence $0 = (0, 0, \ldots)$ has limit $0$, so $0 \in U$.
+    Let $z, w \in U$ and let $a \in \CC$.
+    Then $z + w \to 0 + 0 = 0$ and $a z \to a \cdot 0 = 0$, so $z + w, a z \in U$.
+    Therefore, $U$ is a subspace of $\CC^{\infty}$ by 1.34. \qedhere
+  \end{subexercises}
 \end{sol}
 
 \begin{exercise}{1c3}
-    Show that the set of differentiable real-valued functions $f$ on the interval $(-4, 4)$ such that $f'(-1) = 3f(2)$ is a subspace of $\RR^{(-4, 4)}$.
+  Show that the set of differentiable real-valued functions $f$ on the interval $(-4, 4)$ such that $f'(-1) = 3f(2)$ is a subspace of $\RR^{(-4, 4)}$.
 \end{exercise}
 
 \begin{sol}
-    Let $U$ be the set of differentiable real-valued functions on $(-4, 4)$ and let $W = \set{f \in U : f'(-1) = 3f(2)}$.
-    By the argument in \exref{1c2}(c) with $(-4, 4)$ in place of $\RR$, $U$ is a subspace of $\RR^{(-4, 4)}$.
-    Define $\phi \colon U \to \RR$ by $\phi(f) = f'(-1) - 3f(2)$, so $W = \set{f \in U : \phi(f) = 0}$.
-    Since differentiation and evaluation are additive and homogeneous, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $W$ is a subspace of $\RR^{(-4, 4)}$.
+  Let $U$ be the set of differentiable real-valued functions on $(-4, 4)$ and let $W = \set{f \in U : f'(-1) = 3f(2)}$.
+  By the argument in \exref{1c2}(c) with $(-4, 4)$ in place of $\RR$, $U$ is a subspace of $\RR^{(-4, 4)}$.
+  Define $\phi \colon U \to \RR$ by $\phi(f) = f'(-1) - 3f(2)$, so $W = \set{f \in U : \phi(f) = 0}$.
+  Since differentiation and evaluation are additive and homogeneous, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $W$ is a subspace of $\RR^{(-4, 4)}$.
 \end{sol}
 
 \begin{exercise}{1c4}
-    Suppose $b \in \RR$.
-    Show that the set of continuous real-valued functions $f$ on the interval $[0, 1]$ such that $\int_0^1 f = b$ is a subspace of $\RR^{[0, 1]}$ if and only if $b = 0$.
+  Suppose $b \in \RR$.
+  Show that the set of continuous real-valued functions $f$ on the interval $[0, 1]$ such that $\int_0^1 f = b$ is a subspace of $\RR^{[0, 1]}$ if and only if $b = 0$.
 \end{exercise}
 
 \begin{sol}
-    Let $U$ be the set of continuous real-valued functions on $[0, 1]$ and let $W = \set{f \in U : \int_0^1 f = b}$.
-    By \exref{1c2}(b), $U$ is a subspace of $\RR^{[0, 1]}$. 
-    Define $\phi \colon U \to \RR$ by $\phi(f) = \int_0^1 f$, so $W = \set{f \in U : \phi(f) = b}$.
-    Since integration is additive and homogeneous, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $W$ is a subspace of $\RR^{[0, 1]}$ if and only if $b = 0$.
+  Let $U$ be the set of continuous real-valued functions on $[0, 1]$ and let $W = \set{f \in U : \int_0^1 f = b}$.
+  By \exref{1c2}(b), $U$ is a subspace of $\RR^{[0, 1]}$. 
+  Define $\phi \colon U \to \RR$ by $\phi(f) = \int_0^1 f$, so $W = \set{f \in U : \phi(f) = b}$.
+  Since integration is additive and homogeneous, $\phi$ satisfies the hypotheses of \autoref{lem:1}, so $W$ is a subspace of $\RR^{[0, 1]}$ if and only if $b = 0$.
 \end{sol}
 
 \begin{exercise}{1c5}
-    Is $\RR^2$ a subspace of the complex vector space $\CC^2$?
+  Is $\RR^2$ a subspace of the complex vector space $\CC^2$?
 \end{exercise}
 
 \begin{sol}
-    Since $i(1, 0) = (i, 0) \notin \RR^2$, $\RR^2$ is not closed under scalar multiplication, and therefore it is not a subspace of $\CC^2$ by 1.34.
+  Since $i(1, 0) = (i, 0) \notin \RR^2$, $\RR^2$ is not closed under scalar multiplication, and therefore it is not a subspace of $\CC^2$ by 1.34.
 \end{sol}
 
 \begin{exercise}{1c6}
-    \begin{subexercises}
-        \item Is $\set{(a, b, c) \in \RR^3 : a^3 = b^3}$ a subspace of $\RR^3$?
-        \item Is $\set{(a, b, c) \in \CC^3 : a^3 = b^3}$ a subspace of $\CC^3$?
-    \end{subexercises}
+  \begin{subexercises}
+    \item Is $\set{(a, b, c) \in \RR^3 : a^3 = b^3}$ a subspace of $\RR^3$?
+    \item Is $\set{(a, b, c) \in \CC^3 : a^3 = b^3}$ a subspace of $\CC^3$?
+  \end{subexercises}
 \end{exercise}
 
 \begin{sol}
-    Let $U$ be the subset in question.
-    \begin{subexercises}
-        \item Yes, $U$ is a subspace of $\RR^3$.
-        Note that $a^3 = b^3$ implies $a = b$ for $a, b \in \RR$, so $U = \set{(a, a, c) : a, c \in \RR}$, which contains $(0, 0, 0)$.
-        Let $x = (x_1, x_1, x_3), y = (y_1, y_1, y_3) \in U$ and let $t \in \RR$.
-        Then $x + y = (x_1 + y_1, x_1 + y_1, x_3 + y_3) \in U$ and $t x = (t x_1, t x_1, t x_3) \in U$.
-        Hence, $U$ is closed under addition and scalar multiplication, so $U$ is a subspace of $\RR^3$ by 1.34.
-        \item No, $U$ is not a subspace of $\CC^3$.
-        Let $\omega = \frac{-1 + \sqrt{3}i}{2}$ so that $\omega^3 = 1$ by \exref{1a7}.
-        Then $(1, 1, 0), (\omega, 1, 0) \in U$.
-        However,
-        \[
-            (1 + \omega)^3 = \left(\frac{1 + \sqrt{3}i}{2}\right)^3
-            = -1
-            \neq 8
-            = 2^3.
-        \]
-        Therefore, $(1, 1, 0) + (\omega, 1, 0) = (1 + \omega, 2, 0) \notin U$, so $U$ is not closed under addition and hence not a subspace of $\CC^3$ by 1.34. \qedhere
-    \end{subexercises}
+  Let $U$ be the subset in question.
+  \begin{subexercises}
+    \item Yes, $U$ is a subspace of $\RR^3$.
+    Note that $a^3 = b^3$ implies $a = b$ for $a, b \in \RR$, so $U = \set{(a, a, c) : a, c \in \RR}$, which contains $(0, 0, 0)$.
+    Let $x = (x_1, x_1, x_3), y = (y_1, y_1, y_3) \in U$ and let $t \in \RR$.
+    Then $x + y = (x_1 + y_1, x_1 + y_1, x_3 + y_3) \in U$ and $t x = (t x_1, t x_1, t x_3) \in U$.
+    Hence, $U$ is closed under addition and scalar multiplication, so $U$ is a subspace of $\RR^3$ by 1.34.
+    \item No, $U$ is not a subspace of $\CC^3$.
+    Let $\omega = \frac{-1 + \sqrt{3}i}{2}$ so that $\omega^3 = 1$ by \exref{1a7}.
+    Then $(1, 1, 0), (\omega, 1, 0) \in U$.
+    However,
+    \[
+      (1 + \omega)^3 = \left(\frac{1 + \sqrt{3}i}{2}\right)^3
+      = -1
+      \neq 8
+      = 2^3.
+    \]
+    Therefore, $(1, 1, 0) + (\omega, 1, 0) = (1 + \omega, 2, 0) \notin U$, so $U$ is not closed under addition and hence not a subspace of $\CC^3$ by 1.34. \qedhere
+  \end{subexercises}
 \end{sol}
 
 \begin{exercise}{1c7}
-    Prove or give a counterexample: If $U$ is a nonempty subset of $\RR^2$ such that $U$ is closed under addition and under taking additive inverses (meaning $-u \in U$ whenever $u \in U$), then $U$ is a subspace of $\RR^2$.
+  Prove or give a counterexample: If $U$ is a nonempty subset of $\RR^2$ such that $U$ is closed under addition and under taking additive inverses (meaning $-u \in U$ whenever $u \in U$), then $U$ is a subspace of $\RR^2$.
 \end{exercise}
 
 \begin{sol}
-    Consider the subset $\QQ^2$ of $\RR^2$.
-    Then $\QQ^2$ contains $(0, 0)$, is closed under addition since the sum of any two rational numbers is rational, and is closed under taking additive inverses since the additive inverse of a rational number is rational.
-    However, $\sqrt{2}(1, 0) = (\sqrt{2}, 0) \notin \QQ^2$.
-    Hence, $\QQ^2$ is not closed under scalar multiplication and is not a subspace of $\RR^2$ by 1.34.
+  Consider the subset $\QQ^2$ of $\RR^2$.
+  Then $\QQ^2$ contains $(0, 0)$, is closed under addition since the sum of any two rational numbers is rational, and is closed under taking additive inverses since the additive inverse of a rational number is rational.
+  However, $\sqrt{2}(1, 0) = (\sqrt{2}, 0) \notin \QQ^2$.
+  Hence, $\QQ^2$ is not closed under scalar multiplication and is not a subspace of $\RR^2$ by 1.34.
 \end{sol}
 
 \begin{exercise}{1c8}
-    Give an example of a nonempty subset $U$ of $\RR^2$ such that $U$ is closed under scalar multiplication, but $U$ is not a subspace of $\RR^2$.
+  Give an example of a nonempty subset $U$ of $\RR^2$ such that $U$ is closed under scalar multiplication, but $U$ is not a subspace of $\RR^2$.
 \end{exercise}
 
 \begin{sol}
-    Consider the subset of $\RR^2$ given by
-    \[
-        U = \{(x, 0) : x \in \RR\} \cup \{(0, y) : y \in \RR\}.
-    \]
-    Then $U$ is nonempty since $(1, 0) \in U$, and for all $a, x, y \in \RR$, we have $a(x, 0) = (a x, 0) \in U$ and $a(0, y) = (0, a y) \in U$, so $U$ is closed under scalar multiplication.
-    However, $U$ is not closed under addition since $(1, 0) + (0, 1) = (1, 1) \notin U$.
-    Hence, $U$ is not a subspace of $\RR^2$ by 1.34.
+  Consider the subset of $\RR^2$ given by
+  \[
+    U = \{(x, 0) : x \in \RR\} \cup \{(0, y) : y \in \RR\}.
+  \]
+  Then $U$ is nonempty since $(1, 0) \in U$, and for all $a, x, y \in \RR$, we have $a(x, 0) = (a x, 0) \in U$ and $a(0, y) = (0, a y) \in U$, so $U$ is closed under scalar multiplication.
+  However, $U$ is not closed under addition since $(1, 0) + (0, 1) = (1, 1) \notin U$.
+  Hence, $U$ is not a subspace of $\RR^2$ by 1.34.
 \end{sol}
 
 \begin{exercise}{1c9}
-    A function $f \colon \RR \to \RR$ is called \term{periodic} if there exists a positive number $p$ such that $f(x + p) = f(x)$ for all $x \in \RR$.
-    Is the set of periodic functions from $\RR$ to $\RR$ a subspace of $\RR^{\RR}$?
-    Explain.
+  A function $f \colon \RR \to \RR$ is called \term{periodic} if there exists a positive number $p$ such that $f(x + p) = f(x)$ for all $x \in \RR$.
+  Is the set of periodic functions from $\RR$ to $\RR$ a subspace of $\RR^{\RR}$?
+  Explain.
 \end{exercise}
 
 \begin{sol}
-    The set of periodic functions is not a subspace of $\RR^{\RR}$.
-    Consider the periodic functions $f(x) = \cos x$ and $g(x) = \cos \sqrt 2x$.
-    Then the sum $f + g$ attains a maximum value of 2 at 0.
-    If $f + g$ were periodic with period $p$, then $(f + g)(p) = (f + g)(0) = 2$, so $\cos p + \cos(p\sqrt 2) = 2$.
-    Since $\cos(x) \leq 1$ for all $x \in \RR$, it follows that $\cos p = \cos(p\sqrt 2) = 1$, and therefore $p = 2\pi m$ and $p\sqrt 2 = 2\pi n$ for positive integers $m$ and $n$.
-    Then
-    \[
-        (2\pi m) \sqrt{2} = 2\pi n \implies \sqrt{2} = \frac{n}{m},
-    \]
-    contradicting that $\sqrt{2}$ is irrational.
-    Hence, $f + g$ is not periodic, so the set of periodic functions is not closed under addition and therefore not a subspace of $\RR^{\RR}$ by 1.34.
+  The set of periodic functions is not a subspace of $\RR^{\RR}$.
+  Consider the periodic functions $f(x) = \cos x$ and $g(x) = \cos \sqrt 2x$.
+  Then the sum $f + g$ attains a maximum value of 2 at 0.
+  If $f + g$ were periodic with period $p$, then $(f + g)(p) = (f + g)(0) = 2$, so $\cos p + \cos(p\sqrt 2) = 2$.
+  Since $\cos(x) \leq 1$ for all $x \in \RR$, it follows that $\cos p = \cos(p\sqrt 2) = 1$, and therefore $p = 2\pi m$ and $p\sqrt 2 = 2\pi n$ for positive integers $m$ and $n$.
+  Then
+  \[
+    (2\pi m) \sqrt{2} = 2\pi n \implies \sqrt{2} = \frac{n}{m},
+  \]
+  contradicting that $\sqrt{2}$ is irrational.
+  Hence, $f + g$ is not periodic, so the set of periodic functions is not closed under addition and therefore not a subspace of $\RR^{\RR}$ by 1.34.
 \end{sol}
 
 \begin{exercise}{1c10}
-    Suppose $V_1$ and $V_2$ are subspaces of $V$.
-    Prove that the intersection $V_1 \cap V_2$ is a subspace of $V$.
+  Suppose $V_1$ and $V_2$ are subspaces of $V$.
+  Prove that the intersection $V_1 \cap V_2$ is a subspace of $V$.
 \end{exercise}
 
 \begin{sol}
-    Let $U = V_1 \cap V_2$.
-    By 1.34, $0 \in V_1$ and $0 \in V_2$, so $0 \in U$.
-    Let $u, v \in U$ and let $a \in \FF$.
-    By 1.34, $u + v, a u \in V_1$ and $u + v, a u \in V_2$, so $u + v, a u \in U$, and therefore $U$ is a subspace of $V$ by 1.34.
+  Let $U = V_1 \cap V_2$.
+  By 1.34, $0 \in V_1$ and $0 \in V_2$, so $0 \in U$.
+  Let $u, v \in U$ and let $a \in \FF$.
+  By 1.34, $u + v, a u \in V_1$ and $u + v, a u \in V_2$, so $u + v, a u \in U$, and therefore $U$ is a subspace of $V$ by 1.34.
 \end{sol}
 
 \begin{exercise}{1c11}
-    Prove that the intersection of every collection of subspaces of $V$ is a subspace of $V$.
+  Prove that the intersection of every collection of subspaces of $V$ is a subspace of $V$.
 \end{exercise}
 
 \begin{sol}
-    Let $\UUU$ be a collection of subspaces of $V$ and let
-    \[
-        U = \bigcap_{W \in \UUU} W,
-    \]
-    where an empty intersection is understood to be $V$.
-    By 1.34, $0 \in W$ for all $W \in \UUU$, and thus $0 \in U$.
-    Let $u, v \in U$ and let $a \in \FF$.
-    Then $u, v \in W$ for all $W \in \UUU$.
-    By 1.34, $u + v, a u \in W$ for all $W \in \UUU$, so $u + v, a u \in U$.
-    Therefore, $U$ is a subspace of $V$ by 1.34.
+  Let $\UUU$ be a collection of subspaces of $V$ and let
+  \[
+    U = \bigcap_{W \in \UUU} W,
+  \]
+  where an empty intersection is understood to be $V$.
+  By 1.34, $0 \in W$ for all $W \in \UUU$, and thus $0 \in U$.
+  Let $u, v \in U$ and let $a \in \FF$.
+  Then $u, v \in W$ for all $W \in \UUU$.
+  By 1.34, $u + v, a u \in W$ for all $W \in \UUU$, so $u + v, a u \in U$.
+  Therefore, $U$ is a subspace of $V$ by 1.34.
 \end{sol}
 
 \begin{exercise}!{1c12}
-    Prove that the union of two subspaces of $V$ is a subspace of $V$ if and only if one of the subspaces is contained in the other.
+  Prove that the union of two subspaces of $V$ is a subspace of $V$ if and only if one of the subspaces is contained in the other.
 \end{exercise}
 
 \begin{sol}
-    Let $U$ and $W$ be subspaces of $V$.
+  Let $U$ and $W$ be subspaces of $V$.
 
-    \rightimp Suppose $U \cup W$ is a subspace of $V$, and suppose neither $U \subseteq W$ nor $W \subseteq U$.
-    Then there exist $u \in U \setminus W$ and $w \in W \setminus U$.
-    If $u + w \in U$, then $w = (u + w) - u \in U$, a contradiction.
-    Similarly, $u + w \in W$ gives $u = (u + w) - w \in W$, also a contradiction.
-    Therefore, $u + w \notin U \cup W$, so $U \cup W$ is not closed under addition, contradicting 1.34.
-    Thus, one of the subspaces must be contained in the other.
+  \rightimp Suppose $U \cup W$ is a subspace of $V$, and suppose neither $U \subseteq W$ nor $W \subseteq U$.
+  Then there exist $u \in U \setminus W$ and $w \in W \setminus U$.
+  If $u + w \in U$, then $w = (u + w) - u \in U$, a contradiction.
+  Similarly, $u + w \in W$ gives $u = (u + w) - w \in W$, also a contradiction.
+  Therefore, $u + w \notin U \cup W$, so $U \cup W$ is not closed under addition, contradicting 1.34.
+  Thus, one of the subspaces must be contained in the other.
 
-    \leftimp Suppose $U \subseteq W$.
-    Then $U \cup W = W$, which is a subspace of $V$.
-    Similarly, if $W \subseteq U$, then $U \cup W = U$, which is a subspace of $V$.
+  \leftimp Suppose $U \subseteq W$.
+  Then $U \cup W = W$, which is a subspace of $V$.
+  Similarly, if $W \subseteq U$, then $U \cup W = U$, which is a subspace of $V$.
 \end{sol}
 
 \begin{exercise}!{1c13}
-    Prove that the union of three subspaces of $V$ is a subspace of $V$ if and only if one of the subspaces contains the other two.
+  Prove that the union of three subspaces of $V$ is a subspace of $V$ if and only if one of the subspaces contains the other two.
 
-    \note{This exercise is surprisingly harder than \exref{1c12}, possibly because this exercise is not true if we replace $\FF$ with a field containing only two elements.}
+  \note{This exercise is surprisingly harder than \exref{1c12}, possibly because this exercise is not true if we replace $\FF$ with a field containing only two elements.}
 \end{exercise}
 
 \begin{sol}
-    Let $U_1, U_2, U_3$ be subspaces of $V$.
+  Let $U_1, U_2, U_3$ be subspaces of $V$.
 
-    \rightimp Suppose $U_1 \cup U_2 \cup U_3$ is a subspace of $V$, but none of the subspaces contains the other two.
-    By assumption, $U_2 \cup U_3 \nsubseteq U_1$ and $U_1 \cup U_3 \nsubseteq U_2$, so there exist $u \in U_1 \setminus (U_2 \cup U_3)$ and $v \in U_2 \setminus (U_1 \cup U_3)$.
-    Since $U_1 \cup U_2 \cup U_3$ is a subspace, $u + a v \in U_1 \cup U_2 \cup U_3$ for any nonzero $a \in \FF$.
-    If $u + a v \in U_1$, then $(u + a v) - u = a v \in U_1$, which implies $v \in U_1$, a contradiction.
-    Similarly, if $u + a v \in U_2$, then $(u + a v) - a v = u \in U_2$, a contradiction.
-    Therefore, $u + a v \in U_3$ for all nonzero $a \in \FF$.
-    It follows that $u + v \in U_3$ and $u - v \in U_3$, so $(u + v) + (u - v) = 2u \in U_3$ and thus $u \in U_3$, a contradiction.
-    Hence, one of the subspaces must contain the other two.
+  \rightimp Suppose $U_1 \cup U_2 \cup U_3$ is a subspace of $V$, but none of the subspaces contains the other two.
+  By assumption, $U_2 \cup U_3 \nsubseteq U_1$ and $U_1 \cup U_3 \nsubseteq U_2$, so there exist $u \in U_1 \setminus (U_2 \cup U_3)$ and $v \in U_2 \setminus (U_1 \cup U_3)$.
+  Since $U_1 \cup U_2 \cup U_3$ is a subspace, $u + a v \in U_1 \cup U_2 \cup U_3$ for any nonzero $a \in \FF$.
+  If $u + a v \in U_1$, then $(u + a v) - u = a v \in U_1$, which implies $v \in U_1$, a contradiction.
+  Similarly, if $u + a v \in U_2$, then $(u + a v) - a v = u \in U_2$, a contradiction.
+  Therefore, $u + a v \in U_3$ for all nonzero $a \in \FF$.
+  It follows that $u + v \in U_3$ and $u - v \in U_3$, so $(u + v) + (u - v) = 2u \in U_3$ and thus $u \in U_3$, a contradiction.
+  Hence, one of the subspaces must contain the other two.
 
-    \leftimp Suppose one of the subspaces contains the other two.
-    Without loss of generality, suppose $U_2 \subseteq U_1$ and $U_3 \subseteq U_1$.
-    Then $U_1 \cup U_2 \cup U_3 = U_1$, which is a subspace of $V$.
+  \leftimp Suppose one of the subspaces contains the other two.
+  Without loss of generality, suppose $U_2 \subseteq U_1$ and $U_3 \subseteq U_1$.
+  Then $U_1 \cup U_2 \cup U_3 = U_1$, which is a subspace of $V$.
 \end{sol}
 
 \begin{exercise}{1c14}
-    Suppose
-    \[
-        U = \set{(x, -x, 2x) \in \FF^3 : x \in \FF} \quad \text{and} \quad W = \set{(x, x, 2x) \in \FF^3 : x \in \FF}.
-    \]
-    Describe $U + W$ using symbols, and also give a description of $U + W$ that uses no symbols.
+  Suppose
+  \[
+    U = \set{(x, -x, 2x) \in \FF^3 : x \in \FF} \quad \text{and} \quad W = \set{(x, x, 2x) \in \FF^3 : x \in \FF}.
+  \]
+  Describe $U + W$ using symbols, and also give a description of $U + W$ that uses no symbols.
 \end{exercise}
 
 \begin{sol}
-    We claim that $U + W = \set{(a, b, 2a) \in \FF^3 : a, b \in \FF}$.
+  We claim that $U + W = \set{(a, b, 2a) \in \FF^3 : a, b \in \FF}$.
 
-    \rightset Let $u = (x, -x, 2x) \in U$ and $w = (y, y, 2y) \in W$, and define $a = x + y$ and $b = y - x$.
-    Then
-    \[
-        u + w = (x + y, y - x, 2(x + y))
-        = (a, b, 2a),
-    \]
-    so $u + w \in \set{(a, b, 2a) \in \FF^3 : a, b \in \FF}$.
+  \rightset Let $u = (x, -x, 2x) \in U$ and $w = (y, y, 2y) \in W$, and define $a = x + y$ and $b = y - x$.
+  Then
+  \[
+    u + w = (x + y, y - x, 2(x + y))
+    = (a, b, 2a),
+  \]
+  so $u + w \in \set{(a, b, 2a) \in \FF^3 : a, b \in \FF}$.
 
-    \leftset Let $a, b \in \FF$ and let $x = \frac{a - b}{2}$ and $y = \frac{a + b}{2}$.
-    Then
-    \[
-        (a, b, 2a) = (x + y, y - x, 2(x + y))
-        = (x, -x, 2x) + (y, y, 2y)
-        \in U + W.
-    \]
-    In words, $U + W$ is the set of all vectors in three-space whose third component is twice the first.
+  \leftset Let $a, b \in \FF$ and let $x = \frac{a - b}{2}$ and $y = \frac{a + b}{2}$.
+  Then
+  \[
+    (a, b, 2a) = (x + y, y - x, 2(x + y))
+    = (x, -x, 2x) + (y, y, 2y)
+    \in U + W.
+  \]
+  In words, $U + W$ is the set of all vectors in three-space whose third component is twice the first.
 \end{sol}
 
 \begin{exercise}{1c15}
-    Suppose $U$ is a subspace of $V$.
-    What is $U + U$?
+  Suppose $U$ is a subspace of $V$.
+  What is $U + U$?
 \end{exercise}
 
 \begin{sol}
-    We claim that $U + U = U$.
+  We claim that $U + U = U$.
 
-    \rightset Let $u_1 + u_2 \in U + U$, where $u_1, u_2 \in U$.
-    Since $U$ is closed under addition, $u_1 + u_2 \in U$.
+  \rightset Let $u_1 + u_2 \in U + U$, where $u_1, u_2 \in U$.
+  Since $U$ is closed under addition, $u_1 + u_2 \in U$.
 
-    \leftset Let $u \in U$.
-    Then $u = u + 0 \in U + U$ since $0 \in U$.
+  \leftset Let $u \in U$.
+  Then $u = u + 0 \in U + U$ since $0 \in U$.
 \end{sol}
 
 \begin{exercise}{1c16}
-    Is the operation of addition on subspaces of $V$ commutative?
-    In other words, if $U$ and $W$ are subspaces of $V$, is $U + W = W + U$?
+  Is the operation of addition on subspaces of $V$ commutative?
+  In other words, if $U$ and $W$ are subspaces of $V$, is $U + W = W + U$?
 \end{exercise}
 
 \begin{sol}
-    Yes, the operation of addition on subspaces of $V$ is commutative.
-    For every $v \in V$, we have
-    \begin{align*}
-        v \in U + W &\iff v = u + w \text{ for some } u \in U, w \in W \\
-        &\iff v = w + u \text{ for some } w \in W, u \in U \\
-        &\iff v \in W + U. \qedhere
-    \end{align*}
+  Yes, the operation of addition on subspaces of $V$ is commutative.
+  For every $v \in V$, we have
+  \begin{align*}
+    v \in U + W &\iff v = u + w \text{ for some } u \in U, w \in W \\
+    &\iff v = w + u \text{ for some } w \in W, u \in U \\
+    &\iff v \in W + U. \qedhere
+  \end{align*}
 \end{sol}
 
 \begin{exercise}{1c17}
-    Is the operation of addition on the subspaces of $V$ associative?
-    In other words, if $V_1, V_2, V_3$ are subspaces of $V$, is
-    \[
-        (V_1 + V_2) + V_3 = V_1 + (V_2 + V_3)?
-    \]
+  Is the operation of addition on the subspaces of $V$ associative?
+  In other words, if $V_1, V_2, V_3$ are subspaces of $V$, is
+  \[
+    (V_1 + V_2) + V_3 = V_1 + (V_2 + V_3)?
+  \]
 \end{exercise}
 
 \begin{sol}
-    Yes, the operation of addition on subspaces of $V$ is associative.
-    For every $v \in V$, we have
-    \begin{align*}
-        v \in (V_1 + V_2) + V_3 &\iff v = (v_1 + v_2) + v_3 \text{ for some } v_1 \in V_1, v_2 \in V_2, v_3 \in V_3 \\
-        &\iff v = v_1 + (v_2 + v_3) \text{ for some } v_1 \in V_1, v_2 \in V_2, v_3 \in V_3 \\
-        &\iff v \in V_1 + (V_2 + V_3). \qedhere
-    \end{align*}
+  Yes, the operation of addition on subspaces of $V$ is associative.
+  For every $v \in V$, we have
+  \begin{align*}
+    v \in (V_1 + V_2) + V_3 &\iff v = (v_1 + v_2) + v_3 \text{ for some } v_1 \in V_1, v_2 \in V_2, v_3 \in V_3 \\
+    &\iff v = v_1 + (v_2 + v_3) \text{ for some } v_1 \in V_1, v_2 \in V_2, v_3 \in V_3 \\
+    &\iff v \in V_1 + (V_2 + V_3). \qedhere
+  \end{align*}
 \end{sol}
 
 \begin{exercise}{1c18}
-    Does the operation of addition on the subspaces of $V$ have an additive identity?
-    Which subspaces have additive inverses?
+  Does the operation of addition on the subspaces of $V$ have an additive identity?
+  Which subspaces have additive inverses?
 \end{exercise}
 
 \begin{sol}
-    Yes, the operation of addition on the subspaces of $V$ has additive identity $\set{0}$.
-    For any subspace $U$ of $V$ and for any $v \in V$,
-    \[
-        v \in U \iff v = u + 0 \text{ for some } u \in U
-        \iff v \in U + \set{0}.
-    \]
-    Therefore, $U + \set{0} = U$.
+  Yes, the operation of addition on the subspaces of $V$ has additive identity $\set{0}$.
+  For any subspace $U$ of $V$ and for any $v \in V$,
+  \[
+    v \in U \iff v = u + 0 \text{ for some } u \in U
+    \iff v \in U + \set{0}.
+  \]
+  Therefore, $U + \set{0} = U$.
 
-    By the first part, $\set{0} + \set{0} = \set{0}$, so $\set{0}$ is its own additive inverse.
-    Suppose $U$ is a subspace of $V$ with an additive inverse $W$, so $U + W = \set{0}$.
-    By 1.40, $U \subseteq U + W = \set{0}$, so $U = \set{0}$.
-    Therefore, the only subspace that has an additive inverse is the zero subspace $\set{0}$.
+  By the first part, $\set{0} + \set{0} = \set{0}$, so $\set{0}$ is its own additive inverse.
+  Suppose $U$ is a subspace of $V$ with an additive inverse $W$, so $U + W = \set{0}$.
+  By 1.40, $U \subseteq U + W = \set{0}$, so $U = \set{0}$.
+  Therefore, the only subspace that has an additive inverse is the zero subspace $\set{0}$.
 \end{sol}
 
 \begin{exercise}{1c19}
-    Prove or give a counterexample: If $V_1, V_2, U$ are subspaces of $V$ such that
-    \[
-        V_1 + U = V_2 + U,
-    \]
-    then $V_1 = V_2$.
+  Prove or give a counterexample: If $V_1, V_2, U$ are subspaces of $V$ such that
+  \[
+    V_1 + U = V_2 + U,
+  \]
+  then $V_1 = V_2$.
 \end{exercise}
 
 \begin{sol}
-    The statement is false.
-    Consider the vector space $\RR^2$ and the sets
-    \[
-        V_1 = \set{(x, 0) \in \RR^2 : x \in \RR}, \quad V_2 = \set{(0, y) \in \RR^2 : y \in \RR}, \quad U = \set{(z, z) \in \RR^2 : z \in \RR}.
-    \]
-    Observe that $(0, 0) \in V_1$.
-    For any $(x_1, 0), (x_2, 0) \in V_1$ and any $a \in \RR$, we have
-    \[
-        (x_1, 0) + (x_2, 0) = (x_1 + x_2, 0)
-        \in V_1, \quad \text{and} \quad a(x_1, 0) = (a x_1, 0) \in V_1.
-    \]
-    Therefore, $V_1$ is a subspace of $\RR^2$ by 1.34.
-    The proof for $V_2$ is similar.
+  The statement is false.
+  Consider the vector space $\RR^2$ and the sets
+  \[
+    V_1 = \set{(x, 0) \in \RR^2 : x \in \RR}, \quad V_2 = \set{(0, y) \in \RR^2 : y \in \RR}, \quad U = \set{(z, z) \in \RR^2 : z \in \RR}.
+  \]
+  Observe that $(0, 0) \in V_1$.
+  For any $(x_1, 0), (x_2, 0) \in V_1$ and any $a \in \RR$, we have
+  \[
+    (x_1, 0) + (x_2, 0) = (x_1 + x_2, 0)
+    \in V_1, \quad \text{and} \quad a(x_1, 0) = (a x_1, 0) \in V_1.
+  \]
+  Therefore, $V_1$ is a subspace of $\RR^2$ by 1.34.
+  The proof for $V_2$ is similar.
 
-    Observe that $(0, 0) \in U$.
-    For any $(z_1, z_1), (z_2, z_2) \in U$ and any $a \in \RR$, we have
-    \[
-        (z_1, z_1) + (z_2, z_2) = (z_1 + z_2, z_1 + z_2)
-        \in U, \quad \text{and} \quad a(z_1, z_1) = (a z_1, a z_1) \in U.
-    \]
-    Therefore, $U$ is a subspace of $\RR^2$ by 1.34.
+  Observe that $(0, 0) \in U$.
+  For any $(z_1, z_1), (z_2, z_2) \in U$ and any $a \in \RR$, we have
+  \[
+    (z_1, z_1) + (z_2, z_2) = (z_1 + z_2, z_1 + z_2)
+    \in U, \quad \text{and} \quad a(z_1, z_1) = (a z_1, a z_1) \in U.
+  \]
+  Therefore, $U$ is a subspace of $\RR^2$ by 1.34.
 
-    It follows from the definitions of $V_1$, $V_2$, and $U$ that $V_1 + U \subseteq \RR^2$ and $V_2 + U \subseteq \RR^2$.
-    Moreover, for any $(x_0, y_0) \in \RR^2$, we can write
-    \[
-        (x_0, y_0) = (x_0 - y_0, 0) + (y_0, y_0)
-        \in V_1 + U, \quad \text{and} \quad (x_0, y_0) = (0, y_0 - x_0) + (x_0, x_0) \in V_2 + U,
-    \]
-    so $V_1 + U = V_2 + U = \RR^2$.
-    However, $V_1 \neq V_2$ since, for example, $(1, 0) \in V_1$ but $(1, 0) \notin V_2$.
+  It follows from the definitions of $V_1$, $V_2$, and $U$ that $V_1 + U \subseteq \RR^2$ and $V_2 + U \subseteq \RR^2$.
+  Moreover, for any $(x_0, y_0) \in \RR^2$, we can write
+  \[
+    (x_0, y_0) = (x_0 - y_0, 0) + (y_0, y_0)
+    \in V_1 + U, \quad \text{and} \quad (x_0, y_0) = (0, y_0 - x_0) + (x_0, x_0) \in V_2 + U,
+  \]
+  so $V_1 + U = V_2 + U = \RR^2$.
+  However, $V_1 \neq V_2$ since, for example, $(1, 0) \in V_1$ but $(1, 0) \notin V_2$.
 \end{sol}
 
 \begin{exercise}{1c20}
-    Suppose
-    \[
-        U = \set{(x, x, y, y) \in \FF^4 : x, y \in \FF}.
-    \]
-    Find a subspace $W$ of $\FF^4$ such that $\FF^4 = U \oplus W$.
+  Suppose
+  \[
+    U = \set{(x, x, y, y) \in \FF^4 : x, y \in \FF}.
+  \]
+  Find a subspace $W$ of $\FF^4$ such that $\FF^4 = U \oplus W$.
 \end{exercise}
 
 \begin{sol}
-    Let
-    \[
-        W = \set{(0, w_2, 0, w_4) \in \FF^4 : w_2, w_4 \in \FF}.
-    \]
-    Observe that $(0, 0, 0, 0) \in W$.
-    For any $(0, w_2, 0, w_4), (0, w_2', 0, w_4') \in W$ and any $a \in \FF$, we have
-    \[
-        (0, w_2, 0, w_4) + (0, w_2', 0, w_4') = (0, w_2 + w_2', 0, w_4 + w_4')
-        \in W, \quad \text{and} \quad a(0, w_2, 0, w_4) = (0, a w_2, 0, a w_4) \in W.
-    \]
-    Therefore, $W$ is a subspace of $\FF^4$ by 1.34.
+  Let
+  \[
+    W = \set{(0, w_2, 0, w_4) \in \FF^4 : w_2, w_4 \in \FF}.
+  \]
+  Observe that $(0, 0, 0, 0) \in W$.
+  For any $(0, w_2, 0, w_4), (0, w_2', 0, w_4') \in W$ and any $a \in \FF$, we have
+  \[
+    (0, w_2, 0, w_4) + (0, w_2', 0, w_4') = (0, w_2 + w_2', 0, w_4 + w_4')
+    \in W, \quad \text{and} \quad a(0, w_2, 0, w_4) = (0, a w_2, 0, a w_4) \in W.
+  \]
+  Therefore, $W$ is a subspace of $\FF^4$ by 1.34.
 
-    Suppose $(x_1, x_2, x_3, x_4) \in U \cap W$.
-    Since $(x_1, x_2, x_3, x_4) \in U$, we have that $x_1 = x_2$ and $x_3 = x_4$.
-    Moreover, since $(x_1, x_2, x_3, x_4) \in W$, we have that $x_1 = 0$ and $x_3 = 0$.
-    Hence, $x_1 = x_2 = x_3 = x_4 = 0$, so $U \cap W = \set{0}$.
-    Let $(y_1, y_2, y_3, y_4) \in \FF^4$.
-    Then we can write
-    \[
-        (y_1, y_2, y_3, y_4) = (y_1, y_1, y_3, y_3) + (0, y_2 - y_1, 0, y_4 - y_3)
-        \in U + W,
-    \]
-    so $\FF^4 = U \oplus W$ by 1.46.
+  Suppose $(x_1, x_2, x_3, x_4) \in U \cap W$.
+  Since $(x_1, x_2, x_3, x_4) \in U$, we have that $x_1 = x_2$ and $x_3 = x_4$.
+  Moreover, since $(x_1, x_2, x_3, x_4) \in W$, we have that $x_1 = 0$ and $x_3 = 0$.
+  Hence, $x_1 = x_2 = x_3 = x_4 = 0$, so $U \cap W = \set{0}$.
+  Let $(y_1, y_2, y_3, y_4) \in \FF^4$.
+  Then we can write
+  \[
+    (y_1, y_2, y_3, y_4) = (y_1, y_1, y_3, y_3) + (0, y_2 - y_1, 0, y_4 - y_3)
+    \in U + W,
+  \]
+  so $\FF^4 = U \oplus W$ by 1.46.
 \end{sol}
 
 \begin{exercise}{1c21}
-    Suppose
-    \[
-        U = \set{(x, y, x + y, x - y, 2x) \in \FF^5 : x, y \in \FF}.
-    \]
-    Find a subspace $W$ of $\FF^5$ such that $\FF^5 = U \oplus W$.
+  Suppose
+  \[
+    U = \set{(x, y, x + y, x - y, 2x) \in \FF^5 : x, y \in \FF}.
+  \]
+  Find a subspace $W$ of $\FF^5$ such that $\FF^5 = U \oplus W$.
 \end{exercise}
 
 \begin{sol}
-    Let
-    \[
-        W = \set{(0, 0, w_3, w_4, w_5) \in \FF^5 : w_3, w_4, w_5 \in \FF}.
-    \]
-    Observe that $(0, 0, 0, 0, 0) \in W$.
-    For any $(0, 0, w_3, w_4, w_5), (0, 0, w_3', w_4', w_5') \in W$ and any $a \in \FF$, we have
-    \[
-        (0, 0, w_3, w_4, w_5) + (0, 0, w_3', w_4', w_5') = (0, 0, w_3 + w_3', w_4 + w_4', w_5 + w_5')
-        \in W,
-    \]
-    and
-    \[
-        a(0, 0, w_3, w_4, w_5) = (0, 0, a w_3, a w_4, a w_5)
-        \in W.
-    \]
-    Therefore, $W$ is a subspace of $\FF^5$ by 1.34.
+  Let
+  \[
+    W = \set{(0, 0, w_3, w_4, w_5) \in \FF^5 : w_3, w_4, w_5 \in \FF}.
+  \]
+  Observe that $(0, 0, 0, 0, 0) \in W$.
+  For any $(0, 0, w_3, w_4, w_5), (0, 0, w_3', w_4', w_5') \in W$ and any $a \in \FF$, we have
+  \[
+    (0, 0, w_3, w_4, w_5) + (0, 0, w_3', w_4', w_5') = (0, 0, w_3 + w_3', w_4 + w_4', w_5 + w_5')
+    \in W,
+  \]
+  and
+  \[
+    a(0, 0, w_3, w_4, w_5) = (0, 0, a w_3, a w_4, a w_5)
+    \in W.
+  \]
+  Therefore, $W$ is a subspace of $\FF^5$ by 1.34.
 
-    Suppose $(x_1, x_2, x_3, x_4, x_5) \in U \cap W$.
-    Since $(x_1, x_2, x_3, x_4, x_5) \in U$, we have that $x_3 = x_1 + x_2$, $x_4 = x_1 - x_2$, and $x_5 = 2x_1$.
-    Moreover, since $(x_1, x_2, x_3, x_4, x_5) \in W$, we have that $x_1 = 0$ and $x_2 = 0$.
-    Hence, $x_1 = x_2 = x_3 = x_4 = x_5 = 0$, so $U \cap W = \{0\}$.
-    Let $(y_1, y_2, y_3, y_4, y_5) \in \FF^5$.
-    Then we can write
-    \[
-        (y_1, y_2, y_3, y_4, y_5) = (y_1, y_2, y_1 + y_2, y_1 - y_2, 2y_1) + (0, 0, y_3 - (y_1 + y_2), y_4 - (y_1 - y_2), y_5 - 2y_1)
-        \in U + W.
-    \]
-    Therefore, $\FF^5 = U \oplus W$ by 1.46.
+  Suppose $(x_1, x_2, x_3, x_4, x_5) \in U \cap W$.
+  Since $(x_1, x_2, x_3, x_4, x_5) \in U$, we have that $x_3 = x_1 + x_2$, $x_4 = x_1 - x_2$, and $x_5 = 2x_1$.
+  Moreover, since $(x_1, x_2, x_3, x_4, x_5) \in W$, we have that $x_1 = 0$ and $x_2 = 0$.
+  Hence, $x_1 = x_2 = x_3 = x_4 = x_5 = 0$, so $U \cap W = \{0\}$.
+  Let $(y_1, y_2, y_3, y_4, y_5) \in \FF^5$.
+  Then we can write
+  \[
+    (y_1, y_2, y_3, y_4, y_5) = (y_1, y_2, y_1 + y_2, y_1 - y_2, 2y_1) + (0, 0, y_3 - (y_1 + y_2), y_4 - (y_1 - y_2), y_5 - 2y_1)
+    \in U + W.
+  \]
+  Therefore, $\FF^5 = U \oplus W$ by 1.46.
 \end{sol}
 
 \begin{exercise}{1c22}
-    Suppose
-    \[
-        U = \set{(x, y, x + y, x - y, 2x) \in \FF^5 : x, y \in \FF}.
-    \]
-    Find three subspaces $W_1, W_2, W_3$ of $\FF^5$, none of which equals $\set 0$, such that $\FF^5 = U \oplus W_1 \oplus W_2 \oplus W_3$.
+  Suppose
+  \[
+    U = \set{(x, y, x + y, x - y, 2x) \in \FF^5 : x, y \in \FF}.
+  \]
+  Find three subspaces $W_1, W_2, W_3$ of $\FF^5$, none of which equals $\set 0$, such that $\FF^5 = U \oplus W_1 \oplus W_2 \oplus W_3$.
 \end{exercise}
 
 \begin{sol}
-    Let
-    \begin{align*}
-        W_1 &= \set{(0, 0, w_3, 0, 0) \in \FF^5 : w_3 \in \FF}, \\
-        W_2 &= \set{(0, 0, 0, w_4, 0) \in \FF^5 : w_4 \in \FF}, \\
-        W_3 &= \set{(0, 0, 0, 0, w_5) \in \FF^5 : w_5 \in \FF}.
-    \end{align*}
-    We show that $W_1$ is a subspace of $\FF^5$.
-    Observe that $(0, 0, 0, 0, 0)$ and $(0, 0, 1, 0, 0) \in W_1$, so $W_1 \neq \set{0}$.
-    For any $(0, 0, w_3, 0, 0), (0, 0, w_3', 0, 0) \in W_1$ and any $a \in \FF$, we have
-    \[
-        (0, 0, w_3, 0, 0) + (0, 0, w_3', 0, 0) = (0, 0, w_3 + w_3', 0, 0)
-        \in W_1, \quad \text{and} \quad a(0, 0, w_3, 0, 0) = (0, 0, a w_3, 0, 0) \in W_1.
-    \]
-    Therefore, $W_1$ is a subspace of $\FF^5$ by 1.34.
-    The proofs for $W_2$ and $W_3$ are similar.
-    Now suppose $0 = (x, y, x + y, x - y, 2x) + z_1 + z_2 + z_3$ for some $z_1 \in W_1$, $z_2 \in W_2$, and $z_3 \in W_3$.
-    Then $x = y = 0$ by the first two coordinates, so the vector in $U$ is $0$.
-    Consequently, the third, fourth, and fifth coordinates must also be $0$, so $z_1 = z_2 = z_3 = 0$.
-    Moreover, for any $(y_1, y_2, y_3, y_4, y_5) \in \FF^5$, we can write
-    \[
-        (y_1, y_2, y_3, y_4, y_5) = (y_1, y_2, y_1 + y_2, y_1 - y_2, 2y_1) + (0, 0, y_3 - (y_1 + y_2), y_4 - (y_1 - y_2), y_5 - 2y_1)
-        \in U + W_1 + W_2 + W_3.
-    \]
-    Therefore, $\FF^5 = U \oplus W_1 \oplus W_2 \oplus W_3$ by 1.45.
+  Let
+  \begin{align*}
+    W_1 &= \set{(0, 0, w_3, 0, 0) \in \FF^5 : w_3 \in \FF}, \\
+    W_2 &= \set{(0, 0, 0, w_4, 0) \in \FF^5 : w_4 \in \FF}, \\
+    W_3 &= \set{(0, 0, 0, 0, w_5) \in \FF^5 : w_5 \in \FF}.
+  \end{align*}
+  We show that $W_1$ is a subspace of $\FF^5$.
+  Observe that $(0, 0, 0, 0, 0)$ and $(0, 0, 1, 0, 0) \in W_1$, so $W_1 \neq \set{0}$.
+  For any $(0, 0, w_3, 0, 0), (0, 0, w_3', 0, 0) \in W_1$ and any $a \in \FF$, we have
+  \[
+    (0, 0, w_3, 0, 0) + (0, 0, w_3', 0, 0) = (0, 0, w_3 + w_3', 0, 0)
+    \in W_1, \quad \text{and} \quad a(0, 0, w_3, 0, 0) = (0, 0, a w_3, 0, 0) \in W_1.
+  \]
+  Therefore, $W_1$ is a subspace of $\FF^5$ by 1.34.
+  The proofs for $W_2$ and $W_3$ are similar.
+  Now suppose $0 = (x, y, x + y, x - y, 2x) + z_1 + z_2 + z_3$ for some $z_1 \in W_1$, $z_2 \in W_2$, and $z_3 \in W_3$.
+  Then $x = y = 0$ by the first two coordinates, so the vector in $U$ is $0$.
+  Consequently, the third, fourth, and fifth coordinates must also be $0$, so $z_1 = z_2 = z_3 = 0$.
+  Moreover, for any $(y_1, y_2, y_3, y_4, y_5) \in \FF^5$, we can write
+  \[
+    (y_1, y_2, y_3, y_4, y_5) = (y_1, y_2, y_1 + y_2, y_1 - y_2, 2y_1) + (0, 0, y_3 - (y_1 + y_2), y_4 - (y_1 - y_2), y_5 - 2y_1)
+    \in U + W_1 + W_2 + W_3.
+  \]
+  Therefore, $\FF^5 = U \oplus W_1 \oplus W_2 \oplus W_3$ by 1.45.
 \end{sol}
 
 \begin{exercise}{1c23}
-    Prove or give a counterexample: If $V_1, V_2, U$ are subspaces of $V$ such that
-    \[
-        V = V_1 \oplus U \quad \text{ and } \quad V = V_2 \oplus U,
-    \]
-    then $V_1 = V_2$.
+  Prove or give a counterexample: If $V_1, V_2, U$ are subspaces of $V$ such that
+  \[
+    V = V_1 \oplus U \quad \text{ and } \quad V = V_2 \oplus U,
+  \]
+  then $V_1 = V_2$.
 
-    \hint{When trying to discover whether a conjecture in linear algebra is true or false, it is often useful to start by experimenting in $\FF^2$.}
+  \hint{When trying to discover whether a conjecture in linear algebra is true or false, it is often useful to start by experimenting in $\FF^2$.}
 \end{exercise}
 
 \begin{sol}
-    This statement is false.
-    Let $V = \RR^2$ and $V_1$, $V_2$, and $U$ be as in \exref{1c19}, so $V_1 + U = V_2 + U = V$, but $V_1 \neq V_2$.
-    If $(x_1, y_1) \in V_1 \cap U$, then $y_1 = 0$ and $x_1 = y_1$, so $x_1 = y_1 = 0$.
-    Similarly, $(x_2, y_2) \in V_2 \cap U$ implies $x_2 = 0$ and $x_2 = y_2$, so $x_2 = y_2 = 0$.
-    Thus, $V_1 \cap U = V_2 \cap U = \set{0}$, so $V_1 \oplus U = V_2 \oplus U = V$ by 1.46.
+  This statement is false.
+  Let $V = \RR^2$ and $V_1$, $V_2$, and $U$ be as in \exref{1c19}, so $V_1 + U = V_2 + U = V$, but $V_1 \neq V_2$.
+  If $(x_1, y_1) \in V_1 \cap U$, then $y_1 = 0$ and $x_1 = y_1$, so $x_1 = y_1 = 0$.
+  Similarly, $(x_2, y_2) \in V_2 \cap U$ implies $x_2 = 0$ and $x_2 = y_2$, so $x_2 = y_2 = 0$.
+  Thus, $V_1 \cap U = V_2 \cap U = \set{0}$, so $V_1 \oplus U = V_2 \oplus U = V$ by 1.46.
 \end{sol}
 
 \begin{exercise}!{1c24}
-    A function $f \colon \RR \to \RR$ is called \term{even} if
-    \[
-        f(-x) = f(x)
-    \]
-    for all $x \in \RR$.
-    A function $f \colon \RR \to \RR$ is called \term{odd} if
-    \[
-        f(-x) = -f(x)
-    \]
-    for all $x \in \RR$.
-    Let $V_e$ denote the set of real-valued even functions on $\RR$, and let $V_o$ denote the set of real-valued odd functions on $\RR$.
-    Show that $\RR^{\RR} = V_e \oplus V_o$.
+  A function $f \colon \RR \to \RR$ is called \term{even} if
+  \[
+    f(-x) = f(x)
+  \]
+  for all $x \in \RR$.
+  A function $f \colon \RR \to \RR$ is called \term{odd} if
+  \[
+    f(-x) = -f(x)
+  \]
+  for all $x \in \RR$.
+  Let $V_e$ denote the set of real-valued even functions on $\RR$, and let $V_o$ denote the set of real-valued odd functions on $\RR$.
+  Show that $\RR^{\RR} = V_e \oplus V_o$.
 
-    \remark{The trick of decomposing a function into its even and odd parts is useful here.}
+  \remark{The trick of decomposing a function into its even and odd parts is useful here.}
 \end{exercise}
 
 \begin{sol}
-    Observe that $0 \in V_e$ and $0 \in V_o$.
-    Let $f_1, f_2 \in V_e$ and $a \in \RR$.
-    Then for all $x \in \RR$,
-    \[
-        (f_1 + f_2)(-x) = f_1(-x) + f_2(-x)
-        = f_1(x) + f_2(x)
-        = (f_1 + f_2)(x),
-    \]
-    so $f_1 + f_2 \in V_e$.
-    Also,
-    \[
-        (a f_1)(-x) = a f_1(-x)
-        = a f_1(x)
-        = (a f_1)(x),
-    \]
-    so $a f_1 \in V_e$.
-    Hence, $V_e$ is a subspace of $\RR^{\RR}$ by 1.34.
+  Observe that $0 \in V_e$ and $0 \in V_o$.
+  Let $f_1, f_2 \in V_e$ and $a \in \RR$.
+  Then for all $x \in \RR$,
+  \[
+    (f_1 + f_2)(-x) = f_1(-x) + f_2(-x)
+    = f_1(x) + f_2(x)
+    = (f_1 + f_2)(x),
+  \]
+  so $f_1 + f_2 \in V_e$.
+  Also,
+  \[
+    (a f_1)(-x) = a f_1(-x)
+    = a f_1(x)
+    = (a f_1)(x),
+  \]
+  so $a f_1 \in V_e$.
+  Hence, $V_e$ is a subspace of $\RR^{\RR}$ by 1.34.
 
-    Let $f_1, f_2 \in V_o$ and $a \in \RR$.
-    Then for all $x \in \RR$,
-    \[
-        (f_1 + f_2)(-x) = f_1(-x) + f_2(-x)
-        = -f_1(x) - f_2(x)
-        = -(f_1 + f_2)(x),
-    \]
-    so $f_1 + f_2 \in V_o$.
-    Also,
-    \[
-        (a f_1)(-x) = a f_1(-x)
-        = a (-f_1(x))
-        = -(a f_1)(x),
-    \]
-    so $a f_1 \in V_o$.
-    Hence, $V_o$ is a subspace of $\RR^{\RR}$ by 1.34.
+  Let $f_1, f_2 \in V_o$ and $a \in \RR$.
+  Then for all $x \in \RR$,
+  \[
+    (f_1 + f_2)(-x) = f_1(-x) + f_2(-x)
+    = -f_1(x) - f_2(x)
+    = -(f_1 + f_2)(x),
+  \]
+  so $f_1 + f_2 \in V_o$.
+  Also,
+  \[
+    (a f_1)(-x) = a f_1(-x)
+    = a (-f_1(x))
+    = -(a f_1)(x),
+  \]
+  so $a f_1 \in V_o$.
+  Hence, $V_o$ is a subspace of $\RR^{\RR}$ by 1.34.
 
-    Let $f \in \RR^{\RR}$, and consider the functions $f_e$ and $f_o$ defined by
-    \[
-        f_e(x) = \frac{f(x) + f(-x)}{2} \quad \text{and} \quad f_o(x) = \frac{f(x) - f(-x)}{2}
-    \]
-    for all $x \in \RR$.
-    Then
-    \[
-        f_e(-x) = \frac{f(-x) + f(x)}{2}
-        = \frac{f(x) + f(-x)}{2}
-        = f_e(x),
-    \]
-    and
-    \[
-        f_o(-x) = \frac{f(-x) - f(x)}{2}
-        = -\frac{f(x) - f(-x)}{2}
-        = -f_o(x),
-    \]
-    so $f_e \in V_e$ and $f_o \in V_o$.
-    Moreover, for all $x \in \RR$,
-    \[
-        f_e(x) + f_o(x) = \frac{f(x) + f(-x)}{2} + \frac{f(x) - f(-x)}{2}
-        = f(x),
-    \]
-    so $f = f_e + f_o$.
-    Finally, if $g \in V_e \cap V_o$, then $g(x) = g(-x) = -g(x)$ for all $x \in \RR$, so $g = 0$.
-    Hence, $\RR^{\RR} = V_e \oplus V_o$ by 1.46.
+  Let $f \in \RR^{\RR}$, and consider the functions $f_e$ and $f_o$ defined by
+  \[
+    f_e(x) = \frac{f(x) + f(-x)}{2} \quad \text{and} \quad f_o(x) = \frac{f(x) - f(-x)}{2}
+  \]
+  for all $x \in \RR$.
+  Then
+  \[
+    f_e(-x) = \frac{f(-x) + f(x)}{2}
+    = \frac{f(x) + f(-x)}{2}
+    = f_e(x),
+  \]
+  and
+  \[
+    f_o(-x) = \frac{f(-x) - f(x)}{2}
+    = -\frac{f(x) - f(-x)}{2}
+    = -f_o(x),
+  \]
+  so $f_e \in V_e$ and $f_o \in V_o$.
+  Moreover, for all $x \in \RR$,
+  \[
+    f_e(x) + f_o(x) = \frac{f(x) + f(-x)}{2} + \frac{f(x) - f(-x)}{2}
+    = f(x),
+  \]
+  so $f = f_e + f_o$.
+  Finally, if $g \in V_e \cap V_o$, then $g(x) = g(-x) = -g(x)$ for all $x \in \RR$, so $g = 0$.
+  Hence, $\RR^{\RR} = V_e \oplus V_o$ by 1.46.
 \end{sol}

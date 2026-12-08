@@ -5,29 +5,29 @@
 This solution rewrites the backwards direction of the proof, appealing to an orthogonal projection argument rather than the real spectral theorem.
 
 \begin{csp}
-    Let $P_i$ be the orthogonal projection onto $E(\lambda_i, T)$.
-    By hypothesis, eigenvectors corresponding to distinct eigenvalues are orthogonal, so the eigenspaces are mutually orthogonal.
-    Since
-    \[
-        V = \bigoplus_{i=1}^m E(\lambda_i, T),
-    \]
-    these eigenspaces orthogonally decompose $V$, yielding $\sum_{i=1}^m P_i = I$.
-    For any $v \in V$,
-    \[
-        T v = T\left(\sum_{i=1}^m P_i v\right) = \sum_{i=1}^m \lambda_i P_i v \implies T = \sum_{i=1}^m \lambda_i P_i.
-    \]
-    Since each $P_i$ an orthogonal projection onto mutually orthogonal subspaces, $P_i^\ast = P_i$ and $P_i P_j = 0$ for $i \neq j$.
+  Let $P_i$ be the orthogonal projection onto $E(\lambda_i, T)$.
+  By hypothesis, eigenvectors corresponding to distinct eigenvalues are orthogonal, so the eigenspaces are mutually orthogonal.
+  Since
+  \[
+    V = \bigoplus_{i=1}^m E(\lambda_i, T),
+  \]
+  these eigenspaces orthogonally decompose $V$, yielding $\sum_{i=1}^m P_i = I$.
+  For any $v \in V$,
+  \[
+    T v = T\left(\sum_{i=1}^m P_i v\right) = \sum_{i=1}^m \lambda_i P_i v \implies T = \sum_{i=1}^m \lambda_i P_i.
+  \]
+  Since each $P_i$ an orthogonal projection onto mutually orthogonal subspaces, $P_i^\ast = P_i$ and $P_i P_j = 0$ for $i \neq j$.
 \end{csp}
 
 \appendixex{7b15}
 
 \begin{csp}
-    Since $T^\ast = \sum_{i=1}^m \bar{\lambda_i} P_i$,
-    \[
-        T T^\ast = \left(\sum_{i=1}^m \lambda_i P_i\right)\left(\sum_{j=1}^m \bar{\lambda_j} P_j\right)
-        = \sum_{i=1}^m |\lambda_i|^2 P_i.
-    \]
-    By symmetry, $T^\ast T$ yields the same sum, so $T T^\ast = T^\ast T$ and $T$ is normal.
+  Since $T^\ast = \sum_{i=1}^m \bar{\lambda_i} P_i$,
+  \[
+    T T^\ast = \left(\sum_{i=1}^m \lambda_i P_i\right)\left(\sum_{j=1}^m \bar{\lambda_j} P_j\right)
+    = \sum_{i=1}^m |\lambda_i|^2 P_i.
+  \]
+  By symmetry, $T^\ast T$ yields the same sum, so $T T^\ast = T^\ast T$ and $T$ is normal.
 \end{csp}
 
 \appendixex{7c2}
@@ -36,27 +36,27 @@ The construction of $B$ in the following solution comes from some intuition and 
 In particular, the choice of $B$ is such that $B^\ast B$ reproduces the tridiagonal structure of $T$, which makes it straightforward to verify that $T$ is positive.
 
 \begin{csp}
-    Let $B \in \mathcal{L}\left(\mathbb{F}^4, \mathbb{F}^5\right)$ be defined by
-    \[
-        B(x_1,x_2,x_3,x_4)=(x_1,x_1-x_2,x_2-x_3,x_3-x_4,x_4).
-    \]
-    It is easy to verify that $\MMM(B^{\ast} B)=\MMM(T)$; hence $T$ is self-adjoint.
+  Let $B \in \mathcal{L}\left(\mathbb{F}^4, \mathbb{F}^5\right)$ be defined by
+  \[
+    B(x_1,x_2,x_3,x_4)=(x_1,x_1-x_2,x_2-x_3,x_3-x_4,x_4).
+  \]
+  It is easy to verify that $\MMM(B^{\ast} B)=\MMM(T)$; hence $T$ is self-adjoint.
 
-    For any $x \in \mathbb{F}^4$,
-    \[
-        \langle T x,x \rangle=\langle B^{\ast} B x, x \rangle
-        =\langle B x,B x \rangle
-        =\norm{B x}^2
-        \geq 0,
-    \]
-    which implies $T$ is a positive operator.
+  For any $x \in \mathbb{F}^4$,
+  \[
+    \langle T x,x \rangle=\langle B^{\ast} B x, x \rangle
+    =\langle B x,B x \rangle
+    =\norm{B x}^2
+    \geq 0,
+  \]
+  which implies $T$ is a positive operator.
 
-    If $T x=0$, then
-    \[
-        0=\langle T x,x \rangle=\norm{B x}^2 \implies B x=0
-        \implies x=0.
-    \]
-    Since $\operatorname{null} T=\{0\}$, $T$ is injective and therefore invertible.
+  If $T x=0$, then
+  \[
+    0=\langle T x,x \rangle=\norm{B x}^2 \implies B x=0
+    \implies x=0.
+  \]
+  Since $\operatorname{null} T=\{0\}$, $T$ is injective and therefore invertible.
 \end{csp}
 
 \appendixex{7c8}
@@ -65,34 +65,34 @@ This solution uses some future machinery, namely the pseudoinverse of an operato
 While the manual solution requires an explicit witness in the form of an orthonormal basis and appealing to \exref{7b25}, the below approach only leverages the structural properties of the pseudoinverse and the decomposition of the vector space into the range and null space of $T$.
 
 \begin{csp}
-    Suppose $T$ is a positive operator.
-    Since $T$ is self-adjoint, which means its pseudoinverse is also self-adjoint since
-    \[
-        \left(T^{\dagger}\right)^{\ast}=\left(T^{\ast}\right)^{\dagger}
-        =T^{\dagger}.
-    \]
-    Also, $V=\operatorname{range} T \oplus \operatorname{null} T$.
-    For any $v \in V$, we can write $v=u+w$ where $u \in \operatorname{range} T$ and $w \in \operatorname{null} T$.
-    By the definition of the pseudoinverse,
-    \[
-        T^{\dagger} w=0, \qquad T^{\dagger} u \in (\operatorname{null} T)^{\perp}=\operatorname{range} T.
-    \]
-    Hence $T^{\dagger} u$ and $w$ are orthogonal.
-    So,
-    \[
-        \left \langle T^{\dagger} v,v \right \rangle=\left \langle T^{\dagger}(u+w), u+w \right \rangle
-        =\left \langle T^{\dagger} u, u+w \right \rangle
-        =\left \langle T^{\dagger} u, u \right \rangle.
-    \]
-    Setting $x=T^{\dagger} u$ yields $T x=T\left(T^{\dagger} u\right)=u$.
-    Thus,
-    \[
-        \left \langle T^{\dagger} u,u \right \rangle=\langle x,T x \rangle
-        =\langle T x,x \rangle
-        \geq 0
-    \]
-    since $T$ is positive.
-    Since $\left \langle T^{\dagger} v,v \right \rangle \geq 0$ for all $v \in V$ and $T^{\dagger}$ is self-adjoint, $T^{\dagger}$ is a positive operator.
+  Suppose $T$ is a positive operator.
+  Since $T$ is self-adjoint, which means its pseudoinverse is also self-adjoint since
+  \[
+    \left(T^{\dagger}\right)^{\ast}=\left(T^{\ast}\right)^{\dagger}
+    =T^{\dagger}.
+  \]
+  Also, $V=\operatorname{range} T \oplus \operatorname{null} T$.
+  For any $v \in V$, we can write $v=u+w$ where $u \in \operatorname{range} T$ and $w \in \operatorname{null} T$.
+  By the definition of the pseudoinverse,
+  \[
+    T^{\dagger} w=0, \qquad T^{\dagger} u \in (\operatorname{null} T)^{\perp}=\operatorname{range} T.
+  \]
+  Hence $T^{\dagger} u$ and $w$ are orthogonal.
+  So,
+  \[
+    \left \langle T^{\dagger} v,v \right \rangle=\left \langle T^{\dagger}(u+w), u+w \right \rangle
+    =\left \langle T^{\dagger} u, u+w \right \rangle
+    =\left \langle T^{\dagger} u, u \right \rangle.
+  \]
+  Setting $x=T^{\dagger} u$ yields $T x=T\left(T^{\dagger} u\right)=u$.
+  Thus,
+  \[
+    \left \langle T^{\dagger} u,u \right \rangle=\langle x,T x \rangle
+    =\langle T x,x \rangle
+    \geq 0
+  \]
+  since $T$ is positive.
+  Since $\left \langle T^{\dagger} v,v \right \rangle \geq 0$ for all $v \in V$ and $T^{\dagger}$ is self-adjoint, $T^{\dagger}$ is a positive operator.
 \end{csp}
 
 \appendixex{7c12}
@@ -101,29 +101,29 @@ This solution goes through a parity argument in $k$.
 Moreover, it again does not require an explicit orthonormal basis for the vector space.
 
 \begin{csp}
-    Since $T$ is a positive operator, it is self-adjoint.
-    Thus
+  Since $T$ is a positive operator, it is self-adjoint.
+  Thus
+  \[
+    \left(T^k\right)^{\ast}=\left(T^{\ast}\right)^k=T^k \implies T^k \text{ is self adjoint for all } k \in \mathbb{Z}^{+}.
+  \]
+  Let $v \in V$.
+  \begin{itemize}
+    \item If $k=2m$ for some integer $m \geq 1$, then
     \[
-        \left(T^k\right)^{\ast}=\left(T^{\ast}\right)^k=T^k \implies T^k \text{ is self adjoint for all } k \in \mathbb{Z}^{+}.
+      \left \langle T^k v,v \right \rangle=\left \langle T^{2m} v, v \right \rangle
+      =\left \langle T^m v, T^m v \right \rangle
+      =\norm{T^m v}^2
+      \geq 0.
     \]
-    Let $v \in V$.
-    \begin{itemize}
-        \item If $k=2m$ for some integer $m \geq 1$, then
-        \[
-            \left \langle T^k v,v \right \rangle=\left \langle T^{2m} v, v \right \rangle
-            =\left \langle T^m v, T^m v \right \rangle
-            =\norm{T^m v}^2
-            \geq 0.
-        \]
-        \item If $k=2m+1$ for some integer $m \geq 0$, then
-        \[
-            \left \langle T^k v, v \right \rangle=\left \langle T^{2m+1} v, v \right \rangle
-            =\left \langle T\left(T^m v \right), T^m v \right \rangle.
-        \]
-        Since $T$ is positive, $\langle T u,u \rangle \geq 0$ for all $u \in V$.
-        Taking $u=T^m v$ yields $\left \langle T\left(T^m v \right), T^m v \right \rangle \geq 0$.
-    \end{itemize}
-    Therefore, $T^k$ is a positive operator.
+    \item If $k=2m+1$ for some integer $m \geq 0$, then
+    \[
+      \left \langle T^k v, v \right \rangle=\left \langle T^{2m+1} v, v \right \rangle
+      =\left \langle T\left(T^m v \right), T^m v \right \rangle.
+    \]
+    Since $T$ is positive, $\langle T u,u \rangle \geq 0$ for all $u \in V$.
+    Taking $u=T^m v$ yields $\left \langle T\left(T^m v \right), T^m v \right \rangle \geq 0$.
+  \end{itemize}
+  Therefore, $T^k$ is a positive operator.
 \end{csp}
 
 \appendixex{7c19}
@@ -131,20 +131,20 @@ Moreover, it again does not require an explicit orthonormal basis for the vector
 An alternate argument below uses no specific matrix representation of the operator.
 
 \begin{csp}
-    For any subspace $U$ of $\mathbb{F}^2$, let $P_U$ denote the orthogonal projection onto $U$.
-    Define $T=2P_U-I$.
-    Since orthogonal projections are self-adjoint, $T$ is also self-adjoint.
-    Since $P_U^2=P_U$,
-    \[
-        T^2=\left(2P_U-I\right)^2
-        =4P_U^2-4P_U+I
-        =4P_U-4P_U+I
-        =I,
-    \]
-    meaning $T$ is a square root of the identity.
-    Because $\mathbb{F}^2$ contains infinitely many one-dimensional subspaces, there are infinitely many distinct orthogonal projections on $\mathbb{F}^2$.
-    Since $P_U=\frac{1}{2}(T+I)$, distinct orthogonal projections yield distinct operators $T$.
-    Therefore, the identity operator on $\mathbb{F}^2$ has infinitely many self-adjoint square roots.
+  For any subspace $U$ of $\mathbb{F}^2$, let $P_U$ denote the orthogonal projection onto $U$.
+  Define $T=2P_U-I$.
+  Since orthogonal projections are self-adjoint, $T$ is also self-adjoint.
+  Since $P_U^2=P_U$,
+  \[
+    T^2=\left(2P_U-I\right)^2
+    =4P_U^2-4P_U+I
+    =4P_U-4P_U+I
+    =I,
+  \]
+  meaning $T$ is a square root of the identity.
+  Because $\mathbb{F}^2$ contains infinitely many one-dimensional subspaces, there are infinitely many distinct orthogonal projections on $\mathbb{F}^2$.
+  Since $P_U=\frac{1}{2}(T+I)$, distinct orthogonal projections yield distinct operators $T$.
+  Therefore, the identity operator on $\mathbb{F}^2$ has infinitely many self-adjoint square roots.
 \end{csp}
 
 \appendixex{7d10}
@@ -152,35 +152,35 @@ An alternate argument below uses no specific matrix representation of the operat
 An alternate argument using the spectral theorem is given for part (b), where the eigenvalues $\lambda + i\sqrt{1 - \lambda^2}$ are made explicit on the unit circle.
 
 \begin{csp}
-    Since $T$ is self-adjoint, there exists an orthonormal basis of eigenvectors of $T$.
-    For any such eigenvector with eigenvalue $\lambda$, the condition $\norm{T v} \leq \norm{v}$ implies $\lambda \in [-1,1]$.
-    The operator $T+i\sqrt{1-T^2}$ acts on this eigenvector by multiplication with $\lambda+i \sqrt{1-\lambda^2}$, which has modulus $1$.
-    Because there exists an orthonormal basis of eigenvectors whose corresponding eigenvalues all have modulus $1$, the operator is unitary.
+  Since $T$ is self-adjoint, there exists an orthonormal basis of eigenvectors of $T$.
+  For any such eigenvector with eigenvalue $\lambda$, the condition $\norm{T v} \leq \norm{v}$ implies $\lambda \in [-1,1]$.
+  The operator $T+i\sqrt{1-T^2}$ acts on this eigenvector by multiplication with $\lambda+i \sqrt{1-\lambda^2}$, which has modulus $1$.
+  Because there exists an orthonormal basis of eigenvectors whose corresponding eigenvalues all have modulus $1$, the operator is unitary.
 \end{csp}
 
 \appendixex{7f2}
 
 \begin{csp}
-    If $V=\{0\}$, the statement holds trivially.
+  If $V=\{0\}$, the statement holds trivially.
 
-    Otherwise, since $T$ is self-adjoint or complex normal, the spectral theorem guarantees an orthonormal basis $e_1,\dots,e_n$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1,\dots,\lambda_n$.
-    For any vector ${v=\sum \limits^{n}_{i=1} c_i e_i \in V}$,
-    \[
-        \norm{T v}^2=\sum^{n}_{i=1} |\lambda_i|^2 |c_i|^2
-        \leq \left(\max_i |\lambda_i| \right)^2 \sum^{n}_{i=1} |c_i|^2
-        =\left(\max_i |\lambda_i| \right)^2 \norm{v}^2,
-    \]
-    which implies $\norm{T} \leq \max \limits_i |\lambda_i|$.
+  Otherwise, since $T$ is self-adjoint or complex normal, the spectral theorem guarantees an orthonormal basis $e_1,\dots,e_n$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1,\dots,\lambda_n$.
+  For any vector ${v=\sum \limits^{n}_{i=1} c_i e_i \in V}$,
+  \[
+    \norm{T v}^2=\sum^{n}_{i=1} |\lambda_i|^2 |c_i|^2
+    \leq \left(\max_i |\lambda_i| \right)^2 \sum^{n}_{i=1} |c_i|^2
+    =\left(\max_i |\lambda_i| \right)^2 \norm{v}^2,
+  \]
+  which implies $\norm{T} \leq \max \limits_i |\lambda_i|$.
 
-    Conversely, letting $j$ be an index where the maximum is attained, $\norm{T e_j}=|\lambda_j| \norm{e_j}$, so
-    \[
-        \norm{T} \geq \frac{\norm{T e_j}}{\norm{e_j}}
-        =|\lambda_j|
-        =\max_i |\lambda_i|.
-    \]
+  Conversely, letting $j$ be an index where the maximum is attained, $\norm{T e_j}=|\lambda_j| \norm{e_j}$, so
+  \[
+    \norm{T} \geq \frac{\norm{T e_j}}{\norm{e_j}}
+    =|\lambda_j|
+    =\max_i |\lambda_i|.
+  \]
 
-    Therefore,
-    \[
-        \norm{T}=\max \{|\lambda|: \lambda \text{ is an eigenvalue of } T\}.
-    \]
+  Therefore,
+  \[
+    \norm{T}=\max \{|\lambda|: \lambda \text{ is an eigenvalue of } T\}.
+  \]
 \end{csp}

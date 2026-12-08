@@ -1,769 +1,769 @@
 \subsection{Diagonalizable Operators}
 
 \begin{exercise}{5d1}
-    Suppose $V$ is a finite-dimensional complex vector space and $T \in \lin{V}$.
-    \begin{subexercises}
-        \item Prove that if $T^4 = I$, then $T$ is diagonalizable.
-        \item Prove that if $T^4 = T$, then $T$ is diagonalizable.
-        \item Give an example of an operator $T \in \lin{\CC^2}$ such that $T^4 = T^2$ and $T$ is not diagonalizable.
-    \end{subexercises}
-    \remark{The roots $\omega$ in part (b) are the roots obtained in \exref{1c6}.}
+  Suppose $V$ is a finite-dimensional complex vector space and $T \in \lin{V}$.
+  \begin{subexercises}
+    \item Prove that if $T^4 = I$, then $T$ is diagonalizable.
+    \item Prove that if $T^4 = T$, then $T$ is diagonalizable.
+    \item Give an example of an operator $T \in \lin{\CC^2}$ such that $T^4 = T^2$ and $T$ is not diagonalizable.
+  \end{subexercises}
+  \remark{The roots $\omega$ in part (b) are the roots obtained in \exref{1c6}.}
 \end{exercise}
 
 \begin{solenum}
-    \item If $T^4 = I$, then the minimal polynomial of $T$ divides $z^4 - 1 = (z - 1)(z + 1)(z - i)(z + i)$, which has no repeated roots.
-    Hence, the minimal polynomial of $T$ has no repeated roots, so $T$ is diagonalizable.
-    \item If $T^4 = T$, then the minimal polynomial of $T$ divides $z^4 - z = z(z - 1)(z - \omega)(z - \omega^2)$.
-    This polynomial has no repeated roots, so the minimal polynomial of $T$ has no repeated roots, and hence $T$ is diagonalizable.
-    \item Let $T \in \lin{\CC^2}$ be defined by
-    \[
-        T(z_1, z_2) = (z_2, 0).
-    \]
-    Then $T^2(z_1, z_2) = (0, 0)$, so $T^4 = T^2$.
-    However, $T$ is not diagonalizable because the only eigenvalue of $T$ is $0$, and $\dim E(0, T) = 1 < 2 = \dim \CC^2$.
+  \item If $T^4 = I$, then the minimal polynomial of $T$ divides $z^4 - 1 = (z - 1)(z + 1)(z - i)(z + i)$, which has no repeated roots.
+  Hence, the minimal polynomial of $T$ has no repeated roots, so $T$ is diagonalizable.
+  \item If $T^4 = T$, then the minimal polynomial of $T$ divides $z^4 - z = z(z - 1)(z - \omega)(z - \omega^2)$.
+  This polynomial has no repeated roots, so the minimal polynomial of $T$ has no repeated roots, and hence $T$ is diagonalizable.
+  \item Let $T \in \lin{\CC^2}$ be defined by
+  \[
+    T(z_1, z_2) = (z_2, 0).
+  \]
+  Then $T^2(z_1, z_2) = (0, 0)$, so $T^4 = T^2$.
+  However, $T$ is not diagonalizable because the only eigenvalue of $T$ is $0$, and $\dim E(0, T) = 1 < 2 = \dim \CC^2$.
 \end{solenum}
 
 \begin{exercise}{5d2}
-    Suppose $T \in \lin{V}$ has a diagonal matrix $A$ with respect to some basis of $V$.
-    Prove that if $\lambda \in \FF$, then $\lambda$ appears on the diagonal of $A$ precisely $\dim E(\lambda, T)$ times.
+  Suppose $T \in \lin{V}$ has a diagonal matrix $A$ with respect to some basis of $V$.
+  Prove that if $\lambda \in \FF$, then $\lambda$ appears on the diagonal of $A$ precisely $\dim E(\lambda, T)$ times.
 \end{exercise}
 
 \begin{sol}
-    Suppose $A$ is a diagonal matrix of $T$ with respect to some basis of $V$.
-    Let $\lambda \in \FF$.
-    Let $m$ denote the number of times $\lambda$ appears on the diagonal of $A$.
-    Then $A - \lambda I$ is a diagonal matrix of $T - \lambda I$ with respect to the same basis, with exactly $m$ zeros on the diagonal.
-    A diagonal matrix with $m$ zeros on the diagonal has null space of dimension $m$, so $\dim \nul(T - \lambda I) = m$.
-    Since $E(\lambda, T) = \nul(T - \lambda I)$, we have $\dim E(\lambda, T) = m$.
+  Suppose $A$ is a diagonal matrix of $T$ with respect to some basis of $V$.
+  Let $\lambda \in \FF$.
+  Let $m$ denote the number of times $\lambda$ appears on the diagonal of $A$.
+  Then $A - \lambda I$ is a diagonal matrix of $T - \lambda I$ with respect to the same basis, with exactly $m$ zeros on the diagonal.
+  A diagonal matrix with $m$ zeros on the diagonal has null space of dimension $m$, so $\dim \nul(T - \lambda I) = m$.
+  Since $E(\lambda, T) = \nul(T - \lambda I)$, we have $\dim E(\lambda, T) = m$.
 \end{sol}
 
 \begin{exercise}{5d3}
-    Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
-    Prove that if the operator $T$ is diagonalizable, then $V = \nul T \oplus \range T$.
+  Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
+  Prove that if the operator $T$ is diagonalizable, then $V = \nul T \oplus \range T$.
 \end{exercise}
 
 \begin{sol}
-    Suppose $T$ is diagonalizable.
-    Let $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T$.
-    Then
-    \[
-        V = E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T).
-    \]
-    If 0 is not an eigenvalue of $T$, then $\nul T = \set{0}$ and $\range T = V$, so $V = \nul T \oplus \range T$.
-    If 0 is an eigenvalue of $T$, then we may assume $\lambda_1 = 0$.
-    Let
-    \[
-        U = E(\lambda_2, T) \oplus \cdots \oplus E(\lambda_m, T).
-    \]
-    Since $\nul T = E(0, T)$, we have $V = \nul T \oplus U$.
-    It remains to show that $U = \range T$.
+  Suppose $T$ is diagonalizable.
+  Let $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T$.
+  Then
+  \[
+    V = E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T).
+  \]
+  If 0 is not an eigenvalue of $T$, then $\nul T = \set{0}$ and $\range T = V$, so $V = \nul T \oplus \range T$.
+  If 0 is an eigenvalue of $T$, then we may assume $\lambda_1 = 0$.
+  Let
+  \[
+    U = E(\lambda_2, T) \oplus \cdots \oplus E(\lambda_m, T).
+  \]
+  Since $\nul T = E(0, T)$, we have $V = \nul T \oplus U$.
+  It remains to show that $U = \range T$.
 
-    Let $u \in U$.
-    Then $u = u_2 + \cdots + u_m$ for some $u_k \in E(\lambda_k, T)$.
-    Since $\lambda_k \neq 0$ for $k = 2, \ldots, m$, we have $u_k = \lambda_k\inv T(u_k)$ for each $k = 2, \ldots, m$.
-    Hence,
-    \[
-        u = u_2 + \cdots + u_m
-        = \lambda_2\inv T(u_2) + \cdots + \lambda_m\inv T(u_m)
-        = T(\lambda_2\inv u_2 + \cdots + \lambda_m\inv u_m)
-        \in \range T.
-    \]
-    Thus, $U \subseteq \range T$.
+  Let $u \in U$.
+  Then $u = u_2 + \cdots + u_m$ for some $u_k \in E(\lambda_k, T)$.
+  Since $\lambda_k \neq 0$ for $k = 2, \ldots, m$, we have $u_k = \lambda_k\inv T(u_k)$ for each $k = 2, \ldots, m$.
+  Hence,
+  \[
+    u = u_2 + \cdots + u_m
+    = \lambda_2\inv T(u_2) + \cdots + \lambda_m\inv T(u_m)
+    = T(\lambda_2\inv u_2 + \cdots + \lambda_m\inv u_m)
+    \in \range T.
+  \]
+  Thus, $U \subseteq \range T$.
 
-    Now let $v \in \range T$.
-    Note that eigenspaces are invariant as follows: If $u \in E(\lambda_k, T)$, then $T(u) = \lambda_k u \in E(\lambda_k, T)$.
-    Since $U$ is a direct sum of eigenspaces, it is invariant under $T$.
-    Then $v = T(w)$ for some $w \in V$.
-    Since $V = \nul T \oplus U$, we may write $w = w_1 + w_2$ for some $w_1 \in \nul T$ and $w_2 \in U$.
-    Then
-    \[
-        v = T(w)
-        = T(w_1 + w_2)
-        = T(w_1) + T(w_2)
-        = 0 + T(w_2)
-        = T(w_2)
-        \in U.
-    \]
-    Thus, $\range T \subseteq U$.
-    Since $U \subseteq \range T$ and $\range T \subseteq U$, we have $U = \range T$.
-    Therefore, $V = \nul T \oplus U = \nul T \oplus \range T$.
+  Now let $v \in \range T$.
+  Note that eigenspaces are invariant as follows: If $u \in E(\lambda_k, T)$, then $T(u) = \lambda_k u \in E(\lambda_k, T)$.
+  Since $U$ is a direct sum of eigenspaces, it is invariant under $T$.
+  Then $v = T(w)$ for some $w \in V$.
+  Since $V = \nul T \oplus U$, we may write $w = w_1 + w_2$ for some $w_1 \in \nul T$ and $w_2 \in U$.
+  Then
+  \[
+    v = T(w)
+    = T(w_1 + w_2)
+    = T(w_1) + T(w_2)
+    = 0 + T(w_2)
+    = T(w_2)
+    \in U.
+  \]
+  Thus, $\range T \subseteq U$.
+  Since $U \subseteq \range T$ and $\range T \subseteq U$, we have $U = \range T$.
+  Therefore, $V = \nul T \oplus U = \nul T \oplus \range T$.
 \end{sol}
 
 \begin{exercise}{5d4}
-    Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
-    Prove that the following are equivalent.
-    \begin{subexercises}
-        \item $V = \nul T \oplus \range T$.
-        \item $V = \nul T + \range T$.
-        \item $\nul T \cap \range T = \set{0}$.
-    \end{subexercises}
+  Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
+  Prove that the following are equivalent.
+  \begin{subexercises}
+    \item $V = \nul T \oplus \range T$.
+    \item $V = \nul T + \range T$.
+    \item $\nul T \cap \range T = \set{0}$.
+  \end{subexercises}
 \end{exercise}
 
 \begin{sol}
-    \leavevmode
+  \leavevmode
 
-    \noindent(a) $\implies$ (b): If $V = \nul T \oplus \range T$, then $V = \nul T + \range T$.
+  \noindent(a) $\implies$ (b): If $V = \nul T \oplus \range T$, then $V = \nul T + \range T$.
 
-    \noindent(b) $\implies$ (c): If $V = \nul T + \range T$, then $\dim V = \dim \nul T + \dim \range T - \dim(\nul T \cap \range T)$.
-    Since $\dim V = \dim \nul T + \dim \range T$ by the fundamental theorem of linear maps, we have $\dim(\nul T \cap \range T) = 0$, so $\nul T \cap \range T = \set{0}$.
+  \noindent(b) $\implies$ (c): If $V = \nul T + \range T$, then $\dim V = \dim \nul T + \dim \range T - \dim(\nul T \cap \range T)$.
+  Since $\dim V = \dim \nul T + \dim \range T$ by the fundamental theorem of linear maps, we have $\dim(\nul T \cap \range T) = 0$, so $\nul T \cap \range T = \set{0}$.
 
-    \noindent(c) $\implies$ (a): If $\nul T \cap \range T = \set{0}$, then
-    \begin{align*}
-        \dim(\nul T + \range T) &= \dim \nul T + \dim \range T - \dim(\nul T \cap \range T) \\
-        &= \dim \nul T + \dim \range T.
-    \end{align*}
+  \noindent(c) $\implies$ (a): If $\nul T \cap \range T = \set{0}$, then
+  \begin{align*}
+    \dim(\nul T + \range T) &= \dim \nul T + \dim \range T - \dim(\nul T \cap \range T) \\
+    &= \dim \nul T + \dim \range T.
+  \end{align*}
 
-    By the fundamental theorem of linear maps, we have $\dim V = \dim \nul T + \dim \range T$.
-    Hence,
-    \[
-        \dim(\nul T + \range T) = \dim V.
-    \]
+  By the fundamental theorem of linear maps, we have $\dim V = \dim \nul T + \dim \range T$.
+  Hence,
+  \[
+    \dim(\nul T + \range T) = \dim V.
+  \]
 
-    Since $\nul T + \range T \subseteq V$ and $\dim(\nul T + \range T) = \dim V$, we have $\nul T + \range T = V$.
-    Along with the assumption that $\nul T \cap \range T = \set{0}$, we have $V = \nul T \oplus \range T$.
+  Since $\nul T + \range T \subseteq V$ and $\dim(\nul T + \range T) = \dim V$, we have $\nul T + \range T = V$.
+  Along with the assumption that $\nul T \cap \range T = \set{0}$, we have $V = \nul T \oplus \range T$.
 \end{sol}
 
 \begin{exercise}{5d5}
-    Suppose $V$ is a finite-dimensional complex vector space and $T \in \lin{V}$.
-    Prove that $T$ is diagonalizable if and only if
-    \[
-        V = \nul(T - \lambda I) \oplus \range(T - \lambda I)
-    \]
-    for every $\lambda \in \CC$.
+  Suppose $V$ is a finite-dimensional complex vector space and $T \in \lin{V}$.
+  Prove that $T$ is diagonalizable if and only if
+  \[
+    V = \nul(T - \lambda I) \oplus \range(T - \lambda I)
+  \]
+  for every $\lambda \in \CC$.
 \end{exercise}
 
 \begin{sol}
-    Suppose $T$ is diagonalizable.
-    Let $\lambda \in \CC$.
-    Since $T$ is diagonalizable, we have
-    \[
-        V = E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T)
-    \]
-    for some distinct eigenvalues $\lambda_1, \ldots, \lambda_m$ of $T$.
-    If $\lambda$ is not an eigenvalue of $T$, then $\nul(T - \lambda I) = \set{0}$ and $\range(T - \lambda I) = V$, so
-    \[
-        V = \nul(T - \lambda I) \oplus \range(T - \lambda I).
-    \]
-    If $\lambda$ is an eigenvalue of $T$, then we may assume $\lambda_1 = \lambda$.
-    Let
-    \[
-        U = E(\lambda_2, T) \oplus \cdots \oplus E(\lambda_m, T).
-    \]
-    Then $V = E(\lambda, T) \oplus U$.
-    It remains to show that $U = \range(T - \lambda I)$.
+  Suppose $T$ is diagonalizable.
+  Let $\lambda \in \CC$.
+  Since $T$ is diagonalizable, we have
+  \[
+    V = E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T)
+  \]
+  for some distinct eigenvalues $\lambda_1, \ldots, \lambda_m$ of $T$.
+  If $\lambda$ is not an eigenvalue of $T$, then $\nul(T - \lambda I) = \set{0}$ and $\range(T - \lambda I) = V$, so
+  \[
+    V = \nul(T - \lambda I) \oplus \range(T - \lambda I).
+  \]
+  If $\lambda$ is an eigenvalue of $T$, then we may assume $\lambda_1 = \lambda$.
+  Let
+  \[
+    U = E(\lambda_2, T) \oplus \cdots \oplus E(\lambda_m, T).
+  \]
+  Then $V = E(\lambda, T) \oplus U$.
+  It remains to show that $U = \range(T - \lambda I)$.
 
-    By dimension counting, we have
-    \[
-        \dim U = \dim V - \dim E(\lambda, T)
-        = \dim V - \dim \nul(T - \lambda I)
-        = \dim \range(T - \lambda I).
-    \]
-    Since each $u_k \in E(\lambda_k, T)$ satisfies $T(u_k) = \lambda_k u_k$, we have
-    \[
-        (T - \lambda I)(u_k) = (\lambda_k - \lambda) u_k
-        \in E(\lambda_k, T).
-    \]
-    To see that $T - \lambda I$ is injective on $U$, suppose $u \in U$ and $(T - \lambda I)(u) = 0$.
-    Then $u = u_2 + \cdots + u_m$ for some $u_k \in E(\lambda_k, T)$, and
-    \begin{align*}
-        0 &= (T - \lambda I)(u) \\
-        &= (T - \lambda I)(u_2 + \cdots + u_m) \\
-        &= (T - \lambda I)(u_2) + \cdots + (T - \lambda I)(u_m) \\
-        &= (\lambda_2 - \lambda) u_2 + \cdots + (\lambda_m - \lambda) u_m.
-    \end{align*}
-    Since $\lambda_2, \ldots, \lambda_m$ are distinct from $\lambda$, we have $\lambda_k - \lambda \neq 0$ for each $k = 2, \ldots, m$.
-    Since the sum above is a direct sum, we have $(\lambda_k - \lambda) u_k = 0$ for each $k = 2, \ldots, m$, so $u_k = 0$ for each $k = 2, \ldots, m$.
-    Hence, $u = u_2 + \cdots + u_m = 0$, so $T - \lambda I$ is injective on $U$.
-    Since $\dim U = \dim \range(T - \lambda I)$ and $U$ is invariant under $T - \lambda I$, we have $U = \range(T - \lambda I)$.
+  By dimension counting, we have
+  \[
+    \dim U = \dim V - \dim E(\lambda, T)
+    = \dim V - \dim \nul(T - \lambda I)
+    = \dim \range(T - \lambda I).
+  \]
+  Since each $u_k \in E(\lambda_k, T)$ satisfies $T(u_k) = \lambda_k u_k$, we have
+  \[
+    (T - \lambda I)(u_k) = (\lambda_k - \lambda) u_k
+    \in E(\lambda_k, T).
+  \]
+  To see that $T - \lambda I$ is injective on $U$, suppose $u \in U$ and $(T - \lambda I)(u) = 0$.
+  Then $u = u_2 + \cdots + u_m$ for some $u_k \in E(\lambda_k, T)$, and
+  \begin{align*}
+    0 &= (T - \lambda I)(u) \\
+    &= (T - \lambda I)(u_2 + \cdots + u_m) \\
+    &= (T - \lambda I)(u_2) + \cdots + (T - \lambda I)(u_m) \\
+    &= (\lambda_2 - \lambda) u_2 + \cdots + (\lambda_m - \lambda) u_m.
+  \end{align*}
+  Since $\lambda_2, \ldots, \lambda_m$ are distinct from $\lambda$, we have $\lambda_k - \lambda \neq 0$ for each $k = 2, \ldots, m$.
+  Since the sum above is a direct sum, we have $(\lambda_k - \lambda) u_k = 0$ for each $k = 2, \ldots, m$, so $u_k = 0$ for each $k = 2, \ldots, m$.
+  Hence, $u = u_2 + \cdots + u_m = 0$, so $T - \lambda I$ is injective on $U$.
+  Since $\dim U = \dim \range(T - \lambda I)$ and $U$ is invariant under $T - \lambda I$, we have $U = \range(T - \lambda I)$.
 
-    Conversely, suppose $V = \nul(T - \lambda I) \oplus \range(T - \lambda I)$ for every $\lambda \in \CC$.
-    Then $\nul(T - \lambda I) \cap \range(T - \lambda I) = \set{0}$ for every $\lambda \in \CC$.
-    Note that $T - \lambda I$ restricted to $\range(T - \lambda I)$ is injective, so $\lambda$ is not an eigenvalue of $T|_{\range(T - \lambda I)}$.
-    Then the minimal polynomial of $T|_{\range(T - \lambda I)}$ does not have $\lambda$ as a root.
-    Suppose $(z - \lambda)^2$ divides the minimal polynomial of $T$.
-    Then there is some $v \in V$ such that $(T - \lambda I)^2 v = 0$, but $(T - \lambda I)v \neq 0$.
-    Then $(T - \lambda I)v \in \range(T - \lambda I)$, and $v \in \nul(T - \lambda I) \cap \range(T - \lambda I) = \set{0}$, which is a contradiction.
-    Hence, $(z - \lambda)^2$ does not divide the minimal polynomial of $T$ for any $\lambda \in \CC$, so the minimal polynomial of $T$ has no repeated roots.
-    Since the minimal polynomial of $T$ has no repeated roots, $T$ is diagonalizable.
+  Conversely, suppose $V = \nul(T - \lambda I) \oplus \range(T - \lambda I)$ for every $\lambda \in \CC$.
+  Then $\nul(T - \lambda I) \cap \range(T - \lambda I) = \set{0}$ for every $\lambda \in \CC$.
+  Note that $T - \lambda I$ restricted to $\range(T - \lambda I)$ is injective, so $\lambda$ is not an eigenvalue of $T|_{\range(T - \lambda I)}$.
+  Then the minimal polynomial of $T|_{\range(T - \lambda I)}$ does not have $\lambda$ as a root.
+  Suppose $(z - \lambda)^2$ divides the minimal polynomial of $T$.
+  Then there is some $v \in V$ such that $(T - \lambda I)^2 v = 0$, but $(T - \lambda I)v \neq 0$.
+  Then $(T - \lambda I)v \in \range(T - \lambda I)$, and $v \in \nul(T - \lambda I) \cap \range(T - \lambda I) = \set{0}$, which is a contradiction.
+  Hence, $(z - \lambda)^2$ does not divide the minimal polynomial of $T$ for any $\lambda \in \CC$, so the minimal polynomial of $T$ has no repeated roots.
+  Since the minimal polynomial of $T$ has no repeated roots, $T$ is diagonalizable.
 \end{sol}
 
 \begin{exercise}{5d6}
-    Suppose $T \in \lin{\FF^5}$ and $\dim E(8, T) = 4$.
-    Prove that $T - 2I$ or $T - 6I$ is invertible.
+  Suppose $T \in \lin{\FF^5}$ and $\dim E(8, T) = 4$.
+  Prove that $T - 2I$ or $T - 6I$ is invertible.
 \end{exercise}
 
 \begin{sol}
-    Suppose $T - 2I$ and $T - 6I$ are not invertible.
-    Then $2$ and $6$ are eigenvalues of $T$, so $\dim E(2, T) \geq 1$ and $\dim E(6, T) \geq 1$.
-    Since $8$ is also an eigenvalue of $T$, we have
-    \[
-        \dim E(2, T) + \dim E(6, T) + \dim E(8, T) \geq 1 + 1 + 4
-        = 6
-        > 5
-        = \dim \FF^5,
-    \]
-    which is a contradiction.
-    Hence, $T - 2I$ or $T - 6I$ is invertible.
+  Suppose $T - 2I$ and $T - 6I$ are not invertible.
+  Then $2$ and $6$ are eigenvalues of $T$, so $\dim E(2, T) \geq 1$ and $\dim E(6, T) \geq 1$.
+  Since $8$ is also an eigenvalue of $T$, we have
+  \[
+    \dim E(2, T) + \dim E(6, T) + \dim E(8, T) \geq 1 + 1 + 4
+    = 6
+    > 5
+    = \dim \FF^5,
+  \]
+  which is a contradiction.
+  Hence, $T - 2I$ or $T - 6I$ is invertible.
 \end{sol}
 
 \begin{exercise}{5d7}
-    Suppose $T \in \lin{V}$ is invertible.
-    Prove that
-    \[
-        E(\lambda, T) = E\left(\frac{1}{\lambda}, T\inv\right)
-    \]
-    for every $\lambda \in \FF$ with $\lambda \neq 0$.
+  Suppose $T \in \lin{V}$ is invertible.
+  Prove that
+  \[
+    E(\lambda, T) = E\left(\frac{1}{\lambda}, T\inv\right)
+  \]
+  for every $\lambda \in \FF$ with $\lambda \neq 0$.
 \end{exercise}
 
 \begin{sol}
-    Suppose $v \in E(\lambda, T)$.
-    Then $T(v) = \lambda v$.
-    Since $T$ is invertible, we have $v = T\inv(\lambda v) = \lambda T\inv(v)$, so $T\inv(v) = \frac{1}{\lambda} v$.
-    Hence,
-    \[
-        v \in E(\lambda\inv, T\inv),
-    \]
-    so $E(\lambda, T) \subseteq E(\lambda\inv, T\inv)$.
+  Suppose $v \in E(\lambda, T)$.
+  Then $T(v) = \lambda v$.
+  Since $T$ is invertible, we have $v = T\inv(\lambda v) = \lambda T\inv(v)$, so $T\inv(v) = \frac{1}{\lambda} v$.
+  Hence,
+  \[
+    v \in E(\lambda\inv, T\inv),
+  \]
+  so $E(\lambda, T) \subseteq E(\lambda\inv, T\inv)$.
 
-    Now suppose $v \in E(\lambda\inv, T\inv)$.
-    Then
-    \[
-        T\inv(v) = \lambda\inv v \implies v = T(\lambda\inv v)
-        \implies v = \lambda\inv T(v)
-        \implies T(v) = \lambda v.
-    \]
-    Hence, $v \in E(\lambda, T)$, so $E(\lambda\inv, T\inv) \subseteq E(\lambda, T)$.
-    Then $E(\lambda, T) = E(\lambda\inv, T\inv)$.
+  Now suppose $v \in E(\lambda\inv, T\inv)$.
+  Then
+  \[
+    T\inv(v) = \lambda\inv v \implies v = T(\lambda\inv v)
+    \implies v = \lambda\inv T(v)
+    \implies T(v) = \lambda v.
+  \]
+  Hence, $v \in E(\lambda, T)$, so $E(\lambda\inv, T\inv) \subseteq E(\lambda, T)$.
+  Then $E(\lambda, T) = E(\lambda\inv, T\inv)$.
 \end{sol}
 
 \begin{exercise}{5d8}
-    Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
-    Let $\lambda_1, \ldots, \lambda_m$ denote the distinct nonzero eigenvalues of $T$.
-    Prove that
-    \[
-        \dim E(\lambda_1, T) + \cdots + \dim E(\lambda_m, T) \leq \dim \range T.
-    \]
+  Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
+  Let $\lambda_1, \ldots, \lambda_m$ denote the distinct nonzero eigenvalues of $T$.
+  Prove that
+  \[
+    \dim E(\lambda_1, T) + \cdots + \dim E(\lambda_m, T) \leq \dim \range T.
+  \]
 \end{exercise}
 
 \begin{sol}
-    For every nonzero eigenvalue $\lambda$ of $T$ and every $v \in E(\lambda, T)$, we have $v = T(\lambda\inv v) \in \range T$, so $E(\lambda, T) \subseteq \range T$.
-    Since eigenspaces corresponding to distinct eigenvalues are linearly independent, we have
-    \[
-        E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T) \subseteq \range T.
-    \]
-    It follows that
-    \[
-        \dim E(\lambda_1, T) + \cdots + \dim E(\lambda_m, T) = \dim(E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T))
-        \leq \dim \range T. \qedhere
-    \]
+  For every nonzero eigenvalue $\lambda$ of $T$ and every $v \in E(\lambda, T)$, we have $v = T(\lambda\inv v) \in \range T$, so $E(\lambda, T) \subseteq \range T$.
+  Since eigenspaces corresponding to distinct eigenvalues are linearly independent, we have
+  \[
+    E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T) \subseteq \range T.
+  \]
+  It follows that
+  \[
+    \dim E(\lambda_1, T) + \cdots + \dim E(\lambda_m, T) = \dim(E(\lambda_1, T) \oplus \cdots \oplus E(\lambda_m, T))
+    \leq \dim \range T. \qedhere
+  \]
 \end{sol}
 
 \begin{exercise}{5d9}
-    Suppose $R, T \in \lin{\FF^3}$ each have $2, 6, 7$ as eigenvalues.
-    Prove that there exists an invertible operator $S \in \lin{\FF^3}$ such that $R = S\inv T S$.
+  Suppose $R, T \in \lin{\FF^3}$ each have $2, 6, 7$ as eigenvalues.
+  Prove that there exists an invertible operator $S \in \lin{\FF^3}$ such that $R = S\inv T S$.
 \end{exercise}
 
 \begin{sol}
-    Since $R$ and $T$ each have 3 distinct eigenvalues, they are both diagonalizable.
-    Let $r_2, r_6, r_7$ be eigenvectors of $R$ with $R r_k = k r_k$ for $k = 2, 6, 7$, and let $t_2, t_6, t_7$ be eigenvectors of $T$ with $T t_k = k t_k$ for $k = 2, 6, 7$.
-    Each list of 3 eigenvectors is linearly independent, so they each form a basis of $\FF^3$.
-    Define $S \in \lin{\FF^3}$ by $S(r_k) = t_k$ for $k = 2, 6, 7$.
-    Then $S$ is invertible because it maps a basis of $\FF^3$ to a basis of $\FF^3$.
-    For each $k = 2, 6, 7$, we have
-    \[
-        S\inv T S(r_k) = S\inv T(t_k)
-        = S\inv(k t_k)
-        = k S\inv(t_k)
-        = k r_k
-        = R(r_k).
-    \]
-    Since $S\inv T S$ and $R$ agree on a basis of $\FF^3$, we have $R = S\inv T S$.
+  Since $R$ and $T$ each have 3 distinct eigenvalues, they are both diagonalizable.
+  Let $r_2, r_6, r_7$ be eigenvectors of $R$ with $R r_k = k r_k$ for $k = 2, 6, 7$, and let $t_2, t_6, t_7$ be eigenvectors of $T$ with $T t_k = k t_k$ for $k = 2, 6, 7$.
+  Each list of 3 eigenvectors is linearly independent, so they each form a basis of $\FF^3$.
+  Define $S \in \lin{\FF^3}$ by $S(r_k) = t_k$ for $k = 2, 6, 7$.
+  Then $S$ is invertible because it maps a basis of $\FF^3$ to a basis of $\FF^3$.
+  For each $k = 2, 6, 7$, we have
+  \[
+    S\inv T S(r_k) = S\inv T(t_k)
+    = S\inv(k t_k)
+    = k S\inv(t_k)
+    = k r_k
+    = R(r_k).
+  \]
+  Since $S\inv T S$ and $R$ agree on a basis of $\FF^3$, we have $R = S\inv T S$.
 \end{sol}
 
 \begin{exercise}{5d10}
-    Find $R, T \in \lin{\FF^4}$ such that $R$ and $T$ each have $2, 6, 7$ as eigenvalues, $R$ and $T$ have no other eigenvalues, and there does not exist an invertible operator $S \in \lin{\FF^4}$ such that $R = S\inv T S$.
+  Find $R, T \in \lin{\FF^4}$ such that $R$ and $T$ each have $2, 6, 7$ as eigenvalues, $R$ and $T$ have no other eigenvalues, and there does not exist an invertible operator $S \in \lin{\FF^4}$ such that $R = S\inv T S$.
 \end{exercise}
 
 \begin{sol}
-    Define $R$ to be the operator whose matrix with respect to the standard basis of $\FF^4$ has diagonal entries $2, 6, 7, 7$ and all other entries $0$.
-    Then $R$ has eigenvalues $2, 6, 7$ and no other eigenvalues.
-    Define $T$ to be the operator whose matrix with respect to the standard basis of $\FF^4$ has diagonal entries $2, 6, 7, 2$ and all other entries $0$.
-    Then $T$ has eigenvalues $2, 6, 7$ and no other eigenvalues.
-    If there did exist an invertible operator $S \in \lin{\FF^4}$ such that $R = S\inv T S$, then
-    \[
-        R v = S\inv T S v = \lambda v \implies T(S v) = \lambda S v
-    \]
-    for every eigenvalue $\lambda$ of $R$ and every eigenvector $v \in E(\lambda, R)$.
-    Hence, the map $S|_{E(\lambda, R)}$ maps $E(\lambda, R)$ to $E(\lambda, T)$.
-    Since $S$ is invertible, $S|_{E(\lambda, R)}$ is injective, so $\dim E(\lambda, R) \leq \dim E(\lambda, T)$.
-    However, $\dim E(7, R) = 2 > 1 = \dim E(7, T)$, so there does not exist an invertible operator $S \in \lin{\FF^4}$ such that $R = S\inv T S$.
+  Define $R$ to be the operator whose matrix with respect to the standard basis of $\FF^4$ has diagonal entries $2, 6, 7, 7$ and all other entries $0$.
+  Then $R$ has eigenvalues $2, 6, 7$ and no other eigenvalues.
+  Define $T$ to be the operator whose matrix with respect to the standard basis of $\FF^4$ has diagonal entries $2, 6, 7, 2$ and all other entries $0$.
+  Then $T$ has eigenvalues $2, 6, 7$ and no other eigenvalues.
+  If there did exist an invertible operator $S \in \lin{\FF^4}$ such that $R = S\inv T S$, then
+  \[
+    R v = S\inv T S v = \lambda v \implies T(S v) = \lambda S v
+  \]
+  for every eigenvalue $\lambda$ of $R$ and every eigenvector $v \in E(\lambda, R)$.
+  Hence, the map $S|_{E(\lambda, R)}$ maps $E(\lambda, R)$ to $E(\lambda, T)$.
+  Since $S$ is invertible, $S|_{E(\lambda, R)}$ is injective, so $\dim E(\lambda, R) \leq \dim E(\lambda, T)$.
+  However, $\dim E(7, R) = 2 > 1 = \dim E(7, T)$, so there does not exist an invertible operator $S \in \lin{\FF^4}$ such that $R = S\inv T S$.
 \end{sol}
 
 \begin{exercise}{5d11}
-    Find $T \in \lin{\CC^3}$ such that $6$ and $7$ are eigenvalues of $T$ and such that $T$ does not have a diagonal matrix with respect to any basis of $\CC^3$.
+  Find $T \in \lin{\CC^3}$ such that $6$ and $7$ are eigenvalues of $T$ and such that $T$ does not have a diagonal matrix with respect to any basis of $\CC^3$.
 \end{exercise}
 
 \begin{sol}
-    Consider the operator $T \in \lin{\CC^3}$ whose matrix with respect to the standard basis of $\CC^3$ is
-    \[
-        \begin{pmatrix}
-            6 & 1 & 0 \\
-            0 & 6 & 0 \\
-            0 & 0 & 7
-        \end{pmatrix}.
-    \]
-    Observe that 6 and 7 are the only eigenvalues of $T$ since the matrix is upper triangular with diagonal entries 6, 6, 7.
-    If $T$ had a diagonal matrix with respect to some basis of $\CC^3$, then $\dim E(6, T) + \dim E(7, T) = 3$.
-    However, $E(6, T)$ is the null space of $T - 6I$, which has matrix
-    \[
-        \begin{pmatrix}
-            0 & 1 & 0 \\
-            0 & 0 & 0 \\
-            0 & 0 & 1
-        \end{pmatrix}.
-    \]
-    Observe that the null space of this matrix is spanned by $(1, 0, 0)$, so $\dim E(6, T) = 1$.
-    Similarly, $E(7, T)$ is the null space of $T - 7I$, which has matrix
-    \[
-        \begin{pmatrix}
-            -1 & 1 & 0 \\
-            0 & -1 & 0 \\
-            0 & 0 & 0
-        \end{pmatrix}.
-    \]
+  Consider the operator $T \in \lin{\CC^3}$ whose matrix with respect to the standard basis of $\CC^3$ is
+  \[
+    \begin{pmatrix}
+      6 & 1 & 0 \\
+      0 & 6 & 0 \\
+      0 & 0 & 7
+    \end{pmatrix}.
+  \]
+  Observe that 6 and 7 are the only eigenvalues of $T$ since the matrix is upper triangular with diagonal entries 6, 6, 7.
+  If $T$ had a diagonal matrix with respect to some basis of $\CC^3$, then $\dim E(6, T) + \dim E(7, T) = 3$.
+  However, $E(6, T)$ is the null space of $T - 6I$, which has matrix
+  \[
+    \begin{pmatrix}
+      0 & 1 & 0 \\
+      0 & 0 & 0 \\
+      0 & 0 & 1
+    \end{pmatrix}.
+  \]
+  Observe that the null space of this matrix is spanned by $(1, 0, 0)$, so $\dim E(6, T) = 1$.
+  Similarly, $E(7, T)$ is the null space of $T - 7I$, which has matrix
+  \[
+    \begin{pmatrix}
+      -1 & 1 & 0 \\
+      0 & -1 & 0 \\
+      0 & 0 & 0
+    \end{pmatrix}.
+  \]
 
-    Observe that the null space of this matrix is spanned by $(0, 0, 1)$, so $\dim E(7, T) = 1$.
-    Hence, $\dim E(6, T) + \dim E(7, T) = 1 + 1 = 2 < 3$, so $T$ does not have a diagonal matrix with respect to any basis of $\CC^3$.
+  Observe that the null space of this matrix is spanned by $(0, 0, 1)$, so $\dim E(7, T) = 1$.
+  Hence, $\dim E(6, T) + \dim E(7, T) = 1 + 1 = 2 < 3$, so $T$ does not have a diagonal matrix with respect to any basis of $\CC^3$.
 \end{sol}
 
 \begin{exercise}{5d12}
-    Suppose $T \in \lin{\CC^3}$ is such that $6$ and $7$ are eigenvalues of $T$.
-    Furthermore, suppose $T$ does not have a diagonal matrix with respect to any basis of $\CC^3$.
-    Prove that there exists $(z_1, z_2, z_3) \in \CC^3$ such that
-    \[
-        T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3).
-    \]
+  Suppose $T \in \lin{\CC^3}$ is such that $6$ and $7$ are eigenvalues of $T$.
+  Furthermore, suppose $T$ does not have a diagonal matrix with respect to any basis of $\CC^3$.
+  Prove that there exists $(z_1, z_2, z_3) \in \CC^3$ such that
+  \[
+    T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3).
+  \]
 \end{exercise}
 
 \begin{sol}
-    Since $T$ cannot be diagonalized, it cannot have 3 distinct eigenvalues.
-    Then $6$ and $7$ must be the only eigenvalues of $T$.
-    In particular, $8$ is not an eigenvalue of $T$, so $T - 8I$ is surjective.
-    Then there exists $(z_1, z_2, z_3) \in \CC^3$ such that
-    \[
-        (T - 8I)(z_1, z_2, z_3) = (6, 7, 13) \implies T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3). \qedhere
-    \]
+  Since $T$ cannot be diagonalized, it cannot have 3 distinct eigenvalues.
+  Then $6$ and $7$ must be the only eigenvalues of $T$.
+  In particular, $8$ is not an eigenvalue of $T$, so $T - 8I$ is surjective.
+  Then there exists $(z_1, z_2, z_3) \in \CC^3$ such that
+  \[
+    (T - 8I)(z_1, z_2, z_3) = (6, 7, 13) \implies T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3). \qedhere
+  \]
 \end{sol}
 
 \begin{exercise}{5d13}
-    Suppose $A$ is a diagonal matrix with distinct entries on the diagonal and $B$ is a matrix of the same size as $A$.
-    Show that $A B = B A$ if and only if $B$ is a diagonal matrix.
+  Suppose $A$ is a diagonal matrix with distinct entries on the diagonal and $B$ is a matrix of the same size as $A$.
+  Show that $A B = B A$ if and only if $B$ is a diagonal matrix.
 \end{exercise}
 
 \begin{sol}
-    Let $A$ be a diagonal matrix with distinct entries on the diagonal, and let $B$ be a matrix of the same size as $A$.
-    Suppose $A B = B A$.
-    Let $A_{j, j}$ denote the $j$-th diagonal entry of $A$, and let $B_{j, k}$ denote the entry of $B$ in row $j$ and column $k$.
-    Then
-    \[
-        (A B)_{j, k} = A_{j, j} B_{j, k}, \quad (B A)_{j, k} = B_{j, k} A_{k, k}.
-    \]
-    Since $A B = B A$, we have
-    \[
-        A_{j, j} B_{j, k} = B_{j, k} A_{k, k}.
-    \]
-    If $j \neq k$, then $A_{j, j} - A_{k, k} \neq 0$ because the diagonal entries of $A$ are distinct.
-    Hence,
-    \[
-        (A_{j, j} - A_{k, k}) B_{j, k} = 0 \implies B_{j, k} = 0.
-    \]
-    Thus, all off-diagonal entries of $B$ are zero, so $B$ is a diagonal matrix.
+  Let $A$ be a diagonal matrix with distinct entries on the diagonal, and let $B$ be a matrix of the same size as $A$.
+  Suppose $A B = B A$.
+  Let $A_{j, j}$ denote the $j$-th diagonal entry of $A$, and let $B_{j, k}$ denote the entry of $B$ in row $j$ and column $k$.
+  Then
+  \[
+    (A B)_{j, k} = A_{j, j} B_{j, k}, \quad (B A)_{j, k} = B_{j, k} A_{k, k}.
+  \]
+  Since $A B = B A$, we have
+  \[
+    A_{j, j} B_{j, k} = B_{j, k} A_{k, k}.
+  \]
+  If $j \neq k$, then $A_{j, j} - A_{k, k} \neq 0$ because the diagonal entries of $A$ are distinct.
+  Hence,
+  \[
+    (A_{j, j} - A_{k, k}) B_{j, k} = 0 \implies B_{j, k} = 0.
+  \]
+  Thus, all off-diagonal entries of $B$ are zero, so $B$ is a diagonal matrix.
 
-    Conversely, if $B$ is a diagonal matrix, then it is straightforward to verify that $A B = B A$.
+  Conversely, if $B$ is a diagonal matrix, then it is straightforward to verify that $A B = B A$.
 \end{sol}
 
 \begin{exercise}{5d14}
-    \begin{subexercises}
-        \item Give an example of a finite-dimensional complex vector space and an operator $T$ on that vector space such that $T^2$ is diagonalizable but $T$ is not diagonalizable.
-        \item Suppose $\FF = \CC$, $k$ is a positive integer, and $T \in \lin{V}$ is invertible.
-        Prove that $T$ is diagonalizable if and only if $T^k$ is diagonalizable.
-    \end{subexercises}
+  \begin{subexercises}
+    \item Give an example of a finite-dimensional complex vector space and an operator $T$ on that vector space such that $T^2$ is diagonalizable but $T$ is not diagonalizable.
+    \item Suppose $\FF = \CC$, $k$ is a positive integer, and $T \in \lin{V}$ is invertible.
+    Prove that $T$ is diagonalizable if and only if $T^k$ is diagonalizable.
+  \end{subexercises}
 \end{exercise}
 
 \begin{solenum}
-    \item Consider the operator $T \in \lin{\CC^2}$ defined by
-    \[
-        T(z_1, z_2) = (z_2, 0).
-    \]
-    Then $T^2(z_1, z_2) = (0, 0)$, so $T^2$ is diagonalizable.
-    However, $T$ is not diagonalizable because the only eigenvalue of $T$ is $0$, and $\dim E(0, T) = 1 < 2 = \dim \CC^2$.
-    \item Suppose $T$ is diagonalizable.
-    Then a basis of $V$ consists of eigenvectors of $T$, and each eigenvector of $T$ is also an eigenvector of $T^k$.
-    Hence, $T^k$ is diagonalizable.
+  \item Consider the operator $T \in \lin{\CC^2}$ defined by
+  \[
+    T(z_1, z_2) = (z_2, 0).
+  \]
+  Then $T^2(z_1, z_2) = (0, 0)$, so $T^2$ is diagonalizable.
+  However, $T$ is not diagonalizable because the only eigenvalue of $T$ is $0$, and $\dim E(0, T) = 1 < 2 = \dim \CC^2$.
+  \item Suppose $T$ is diagonalizable.
+  Then a basis of $V$ consists of eigenvectors of $T$, and each eigenvector of $T$ is also an eigenvector of $T^k$.
+  Hence, $T^k$ is diagonalizable.
 
-    Conversely, suppose $T^k$ is diagonalizable.
-    Let $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T^k$.
-    Then the minimal polynomial of $T^k$ has no repeated roots, so we may write
-    \[
-        p(z) = (z - \lambda_1) \cdots (z - \lambda_m).
-    \]
-    Consider the polynomial
-    \[
-        q(z) = (z^k - \lambda_1) \cdots (z^k - \lambda_m).
-    \]
-    Note that $q(T) = p(T^k) = 0$, so the minimal polynomial of $T$ divides $q$.
-    Since $T$ is invertible, $T^k$ is also invertible.
-    Then $\lambda_j \neq 0$ for each $j = 1, \ldots, m$, so $q$ has no repeated roots.
-    Hence, the minimal polynomial of $T$ has no repeated roots, so $T$ is diagonalizable.
+  Conversely, suppose $T^k$ is diagonalizable.
+  Let $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T^k$.
+  Then the minimal polynomial of $T^k$ has no repeated roots, so we may write
+  \[
+    p(z) = (z - \lambda_1) \cdots (z - \lambda_m).
+  \]
+  Consider the polynomial
+  \[
+    q(z) = (z^k - \lambda_1) \cdots (z^k - \lambda_m).
+  \]
+  Note that $q(T) = p(T^k) = 0$, so the minimal polynomial of $T$ divides $q$.
+  Since $T$ is invertible, $T^k$ is also invertible.
+  Then $\lambda_j \neq 0$ for each $j = 1, \ldots, m$, so $q$ has no repeated roots.
+  Hence, the minimal polynomial of $T$ has no repeated roots, so $T$ is diagonalizable.
 \end{solenum}
 
 \begin{exercise}{5d15}
-    Suppose $V$ is a finite-dimensional complex vector space, $T \in \lin{V}$, and $p$ is the minimal polynomial of $T$.
-    Prove that the following are equivalent.
-    \begin{subexercises}
-        \item $T$ is diagonalizable.
-        \item There does not exist $\lambda \in \CC$ such that $p$ is a polynomial multiple of $(z - \lambda)^2$.
-        \item $p$ and its derivative $p'$ have no zeros in common.
-        \item The greatest common divisor of $p$ and $p'$ is the constant polynomial $1$.
-    \end{subexercises}
+  Suppose $V$ is a finite-dimensional complex vector space, $T \in \lin{V}$, and $p$ is the minimal polynomial of $T$.
+  Prove that the following are equivalent.
+  \begin{subexercises}
+    \item $T$ is diagonalizable.
+    \item There does not exist $\lambda \in \CC$ such that $p$ is a polynomial multiple of $(z - \lambda)^2$.
+    \item $p$ and its derivative $p'$ have no zeros in common.
+    \item The greatest common divisor of $p$ and $p'$ is the constant polynomial $1$.
+  \end{subexercises}
 
-    \note{The \term{greatest common divisor} of $p$ and $p'$ is the monic polynomial $q$ of largest degree such that $p$ and $p'$ are both polynomial multiples of $q$.
-    The Euclidean algorithm for polynomials (look it up) can quickly determine the greatest common divisor of two polynomials, without requiring any information about the zeros of the polynomials.
-    Thus, the equivalence of (a) and (d) above shows that we can determine whether $T$ is diagonalizable without knowing anything about the zeros of $p$.}
+  \note{The \term{greatest common divisor} of $p$ and $p'$ is the monic polynomial $q$ of largest degree such that $p$ and $p'$ are both polynomial multiples of $q$.
+  The Euclidean algorithm for polynomials (look it up) can quickly determine the greatest common divisor of two polynomials, without requiring any information about the zeros of the polynomials.
+  Thus, the equivalence of (a) and (d) above shows that we can determine whether $T$ is diagonalizable without knowing anything about the zeros of $p$.}
 \end{exercise}
 
 \begin{sol}
-    \leavevmode
+  \leavevmode
 
-    {\noindent{(a) $\implies$ (b)}} Suppose $T$ is diagonalizable.
-    Then the minimal polynomial of $T$ has no repeated roots, so there does not exist $\lambda \in \CC$ such that $p$ is a polynomial multiple of $(z - \lambda)^2$.
+  {\noindent{(a) $\implies$ (b)}} Suppose $T$ is diagonalizable.
+  Then the minimal polynomial of $T$ has no repeated roots, so there does not exist $\lambda \in \CC$ such that $p$ is a polynomial multiple of $(z - \lambda)^2$.
 
-    {\noindent{(b) $\implies$ (c)}} Suppose there does not exist $\lambda \in \CC$ such that $p$ is a polynomial multiple of $(z - \lambda)^2$.
-    Then $p$ has no repeated roots, so we may let 
-    \[
-        p(z) = (z - \lambda_1) \cdots (z - \lambda_m)
-    \]
-    for some distinct $\lambda_1, \ldots, \lambda_m \in \CC$.
-    Then evaluating the derivative $p'$ at $\lambda_k$ gives
-    \[
-        p'(\lambda_k) = \prod_{j \neq k} (\lambda_k - \lambda_j)
-        \neq 0
-    \]
-    by the distinctness of $\lambda_1, \ldots, \lambda_m$.
-    Hence, $p$ and $p'$ have no zeros in common.
+  {\noindent{(b) $\implies$ (c)}} Suppose there does not exist $\lambda \in \CC$ such that $p$ is a polynomial multiple of $(z - \lambda)^2$.
+  Then $p$ has no repeated roots, so we may let 
+  \[
+    p(z) = (z - \lambda_1) \cdots (z - \lambda_m)
+  \]
+  for some distinct $\lambda_1, \ldots, \lambda_m \in \CC$.
+  Then evaluating the derivative $p'$ at $\lambda_k$ gives
+  \[
+    p'(\lambda_k) = \prod_{j \neq k} (\lambda_k - \lambda_j)
+    \neq 0
+  \]
+  by the distinctness of $\lambda_1, \ldots, \lambda_m$.
+  Hence, $p$ and $p'$ have no zeros in common.
 
-    {\noindent{(c) $\implies$ (d)}} Suppose $p$ and its derivative $p'$ have no zeros in common.
-    Then the greatest common divisor of $p$ and $p'$ has no zeros, so it is a constant polynomial.
+  {\noindent{(c) $\implies$ (d)}} Suppose $p$ and its derivative $p'$ have no zeros in common.
+  Then the greatest common divisor of $p$ and $p'$ has no zeros, so it is a constant polynomial.
 
-    {\noindent{(d) $\implies$ (a)}} Suppose the greatest common divisor of $p$ and $p'$ is the constant polynomial $1$.
-    If $p$ had a repeated root $\lambda \in \CC$, then $p$ would be a polynomial multiple of $(z - \lambda)^2$, so $p'$ would be a polynomial multiple of $(z - \lambda)$.
-    Hence, $p$ and $p'$ would have a zero in common, which is a contradiction.
-    Thus, $p$ has no repeated roots, so $T$ is diagonalizable.
+  {\noindent{(d) $\implies$ (a)}} Suppose the greatest common divisor of $p$ and $p'$ is the constant polynomial $1$.
+  If $p$ had a repeated root $\lambda \in \CC$, then $p$ would be a polynomial multiple of $(z - \lambda)^2$, so $p'$ would be a polynomial multiple of $(z - \lambda)$.
+  Hence, $p$ and $p'$ would have a zero in common, which is a contradiction.
+  Thus, $p$ has no repeated roots, so $T$ is diagonalizable.
 \end{sol}
 
 \begin{exercise}{5d16}
-    Suppose that $T \in \lin{V}$ is diagonalizable.
-    Let $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T$.
-    Prove that a subspace $U$ of $V$ is invariant under $T$ if and only if there exist subspaces $U_1, \ldots, U_m$ of $V$ such that $U_k \subseteq E(\lambda_k, T)$ for each $k$ and $U = U_1 \oplus \cdots \oplus U_m$.
+  Suppose that $T \in \lin{V}$ is diagonalizable.
+  Let $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T$.
+  Prove that a subspace $U$ of $V$ is invariant under $T$ if and only if there exist subspaces $U_1, \ldots, U_m$ of $V$ such that $U_k \subseteq E(\lambda_k, T)$ for each $k$ and $U = U_1 \oplus \cdots \oplus U_m$.
 \end{exercise}
 
 \begin{sol}
-    Suppose $U$ is invariant under $T$.
-    Let $U_k = U \cap E(\lambda_k, T)$ for each $k = 1, \ldots, m$.
-    Then $U_k \subseteq E(\lambda_k, T)$ for each $k$.
-    For each $k$, define the polynomial $p_k$ by
-    \[
-        p_k(z) = \prod_{j \neq k} \frac{z - \lambda_j}{\lambda_k - \lambda_j}.
-    \]
-    Then $p_k(\lambda_j) = 0$ for $j \neq k$ and $p_k(\lambda_k) = 1$.
-    Let $u \in U$ with
-    \[
-        u = u_1 + \cdots + u_m, \quad u_k \in E(\lambda_k, T).
-    \]
-    Then $p_k(T)(u) = u_k \in U$ for each $k$, so $u_k \in U_k$ for each $k$.
-    Hence, $U = U_1 \oplus \cdots \oplus U_m$.
+  Suppose $U$ is invariant under $T$.
+  Let $U_k = U \cap E(\lambda_k, T)$ for each $k = 1, \ldots, m$.
+  Then $U_k \subseteq E(\lambda_k, T)$ for each $k$.
+  For each $k$, define the polynomial $p_k$ by
+  \[
+    p_k(z) = \prod_{j \neq k} \frac{z - \lambda_j}{\lambda_k - \lambda_j}.
+  \]
+  Then $p_k(\lambda_j) = 0$ for $j \neq k$ and $p_k(\lambda_k) = 1$.
+  Let $u \in U$ with
+  \[
+    u = u_1 + \cdots + u_m, \quad u_k \in E(\lambda_k, T).
+  \]
+  Then $p_k(T)(u) = u_k \in U$ for each $k$, so $u_k \in U_k$ for each $k$.
+  Hence, $U = U_1 \oplus \cdots \oplus U_m$.
 
-    Conversely, suppose there exist subspaces $U_1, \ldots, U_m$ of $V$ such that $U_k \subseteq E(\lambda_k, T)$ for each $k$ and $U = U_1 \oplus \cdots \oplus U_m$.
-    Then for each $u \in U$, we have
-    \[
-        u = u_1 + \cdots + u_m, \quad u_k \in U_k.
-    \]
-    Then
-    \[
-        T(u) = T(u_1 + \cdots + u_m)
-        = T(u_1) + \cdots + T(u_m)
-        = \lambda_1 u_1 + \cdots + \lambda_m u_m
-        \in U,
-    \]
-    so $U$ is invariant under $T$.
+  Conversely, suppose there exist subspaces $U_1, \ldots, U_m$ of $V$ such that $U_k \subseteq E(\lambda_k, T)$ for each $k$ and $U = U_1 \oplus \cdots \oplus U_m$.
+  Then for each $u \in U$, we have
+  \[
+    u = u_1 + \cdots + u_m, \quad u_k \in U_k.
+  \]
+  Then
+  \[
+    T(u) = T(u_1 + \cdots + u_m)
+    = T(u_1) + \cdots + T(u_m)
+    = \lambda_1 u_1 + \cdots + \lambda_m u_m
+    \in U,
+  \]
+  so $U$ is invariant under $T$.
 \end{sol}
 
 \begin{exercise}{5d17}
-    Suppose $V$ is finite-dimensional.
-    Prove that $\lin{V}$ has a basis consisting of diagonalizable operators.
+  Suppose $V$ is finite-dimensional.
+  Prove that $\lin{V}$ has a basis consisting of diagonalizable operators.
 \end{exercise}
 
 \begin{sol}
-    Let $n = \dim V$.
-    Let $\set{v_1, \ldots, v_n}$ be a basis of $V$.
-    For each $j, k \in \set{1, \ldots, n}$, define $T_{j, k} \in \lin{V}$ by
-    \[
-        T_{j, k}(v_\ell) = 
-        \begin{cases}
-            v_j & \text{if } \ell = k, \\
-            0 & \text{if } \ell \neq k.
-        \end{cases}
-    \]
-    If $j = k$, let $D_j = T_{j, j}$.
-    Then $D_j$ is diagonalizable because $D_j(v_j) = v_j$ and $D_j(v_\ell) = 0$ for $\ell \neq j$.
-    If $j \neq k$, let $N_{j, k} = D_j + T_{j, k}$.
-    Then $N_{j, k}$ is diagonalizable because $N_{j, k}(v_j) = v_j$, $N_{j, k}(v_k) = v_j$, and $N_{j, k}(v_\ell) = 0$ for $\ell \neq j, k$.
-    Then the eigenvalues of $N_{j, k}$ are 0 with corresponding eigenvector $v_j - v_k$, and 1 with $n - 2$ corresponding eigenvectors $v_\ell$ for $\ell \neq j, k$, so $N_{j, k}$ is diagonalizable.
+  Let $n = \dim V$.
+  Let $\set{v_1, \ldots, v_n}$ be a basis of $V$.
+  For each $j, k \in \set{1, \ldots, n}$, define $T_{j, k} \in \lin{V}$ by
+  \[
+    T_{j, k}(v_\ell) = 
+    \begin{cases}
+      v_j & \text{if } \ell = k, \\
+      0 & \text{if } \ell \neq k.
+    \end{cases}
+  \]
+  If $j = k$, let $D_j = T_{j, j}$.
+  Then $D_j$ is diagonalizable because $D_j(v_j) = v_j$ and $D_j(v_\ell) = 0$ for $\ell \neq j$.
+  If $j \neq k$, let $N_{j, k} = D_j + T_{j, k}$.
+  Then $N_{j, k}$ is diagonalizable because $N_{j, k}(v_j) = v_j$, $N_{j, k}(v_k) = v_j$, and $N_{j, k}(v_\ell) = 0$ for $\ell \neq j, k$.
+  Then the eigenvalues of $N_{j, k}$ are 0 with corresponding eigenvector $v_j - v_k$, and 1 with $n - 2$ corresponding eigenvectors $v_\ell$ for $\ell \neq j, k$, so $N_{j, k}$ is diagonalizable.
 
-    Note that the set
-    \[
-        \set{D_1, \ldots, D_n} \cup \set{N_{j, k} : j, k \in \set{1, \ldots, n}, j \neq k}
-    \]
-    spans $\lin{V}$.
-    For any $T \in \lin{V}$, we have
-    \[
-        T = \sum_{j,k = 1}^n \alpha_{j, k} T_{j, k}
-        = \sum_{j \neq k} \alpha_{j, k} (N_{j, k} - D_j) + \sum_{j = 1}^n \alpha_{j, j} D_j,
-    \]
-    which shows that the set above spans $\lin{V}$.
+  Note that the set
+  \[
+    \set{D_1, \ldots, D_n} \cup \set{N_{j, k} : j, k \in \set{1, \ldots, n}, j \neq k}
+  \]
+  spans $\lin{V}$.
+  For any $T \in \lin{V}$, we have
+  \[
+    T = \sum_{j,k = 1}^n \alpha_{j, k} T_{j, k}
+    = \sum_{j \neq k} \alpha_{j, k} (N_{j, k} - D_j) + \sum_{j = 1}^n \alpha_{j, j} D_j,
+  \]
+  which shows that the set above spans $\lin{V}$.
 
-    Moreover, note that $\dim \lin{V} = n^2$ and the set above has $n + n(n - 1) = n^2$ elements, so it is a basis of $\lin{V}$ consisting of diagonalizable operators.
+  Moreover, note that $\dim \lin{V} = n^2$ and the set above has $n + n(n - 1) = n^2$ elements, so it is a basis of $\lin{V}$ consisting of diagonalizable operators.
 \end{sol}
 
 \begin{exercise}{5d18}
-    Suppose that $T \in \lin{V}$ is diagonalizable and $U$ is a subspace of $V$ that is invariant under $T$.
-    Prove that the quotient operator $T/U$ is a diagonalizable operator on $V/U$.
+  Suppose that $T \in \lin{V}$ is diagonalizable and $U$ is a subspace of $V$ that is invariant under $T$.
+  Prove that the quotient operator $T/U$ is a diagonalizable operator on $V/U$.
 \end{exercise}
 
 \begin{sol}
-    Since $T$ is diagonalizable, $V$ has a basis $v_1, \ldots, v_n$ of eigenvectors of $T$.
-    Let $\lambda_1, \ldots, \lambda_n$ be the corresponding eigenvalues of $T$.
-    Note that $v_1 + U, \ldots, v_n + U$ span $V/U$.
-    Moreover, for each $j$, we have
-    \[
-        (T/U)(v_j + U) = T(v_j) + U
-        = \lambda_j v_j + U
-        = \lambda_j (v_j + U),
-    \]
-    so $V/U$ is spanned by eigenvectors of $T/U$.
-    We may reduce this spanning set to a basis of $V/U$ consisting of eigenvectors of $T/U$, so $T/U$ is diagonalizable.
+  Since $T$ is diagonalizable, $V$ has a basis $v_1, \ldots, v_n$ of eigenvectors of $T$.
+  Let $\lambda_1, \ldots, \lambda_n$ be the corresponding eigenvalues of $T$.
+  Note that $v_1 + U, \ldots, v_n + U$ span $V/U$.
+  Moreover, for each $j$, we have
+  \[
+    (T/U)(v_j + U) = T(v_j) + U
+    = \lambda_j v_j + U
+    = \lambda_j (v_j + U),
+  \]
+  so $V/U$ is spanned by eigenvectors of $T/U$.
+  We may reduce this spanning set to a basis of $V/U$ consisting of eigenvectors of $T/U$, so $T/U$ is diagonalizable.
 \end{sol}
 
 \begin{exercise}{5d19}
-    Prove or give a counterexample: If $T \in \lin{V}$ and there exists a subspace $U$ of $V$ that is invariant under $T$ such that $T|_U$ and $T/U$ are both diagonalizable, then $T$ is diagonalizable.
+  Prove or give a counterexample: If $T \in \lin{V}$ and there exists a subspace $U$ of $V$ that is invariant under $T$ such that $T|_U$ and $T/U$ are both diagonalizable, then $T$ is diagonalizable.
 
-    \note{See \exref{5c13} for an analogous statement about upper-triangular matrices.}
+  \note{See \exref{5c13} for an analogous statement about upper-triangular matrices.}
 \end{exercise}
 
 \begin{sol}
-    This statement is false.
-    Consider the operator $T \in \lin{\FF^2}$ whose matrix with respect to the standard basis of $\FF^2$ is
-    \[
-        \begin{pmatrix}
-            0 & 1 \\
-            0 & 0
-        \end{pmatrix}.
-    \]
+  This statement is false.
+  Consider the operator $T \in \lin{\FF^2}$ whose matrix with respect to the standard basis of $\FF^2$ is
+  \[
+    \begin{pmatrix}
+      0 & 1 \\
+      0 & 0
+    \end{pmatrix}.
+  \]
 
-    Let $U = \spn\set{(1, 0)}$.
-    Then $U$ is invariant under $T$ since $T(1, 0) = (0, 0) \in U$.
-    The operator $T|_U$ is diagonalizable because it is the zero operator on a one-dimensional space.
-    The quotient space $V/U$ is one-dimensional, so $T/U$ is diagonalizable.
-    However, $T$ is not diagonalizable because the only eigenvalue of $T$ is $0$, and $\dim E(0, T) = 1 < 2 = \dim \FF^2$.
+  Let $U = \spn\set{(1, 0)}$.
+  Then $U$ is invariant under $T$ since $T(1, 0) = (0, 0) \in U$.
+  The operator $T|_U$ is diagonalizable because it is the zero operator on a one-dimensional space.
+  The quotient space $V/U$ is one-dimensional, so $T/U$ is diagonalizable.
+  However, $T$ is not diagonalizable because the only eigenvalue of $T$ is $0$, and $\dim E(0, T) = 1 < 2 = \dim \FF^2$.
 \end{sol}
 
 \begin{exercise}{5d20}
-    Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
-    Prove that $T$ is diagonalizable if and only if the dual operator $T'$ is diagonalizable.
+  Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
+  Prove that $T$ is diagonalizable if and only if the dual operator $T'$ is diagonalizable.
 \end{exercise}
 
 \begin{sol}
-    Suppose $T$ is diagonalizable.
-    Then there exists a basis of $V$ consisting of eigenvectors of $T$.
-    Let $\set{v_1, \ldots, v_n}$ be a basis of $V$ consisting of eigenvectors of $T$, and let $\lambda_1, \ldots, \lambda_n$ be the corresponding eigenvalues.
-    Let $\set{\phi_1, \ldots, \phi_n}$ be the dual basis of $V'$ corresponding to $\set{v_1, \ldots, v_n}$.
-    Then for each $k = 1, \ldots, n$, we have
-    \[
-        T'(\phi_k)(v_j) = \phi_k(T(v_j))
-        = \phi_k(\lambda_j v_j)
-        = \lambda_j \phi_k(v_j)
-        = 
-        \begin{cases}
-            \lambda_k & j = k, \\
-            0 & j \neq k,
-        \end{cases}
-    \]
-    so $T'(\phi_k) = \lambda_k \phi_k$.
-    Hence, $\set{\phi_1, \ldots, \phi_n}$ is a basis of $V'$ consisting of eigenvectors of $T'$, so $T'$ is diagonalizable.
+  Suppose $T$ is diagonalizable.
+  Then there exists a basis of $V$ consisting of eigenvectors of $T$.
+  Let $\set{v_1, \ldots, v_n}$ be a basis of $V$ consisting of eigenvectors of $T$, and let $\lambda_1, \ldots, \lambda_n$ be the corresponding eigenvalues.
+  Let $\set{\phi_1, \ldots, \phi_n}$ be the dual basis of $V'$ corresponding to $\set{v_1, \ldots, v_n}$.
+  Then for each $k = 1, \ldots, n$, we have
+  \[
+    T'(\phi_k)(v_j) = \phi_k(T(v_j))
+    = \phi_k(\lambda_j v_j)
+    = \lambda_j \phi_k(v_j)
+    = 
+    \begin{cases}
+      \lambda_k & j = k, \\
+      0 & j \neq k,
+    \end{cases}
+  \]
+  so $T'(\phi_k) = \lambda_k \phi_k$.
+  Hence, $\set{\phi_1, \ldots, \phi_n}$ is a basis of $V'$ consisting of eigenvectors of $T'$, so $T'$ is diagonalizable.
 
-    Conversely, suppose $T'$ is diagonalizable.
-    Then there exists a basis of $V'$ consisting of eigenvectors of $T'$.
-    Using the same reasoning as above, $(T')'$ is diagonalizable with the same eigenvalues as $T'$.
-    From \exref{3f32}, we know that $V$ is isomorphic to $V''$ with the map $\Lambda \colon V \to V''$ defined by
-    \[
-        \Lambda(v)(\phi) = \phi(v)
-    \]
-    for each $v \in V$ and $\phi \in V'$.
-    Then $(T')'(\Lambda(v)) = \Lambda(T(v))$ for each $v \in V$, so $T$ has a basis of eigenvectors corresponding to the same eigenvalues as $T'$, so $T$ is diagonalizable.
+  Conversely, suppose $T'$ is diagonalizable.
+  Then there exists a basis of $V'$ consisting of eigenvectors of $T'$.
+  Using the same reasoning as above, $(T')'$ is diagonalizable with the same eigenvalues as $T'$.
+  From \exref{3f32}, we know that $V$ is isomorphic to $V''$ with the map $\Lambda \colon V \to V''$ defined by
+  \[
+    \Lambda(v)(\phi) = \phi(v)
+  \]
+  for each $v \in V$ and $\phi \in V'$.
+  Then $(T')'(\Lambda(v)) = \Lambda(T(v))$ for each $v \in V$, so $T$ has a basis of eigenvectors corresponding to the same eigenvalues as $T'$, so $T$ is diagonalizable.
 \end{sol}
 
 \begin{exercise}{5d21}
-    The \term{Fibonacci sequence} $F_0, F_1, F_2, \ldots$ is defined by
+  The \term{Fibonacci sequence} $F_0, F_1, F_2, \ldots$ is defined by
+  \[
+    F_0 = 0, \quad F_1 = 1, \quad \text{and } F_n = F_{n-2} + F_{n-1} \text{ for } n \geq 2.
+  \]
+  Define $T \in \lin{\RR^2}$ by $T(x, y) = (y, x + y)$.
+  \begin{subexercises}
+    \item Show that $T^n(0, 1) = (F_n, F_{n+1})$ for each nonnegative integer $n$.
+    \item Find the eigenvalues of $T$.
+    \item Find a basis of $\RR^2$ consisting of eigenvectors of $T$.
+    \item Use the solution to (c) to compute $T^n(0, 1)$.
+    Conclude that
     \[
-        F_0 = 0, \quad F_1 = 1, \quad \text{and } F_n = F_{n-2} + F_{n-1} \text{ for } n \geq 2.
+      F_n = \frac{1}{\sqrt{5}}\left[\left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n\right]
     \]
-    Define $T \in \lin{\RR^2}$ by $T(x, y) = (y, x + y)$.
-    \begin{subexercises}
-        \item Show that $T^n(0, 1) = (F_n, F_{n+1})$ for each nonnegative integer $n$.
-        \item Find the eigenvalues of $T$.
-        \item Find a basis of $\RR^2$ consisting of eigenvectors of $T$.
-        \item Use the solution to (c) to compute $T^n(0, 1)$.
-        Conclude that
-        \[
-            F_n = \frac{1}{\sqrt{5}}\left[\left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n\right]
-        \]
-        for each nonnegative integer $n$.
-        \item Use (d) to conclude that if $n$ is a nonnegative integer, then the Fibonacci number $F_n$ is the integer that is closest to
-        \[
-            \frac{1}{\sqrt{5}}\left(\frac{1 + \sqrt{5}}{2}\right)^n.
-        \]
-    \end{subexercises}
-    \note{Each $F_n$ is a nonnegative integer, even though the right side of the formula in (d) does not look like an integer.
-    The number
+    for each nonnegative integer $n$.
+    \item Use (d) to conclude that if $n$ is a nonnegative integer, then the Fibonacci number $F_n$ is the integer that is closest to
     \[
-        \frac{1 + \sqrt{5}}{2}
+      \frac{1}{\sqrt{5}}\left(\frac{1 + \sqrt{5}}{2}\right)^n.
     \]
-    is called the \textbf{golden ratio}.}
+  \end{subexercises}
+  \note{Each $F_n$ is a nonnegative integer, even though the right side of the formula in (d) does not look like an integer.
+  The number
+  \[
+    \frac{1 + \sqrt{5}}{2}
+  \]
+  is called the \textbf{golden ratio}.}
 
-    \remark{Part (e) uses the triangle inequality and creating ``zeros'' in the right places to show that the second term in the formula for $F_n$ is less than $1/2$ in absolute value.}
+  \remark{Part (e) uses the triangle inequality and creating ``zeros'' in the right places to show that the second term in the formula for $F_n$ is less than $1/2$ in absolute value.}
 \end{exercise}
 
 \begin{solenum}
-    \item We prove the statement by induction on $n$.
-    For the base case $n = 0$, we have $T^0(0, 1) = (0, 1) = (F_0, F_1)$.
-    Now suppose the statement holds for some nonnegative integer $n$.
-    Then
-    \begin{align*}
-        T^{n+1}(0, 1) &= T(T^n(0, 1)) \\
-        &= T(F_n, F_{n+1}) \\
-        &= (F_{n+1}, F_n + F_{n+1}) \\
-        &= (F_{n+1}, F_{n+2}),
-    \end{align*}
-    so the statement holds for $n + 1$.
-    \item Suppose $T(x, y) = \lambda (x, y)$ for some $\lambda \in \RR$ and $(x, y) \in \RR^2$ with $(x, y) \neq (0, 0)$.
-    Then
-    \[
-        (y, x + y) = (\lambda x, \lambda y),
-    \]
-    so $y = \lambda x$ and $x + y = \lambda y$.
-    We then have
-    \[
-        x + \lambda x = \lambda^2 x \implies (1 + \lambda - \lambda^2)x = 0.
-    \]
-    If $x = 0$, then $y = \lambda x = 0$, which is a contradiction.
-    Hence, $x \neq 0$, so we have
-    \[
-        \lambda^2 - \lambda - 1 = 0 \implies \lambda = \frac{1 \pm \sqrt{5}}{2}.
-    \]
-    \item Let
-    \[
-        \lambda_1 = \frac{1 + \sqrt{5}}{2}, \quad \lambda_2 = \frac{1 - \sqrt{5}}{2}.
-    \]
+  \item We prove the statement by induction on $n$.
+  For the base case $n = 0$, we have $T^0(0, 1) = (0, 1) = (F_0, F_1)$.
+  Now suppose the statement holds for some nonnegative integer $n$.
+  Then
+  \begin{align*}
+    T^{n+1}(0, 1) &= T(T^n(0, 1)) \\
+    &= T(F_n, F_{n+1}) \\
+    &= (F_{n+1}, F_n + F_{n+1}) \\
+    &= (F_{n+1}, F_{n+2}),
+  \end{align*}
+  so the statement holds for $n + 1$.
+  \item Suppose $T(x, y) = \lambda (x, y)$ for some $\lambda \in \RR$ and $(x, y) \in \RR^2$ with $(x, y) \neq (0, 0)$.
+  Then
+  \[
+    (y, x + y) = (\lambda x, \lambda y),
+  \]
+  so $y = \lambda x$ and $x + y = \lambda y$.
+  We then have
+  \[
+    x + \lambda x = \lambda^2 x \implies (1 + \lambda - \lambda^2)x = 0.
+  \]
+  If $x = 0$, then $y = \lambda x = 0$, which is a contradiction.
+  Hence, $x \neq 0$, so we have
+  \[
+    \lambda^2 - \lambda - 1 = 0 \implies \lambda = \frac{1 \pm \sqrt{5}}{2}.
+  \]
+  \item Let
+  \[
+    \lambda_1 = \frac{1 + \sqrt{5}}{2}, \quad \lambda_2 = \frac{1 - \sqrt{5}}{2}.
+  \]
 
-    Using $y = \lambda x$, we have the basis $\set{(1, \lambda_1), (1, \lambda_2)}$ of $\RR^2$ consisting of eigenvectors of $T$.
-    \item Let $v_1$ and $v_2$ be the eigenvectors of $T$ corresponding to the eigenvalues $\lambda_1$ and $\lambda_2$, respectively.
-    Since $v_1, v_2$ form a basis of $\RR^2$, we may write $(0, 1) = \alpha v_1 + \beta v_2$ for some $\alpha, \beta \in \RR$:
-    \[
-        (0, 1) = \alpha\left(1, \frac{1 + \sqrt{5}}{2}\right) + \beta\left(1, \frac{1 - \sqrt{5}}{2}\right)
-        = (\alpha + \beta, \alpha\lambda_1 + \beta\lambda_2).
-    \]
-    Then $\alpha + \beta = 0$ and $\alpha\lambda_1 + \beta\lambda_2 = 1$, so $\beta = -\alpha$ and $\alpha(\lambda_1 - \lambda_2) = 1$.
-    Note that $\lambda_1 - \lambda_2 = \sqrt{5}$, so $\alpha = 1/\sqrt{5}$ and $\beta = -1/\sqrt{5}$.
-    Then
-    \begin{align*}
-        T^n(0, 1) &= T^n\left(\frac{1}{\sqrt{5}}v_1 - \frac{1}{\sqrt{5}}v_2\right) \\
-        &= \frac{1}{\sqrt{5}}T^n(v_1) - \frac{1}{\sqrt{5}}T^n(v_2) \\
-        &= \frac{1}{\sqrt{5}}\lambda_1^n v_1 - \frac{1}{\sqrt{5}}\lambda_2^n v_2 \\
-        &= \frac{1}{\sqrt{5}}\left(\lambda_1^n - \lambda_2^n, \lambda_1^{n+1} - \lambda_2^{n+1}\right).
-    \end{align*}
-    Hence, we have
-    \[
-        F_n = \frac{1}{\sqrt{5}}\left(\lambda_1^n - \lambda_2^n\right)
-        = \frac{1}{\sqrt{5}}\left[\left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n\right].
-    \]
-    \item Observe that $\frac{1}{\sqrt 5} < \frac{1}{2}$.
-    Moreover,
-    \[
-        |\lambda_2| = \frac{\sqrt{5} - 1}{2}
-        < 1
-    \]
-    since $\sqrt{5} < 3$.
-    Then for all $n \geq 0$, we have $|\lambda_2^n| \leq 1$, so
-    \[
-        \left|\frac{1}{\sqrt{5}}\lambda_2^n\right| < \frac{1}{2} \implies \left|\frac{1}{\sqrt{5}}\lambda_1^n - F_n\right| < \frac{1}{2}.
-    \]
+  Using $y = \lambda x$, we have the basis $\set{(1, \lambda_1), (1, \lambda_2)}$ of $\RR^2$ consisting of eigenvectors of $T$.
+  \item Let $v_1$ and $v_2$ be the eigenvectors of $T$ corresponding to the eigenvalues $\lambda_1$ and $\lambda_2$, respectively.
+  Since $v_1, v_2$ form a basis of $\RR^2$, we may write $(0, 1) = \alpha v_1 + \beta v_2$ for some $\alpha, \beta \in \RR$:
+  \[
+    (0, 1) = \alpha\left(1, \frac{1 + \sqrt{5}}{2}\right) + \beta\left(1, \frac{1 - \sqrt{5}}{2}\right)
+    = (\alpha + \beta, \alpha\lambda_1 + \beta\lambda_2).
+  \]
+  Then $\alpha + \beta = 0$ and $\alpha\lambda_1 + \beta\lambda_2 = 1$, so $\beta = -\alpha$ and $\alpha(\lambda_1 - \lambda_2) = 1$.
+  Note that $\lambda_1 - \lambda_2 = \sqrt{5}$, so $\alpha = 1/\sqrt{5}$ and $\beta = -1/\sqrt{5}$.
+  Then
+  \begin{align*}
+    T^n(0, 1) &= T^n\left(\frac{1}{\sqrt{5}}v_1 - \frac{1}{\sqrt{5}}v_2\right) \\
+    &= \frac{1}{\sqrt{5}}T^n(v_1) - \frac{1}{\sqrt{5}}T^n(v_2) \\
+    &= \frac{1}{\sqrt{5}}\lambda_1^n v_1 - \frac{1}{\sqrt{5}}\lambda_2^n v_2 \\
+    &= \frac{1}{\sqrt{5}}\left(\lambda_1^n - \lambda_2^n, \lambda_1^{n+1} - \lambda_2^{n+1}\right).
+  \end{align*}
+  Hence, we have
+  \[
+    F_n = \frac{1}{\sqrt{5}}\left(\lambda_1^n - \lambda_2^n\right)
+    = \frac{1}{\sqrt{5}}\left[\left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n\right].
+  \]
+  \item Observe that $\frac{1}{\sqrt 5} < \frac{1}{2}$.
+  Moreover,
+  \[
+    |\lambda_2| = \frac{\sqrt{5} - 1}{2}
+    < 1
+  \]
+  since $\sqrt{5} < 3$.
+  Then for all $n \geq 0$, we have $|\lambda_2^n| \leq 1$, so
+  \[
+    \left|\frac{1}{\sqrt{5}}\lambda_2^n\right| < \frac{1}{2} \implies \left|\frac{1}{\sqrt{5}}\lambda_1^n - F_n\right| < \frac{1}{2}.
+  \]
 
-    Let $m$ be an integer such that $m \neq F_n$.
-    Then $|m - F_n| \geq 1$, so
-    \[
-        \abs*{\frac{1}{\sqrt 5}\lambda_1^n - m} = \abs*{\frac{1}{\sqrt 5}\lambda_1^n - F_n + F_n - m}
-        \geq \abs*{F_n - m} - \abs*{\frac{1}{\sqrt 5}\lambda_1^n - F_n}
-        > 1 - \frac{1}{2}
-        = \frac{1}{2}.
-    \]
+  Let $m$ be an integer such that $m \neq F_n$.
+  Then $|m - F_n| \geq 1$, so
+  \[
+    \abs*{\frac{1}{\sqrt 5}\lambda_1^n - m} = \abs*{\frac{1}{\sqrt 5}\lambda_1^n - F_n + F_n - m}
+    \geq \abs*{F_n - m} - \abs*{\frac{1}{\sqrt 5}\lambda_1^n - F_n}
+    > 1 - \frac{1}{2}
+    = \frac{1}{2}.
+  \]
 
-    Since the distance from $\frac{1}{\sqrt 5}\lambda_1^n$ to any integer other than $F_n$ is greater than $1/2$, we conclude that $F_n$ is the integer closest to $\frac{1}{\sqrt 5}\lambda_1^n$.
+  Since the distance from $\frac{1}{\sqrt 5}\lambda_1^n$ to any integer other than $F_n$ is greater than $1/2$, we conclude that $F_n$ is the integer closest to $\frac{1}{\sqrt 5}\lambda_1^n$.
 \end{solenum}
 
 \begin{exercise}{5d22}
-    Suppose $T \in \lin{V}$ and $A$ is an $n$-by-$n$ matrix that is the matrix of $T$ with respect to some basis of $V$.
-    Prove that if
-    \[
-        |A_{j, j}| > \sum_{\substack{k=1 \\ k \neq j}}^{n} |A_{j, k}|
-    \]
-    for each $j \in \set{1, \ldots, n}$, then $T$ is invertible.
+  Suppose $T \in \lin{V}$ and $A$ is an $n$-by-$n$ matrix that is the matrix of $T$ with respect to some basis of $V$.
+  Prove that if
+  \[
+    |A_{j, j}| > \sum_{\substack{k=1 \\ k \neq j}}^{n} |A_{j, k}|
+  \]
+  for each $j \in \set{1, \ldots, n}$, then $T$ is invertible.
 
-    \note{This exercise states that if the diagonal entries of the matrix of $T$ are large compared to the nondiagonal entries, then $T$ is invertible.}
+  \note{This exercise states that if the diagonal entries of the matrix of $T$ are large compared to the nondiagonal entries, then $T$ is invertible.}
 \end{exercise}
 
 \begin{sol}
-    By Theorem 5.67, each eigenvalue $\lambda$ of $T$ lies in at least one of the Gershgorin disks
-    \[
-        D_j = \bigg\{z \in \CC : |z - A_{j, j}| \leq \sum_{\substack{k=1 \\ k \neq j}}^{n} |A_{j, k}|\bigg\}.
-    \]
+  By Theorem 5.67, each eigenvalue $\lambda$ of $T$ lies in at least one of the Gershgorin disks
+  \[
+    D_j = \bigg\{z \in \CC : |z - A_{j, j}| \leq \sum_{\substack{k=1 \\ k \neq j}}^{n} |A_{j, k}|\bigg\}.
+  \]
 
-    If $\lambda = 0$ is an eigenvalue of $T$, then $0$ lies in at least one of the Gershgorin disks $D_j$.
-    However, by the given inequality, we have
-    \[
-        |0 - A_{j, j}| = |A_{j, j}|
-        > \sum_{\substack{k=1 \\ k \neq j}}^{n} |A_{j, k}|,
-    \]
-    so $0 \notin D_j$ for each $j \in \set{1, \ldots, n}$.
-    Hence, $0$ is not an eigenvalue of $T$, so $T$ is invertible.
+  If $\lambda = 0$ is an eigenvalue of $T$, then $0$ lies in at least one of the Gershgorin disks $D_j$.
+  However, by the given inequality, we have
+  \[
+    |0 - A_{j, j}| = |A_{j, j}|
+    > \sum_{\substack{k=1 \\ k \neq j}}^{n} |A_{j, k}|,
+  \]
+  so $0 \notin D_j$ for each $j \in \set{1, \ldots, n}$.
+  Hence, $0$ is not an eigenvalue of $T$, so $T$ is invertible.
 \end{sol}
 
 \begin{exercise}{5d23}
-    Suppose the definition of the Gershgorin disks is changed so that the radius of the $k^{\text{th}}$ disk is the sum of the absolute values of the entries in column (instead of row) $k$ of $A$, excluding the diagonal entry.
-    Show that the Gershgorin disk theorem (5.67) still holds with this changed definition.
+  Suppose the definition of the Gershgorin disks is changed so that the radius of the $k^{\text{th}}$ disk is the sum of the absolute values of the entries in column (instead of row) $k$ of $A$, excluding the diagonal entry.
+  Show that the Gershgorin disk theorem (5.67) still holds with this changed definition.
 \end{exercise}
 
 \begin{sol}
-    Let $A = \MMM(T)$ be the matrix of $T$ with respect to a basis $v_1, \ldots, v_n$ for $V$.
-    Let $\lambda$ be an eigenvalue of $T$.
-    By \exref{5b28}, we know that $T$ and $T'$ have the same minimal polynomial, so they have the same eigenvalues.
-    Moreover, we know that the matrix of $T'$ with respect to the dual basis is just $A\trans$.
-    Using Theorem 5.67 on $T'$, there must be some $k \in \set{1, \ldots, n}$ such that
-    \[
-        |\lambda - A\trans_{k, k}| \leq \sum_{\substack{j=1 \\ j \neq k}}^{n} |A\trans_{k, j}|.
-    \]
-    Since $A\trans_{k, k} = A_{k, k}$ and $A\trans_{k, j} = A_{j, k}$, we have
-    \[
-        |\lambda - A_{k, k}| \leq \sum_{\substack{j=1 \\ j \neq k}}^{n} |A_{j, k}|,
-    \]
-    so $\lambda$ lies in the $k^{\text{th}}$ Gershgorin disk with the changed definition.
+  Let $A = \MMM(T)$ be the matrix of $T$ with respect to a basis $v_1, \ldots, v_n$ for $V$.
+  Let $\lambda$ be an eigenvalue of $T$.
+  By \exref{5b28}, we know that $T$ and $T'$ have the same minimal polynomial, so they have the same eigenvalues.
+  Moreover, we know that the matrix of $T'$ with respect to the dual basis is just $A\trans$.
+  Using Theorem 5.67 on $T'$, there must be some $k \in \set{1, \ldots, n}$ such that
+  \[
+    |\lambda - A\trans_{k, k}| \leq \sum_{\substack{j=1 \\ j \neq k}}^{n} |A\trans_{k, j}|.
+  \]
+  Since $A\trans_{k, k} = A_{k, k}$ and $A\trans_{k, j} = A_{j, k}$, we have
+  \[
+    |\lambda - A_{k, k}| \leq \sum_{\substack{j=1 \\ j \neq k}}^{n} |A_{j, k}|,
+  \]
+  so $\lambda$ lies in the $k^{\text{th}}$ Gershgorin disk with the changed definition.
 \end{sol}
