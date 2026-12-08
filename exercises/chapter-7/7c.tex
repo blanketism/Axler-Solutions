@@ -6,9 +6,9 @@
 \end{exercise}
 
 \begin{sol}
-    For every $v \in V$, we have $\ip{Tv, v} \geq 0$ and $\ip{-Tv, v} = -\ip{Tv, v} \geq 0$.
-    Both inequalities force $\ip{Tv, v} = 0$ for every $v \in V$.
-    By 7.43, $Tv = 0$ for every $v \in V$, so $T = 0$.
+    For every $v \in V$, we have $\ip{T v, v} \geq 0$ and $\ip{-T v, v} = -\ip{T v, v} \geq 0$.
+    Both inequalities force $\ip{T v, v} = 0$ for every $v \in V$.
+    By 7.43, $T v = 0$ for every $v \in V$, so $T = 0$.
 \end{sol}
 
 \begin{exercise}{7c2}
@@ -35,12 +35,14 @@
         \ip{T x, x} &= (2x_1 - x_2)\bar{x_1} + (-x_1 + 2x_2 - x_3)\bar{x_2} + (-x_2 + 2x_3 - x_4)\bar{x_3} + (-x_3 + 2x_4)\bar{x_4} \\
         &=2|x_1|^2 - \bar{x_1} x_2 - x_1 \bar{x_2} + 2|x_2|^2 - \bar{x_2} x_3 - x_2 \bar{x_3} + 2|x_3|^2 - \bar{x_3} x_4 - x_3 \bar{x_4} + 2|x_4|^2 \\
         &=2|x_1|^2 - 2\Re(\bar{x_1} x_2) + 2|x_2|^2 - 2\Re(\bar{x_2} x_3) + 2|x_3|^2 - 2\Re(\bar{x_3} x_4) + 2|x_4|^2 \\
-        &=|x_1|^2 + |x_1 - x_2|^2 + |x_2 - x_3|^2 + |x_3 - x_4|^2 + |x_4|^2 \geq 0.
+        &=|x_1|^2 + |x_1 - x_2|^2 + |x_2 - x_3|^2 + |x_3 - x_4|^2 + |x_4|^2
+        \geq 0.
     \end{align*}
     Hence, $T$ is a positive operator.
     Moreover, if $T x = 0$ for some $x \in \FF^4$, then
     \[
-        0 = \ip{T x, x} = |x_1|^2 + |x_1 - x_2|^2 + |x_2 - x_3|^2 + |x_3 - x_4|^2 + |x_4|^2.
+        0 = \ip{T x, x}
+        = |x_1|^2 + |x_1 - x_2|^2 + |x_2 - x_3|^2 + |x_3 - x_4|^2 + |x_4|^2.
     \]
     This forces $x_1 = x_4 = 0$ so that $x_2 = x_3 = 0$ as well.
     Hence, $x = 0$, and therefore $T$ is invertible by 3.65.
@@ -54,10 +56,13 @@
 \begin{sol}
     Since the standard basis is orthonormal, $\MMM(T)$ is equal to its conjugate transpose, so $T$ is self-adjoint by 7.9.
     Let $x = (1, \ldots, 1) \in \FF^n$.
-    For any $y \in \FF^n$, observe that $Ty = \ip{y, x} x$.
+    For any $y \in \FF^n$, observe that $T y = \ip{y, x} x$.
     Therefore,
     \[
-        \ip{T y, y} = \ip{\ip{y, x} x, y} = \ip{y, x} \ip{x, y} = |\ip{y, x}|^2 \geq 0
+        \ip{T y, y} = \ip{\ip{y, x} x, y}
+        = \ip{y, x} \ip{x, y}
+        = |\ip{y, x}|^2
+        \geq 0
     \]
     for all $y \in \FF^n$.
     Hence, $T$ is a positive operator.
@@ -76,7 +81,8 @@
     Then $(T x)_1 = 1 + 2(-1) = -1$, $(T x)_2 = 2(1) + (-1) = 1$, and $(T x)_i = 1 - 1 = 0$ for $i > 2$.
     Hence,
     \[
-        \ip{T x, x} = (-1)(1) + (1)(-1) + 0 = -2
+        \ip{T x, x} = (-1)(1) + (1)(-1) + 0
+        = -2
     \]
     so that $T$ is not a positive operator.
 \end{sol}
@@ -110,7 +116,9 @@
     By 7.5(a), $S + T$ is also self-adjoint.
     Positivity follows from the fact that for any $v \in V$,
     \[
-        \ip{(S + T)v, v} = \ip{Sv, v} + \ip{Tv, v} \geq 0 + 0 = 0,
+        \ip{(S + T)v, v} = \ip{S v, v} + \ip{T v, v}
+        \geq 0 + 0
+        = 0,
     \]
     since $S$ and $T$ are positive operators.
     Hence, $S + T$ is a positive operator.
@@ -122,10 +130,10 @@
 \end{exercise}
 
 \begin{sol}
-    If $(S + T)v = 0$ for some $v \in V$, then $\ip{Sv, v} + \ip{Tv, v} = \ip{(S + T)v, v} = \ip{0, v} = 0$.
-    Since $S$ and $T$ are positive, $\ip{Sv, v} \geq 0$ and $\ip{Tv, v} \geq 0$.
-    In particular, $\ip{Sv, v} = 0$.
-    By 7.43, $Sv = 0$ so that $v = 0$ by the invertibility of $S$.
+    If $(S + T)v = 0$ for some $v \in V$, then $\ip{S v, v} + \ip{T v, v} = \ip{(S + T)v, v} = \ip{0, v} = 0$.
+    Since $S$ and $T$ are positive, $\ip{S v, v} \geq 0$ and $\ip{T v, v} \geq 0$.
+    In particular, $\ip{S v, v} = 0$.
+    By 7.43, $S v = 0$ so that $v = 0$ by the invertibility of $S$.
     Therefore, $(S + T)v = 0$ only if $v = 0$, which shows that $S + T$ is invertible by 3.65.
 \end{sol}
 
@@ -161,7 +169,8 @@
     By 7.5(c) and 7.5(d), we have $(S^\ast T S)^\ast = S^\ast T^\ast (S^\ast)^\ast = S^\ast T S$, where the last equality holds since $T$ is self-adjoint.
     Moreover, for any $w \in W$,
     \[
-        \ip{S^\ast T S w, w} = \ip{T S w, S w} \geq 0,
+        \ip{S^\ast T S w, w} = \ip{T S w, S w}
+        \geq 0,
     \]
     since $T$ is positive.
     Hence, $S^\ast T S$ is a positive operator on $W$.
@@ -171,7 +180,7 @@
     Suppose $T$ is a positive operator on $V$.
     Suppose $v, w \in V$ are such that
     \[
-        Tv = w \quad \text{and} \quad Tw = v.
+        T v = w \quad \text{and} \quad T w = v.
     \]
     Prove that $v = w$.
 
@@ -183,7 +192,10 @@
     Consider $v - w$.
     Then
     \[
-        \ip{T(v - w), v - w} = \ip{Tv - Tw, v - w} = \ip{w - v, v - w} = -\ip{v - w, v - w} = -\norm{v - w}^2.
+        \ip{T(v - w), v - w} = \ip{T v - T w, v - w}
+        = \ip{w - v, v - w}
+        = -\ip{v - w, v - w}
+        = -\norm{v - w}^2.
     \]
     Since $T$ is positive, $\ip{T(v - w), v - w} \geq 0$, so $-\norm{v - w}^2 \geq 0$, which implies $\norm{v - w}^2 = 0$ and hence $v - w = 0$, i.e., $v = w$.
 \end{sol}
@@ -198,7 +210,8 @@
     Since $T$ is self-adjoint on $V$, \exref{7b19}(b) gives that $T|_U$ is self-adjoint on $U$.
     Moreover, for any $u \in U$,
     \[
-        \ip{T|_U u, u}_U = \ip{Tu, u}_V \geq 0,
+        \ip{T|_U u, u}_U = \ip{T u, u}_V
+        \geq 0,
     \]
     since $T$ is positive on $V$.
     Hence, $T|_U$ is a positive operator on $U$.
@@ -225,12 +238,13 @@
 
 \begin{solenum}
     \item \rightimp If $T - \alpha I$ is positive, then its eigenvalues are nonnegative by 7.38(b).
-    Since $Tv = \lambda v$ if and only if $(T - \alpha I)v = (\lambda - \alpha)v$, the eigenvalues of $T - \alpha I$ are precisely $\lambda - \alpha$, where $\lambda$ ranges over the eigenvalues of $T$.
+    Since $T v = \lambda v$ if and only if $(T - \alpha I)v = (\lambda - \alpha)v$, the eigenvalues of $T - \alpha I$ are precisely $\lambda - \alpha$, where $\lambda$ ranges over the eigenvalues of $T$.
     Hence, $\alpha \leq \lambda$ for every eigenvalue $\lambda$ of $T$.
 
     \leftimp By 7.5(a), (b), (e), self-adjointness of $T$, and $\alpha \in \RR$,
     \[
-        (T - \alpha I)^\ast = T^\ast - \bar\alpha I^\ast = T - \alpha I,
+        (T - \alpha I)^\ast = T^\ast - \bar\alpha I^\ast
+        = T - \alpha I,
     \]
     so $T - \alpha I$ is self-adjoint.
     Since $\lambda - \alpha \geq 0$ for every eigenvalue $\lambda$ of $T$, the eigenvalues of $T - \alpha I$ are nonnegative.
@@ -243,7 +257,7 @@
     Suppose $T$ is a positive operator on $V$ and $v_1, \ldots, v_m \in V$.
     Prove that
     \[
-        \sum_{j=1}^{m} \sum_{k=1}^{m} \ip{Tv_k, v_j} \geq 0.
+        \sum_{j=1}^{m} \sum_{k=1}^{m} \ip{T v_k, v_j} \geq 0.
     \]
 \end{exercise}
 
@@ -251,7 +265,9 @@
     Let $v = \sum_{k=1}^{m} v_k$.
     By linearity of $T$, additivity of the inner product, and positivity of $T$, we have
     \[
-        \sum_{j=1}^{m} \sum_{k=1}^{m} \ip{Tv_k, v_j} = \sum_{j=1}^{m} \ip{T v, v_j} = \ip{Tv, v} \geq 0. \qedhere
+        \sum_{j=1}^{m} \sum_{k=1}^{m} \ip{T v_k, v_j} = \sum_{j=1}^{m} \ip{T v, v_j}
+        = \ip{T v, v}
+        \geq 0. \qedhere
     \]
 \end{sol}
 
@@ -259,7 +275,7 @@
     Suppose $T \in \lin{V}$ is self-adjoint.
     Prove that there exist positive operators $A, B \in \lin{V}$ such that
     \[
-        T = A - B \quad \text{and} \quad \sqrt{T^\ast T} = A + B \quad \text{and} \quad AB = BA = 0.
+        T = A - B \quad \text{and} \quad \sqrt{T^\ast T} = A + B \quad \text{and} \quad A B = B A = 0.
     \]
 \end{exercise}
 
@@ -279,14 +295,17 @@
     By construction, $A - B = T$ and $A + B = C = \sqrt{T^\ast T}$.
     Then for each $k = 1, \ldots, n$,
     \[
-        A e_k = \frac{1}{2}(C + T) e_k = \frac{1}{2}(|\lambda_k| + \lambda_k) e_k \quad \text{and} \quad B e_k = \frac{1}{2}(C - T) e_k = \frac{1}{2}(|\lambda_k| - \lambda_k) e_k.
+        A e_k = \frac{1}{2}(C + T) e_k
+        = \frac{1}{2}(|\lambda_k| + \lambda_k) e_k \quad \text{and} \quad B e_k = \frac{1}{2}(C - T) e_k = \frac{1}{2}(|\lambda_k| - \lambda_k) e_k.
     \]
     Then the diagonal entries of $\MMM(A, (e_1, \ldots, e_n))$ and $\MMM(B, (e_1, \ldots, e_n))$ are nonnegative, so $A$ and $B$ are positive operators by 7.38(c).
     Finally,
     \[
-        AB e_k = \frac{1}{4}((C + T)(C - T)) e_k = \frac{1}{4}((|\lambda_k| + \lambda_k)(|\lambda_k| - \lambda_k)) e_k = 0 \quad \text{and} \quad BA e_k = 0
+        A B e_k = \frac{1}{4}((C + T)(C - T)) e_k
+        = \frac{1}{4}((|\lambda_k| + \lambda_k)(|\lambda_k| - \lambda_k)) e_k
+        = 0 \quad \text{and} \quad B A e_k = 0
     \]
-    so that $AB = BA = 0$ by the linear map lemma.
+    so that $A B = B A = 0$ by the linear map lemma.
 \end{sol}
 
 \begin{exercise}{7c16}
@@ -324,7 +343,10 @@
     By 7.38(c), $p(T)$ is positive.
     Then
     \[
-        p(T)^2 e_k = p(\lambda_k)^2 e_k = (\sqrt{\lambda_k})^2 e_k = \lambda_k e_k = T e_k
+        p(T)^2 e_k = p(\lambda_k)^2 e_k
+        = (\sqrt{\lambda_k})^2 e_k
+        = \lambda_k e_k
+        = T e_k
     \]
     for each $k = 1, \ldots, n$.
     By the linear map lemma, $p(T)^2 = T$, and by 7.39, $p(T) = \sqrt{T}$.
@@ -332,17 +354,17 @@
 
 \begin{exercise}{7c18}
     Suppose $S$ and $T$ are positive operators on $V$.
-    Prove that $ST$ is a positive operator if and only if $S$ and $T$ commute.
+    Prove that $S T$ is a positive operator if and only if $S$ and $T$ commute.
 \end{exercise}
 
 \begin{soliff}
-    \rightimp Note that $S$, $T$, and $ST$ are all self-adjoint.
-    By \exref{7a9}, $ST$ is self-adjoint if and only if $ST = TS$.
+    \rightimp Note that $S$, $T$, and $S T$ are all self-adjoint.
+    By \exref{7a9}, $S T$ is self-adjoint if and only if $S T = T S$.
 
     \leftimp By \exref{7c17}, there exists a polynomial $p$ such that $\sqrt S = p(S)$.
     Since $T$ commutes with $S$, it commutes with powers of $S$ so that $T$ commutes with $p(S) = \sqrt{S}$.
-    Then $ST = \sqrt{S} \sqrt{S} T = \sqrt{S}^\ast \sqrt{S} T = \sqrt{S}^\ast T \sqrt{S}$, where the second equality uses the fact that $\sqrt{S}$ is self-adjoint.
-    By \exref{7c9}, $ST$ is positive.
+    Then $S T = \sqrt{S} \sqrt{S} T = \sqrt{S}^\ast \sqrt{S} T = \sqrt{S}^\ast T \sqrt{S}$, where the second equality uses the fact that $\sqrt{S}$ is self-adjoint.
+    By \exref{7c9}, $S T$ is positive.
 \end{soliff}
 
 \begin{exercise}{7c19}
@@ -382,11 +404,11 @@
     Suppose $T \in \lin{V}$ and $e_1, \ldots, e_n$ is an orthonormal basis of $V$.
     Prove that $T$ is a positive operator if and only if there exist $v_1, \ldots, v_n \in V$ such that
     \[
-        \ip{Te_k, e_j} = \ip{v_k, v_j}
+        \ip{T e_k, e_j} = \ip{v_k, v_j}
     \]
     for all $j, k = 1, \ldots, n$.
 
-    \note{The numbers $\set{\ip{Te_k, e_j}}_{j,k=1,\ldots,n}$ are the entries in the matrix of $T$ with respect to the orthonormal basis $e_1, \ldots, e_n$.}
+    \note{The numbers $\set{\ip{T e_k, e_j}}_{j,k=1,\ldots,n}$ are the entries in the matrix of $T$ with respect to the orthonormal basis $e_1, \ldots, e_n$.}
 \end{exercise}
 
 \begin{soliff}
@@ -394,12 +416,16 @@
     Define $v_k = R e_k$ for $k = 1, \ldots, n$. 
     Then for all $j, k = 1, \ldots, n$, we have
     \[
-        \ip{v_k, v_j} = \ip{R e_k, R e_j} = \ip{R^\ast R e_k, e_j} = \ip{T e_k, e_j}.
+        \ip{v_k, v_j} = \ip{R e_k, R e_j}
+        = \ip{R^\ast R e_k, e_j}
+        = \ip{T e_k, e_j}.
     \]
     \leftimp By the linear map lemma, we may define the unique operator $R \in \lin{V}$ such that $R e_k = v_k$ for $k = 1, \ldots, n$.
     Then
     \[
-        \ip{T e_k, e_j} = \ip{v_k, v_j} = \ip{R e_k, R e_j} = \ip{R^\ast R e_k, e_j}.
+        \ip{T e_k, e_j} = \ip{v_k, v_j}
+        = \ip{R e_k, R e_j}
+        = \ip{R^\ast R e_k, e_j}.
     \]
     Let $S = T - R^\ast R$.
     Then
@@ -409,7 +435,8 @@
     for all $j, k = 1, \ldots, n$.
     By 6.30(a), we have
     \[
-        S e_k = \sum_{j=1}^n \ip{S e_k, e_j} e_j = 0.
+        S e_k = \sum_{j=1}^n \ip{S e_k, e_j} e_j
+        = 0.
     \]
     Since this holds for all $k = 1, \ldots, n$, we have $S = 0$ by the linear map lemma so that $T = R^\ast R$.
     Therefore, $T$ is positive by 7.38(f).
@@ -429,7 +456,8 @@
             \frac{1}{3} & \frac{1}{4} & \frac{1}{5} & \frac{1}{6} \\
             \frac{1}{4} & \frac{1}{5} & \frac{1}{6} & \frac{1}{7}
         \end{pmatrix}.
-    \]}
+    \]
+    }
 \end{exercise}
 
 \begin{sol}
@@ -452,7 +480,9 @@
         &= \sum_{j=1}^n \sum_{k=1}^n \alpha_k \bar{\alpha_j} \int_0^1 x^{j-1} x^{k-1} \dd x \\
         &= \int_0^1 \sum_{j=1}^n \sum_{k=1}^n \alpha_k \bar{\alpha_j} x^{j-1} x^{k-1} \dd x \\
         &= \int_0^1 \sum_{k=1}^n \alpha_k x^{k-1} \sum_{j=1}^n \bar{\alpha_j} x^{j-1} \dd x \\
-        &= \int_0^1 p(x) \bar{p(x)} \dd x = \int_0^1 \abs{p(x)}^2 \dd x \geq 0.
+        &= \int_0^1 p(x) \bar{p(x)} \dd x
+        = \int_0^1 \abs{p(x)}^2 \dd x
+        \geq 0.
     \end{align*}
     Hence, $T$ is positive.
     Moreover, suppose $T v = 0$.
@@ -465,7 +495,7 @@
 \end{sol}
 
 \begin{exercise}{7c22}
-    Suppose $T \in \lin{V}$ is a positive operator and $u \in V$ is such that $\norm{u} = 1$ and $\norm{Tu} \geq \norm{Tv}$ for all $v \in V$ with $\norm{v} = 1$.
+    Suppose $T \in \lin{V}$ is a positive operator and $u \in V$ is such that $\norm{u} = 1$ and $\norm{T u} \geq \norm{T v}$ for all $v \in V$ with $\norm{v} = 1$.
     Show that $u$ is an eigenvector of $T$ corresponding to the largest eigenvalue of $T$.
 \end{exercise}
 
@@ -479,15 +509,20 @@
     For any $v \in V$ with $\norm{v} = 1$, write $v = \sum_{k=1}^n \alpha_k e_k$.
     Then
     \[
-        \norm{T v}^2 = \norm*{\sum_{k=1}^n \alpha_k \lambda_k e_k}^2 = \sum_{k=1}^n \abs{\alpha_k}^2 \lambda_k^2 \leq \lambda^2 \sum_{k=1}^n \abs{\alpha_k}^2 = \lambda^2 \norm{v}^2 = \lambda^2.
+        \norm{T v}^2 = \norm*{\sum_{k=1}^n \alpha_k \lambda_k e_k}^2
+        = \sum_{k=1}^n \abs{\alpha_k}^2 \lambda_k^2
+        \leq \lambda^2 \sum_{k=1}^n \abs{\alpha_k}^2
+        = \lambda^2 \norm{v}^2
+        = \lambda^2.
     \]
-    Since $\norm{Tu} \geq \norm{Tv}$ for all $v \in V$ with $\norm{v} = 1$, the above shows that $\norm{Tu} \leq \lambda$.
+    Since $\norm{T u} \geq \norm{T v}$ for all $v \in V$ with $\norm{v} = 1$, the above shows that $\norm{T u} \leq \lambda$.
     Moreover, if $e_k$ is an eigenvector corresponding to the eigenvalue $\lambda$, then $\norm{T e_k} = \lambda$.
-    By hypothesis, $\norm{Tu} \geq \norm{T e_k} = \lambda$, so $\norm{Tu} = \lambda$.
+    By hypothesis, $\norm{T u} \geq \norm{T e_k} = \lambda$, so $\norm{T u} = \lambda$.
     Let $u = \sum_{k=1}^n \beta_k e_k$.
     Then $\sum_{k=1}^n \abs{\beta_k}^2 = 1$, so
     \[
-        \norm{Tu}^2 = \sum_{k=1}^n \abs{\beta_k}^2 \lambda_k^2 = \lambda^2, \quad \text{and} \quad \lambda^2 \sum_{k=1}^n \abs{\beta_k}^2 = \lambda^2.
+        \norm{T u}^2 = \sum_{k=1}^n \abs{\beta_k}^2 \lambda_k^2
+        = \lambda^2, \quad \text{and} \quad \lambda^2 \sum_{k=1}^n \abs{\beta_k}^2 = \lambda^2.
     \]
     Observe that
     \[
@@ -499,7 +534,7 @@
 \end{sol}
 
 \begin{exercise}{7c23}
-    For $T \in \lin{V}$ and $u, v \in V$, define $\ip{u, v}_T$ by $\ip{u, v}_T = \ip{Tu, v}$.
+    For $T \in \lin{V}$ and $u, v \in V$, define $\ip{u, v}_T$ by $\ip{u, v}_T = \ip{T u, v}$.
     \begin{subexercises}
         \item Suppose $T \in \lin{V}$.
         Prove that $\ip{\cdot, \cdot}_T$ is an inner product on $V$ if and only if $T$ is an invertible positive operator (with respect to the original inner product $\ip{\cdot, \cdot}$).
@@ -509,47 +544,62 @@
 
 \begin{solenum}
     \item \rightimp Suppose $\ip{\cdot, \cdot}_T$ is an inner product on $V$.
-    By positivity, $\ip{Tv, v} \geq 0$ for all $v \in V$.
+    By positivity, $\ip{T v, v} \geq 0$ for all $v \in V$.
     By conjugate symmetry,
     \[
-        \ip{Tu, v} = \ip{u, v}_T = \bar{\ip{v, u}_T} = \bar{\ip{Tv, u}} = \ip{u, Tv}
+        \ip{T u, v} = \ip{u, v}_T
+        = \bar{\ip{v, u}_T}
+        = \bar{\ip{T v, u}}
+        = \ip{u, T v}
     \]
     for all $u, v \in V$, so $T$ is self-adjoint.
     Therefore, $T$ is positive.
-    If $T v = 0$ for some $v \in V$, then $\ip{Tv, v} = 0$, which implies $v = 0$ by definiteness of the inner product $\ip{\cdot, \cdot}_T$.
+    If $T v = 0$ for some $v \in V$, then $\ip{T v, v} = 0$, which implies $v = 0$ by definiteness of the inner product $\ip{\cdot, \cdot}_T$.
     Hence, $T$ is invertible by 3.65.
 
     \leftimp Suppose $T$ is an invertible positive operator.
     By 7.38(f), there exists $R \in \lin{V}$ such that $R^\ast R = T$, so
     \[
-        \ip{u, v}_T = \ip{Tu, v} = \ip{R^\ast R u, v} = \ip{Ru, Rv}
+        \ip{u, v}_T = \ip{T u, v}
+        = \ip{R^\ast R u, v}
+        = \ip{R u, R v}
     \]
     for all $u, v \in V$.
     Since $\ip{\cdot, \cdot}$ is an inner product and $R$ is linear, $\ip{\cdot, \cdot}_T$ satisfies all the inner product axioms, except possibly definiteness.
-    If $\ip{v, v}_T = 0$, then $\norm{Rv}^2 = 0$, which implies $Rv = 0$ and hence $Tv = R^\ast(Rv) = 0$.
+    If $\ip{v, v}_T = 0$, then $\norm{R v}^2 = 0$, which implies $R v = 0$ and hence $T v = R^\ast(R v) = 0$.
     Since $T$ is invertible, this implies $v = 0$.
     Conversely, $\ip{0, 0}_T = \ip{T0, 0} = \ip{0, 0} = 0$.
     Therefore, $\ip{\cdot, \cdot}_T$ is an inner product on $V$.
     \item Let $\ip{\cdot, \cdot}'$ be an inner product on $V$.
     For each $v \in V$, define $\phi_v \colon V \to \FF$ by $\phi_v(u) = \ip{u, v}'$.
     Since $\ip{\cdot, \cdot}'$ is an inner product on $V$, $\phi_v$ is a linear functional on $V$.
-    By the Riesz representation theorem, there exists a unique $Sv \in V$ such that $\phi_v(u) = \ip{u, Sv}$ for all $u \in V$.
+    By the Riesz representation theorem, there exists a unique $S v \in V$ such that $\phi_v(u) = \ip{u, S v}$ for all $u \in V$.
     This defines a function $S \colon V \to V$.
     We claim that $S$ is linear.
-    To see this, let $v, w \in V$ and $\mu \in \FF$. Then for all $u \in V$,
+    To see this, let $v, w \in V$ and $\mu \in \FF$.
+    Then for all $u \in V$,
     \[
-        \ip{u, S(v + w)} = \ip{u, v + w}' = \ip{u, v}' + \ip{u, w}' = \ip{u, Sv} + \ip{u, Sw} = \ip{u, Sv + Sw},
+        \ip{u, S(v + w)} = \ip{u, v + w}'
+        = \ip{u, v}' + \ip{u, w}'
+        = \ip{u, S v} + \ip{u, S w}
+        = \ip{u, S v + S w},
     \]
-    which implies $S(v + w) = Sv + Sw$ by the uniqueness part of the Riesz representation theorem.
+    which implies $S(v + w) = S v + S w$ by the uniqueness part of the Riesz representation theorem.
     Similarly,
     \[
-        \ip{u, S(\mu v)} = \ip{u, \mu v}' = \bar\mu \ip{u, v}' = \bar\mu \ip{u, Sv} = \ip{u, \mu Sv},
+        \ip{u, S(\mu v)} = \ip{u, \mu v}'
+        = \bar\mu \ip{u, v}'
+        = \bar\mu \ip{u, S v}
+        = \ip{u, \mu S v},
     \]
-    which implies $S(\mu v) = \mu Sv$ by the uniqueness part of the Riesz representation theorem.
+    which implies $S(\mu v) = \mu S v$ by the uniqueness part of the Riesz representation theorem.
     Hence, $S$ is linear.
     By conjugate symmetry of both $\ip{\cdot, \cdot}'$ and $\ip{\cdot, \cdot}$, 
     \[
-        \ip{u, v}' = \bar{\ip{v, u}'} = \bar{\ip{v, Su}} = \ip{Su, v} = \ip{u, v}_S
+        \ip{u, v}' = \bar{\ip{v, u}'}
+        = \bar{\ip{v, S u}}
+        = \ip{S u, v}
+        = \ip{u, v}_S
     \]
     for all $u, v \in V$, so $\ip{\cdot, \cdot}' = \ip{\cdot, \cdot}_S$.
     Since $\ip{\cdot, \cdot}_S$ is an inner product, part (a) implies that $S$ is positive and invertible.
@@ -567,13 +617,15 @@
     \rightset Let $v \in \nul(S + T)$.
     Then $(S + T)v = 0$, so
     \[
-        0 = \ip{(S + T)v, v} = \ip{Sv, v} + \ip{Tv, v}.
+        0 = \ip{(S + T)v, v}
+        = \ip{S v, v} + \ip{T v, v}.
     \]
-    Since $S$ and $T$ are positive, $\ip{Sv, v}$ and $\ip{Tv, v}$ are both nonnegative.
-    Because their sum is zero, we must have $\ip{Sv, v} = 0$ and $\ip{Tv, v} = 0$.
-    By 7.43, $Sv = 0$ and $Tv = 0$, so $v \in \nul S \cap \nul T$.
-    
-    \leftset Conversely, if $v \in \nul S \cap \nul T$, then $Sv = 0$ and $Tv = 0$, so $(S + T)v = Sv + Tv = 0$. Hence, $v \in \nul(S + T)$.
+    Since $S$ and $T$ are positive, $\ip{S v, v}$ and $\ip{T v, v}$ are both nonnegative.
+    Because their sum is zero, we must have $\ip{S v, v} = 0$ and $\ip{T v, v} = 0$.
+    By 7.43, $S v = 0$ and $T v = 0$, so $v \in \nul S \cap \nul T$.
+
+    \leftset Conversely, if $v \in \nul S \cap \nul T$, then $S v = 0$ and $T v = 0$, so $(S + T)v = S v + T v = 0$.
+    Hence, $v \in \nul(S + T)$.
 \end{sol}
 
 \begin{exercise}{7c25}
@@ -582,8 +634,8 @@
 \end{exercise}
 
 \begin{sol}
-    Let $D \in \lin{V}$ by $Df = f'$.
-    By \exref{7a31}(a), $D^\ast = -D$ for $Df = f'$.
-    Since $Tf = f''$, we have $T = D^2$.
+    Let $D \in \lin{V}$ by $D f = f'$.
+    By \exref{7a31}(a), $D^\ast = -D$ for $D f = f'$.
+    Since $T f = f''$, we have $T = D^2$.
     Therefore, $-T = -D^2 = (-D)(D) = D^\ast D$, which is positive by 7.38(f).
 \end{sol}

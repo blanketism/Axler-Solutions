@@ -2,7 +2,7 @@
 
 \begin{exercise}{8d1}
     Suppose $V$ is an inner product space and $v, w \in V$.
-    Define an operator $T \in \lin{V}$ by $Tu = \ip{u, v} w$.
+    Define an operator $T \in \lin{V}$ by $T u = \ip{u, v} w$.
     Find a formula for $\tr T$.
 \end{exercise}
 
@@ -11,7 +11,10 @@
     By 6.35, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$.
     By 8.55, homogeneity in the first slot, conjugate symmetry of the inner product, and 6.30(c), we have
     \[
-        \tr T = \sum_{k=1}^n \ip{Te_k, e_k} = \sum_{k=1}^n \ip{\ip{e_k, v} w, e_k} = \sum_{k=1}^n \ip{w, e_k} \bar{\ip{v, e_k}} = \ip{w, v}. \qedhere
+        \tr T = \sum_{k=1}^n \ip{T e_k, e_k}
+        = \sum_{k=1}^n \ip{\ip{e_k, v} w, e_k}
+        = \sum_{k=1}^n \ip{w, e_k} \bar{\ip{v, e_k}}
+        = \ip{w, v}. \qedhere
     \]
 \end{sol}
 
@@ -45,7 +48,11 @@
     Viewing $A \in \CC^{n, n}$, the linear map lemma yields a unique $S \in \lin{\CC^n}$ such that $\MMM(S)$ with respect to the standard basis of $\CC^n$ is $A$, so $\tr T = \tr A = \tr S$.
     3.43 yields
     \[
-        \MMM(S^5) = A^5 = \MMM(T^5) = \MMM(T) = A = \MMM(S).
+        \MMM(S^5) = A^5
+        = \MMM(T^5)
+        = \MMM(T)
+        = A
+        = \MMM(S).
     \]
     By 3.71, $S^5 = S$.
     Suppose $S v = \lambda v$ for $v \neq 0$ and $\lambda \in \CC$.
@@ -72,7 +79,11 @@
     By 6.35, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$.
     By 8.55, we have
     \[
-        \tr T^\ast = \sum_{k=1}^n \ip{T^\ast e_k, e_k} = \sum_{k=1}^n \ip{e_k, T e_k} = \sum_{k=1}^n \bar{\ip{T e_k, e_k}} = \bar{\sum_{k=1}^n \ip{T e_k, e_k}} = \bar{\tr T}. \qedhere
+        \tr T^\ast = \sum_{k=1}^n \ip{T^\ast e_k, e_k}
+        = \sum_{k=1}^n \ip{e_k, T e_k}
+        = \sum_{k=1}^n \bar{\ip{T e_k, e_k}}
+        = \bar{\sum_{k=1}^n \ip{T e_k, e_k}}
+        = \bar{\tr T}. \qedhere
     \]
 \end{sol}
 
@@ -91,17 +102,19 @@
 
 \begin{exercise}{8d6}
     Suppose $V$ is an inner product space and $P, Q \in \lin{V}$ are orthogonal projections.
-    Prove that $\tr(PQ) \geq 0$.
+    Prove that $\tr(P Q) \geq 0$.
 \end{exercise}
 
 \begin{sol}
     Let $n = \dim V$.
     By 6.57(g), $P^2 = P$ and $Q^2 = Q$, so $P$ and $Q$ are self-adjoint by \exref{7a20}.
-    Since $Q^2 = Q$, we have $\tr(PQ) = \tr((PQ)Q)$, so 8.56 gives $\tr((PQ)Q) = \tr(Q(PQ)) = \tr(QPQ)$.
-    By 7.5(d), $QPQ = QPPQ = (PQ)^\ast (PQ)$.
+    Since $Q^2 = Q$, we have $\tr(P Q) = \tr((P Q)Q)$, so 8.56 gives $\tr((P Q)Q) = \tr(Q(P Q)) = \tr(Q P Q)$.
+    By 7.5(d), $Q P Q = Q P P Q = (P Q)^\ast (P Q)$.
     6.35 yields an orthonormal basis $e_1, \ldots, e_n$ of $V$, so 8.55 gives
     \[
-        \tr(PQ) = \sum_{k=1}^n \ip{(PQ)^\ast (PQ) e_k, e_k} = \sum_{k=1}^n \norm{PQ e_k}^2 \geq 0. \qedhere
+        \tr(P Q) = \sum_{k=1}^n \ip{(P Q)^\ast (P Q) e_k, e_k}
+        = \sum_{k=1}^n \norm{P Q e_k}^2
+        \geq 0. \qedhere
     \]
 \end{sol}
 
@@ -125,16 +138,17 @@
 \end{sol}
 
 \begin{exercise}{8d8}
-    Prove or give a counterexample: If $S, T \in \lin{V}$, then $\tr(ST) = (\tr S)(\tr T)$.
+    Prove or give a counterexample: If $S, T \in \lin{V}$, then $\tr(S T) = (\tr S)(\tr T)$.
 \end{exercise}
 
 \begin{sol}
-    This is false. Take $V = \FF^2$ with $S = T = I$, so $ST = I$.
-    Then $\tr(ST) = 2$, but $(\tr S)(\tr T) = 4$.
+    This is false.
+    Take $V = \FF^2$ with $S = T = I$, so $S T = I$.
+    Then $\tr(S T) = 2$, but $(\tr S)(\tr T) = 4$.
 \end{sol}
 
 \begin{exercise}{8d9}
-    Suppose $T \in \lin{V}$ is such that $\tr(ST) = 0$ for all $S \in \lin{V}$.
+    Suppose $T \in \lin{V}$ is such that $\tr(S T) = 0$ for all $S \in \lin{V}$.
     Prove that $T = 0$.
 \end{exercise}
 
@@ -160,7 +174,7 @@
 \begin{exercise}{8d10}
     Prove that the trace is the only linear functional $\tau \colon \lin{V} \to \FF$ such that
     \[
-        \tau(ST) = \tau(TS)
+        \tau(S T) = \tau(T S)
     \]
     for all $S, T \in \lin{V}$ and $\tau(I) = \dim V$.
 
@@ -177,21 +191,25 @@
 \end{exercise}
 
 \begin{sol}
-    To show existence of such a linear functional, observe that 8.56 gives linearity of the trace and that $\tr(ST) = \tr(TS)$ for all $S, T \in \lin{V}$.
+    To show existence of such a linear functional, observe that 8.56 gives linearity of the trace and that $\tr(S T) = \tr(T S)$ for all $S, T \in \lin{V}$.
     Since $\MMM(I) = I$, we have $\tr I = \dim V$, so the trace satisfies the same conditions as $\tau$.
-    
+
     To show uniqueness, let $n = \dim V$ and let $v_1, \ldots, v_n$ be a basis of $V$.
-    Let $\tau$ be a linear functional on $\lin{V}$ such that $\tau(ST) = \tau(TS)$ for all $S, T \in \lin{V}$ and $\tau(I) = n$.
+    Let $\tau$ be a linear functional on $\lin{V}$ such that $\tau(S T) = \tau(T S)$ for all $S, T \in \lin{V}$ and $\tau(I) = n$.
     Let $P_{j,k}$ be as in the hint.
     Then for $a_1, \ldots, a_n \in \FF$, we have
     \[
-        P_{j,k} P_{k,j}(a_1 v_1 + \cdots + a_n v_n) = P_{j, k}(a_j v_k) = a_j v_j = P_{j,j}(a_1 v_1 + \cdots + a_n v_n).
+        P_{j,k} P_{k,j}(a_1 v_1 + \cdots + a_n v_n) = P_{j, k}(a_j v_k)
+        = a_j v_j
+        = P_{j,j}(a_1 v_1 + \cdots + a_n v_n).
     \]
     Therefore, $P_{j,k} P_{k,j} = P_{j,j}$.
     Swapping $j$ and $k$ gives $P_{k,j} P_{j,k} = P_{k,k}$.
-    Since $\tau(ST) = \tau(TS)$ for all $S, T \in \lin{V}$, we have
+    Since $\tau(S T) = \tau(T S)$ for all $S, T \in \lin{V}$, we have
     \[
-        \tau(P_{j,j}) = \tau(P_{j,k} P_{k,j}) = \tau(P_{k,j} P_{j,k}) = \tau(P_{k,k})
+        \tau(P_{j,j}) = \tau(P_{j,k} P_{k,j})
+        = \tau(P_{k,j} P_{j,k})
+        = \tau(P_{k,k})
     \]
     for all $j, k$, so $\tau(P_{j,j})$ is the same for all $j$.
     Moreover,
@@ -204,16 +222,22 @@
     Fix $T \in \lin{V}$, and let $A = \MMM(T)$ be the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
     Then for any $v = a_1 v_1 + \cdots + a_n v_n \in V$, we have
     \[
-        P_{j,j} TP_{j, j} v = a_j P_{j,j} \left(\sum_{\ell=1}^{n} A_{\ell,j} v_\ell \right) = a_j A_{j,j} v_j = A_{j,j} P_{j,j} v,
+        P_{j,j} T P_{j, j} v = a_j P_{j,j} \left(\sum_{\ell=1}^{n} A_{\ell,j} v_\ell \right)
+        = a_j A_{j,j} v_j
+        = A_{j,j} P_{j,j} v,
     \]
     so $P_{j,j} T P_{j,j} = A_{j,j} P_{j,j}$.
     From $I = \sum_{k=1}^n P_{k,k}$, we get $T = \sum_{k=1}^n T P_{k,k}$.
     Then
     \[
-        \tau(T) = \sum_{k=1}^n \tau((T P_{k,k}) P_{k,k}) = \sum_{k=1}^n \tau(P_{k,k} T P_{k,k}) = \sum_{k=1}^n A_{k,k} \tau(P_{k,k}) = \sum_{k=1}^n A_{k,k} = \tr T,
+        \tau(T) = \sum_{k=1}^n \tau((T P_{k,k}) P_{k,k})
+        = \sum_{k=1}^n \tau(P_{k,k} T P_{k,k})
+        = \sum_{k=1}^n A_{k,k} \tau(P_{k,k})
+        = \sum_{k=1}^n A_{k,k}
+        = \tr T,
     \]
     where the first equality follows from linearity and $P_{k,k}^2 = P_{k,k}$;
-    the second equality follows from the property $\tau(ST) = \tau(TS)$;
+    the second equality follows from the property $\tau(S T) = \tau(T S)$;
     the third equality follows from $P_{k,k} T P_{k,k} = A_{k,k} P_{k,k}$ and linearity;
     the fourth equality follows from $\tau(P_{k,k}) = 1$;
     and the fifth equality is by the definition of the trace.
@@ -223,10 +247,10 @@
     Suppose $V$ and $W$ are inner product spaces and $T \in \lin{V, W}$.
     Prove that if $e_1, \ldots, e_n$ is an orthonormal basis of $V$ and $f_1, \ldots, f_m$ is an orthonormal basis of $W$, then
     \[
-        \tr(T^\ast T) = \sum_{k=1}^{n} \sum_{j=1}^{m} |\ip{Te_k, f_j}|^2.
+        \tr(T^\ast T) = \sum_{k=1}^{n} \sum_{j=1}^{m} |\ip{T e_k, f_j}|^2.
     \]
 
-    \note{The numbers $\ip{Te_k, f_j}$ are the entries of the matrix of $T$ with respect to the orthonormal bases $e_1, \ldots, e_n$ and $f_1, \ldots, f_m$.
+    \note{The numbers $\ip{T e_k, f_j}$ are the entries of the matrix of $T$ with respect to the orthonormal bases $e_1, \ldots, e_n$ and $f_1, \ldots, f_m$.
     These numbers depend on the bases, but $\tr(T^\ast T)$ does not depend on a choice of bases.
     Thus, this exercise shows that the sum of the squares of the absolute values of the matrix entries does not depend on which orthonormal bases are used.}
 \end{exercise}
@@ -235,7 +259,9 @@
     Apply 8.55 to $T^\ast T \in \lin{V}$.
     Then the definition of the adjoint and 6.30(b) in $W$ yield
     \[
-        \tr(T^\ast T) = \sum_{k=1}^n \ip{T^\ast T e_k, e_k} = \sum_{k=1}^n \norm{T e_k}^2 = \sum_{k=1}^n \sum_{j=1}^m |\ip{T e_k, f_j}|^2.
+        \tr(T^\ast T) = \sum_{k=1}^n \ip{T^\ast T e_k, e_k}
+        = \sum_{k=1}^n \norm{T e_k}^2
+        = \sum_{k=1}^n \sum_{j=1}^m |\ip{T e_k, f_j}|^2.
     \]
 \end{sol}
 
@@ -244,7 +270,7 @@
     \begin{subexercises}
         \item Prove that $\ip{S, T} = \tr(T^\ast S)$ defines an inner product on $\lin{V, W}$.
         \item Suppose $e_1, \ldots, e_n$ is an orthonormal basis of $V$ and $f_1, \ldots, f_m$ is an orthonormal basis of $W$.
-        Show that the inner product on $\lin{V, W}$ from (a) is the same as the standard inner product on $\FF^{mn}$, where we identify each element of $\lin{V, W}$ with its matrix (with respect to the bases just mentioned) and then with an element of $\FF^{mn}$.
+        Show that the inner product on $\lin{V, W}$ from (a) is the same as the standard inner product on $\FF^{m n}$, where we identify each element of $\lin{V, W}$ with its matrix (with respect to the bases just mentioned) and then with an element of $\FF^{m n}$.
     \end{subexercises}
 
     \note{\textbf{Caution:} The norm of a linear map $T \in \lin{V, W}$ as defined by 7.86 is not the same as the norm that comes from the inner product in (a) above.
@@ -255,22 +281,23 @@
 \begin{sol}
     Let $n = \dim V$ and $m = \dim W$.
     By 6.35, there exist orthonormal bases $e_1, \ldots, e_n$ of $V$ and $f_1, \ldots, f_m$ of $W$.
-    Define the map $\phi \colon \lin{V, W} \to \FF^{mn}$ by mapping $T$ to $\MMM(T, (e_1, \ldots, e_n), (f_1, \ldots, f_m))$ as a vector in $\FF^{mn}$, where the entries are listed column by column.
+    Define the map $\phi \colon \lin{V, W} \to \FF^{m n}$ by mapping $T$ to $\MMM(T, (e_1, \ldots, e_n), (f_1, \ldots, f_m))$ as a vector in $\FF^{m n}$, where the entries are listed column by column.
     3.71 gives that $\phi$ is linear and injective.
     By 3.43 and 7.9, $\MMM(T^\ast S) = \MMM(T)^\ast \MMM(S)$ with respect to the fixed orthonormal bases, so
     \[
-        \tr(T^\ast S) = \sum_{k=1}^n \sum_{j=1}^m \MMM(S)_{j, k} \overline{\MMM(T)_{j, k}} = \ip{\phi(S), \phi(T)},
+        \tr(T^\ast S) = \sum_{k=1}^n \sum_{j=1}^m \MMM(S)_{j, k} \overline{\MMM(T)_{j, k}}
+        = \ip{\phi(S), \phi(T)},
     \]
-    where the right-hand side is the Euclidean inner product on $\FF^{mn}$.
+    where the right-hand side is the Euclidean inner product on $\FF^{m n}$.
     \begin{subexercises}
-        \item Note that positivity, additivity, homogeneity in the first slot, and conjugate symmetry of the inner product on $\lin{V, W}$ follow from the corresponding properties of the Euclidean inner product on $\FF^{mn}$ via the map $\phi$.
+        \item Note that positivity, additivity, homogeneity in the first slot, and conjugate symmetry of the inner product on $\lin{V, W}$ follow from the corresponding properties of the Euclidean inner product on $\FF^{m n}$ via the map $\phi$.
         To see definiteness, note that $\ip{0, 0} = 0$ and if $\ip{T, T} = 0$, then $\ip{\phi(T), \phi(T)} = 0$, which implies $\phi(T) = 0$, and hence $T = 0$ by injectivity of $\phi$.
-        \item This is exactly the identity computed in the display above, which shows that the inner product on $\lin{V, W}$ corresponds to the Euclidean inner product on $\FF^{mn}$ under the map $\phi$. \qedhere
+        \item This is exactly the identity computed in the display above, which shows that the inner product on $\lin{V, W}$ corresponds to the Euclidean inner product on $\FF^{m n}$ under the map $\phi$. \qedhere
     \end{subexercises}
 \end{sol}
 
 \begin{exercise}{8d13}
-    Find $S, T \in \lin{\PPP(\FF)}$ such that $ST - TS = I$.
+    Find $S, T \in \lin{\PPP(\FF)}$ such that $S T - T S = I$.
 
     \hint{Make an appropriate modification of the operators in Example 3.9.}
 
@@ -280,7 +307,7 @@
 \begin{sol}
     Let $S, T \in \lin{\PPP(\FF)}$ be defined by $S f = f'$ and $T f = z f$ for all $f \in \PPP(\FF)$.
     Each $f$ is a linear combination of monomials $z^k$, so it suffices to check the identity on $f = z^k$ for each $k \geq 0$.
-    We have $ST z^k = S(z^{k+1}) = (k+1) z^k$ for $k \geq 0$.
-    Also, $TS z^k = T(k z^{k-1}) = k z^k$ holds for $k \geq 1$, and for $k = 0$, $TS z^0 = T(S z^0) = T(0) = 0$.
-    Therefore, for all $k \geq 0$, we have $(ST - TS) z^k = z^k$, which shows that $ST - TS = I$ on $\PPP(\FF)$.
+    We have $S T z^k = S(z^{k+1}) = (k+1) z^k$ for $k \geq 0$.
+    Also, $T S z^k = T(k z^{k-1}) = k z^k$ holds for $k \geq 1$, and for $k = 0$, $T S z^0 = T(S z^0) = T(0) = 0$.
+    Therefore, for all $k \geq 0$, we have $(S T - T S) z^k = z^k$, which shows that $S T - T S = I$ on $\PPP(\FF)$.
 \end{sol}

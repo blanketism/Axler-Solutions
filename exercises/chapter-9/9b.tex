@@ -35,7 +35,8 @@
     By 3.114, we may write each $u_\ell$ as $u_\ell = \sum_{t=1}^n \phi_t(u_\ell) v_t$ for $\ell = 1, \ldots, m$.
     Using the multilinearity of $\beta$ and the fact that $\phi_{t_1}(u_1) \cdots \phi_{t_m}(u_m) = \beta_{t_1, \ldots, t_m}(u_1, \ldots, u_m)$, we have
     \[
-        \beta(u_1, \ldots, u_m) = \sum_{t_1, \ldots, t_m = 1}^n \phi_{t_1}(u_1) \cdots \phi_{t_m}(u_m) \beta(v_{t_1}, \ldots, v_{t_m}) = \sum_{t_1, \ldots, t_m = 1}^n \beta_{t_1, \ldots, t_m}(u_1, \ldots, u_m) \beta(v_{t_1}, \ldots, v_{t_m}).
+        \beta(u_1, \ldots, u_m) = \sum_{t_1, \ldots, t_m = 1}^n \phi_{t_1}(u_1) \cdots \phi_{t_m}(u_m) \beta(v_{t_1}, \ldots, v_{t_m})
+        = \sum_{t_1, \ldots, t_m = 1}^n \beta_{t_1, \ldots, t_m}(u_1, \ldots, u_m) \beta(v_{t_1}, \ldots, v_{t_m}).
     \]
     Since $u_1, \ldots, u_m$ were arbitrary, this shows that
     \[
@@ -59,9 +60,12 @@
     Let $x, y, z \in \FF^n$ be arbitrary with $x = (x_1, \ldots, x_n)$, $y = (y_1, \ldots, y_n)$, and $z = (z_1, \ldots, z_n)$.
     Then
     \begin{align*}
-        \alpha(x, x, z) &= x_1 x_2 z_3 - x_2 x_1 z_3 - x_3 x_2 z_1 - x_1 x_3 z_2 + x_3 x_1 z_2 + x_2 x_3 z_1 = 0 \\
-        \alpha(x, y, x) &= x_1 y_2 x_3 - x_2 y_1 x_3 - x_3 y_2 x_1 - x_1 y_3 x_2 + x_3 y_1 x_2 + x_2 y_3 x_1 = 0 \\
-        \alpha(x, y, y) &= x_1 y_2 y_3 - x_2 y_1 y_3 - x_3 y_2 y_1 - x_1 y_3 y_2 + x_3 y_1 y_2 + x_2 y_3 y_1 = 0.
+        \alpha(x, x, z) &= x_1 x_2 z_3 - x_2 x_1 z_3 - x_3 x_2 z_1 - x_1 x_3 z_2 + x_3 x_1 z_2 + x_2 x_3 z_1
+        = 0 \\
+        \alpha(x, y, x) &= x_1 y_2 x_3 - x_2 y_1 x_3 - x_3 y_2 x_1 - x_1 y_3 x_2 + x_3 y_1 x_2 + x_2 y_3 x_1
+        = 0 \\
+        \alpha(x, y, y) &= x_1 y_2 y_3 - x_2 y_1 y_3 - x_3 y_2 y_1 - x_1 y_3 y_2 + x_3 y_1 y_2 + x_2 y_3 y_1
+        = 0.
     \end{align*}
     Hence, $\alpha$ is alternating.
 \end{sol}
@@ -78,7 +82,8 @@
     By hypothesis, $\alpha(\ldots, u, u, \ldots) = 0$ and $\alpha(\ldots, w, w, \ldots) = 0$, where the repeated entries are in the $j$th and $(j+1)$th slots.
     Expanding $\alpha(\ldots, u + w, u + w, \ldots)$ by linearity in the $j$th and $(j+1)$th slots, we get
     \[
-        0 = \alpha(\ldots, u + w, u + w, \ldots) = \alpha(\ldots, u, w, \ldots) + \alpha(\ldots, w, u, \ldots),
+        0 = \alpha(\ldots, u + w, u + w, \ldots)
+        = \alpha(\ldots, u, w, \ldots) + \alpha(\ldots, w, u, \ldots),
     \]
     which shows that $\alpha(\ldots, u, w, \ldots) = -\alpha(\ldots, w, u, \ldots)$.
 
@@ -126,7 +131,9 @@
     Because $v_\ell = v_k$, the lists $(v_{j_1}, \ldots, v_{j_m})$ and $(v_{j_1'}, \ldots, v_{j_m'})$ are equal.
     Then
     \[
-        \alpha(v_1, \ldots, v_m) = \sum_{\sigma \in \perm m} \sign(\sigma') \beta(v_{j_1'}, \ldots, v_{j_m'}) = \sum_{\sigma \in \perm m} -\sign(\sigma) \beta(v_{j_1}, \ldots, v_{j_m}) = -\alpha(v_1, \ldots, v_m).
+        \alpha(v_1, \ldots, v_m) = \sum_{\sigma \in \perm m} \sign(\sigma') \beta(v_{j_1'}, \ldots, v_{j_m'})
+        = \sum_{\sigma \in \perm m} -\sign(\sigma) \beta(v_{j_1}, \ldots, v_{j_m})
+        = -\alpha(v_1, \ldots, v_m).
     \]
     Hence, $\alpha(v_1, \ldots, v_m) = 0$ whenever $v_\ell = v_k$ for some $\ell \neq k$, so $\alpha$ is alternating.
 \end{sol}
@@ -152,7 +159,9 @@
     Since the $k_p$ are distinct, this map is injective, and because $\perm m$ is finite, it is a bijection.
     By reindexing the sum using this bijection, we have
     \[
-        \alpha(u_1, \ldots, u_m) = \sum_{(j_1, \ldots, j_m) \in \perm m} \beta(u_{j_1}, \ldots, u_{j_m}) = \sum_{(j_1, \ldots, j_m) \in \perm m} \beta(v_{k_{j_1}}, \ldots, v_{k_{j_m}}) = \alpha(v_1, \ldots, v_m),
+        \alpha(u_1, \ldots, u_m) = \sum_{(j_1, \ldots, j_m) \in \perm m} \beta(u_{j_1}, \ldots, u_{j_m})
+        = \sum_{(j_1, \ldots, j_m) \in \perm m} \beta(v_{k_{j_1}}, \ldots, v_{k_{j_m}})
+        = \alpha(v_1, \ldots, v_m),
     \]
     which gives the desired equality.
 \end{sol}
@@ -169,7 +178,7 @@
         \alpha(x, y) = x_1 y_2 - x_2 y_1.
     \]
     With $y$ fixed, $\alpha(x, y)$ is a linear function of $x$, and with $x$ fixed, $\alpha(x, y)$ is a linear function of $y$, so $\alpha$ is bilinear.
-    Moreover, $\alpha(x, x) = x_1x_2 - x_2x_1 = 0$ for all $x \in \RR^3$, so $\alpha$ is alternating.
+    Moreover, $\alpha(x, x) = x_1 x_2 - x_2 x_1 = 0$ for all $x \in \RR^3$, so $\alpha$ is alternating.
     Because $\alpha(e_1, e_2) = 1\cdot 1 - 0\cdot 0 = 1 \neq 0$, we see that $\alpha$ is nonzero.
     Finally, $v_1 = e_1$ and $v_2 = e_3$ form a linearly independent list in $\RR^3$, and $\alpha(v_1, v_2) = \alpha(e_1, e_3) = 0$.
 \end{sol}

@@ -5,7 +5,7 @@
 \begin{exercise}{9a1}
     Prove that if $\beta$ is a bilinear form on $\FF$, then there exists $c \in \FF$ such that
     \[
-        \beta(x, y) = cxy
+        \beta(x, y) = c x y
     \]
     for all $x, y \in \FF$.
 \end{exercise}
@@ -14,7 +14,9 @@
     Let $c = \beta(1, 1)$.
     Then for all $x, y \in \FF$, homogeneity in the first and second slots gives
     \[
-        \beta(x, y) = \beta(x \cdot 1, y \cdot 1) = xy \beta(1, 1) = cxy. \qedhere
+        \beta(x, y) = \beta(x \cdot 1, y \cdot 1)
+        = x y \beta(1, 1)
+        = c x y. \qedhere
     \]
 \end{sol}
 
@@ -36,7 +38,8 @@
     For each $k = 1, \ldots, n$, define $\tau_k \in V'$ by $\tau_k(v) = \beta(v_k, v)$.
     Then for any $v \in V$,
     \[
-        \beta(u, v) = \sum_{k=1}^n \phi_k(u) \beta(v_k, v) = \sum_{k=1}^n \phi_k(u) \tau_k(v). \qedhere
+        \beta(u, v) = \sum_{k=1}^n \phi_k(u) \beta(v_k, v)
+        = \sum_{k=1}^n \phi_k(u) \tau_k(v). \qedhere
     \]
 \end{sol}
 
@@ -55,7 +58,7 @@
     Suppose $V$ is a real inner product space and $\beta$ is a bilinear form on $V$.
     Show that there exists a unique operator $T \in \lin{V}$ such that
     \[
-        \beta(u, v) = \ip{u, Tv}
+        \beta(u, v) = \ip{u, T v}
     \]
     for all $u, v \in V$.
 
@@ -69,7 +72,8 @@
     By linearity of $\beta$ in the first slot, $\Psi(v) \in V'$.
     Moreover, for any $\lambda, \mu \in \RR$ and $v, w \in V$, we have
     \[
-        \Psi(\lambda v + \mu w)(u) = \beta(u, \lambda v + \mu w) = \lambda \Psi(v)(u) + \mu \Psi(w)(u)
+        \Psi(\lambda v + \mu w)(u) = \beta(u, \lambda v + \mu w)
+        = \lambda \Psi(v)(u) + \mu \Psi(w)(u)
     \]
     for all $u \in V$, so $\Psi \in \lin{V, V'}$.
     For any $S \in \lin{V}$, we have
@@ -78,11 +82,11 @@
         &\iff \Psi = \Phi S \\
         &\iff S = \Phi\inv \Psi.
     \end{align*}
-    Thus, the operator $T = \Phi\inv \Psi$ satisfies $\beta(u, v) = \ip{u, Tv}$ for all $u, v \in V$, and it is unique.
+    Thus, the operator $T = \Phi\inv \Psi$ satisfies $\beta(u, v) = \ip{u, T v}$ for all $u, v \in V$, and it is unique.
 \end{sol}
 
 \begin{exercise}{9a5}
-    Suppose $\beta$ is a bilinear form on a real inner product space $V$ and $T$ is the unique operator on $V$ such that $\beta(u, v) = \ip{u, Tv}$ for all $u, v \in V$ (see \exref{9a4}).
+    Suppose $\beta$ is a bilinear form on a real inner product space $V$ and $T$ is the unique operator on $V$ such that $\beta(u, v) = \ip{u, T v}$ for all $u, v \in V$ (see \exref{9a4}).
     Show that $\beta$ is an inner product on $V$ if and only if $T$ is an invertible positive operator on $V$.
 \end{exercise}
 
@@ -90,7 +94,9 @@
     Let $\ip{\cdot, \cdot}_T$ be defined as in \exref{7c23}.
     Since $\FF = \RR$, for all $u, v \in V$, we have
     \[
-        \ip{u, v}_T = \ip{T u, v} = \ip{v, T u} = \beta(v, u),
+        \ip{u, v}_T = \ip{T u, v}
+        = \ip{v, T u}
+        = \beta(v, u),
     \]
     so $\ip{\cdot, \cdot}_T$ is $\beta$ with swapped arguments.
     Then $\beta$ is an inner product if and only if $\ip{\cdot, \cdot}_T$ is an inner product, which holds if and only if $T$ is an invertible positive operator, where the second equivalence follows from \exref{7c23}(a).
@@ -109,7 +115,7 @@
     Consider $V = \FF^2$ and let $e_1, e_2$ be the standard basis of $V$.
     Define $\rho \colon V \times V \to \FF$ by
     \[
-        \rho(a e_1 + b e_2, c e_1 + d e_2) = ad + bc.
+        \rho(a e_1 + b e_2, c e_1 + d e_2) = a d + b c.
     \]
     Then $\rho$ is symmetric and bilinear.
     However, $\rho(e_1, e_1) = \rho(e_2, e_2) = 0$, but $\rho(e_1 + e_2, e_1 + e_2) = 2 \neq 0$.
@@ -151,11 +157,15 @@
     Counting the elements of $\EEE$, we have $n$ matrices of the form $E_{j,j}$ and $\frac{n(n-1)}{2}$ matrices of the form $E_{j,k} + E_{k,j}$ with $j < k$.
     Hence,
     \[
-        \dim \SSS = n + \frac{n(n-1)}{2} = \frac{n(n+1)}{2} = \dim V\mlnsym{2}.
+        \dim \SSS = n + \frac{n(n-1)}{2}
+        = \frac{n(n+1)}{2}
+        = \dim V\mlnsym{2}.
     \]
     Finally, 9.5 gives that $\dim V\mlnset{2} = n^2$ and 9.17 gives that $V\mlnset{2} = V\mlnsym{2} \oplus V\mlnalt{2}$, so by 3.94,
     \[
-        \dim V\mlnalt{2} = \dim V\mlnset{2} - \dim V\mlnsym{2} = n^2 - \frac{n(n+1)}{2} = \frac{n(n-1)}{2}. \qedhere
+        \dim V\mlnalt{2} = \dim V\mlnset{2} - \dim V\mlnsym{2}
+        = n^2 - \frac{n(n+1)}{2}
+        = \frac{n(n-1)}{2}. \qedhere
     \]
 \end{sol}
 
@@ -163,7 +173,7 @@
     Suppose that $n$ is a positive integer and $V = \set{p \in \PPP_n(\RR) : p(0) = p(1)}$.
     Define $\alpha \colon V \times V \to \RR$ by
     \[
-        \alpha(p, q) = \int_0^1 pq'.
+        \alpha(p, q) = \int_0^1 p q'.
     \]
     Show that $\alpha$ is an alternating bilinear form on $V$.
 \end{exercise}
@@ -173,7 +183,10 @@
     Similarly, for fixed $p \in V$, the map $q \mapsto \alpha(p, q)$ is linear because differentiation and the integral are linear, and thus $\alpha$ is bilinear.
     Finally, for any $r \in V$, we have
     \[
-        \alpha(r, r) = \int_0^1 r r' = \frac{1}{2} \int_0^1 (r^2)' = \frac{1}{2} (r(1)^2 - r(0)^2) = 0,
+        \alpha(r, r) = \int_0^1 r r'
+        = \frac{1}{2} \int_0^1 (r^2)'
+        = \frac{1}{2} (r(1)^2 - r(0)^2)
+        = 0,
     \]
     since $r(0) = r(1)$.
     Hence, $\alpha$ is alternating.
@@ -182,11 +195,12 @@
 \begin{exercise}{9a10}
     Suppose that $n$ is a positive integer and
     \[
-        V = \set{p \in \PPP_n(\RR) : p(0) = p(1) \text{ and } p'(0) = p'(1)}.
+        V = \set{p \in \PPP_n(\RR) : p(0) = p(1) \text{ and } p'(0)
+        = p'(1)}.
     \]
     Define $\rho \colon V \times V \to \RR$ by
     \[
-        \rho(p, q) = \int_0^1 pq''.
+        \rho(p, q) = \int_0^1 p q''.
     \]
     Show that $\rho$ is a symmetric bilinear form on $V$.
 \end{exercise}
@@ -199,7 +213,9 @@
     Also, $\rho$ is linear in $q$ since $q \mapsto q'$ is linear and $\alpha$ is linear in its second slot.
     Finally, for any $p, q \in V$, 9.16 gives
     \[
-        \rho(p, q) = \alpha(p, q') = -\alpha(q', p) = -\int_0^1 q' p',
+        \rho(p, q) = \alpha(p, q')
+        = -\alpha(q', p)
+        = -\int_0^1 q' p',
     \]
     and swapping $p$ and $q$ results in the same expression, so $\rho$ is symmetric.
 \end{sol}

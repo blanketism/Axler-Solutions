@@ -15,7 +15,9 @@
     Since all the eigenvalues $\lambda_i$ are real, we have $\bar{\lambda_i} = \lambda_i$ for all $i$.
     Hence,
     \[
-        T e_i = \lambda_i e_i = \bar{\lambda_i} e_i = T^\ast e_i
+        T e_i = \lambda_i e_i
+        = \bar{\lambda_i} e_i
+        = T^\ast e_i
     \]
     for all $i = 1, \ldots, n$.
     Since $T$ and $T^\ast$ agree on a basis of $V$, we have $T = T^\ast$ by the linear map lemma.
@@ -31,7 +33,7 @@
     By the complex spectral theorem, $T$ is diagonalizable.
     By 5.55, $V$ is the direct sum of the eigenspaces of $T$.
     Since $T$ has exactly one eigenvalue $\lambda$, $V = E(\lambda, T)$.
-    Therefore, $Tv = \lambda v$ for all $v \in V$, which means $T = \lambda I$.
+    Therefore, $T v = \lambda v$ for all $v \in V$, which means $T = \lambda I$.
 \end{sol}
 
 \begin{exercise}{7b3}
@@ -48,12 +50,15 @@
     By 7.22, $E(1, T)$ is orthogonal to $E(0, T)$, so $\nul T \subseteq U^\perp$.
     Since any $v \in V$ can be uniquely written as $v = u + w$ with $u \in U$ and $w \in U^\perp$, we have
     \[
-        T v = T(u + w) = u + 0 = u = P_U v,
+        T v = T(u + w)
+        = u + 0
+        = u
+        = P_U v,
     \]
     which shows that $T = P_U$.
 
     \leftimp If $T = P_U$, then by \exref{7a20}, we know $P_U^2 = P_U$.
-    If $Tv = \lambda v$ for some $\lambda \in \CC$ and $v \neq 0$, then $\lambda^2v = \lambda v$.
+    If $T v = \lambda v$ for some $\lambda \in \CC$ and $v \neq 0$, then $\lambda^2 v = \lambda v$.
     This yields $\lambda^2 = \lambda$, so $\lambda \in \set{0, 1}$.
 \end{soliff}
 
@@ -63,8 +68,8 @@
 
 \begin{soliff}
     \rightimp Let $v \in V$ be an eigenvector of $T$ with eigenvalue $\lambda$.
-    From 7.21(e), we know that $Tv = \lambda v$ implies $T^\ast v = \bar\lambda v$.
-    If $T$ is skew, then $T = -T^\ast$, so $Tv = -T^\ast v = -\bar\lambda v$.
+    From 7.21(e), we know that $T v = \lambda v$ implies $T^\ast v = \bar\lambda v$.
+    If $T$ is skew, then $T = -T^\ast$, so $T v = -T^\ast v = -\bar\lambda v$.
     Therefore, $\lambda = -\bar\lambda$, which means $\lambda$ is purely imaginary.
 
     \leftimp Suppose all eigenvalues of $T$ are purely imaginary.
@@ -73,7 +78,9 @@
     Because each $\lambda_i$ is purely imaginary, we have $\bar{\lambda_i} = -\lambda_i$ for each $i$.
     Therefore,
     \[
-        T^\ast e_i = \bar\lambda_i e_i = -\lambda_i e_i = -T e_i
+        T^\ast e_i = \bar\lambda_i e_i
+        = -\lambda_i e_i
+        = -T e_i
     \]
     for all $i = 1, \ldots, n$.
     Since $T^\ast$ and $-T$ agree on the basis, $T^\ast = -T$ by the linear map lemma.
@@ -141,7 +148,8 @@
     By hypothesis, $e_k$ is an eigenvector of $T^\ast$, say $T^\ast e_k = \lambda e_k$.
     Since $\MMM(T^\ast) = A^\ast$, this gives
     \[
-        T^\ast e_k = \sum_{j=1}^n \bar{A_{k, j}} e_j = \lambda e_k,
+        T^\ast e_k = \sum_{j=1}^n \bar{A_{k, j}} e_j
+        = \lambda e_k,
     \]
     and the uniqueness of the representation with respect to $e_1, \ldots, e_n$ forces $\bar{A_{k, j}} = 0$ for all $j \neq k$.
     Thus, $A$ is diagonal, so $A$ and $A^\ast$ commute, and therefore $T T^\ast = T^\ast T$.
@@ -184,7 +192,12 @@
     Let $S \in \lin{V}$ be the operator defined by $S e_i = \mu_i e_i$ for all $i$.
     Then
     \[
-        S^2 e_i = S(\mu_i e_i) = \mu_i S e_i = \mu_i (\mu_i e_i) = \mu_i^2 e_i = \lambda_i e_i = T e_i
+        S^2 e_i = S(\mu_i e_i)
+        = \mu_i S e_i
+        = \mu_i (\mu_i e_i)
+        = \mu_i^2 e_i
+        = \lambda_i e_i
+        = T e_i
     \]
     for all $i$.
     Since $S^2$ and $T$ agree on a basis of $V$, we have $S^2 = T$.
@@ -204,7 +217,11 @@
     Let $S \in \lin{V}$ be the operator defined by $S e_i = \mu_i e_i$ for all $i$.
     Then
     \[
-        S^3 e_i = S^2(\mu_i e_i) = S(\mu_i^2 e_i) = \mu_i^3 e_i = \lambda_i e_i = T e_i
+        S^3 e_i = S^2(\mu_i e_i)
+        = S(\mu_i^2 e_i)
+        = \mu_i^3 e_i
+        = \lambda_i e_i
+        = T e_i
     \]
     for all $i$.
     Since $S^3$ and $T$ agree on a basis of $V$, we have $S^3 = T$.
@@ -284,15 +301,19 @@
     By 7.9, we know $\MMM(T^\ast) = \MMM(T)^\ast$, so $\MMM(T)$ commutes with $\MMM(T^\ast)$, which implies that $T$ is normal.
     By 3.43, for all $S, T \in \EEE$, we have
     \[
-        \MMM(ST) = \MMM(S)\MMM(T) = \MMM(T)\MMM(S) = \MMM(TS),
+        \MMM(S T) = \MMM(S)\MMM(T)
+        = \MMM(T)\MMM(S)
+        = \MMM(T S),
     \]
-    so $ST = TS$.
+    so $S T = T S$.
 
     \leftimp Taking $S = T$ in the hypothesis gives that each $T \in \EEE$ is normal.
     By \exref{7b12} (Fuglede's theorem), for all $S, T \in \EEE$, $S T^\ast = T^\ast S$.
     Then
     \[
-        S^\ast T^\ast = (T S)^\ast = (S T)^\ast = T^\ast S^\ast,
+        S^\ast T^\ast = (T S)^\ast
+        = (S T)^\ast
+        = T^\ast S^\ast,
     \]
     so $S^\ast$ and $T^\ast$ commute.
     Letting $\EEE^\ast = \set{T^\ast : T \in \EEE}$, we see that $\EEE \cup \EEE^\ast$ is a set of commuting operators.
@@ -305,7 +326,7 @@
 \begin{exercise}{7b17}
     Suppose $\FF = \RR$ and $\EEE \subseteq \lin{V}$.
     Prove that there is an orthonormal basis of $V$ with respect to which every element of $\EEE$ has a diagonal matrix if and only if $S$ and $T$ are commuting self-adjoint operators for all $S, T \in \EEE$.
-    
+
     \note{This exercise extends the real spectral theorem to the context of a collection of commuting self-adjoint operators.}
 \end{exercise}
 
@@ -315,7 +336,7 @@
     Moreover, 7.9 shows that $\MMM(T^\ast) = \MMM(T)^\ast = \MMM(T)$.
     Since the matrices are equal and over the same orthonormal basis, it follows that $T = T^\ast$, so $T$ is self-adjoint.
     Additionally, for any $S, T \in \EEE$, the matrices of $S$ and $T$ with respect to this orthonormal basis are diagonal, and diagonal matrices commute.
-    A similar argument from \exref{7b16} shows that $ST = TS$.
+    A similar argument from \exref{7b16} shows that $S T = T S$.
 
     \leftimp We proceed by strong induction on $\dim V = n$.
     If $n = 0$, the empty list is an orthonormal basis of $V$, and the statement holds trivially.
@@ -338,20 +359,26 @@
     To see this, let $v \in E(\lambda_i, T)$ and $S \in \EEE$.
     Then
     \[
-        T(Sv) = S(Tv) = S(\lambda_i v) = \lambda_i (Sv),
+        T(S v) = S(T v)
+        = S(\lambda_i v)
+        = \lambda_i (S v),
     \]
-    so $Sv \in E(\lambda_i, T)$.
+    so $S v \in E(\lambda_i, T)$.
     Hence, each eigenspace $E(\lambda_i, T)$ is invariant under every $S \in \EEE$.
 
     Now consider each eigenspace under the inner product inherited from $V$, and let $\EEE_i = \set{S|_{E(\lambda_i, T)} : S \in \EEE}$.
     For any $u, w \in E(\lambda_i, T)$,
     \[
-        \ip{S|_{E(\lambda_i, T)} u, w} = \ip{Su, w} = \ip{u, Sw} = \ip{u, S|_{E(\lambda_i, T)} w}
+        \ip{S|_{E(\lambda_i, T)} u, w} = \ip{S u, w}
+        = \ip{u, S w}
+        = \ip{u, S|_{E(\lambda_i, T)} w}
     \]
     so that each $S|_{E(\lambda_i, T)}$ is a self-adjoint operator on $E(\lambda_i, T)$.
     Furthermore, for any $S|_{E(\lambda_i, T)}, R|_{E(\lambda_i, T)} \in \EEE_i$, we have
     \[
-        S|_{E(\lambda_i, T)} R|_{E(\lambda_i, T)} = (SR)|_{E(\lambda_i, T)} = (RS)|_{E(\lambda_i, T)} = R|_{E(\lambda_i, T)} S|_{E(\lambda_i, T)},
+        S|_{E(\lambda_i, T)} R|_{E(\lambda_i, T)} = (S R)|_{E(\lambda_i, T)}
+        = (R S)|_{E(\lambda_i, T)}
+        = R|_{E(\lambda_i, T)} S|_{E(\lambda_i, T)},
     \]
     so $\EEE_i$ is a commuting family of self-adjoint operators on $E(\lambda_i, T)$.
     Then the induction hypothesis applies to $E(\lambda_i, T)$ and $\EEE_i$, so there exists an orthonormal basis of $E(\lambda_i, T)$ with respect to which every element of $\EEE_i$ has a diagonal matrix.
@@ -365,10 +392,10 @@
 \begin{exercise}{7b18}
     Give an example of a real inner product space $V$, an operator $T \in \lin{V}$, and real numbers $b, c$ with $b^2 < 4c$ such that
     \[
-        T^2 + bT + cI
+        T^2 + b T + c I
     \]
     is not invertible.
-    
+
     \note{This exercise shows that the hypothesis that $T$ is self-adjoint cannot be deleted in 7.26, even for real vector spaces.}
 \end{exercise}
 
@@ -382,9 +409,12 @@
         \end{pmatrix}
     \]
     so that $T^2 = -I$.
-    Now choose $b = 0$ and $c = 1$. Then $b^2 = 0 < 4c = 4$, and
+    Now choose $b = 0$ and $c = 1$.
+    Then $b^2 = 0 < 4c = 4$, and
     \[
-        T^2 + bT + cI = T^2 + I = -I + I = 0,
+        T^2 + b T + c I = T^2 + I
+        = -I + I
+        = 0,
     \]
     which is not invertible.
 \end{sol}
@@ -401,13 +431,16 @@
 \begin{solenum}
     \item For any $u \in U$ and $w \in U^\perp$, we have
     \[
-        \ip{T w, u} = \ip{w, T u} = 0
+        \ip{T w, u} = \ip{w, T u}
+        = 0
     \]
     since $T u \in U$.
     Hence, $T w \in U^\perp$.
     \item For any $u_1, u_2 \in U$, we have
     \[
-        \ip{T|_U u_1, u_2} = \ip{T u_1, u_2} = \ip{u_1, T u_2} = \ip{u_1, T|_U u_2}.
+        \ip{T|_U u_1, u_2} = \ip{T u_1, u_2}
+        = \ip{u_1, T u_2}
+        = \ip{u_1, T|_U u_2}.
     \]
     Hence, $T|_U$ is self-adjoint.
     \item Applying the same argument as in part (b) to $U^\perp$ gives the conclusion.
@@ -422,7 +455,7 @@
         \item Prove that $T|_U \in \lin{U}$ and $T|_{U^\perp} \in \lin{U^\perp}$ are normal operators.
     \end{subexercises}
     \note{This exercise can be used to give yet another proof of the complex spectral theorem. (Use induction on $\dim V$ and the result that $T$ has an eigenvector.)}
-    
+
     \remark{The ordering of the parts in this exercise is strange.
     The solution below will prove (b) first as (a) falls out naturally as a consequence.}
 \end{exercise}
@@ -433,7 +466,7 @@
     By definition of $P_U$, we have for all $v \in V$ that $P_U v = \sum_{i=1}^n \ip{v, e_i} e_i$.
     Moreover, the Pythagorean theorem gives $\norm{v}^2 = \norm{P_U v}^2 + \norm{v - P_U v}^2$.
     Hence, $\norm{v}^2 = \sum_{i=1}^n |\ip{v, e_i}|^2$ if and only if $v \in U$.
-    
+
     Now, for each $j = 1, \ldots, n$, the invariance of $U$ under $T$ gives $T e_j \in U$.
     Hence,
     \[
@@ -441,12 +474,16 @@
     \]
     By Bessel's inequality, we have for all $j = 1, \ldots, n$ that
     \[
-        \norm{T^\ast e_j}^2 \geq \sum_{i=1}^n |\ip{T^\ast e_j, e_i}|^2 = \sum_{i=1}^n |\ip{e_j, T e_i}|^2.
+        \norm{T^\ast e_j}^2 \geq \sum_{i=1}^n |\ip{T^\ast e_j, e_i}|^2
+        = \sum_{i=1}^n |\ip{e_j, T e_i}|^2.
     \]
     Since $T$ is normal, we have $\norm{T^\ast e_j} = \norm{T e_j}$ for each $j = 1, \ldots, n$.
     Summing over $j = 1, \ldots, n$ gives
     \[
-        \sum_{j=1}^n \norm{T e_j}^2 = \sum_{j=1}^n \norm{T^\ast e_j}^2 \geq \sum_{j=1}^n \sum_{i=1}^n |\ip{T^\ast e_j, e_i}|^2 = \sum_{i=1}^n \sum_{j=1}^n |\ip{e_j, T e_i}|^2 = \sum_{i=1}^n \norm{T e_i}^2,
+        \sum_{j=1}^n \norm{T e_j}^2 = \sum_{j=1}^n \norm{T^\ast e_j}^2
+        \geq \sum_{j=1}^n \sum_{i=1}^n |\ip{T^\ast e_j, e_i}|^2
+        = \sum_{i=1}^n \sum_{j=1}^n |\ip{e_j, T e_i}|^2
+        = \sum_{i=1}^n \norm{T e_i}^2,
     \]
     where $T e_i \in U$ by the invariance of $U$ under $T$.
     Since the first and last sums in the inequality are equal, equality must hold throughout.
@@ -454,7 +491,8 @@
     \[
         \sum_{j=1}^n \left(\norm{T^\ast e_j}^2 - \sum_{i=1}^n |\ip{T^\ast e_j, e_i}|^2\right) = 0.
     \]
-    By Bessel's inequality, each term in the sum is nonnegative. Hence, each term must be zero, and
+    By Bessel's inequality, each term in the sum is nonnegative.
+    Hence, each term must be zero, and
     \[
         \norm{T^\ast e_j}^2 - \sum_{i=1}^n |\ip{T^\ast e_j, e_i}|^2 = 0 \quad \text{for each } j = 1, \ldots, n.
     \]
@@ -466,13 +504,19 @@
     \item [(c)] By (b), we know $(T^\ast)|_U \in \lin{U}$.
     Then for all $x, y \in U$, we have
     \[
-        \ip{(T|_U)y, x} = \ip{T y, x} = \ip{y, T^\ast x} = \ip{y, (T^\ast)|_U x}.
+        \ip{(T|_U)y, x} = \ip{T y, x}
+        = \ip{y, T^\ast x}
+        = \ip{y, (T^\ast)|_U x}.
     \]
     Since the adjoint is unique, we conclude that $(T|_U)^\ast = (T^\ast)|_U$.
     \item [(d)] For any $u' \in U$, (b) gives $T^\ast u' \in U$.
     Using (c), we have
     \[
-        (T|_U)(T|_U)^\ast u' = T(T^\ast u') = (TT^\ast) u' = (T^\ast T) u' = T^\ast(T u') = (T|_U)^\ast (T|_U) u',
+        (T|_U)(T|_U)^\ast u' = T(T^\ast u')
+        = (T T^\ast) u'
+        = (T^\ast T) u'
+        = T^\ast(T u')
+        = (T|_U)^\ast (T|_U) u',
     \]
     showing normality of $T|_U$.
 
@@ -494,7 +538,9 @@
     For each $i \in \set{1, \ldots, n}$, we have $\lambda_i \in \set{2, 3}$.
     Then
     \[
-        (T^2 - 5T + 6I)e_i = (\lambda_i^2 - 5\lambda_i + 6)e_i = (\lambda_i - 2)(\lambda_i - 3)e_i = 0.
+        (T^2 - 5T + 6I)e_i = (\lambda_i^2 - 5\lambda_i + 6)e_i
+        = (\lambda_i - 2)(\lambda_i - 3)e_i
+        = 0.
     \]
     Since $T^2 - 5T + 6I$ evaluates to $0$ on each basis vector $e_i$, the conclusion follows.
 \end{sol}
@@ -516,7 +562,9 @@
     Since $T$ is upper-triangular with diagonal entries $2, 2, 3$, these are the eigenvalues of $T$. 
     However,
     \[
-        (T - 2I)(T - 3I)e_2 = (T - 2I)(e_1 - e_2) = -e_1 \neq 0. \qedhere
+        (T - 2I)(T - 3I)e_2 = (T - 2I)(e_1 - e_2)
+        = -e_1
+        \neq 0. \qedhere
     \]
 \end{sol}
 
@@ -524,7 +572,7 @@
     Suppose $T \in \lin{V}$ is self-adjoint, $\lambda \in \FF$, and $\ep > 0$.
     Suppose there exists $v \in V$ such that $\norm{v} = 1$ and
     \[
-        \norm{Tv - \lambda v} < \ep.
+        \norm{T v - \lambda v} < \ep.
     \]
     Prove that $T$ has an eigenvalue $\lambda'$ such that $|\lambda - \lambda'| < \ep$.
 
@@ -539,11 +587,12 @@
     Since the basis is orthonormal and $\norm{v} = 1$, we have $\sum_{i=1}^n |\alpha_i|^2 = 1$.
     Then
     \[
-        Tv - \lambda v = \sum_{i=1}^n \alpha_i \lambda_i e_i - \sum_{i=1}^n \alpha_i \lambda e_i = \sum_{i=1}^n \alpha_i (\lambda_i - \lambda) e_i.
+        T v - \lambda v = \sum_{i=1}^n \alpha_i \lambda_i e_i - \sum_{i=1}^n \alpha_i \lambda e_i
+        = \sum_{i=1}^n \alpha_i (\lambda_i - \lambda) e_i.
     \]
     By orthonormality of the basis, we have
     \[
-        \norm{Tv - \lambda v}^2 = \sum_{i=1}^n |\alpha_i|^2 |\lambda - \lambda_i|^2.
+        \norm{T v - \lambda v}^2 = \sum_{i=1}^n |\alpha_i|^2 |\lambda - \lambda_i|^2.
     \]
     Now, choose $k$ such that
     \[
@@ -552,7 +601,10 @@
     Let $\lambda' = \lambda_k$ so that $\lambda'$ is an eigenvalue of $T$.
     Since $|\lambda - \lambda'| = |\lambda - \lambda_k| \leq |\lambda - \lambda_i|$ for all $i$, we have
     \[
-        |\lambda - \lambda'|^2 = |\lambda - \lambda_k|^2 \sum_{i=1}^n |\alpha_i|^2 \leq \sum_{i=1}^n |\alpha_i|^2 |\lambda - \lambda_i|^2 = \norm{Tv - \lambda v}^2 < \ep^2.
+        |\lambda - \lambda'|^2 = |\lambda - \lambda_k|^2 \sum_{i=1}^n |\alpha_i|^2
+        \leq \sum_{i=1}^n |\alpha_i|^2 |\lambda - \lambda_i|^2
+        = \norm{T v - \lambda v}^2
+        < \ep^2.
     \]
     Taking square roots, we conclude that $|\lambda - \lambda'| < \ep$.
 \end{sol}
@@ -600,10 +652,10 @@
         By the real spectral theorem, $T$ has a diagonal matrix with respect to some orthonormal basis, hence $T$ is diagonalizable.
         \item \rightimp Suppose $T$ is diagonalizable.
         Then there exists a basis $v_1, \ldots, v_n$ of $U$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \ldots, \lambda_n$.
-        By definition, $Tv_i = \lambda_i v_i$ for each $i = 1, \ldots, n$.
+        By definition, $T v_i = \lambda_i v_i$ for each $i = 1, \ldots, n$.
         Let $A = \MMM(T, (v_1, \ldots, v_n))$ so that $A$ is a diagonal matrix with diagonal entries $\lambda_1, \ldots, \lambda_n$.
         It follows that $A^\ast$ is also a diagonal matrix with diagonal entries $\bar{\lambda_1}, \ldots, \bar{\lambda_n}$.
-        Since diagonal matrices commute, we have $AA^\ast = A^\ast A$.
+        Since diagonal matrices commute, we have $A A^\ast = A^\ast A$.
 
         \leftimp Suppose there is a basis $e_1'', \ldots, e_n''$ of $U$ such that the matrix of $T$ with respect to $e_1'', \ldots, e_n''$ commutes with its conjugate transpose.
         By the lemma, there exists an inner product on $U$ that makes the basis $e_1'', \ldots, e_n''$ orthonormal.
@@ -611,9 +663,13 @@
         By 7.9, $\MMM(T^\ast) = \MMM(T)^\ast$, and the hypothesis gives $\MMM(T)\MMM(T)^\ast = \MMM(T)^\ast \MMM(T)$.
         By 3.43, we have
         \[
-            \MMM(TT^\ast) = \MMM(T) \MMM(T^\ast) = \MMM(T) \MMM(T)^\ast = \MMM(T)^\ast \MMM(T) = \MMM(T^\ast) \MMM(T) = \MMM(T^\ast T),
+            \MMM(T T^\ast) = \MMM(T) \MMM(T^\ast)
+            = \MMM(T) \MMM(T)^\ast
+            = \MMM(T)^\ast \MMM(T)
+            = \MMM(T^\ast) \MMM(T)
+            = \MMM(T^\ast T),
         \]
-        so $TT^\ast = T^\ast T$, and hence $T$ is normal.
+        so $T T^\ast = T^\ast T$, and hence $T$ is normal.
         By the complex spectral theorem, $T$ has a diagonal matrix with respect to some orthonormal basis of $U$, hence $T$ is diagonalizable. \qedhere
     \end{subexercises}
 \end{sol}
@@ -637,7 +693,8 @@
     \]
     Then
     \[
-        Tv = \sum_{i=1}^n \ip{v, e_i} Te_i = \sum_{i=1}^n \ip{v, e_i} \lambda_i e_i.
+        T v = \sum_{i=1}^n \ip{v, e_i} T e_i
+        = \sum_{i=1}^n \ip{v, e_i} \lambda_i e_i.
     \]
     It follows that $\nul T = \spn(e_j : j \notin S)$, and $\range T = \spn(e_i : i \in S)$.
     If $k \notin S$, then $e_k$ is orthogonal to $\range T$, so $P_{\range T} e_k = 0$, and hence $T^\dagger e_k = 0$.

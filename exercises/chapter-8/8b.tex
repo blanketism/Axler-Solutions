@@ -29,7 +29,8 @@
     Moreover, $T\inv(T - \lambda I) = (T - \lambda I)T\inv = I - \lambda T\inv$.
     Then for all positive integers $k$,
     \[
-        \left(T\inv - \frac{1}{\lambda} I\right)^k = \left(-\frac{1}{\lambda} T\inv (T - \lambda I)\right)^k = \left(-\frac{1}{\lambda}\right)^k T^{-k} (T - \lambda I)^k.
+        \left(T\inv - \frac{1}{\lambda} I\right)^k = \left(-\frac{1}{\lambda} T\inv (T - \lambda I)\right)^k
+        = \left(-\frac{1}{\lambda}\right)^k T^{-k} (T - \lambda I)^k.
     \]
     Since $\lambda \neq 0$, the operator $(-\frac{1}{\lambda})^k T^{-k}$ is injective, and therefore $\nul(T\inv - \frac{1}{\lambda} I)^k = \nul(T - \lambda I)^k$.
     By 8.19, the result follows.
@@ -38,24 +39,26 @@
 \begin{exercise}{8b3}
     Suppose $T \in \lin{V}$.
     Suppose $S \in \lin{V}$ is invertible.
-    Prove that $T$ and $S\inv TS$ have the same eigenvalues with the same multiplicities.
+    Prove that $T$ and $S\inv T S$ have the same eigenvalues with the same multiplicities.
 \end{exercise}
 
 \begin{sol}
     Note that
     \[
-        (S\inv TS - \lambda I)^k = (S\inv (T - \lambda I) S)^k = S\inv (T - \lambda I)^k S.
+        (S\inv T S - \lambda I)^k = (S\inv (T - \lambda I) S)^k
+        = S\inv (T - \lambda I)^k S.
     \]
-    Because $S\inv$ is injective, $S\inv(T - \lambda I)^kSv = 0$ if and only if $(T - \lambda I)^kSv = 0$, and therefore $\nul(S\inv TS - \lambda I)^k = S\inv(\nul(T - \lambda I)^k)$ for all positive integers $k$.
-    For $k=1$, we have $E(\lambda, S\inv TS) = S\inv(E(\lambda, T))$.
-    Since $S\inv$ is injective, $E(\lambda, S\inv TS) \neq \set{0}$ if and only if $E(\lambda, T) \neq \set{0}$, so $T$ and $S\inv TS$ have the same eigenvalues.
-    Taking $k=\dim V$ and using 8.20 yields $G(\lambda, S\inv TS) = S\inv(G(\lambda, T))$.
-    Note that $S\inv|_{G(\lambda, T)} \in \lin{G(\lambda, T), V}$ is an injective linear map whose range is $G(\lambda, S\inv TS)$.
+    Because $S\inv$ is injective, $S\inv(T - \lambda I)^k S v = 0$ if and only if $(T - \lambda I)^k S v = 0$, and therefore $\nul(S\inv T S - \lambda I)^k = S\inv(\nul(T - \lambda I)^k)$ for all positive integers $k$.
+    For $k=1$, we have $E(\lambda, S\inv T S) = S\inv(E(\lambda, T))$.
+    Since $S\inv$ is injective, $E(\lambda, S\inv T S) \neq \set{0}$ if and only if $E(\lambda, T) \neq \set{0}$, so $T$ and $S\inv T S$ have the same eigenvalues.
+    Taking $k=\dim V$ and using 8.20 yields $G(\lambda, S\inv T S) = S\inv(G(\lambda, T))$.
+    Note that $S\inv|_{G(\lambda, T)} \in \lin{G(\lambda, T), V}$ is an injective linear map whose range is $G(\lambda, S\inv T S)$.
     By the fundamental theorem of linear maps,
     \[
-        \dim G(\lambda, T) = \dim \nul S\inv|_{G(\lambda, T)} + \dim \range S\inv|_{G(\lambda, T)} = \dim G(\lambda, S\inv TS),
+        \dim G(\lambda, T) = \dim \nul S\inv|_{G(\lambda, T)} + \dim \range S\inv|_{G(\lambda, T)}
+        = \dim G(\lambda, S\inv T S),
     \]
-    so each eigenvalue has the same multiplicity for $T$ as for $S\inv TS$.
+    so each eigenvalue has the same multiplicity for $T$ as for $S\inv T S$.
 \end{sol}
 
 \begin{exercise}{8b4}
@@ -68,7 +71,10 @@
     Because $\nul T^{n-2} \neq \nul T^{n-1}$, the contrapositive of 8.2 gives $\nul T^k \neq \nul T^{k+1}$ for all $k \leq n-2$.
     Then all the inclusions in the chain up to $\nul T^{n-1}$ in 8.1 must be strict:
     \[
-        \set{0} = \nul T^0 \subsetneq \nul T^1 \subsetneq \cdots \subsetneq \nul T^{n-1}.
+        \set{0} = \nul T^0
+        \subsetneq \nul T^1
+        \subsetneq \cdots
+        \subsetneq \nul T^{n-1}.
     \]
     Consequently, the dimension of each successive null space increases by at least one, so $\dim \nul T^{n-1} \geq n-1$.
     Because $\nul T \neq \set{0}$, 5.7 gives that $0$ is an eigenvalue of $T$.
@@ -76,7 +82,8 @@
     Let $0, \lambda_2, \ldots, \lambda_m$ be the distinct eigenvalues of $T$.
     By 8.12 and 1.45, $G(0, T) + G(\lambda_2, T) + \cdots + G(\lambda_m, T)$ is a direct sum, so by 3.94 and 2.37,
     \[
-        \dim G(0, T) + \dim G(\lambda_2, T) + \cdots + \dim G(\lambda_m, T) \leq \dim V = n.
+        \dim G(0, T) + \dim G(\lambda_2, T) + \cdots + \dim G(\lambda_m, T) \leq \dim V
+        = n.
     \]
     Since each dimension must be at least 1, $(n-1) + (m-1) \leq n$, so $m \leq 2$.
 \end{sol}
@@ -98,7 +105,8 @@
     Applying \exref{8a9} with $m=n-2$ yields $\range T^{n-2} = \range T^{n-1}$, so $\range T^{n-2} = \range T^n$ by \exref{8a7}.
     Therefore, 8.4 gives
     \[
-        V = \nul T^n \oplus \range T^n = \nul T^{n-2} \oplus \range T^{n-2}. \qedhere
+        V = \nul T^n \oplus \range T^n
+        = \nul T^{n-2} \oplus \range T^{n-2}. \qedhere
     \]
 \end{sol}
 
@@ -123,7 +131,7 @@
     By 5.31, $r$ also divides $p$.
     If $m > k$, then $(z - \lambda)^{m-k}$ would divide $q$, contradicting $q(\lambda) \neq 0$.
     Therefore, $m \leq k$.
-    
+
     \leftineq Note that $\nul(T - \lambda I) \subseteq G$ and $G \cap U = \set{0}$, so $(T - \lambda I)|_U$ is injective.
     For any $u \in U$, we have $(T - \lambda I)^k q(T) u = 0$, where $q(T) u \in U$.
     By injectivity, this implies $q(T) u = 0$.
@@ -182,7 +190,7 @@
 
 \begin{exercise}{8b9}
     Suppose $\FF = \CC$ and $T \in \lin{V}$.
-    Prove that there exist $D, N \in \lin{V}$ such that $T = D + N$, the operator $D$ is diagonalizable, $N$ is nilpotent, and $DN = ND$.
+    Prove that there exist $D, N \in \lin{V}$ such that $T = D + N$, the operator $D$ is diagonalizable, $N$ is nilpotent, and $D N = N D$.
 \end{exercise}
 
 \begin{sol}
@@ -198,8 +206,8 @@
     Then $N u = (T - D) u = T u - \lambda_k u \in G_k$.
     It follows that $N^n u = (T - \lambda_k I)^n u = 0$ by 8.20, so $N^n = 0$ on each $G_k$.
     Moreover, $T u \in G_k$, so $D T u = \lambda_k T u = T (\lambda_k u) = T D u$, which gives $D T = T D$ on each $G_k$.
-    This gives $DN = D(T - D) = DT - D^2 = TD - D^2 = (T - D)D = ND$ on each $G_k$.
-    Since $V$ is the direct sum of the $G_k$, it follows that $N$ is nilpotent and $DN = ND$ on $V$.
+    This gives $D N = D(T - D) = D T - D^2 = T D - D^2 = (T - D)D = N D$ on each $G_k$.
+    Since $V$ is the direct sum of the $G_k$, it follows that $N$ is nilpotent and $D N = N D$ on $V$.
 \end{sol}
 
 \begin{exercise}{8b10}
@@ -207,7 +215,7 @@
     Let $\lambda_1, \ldots, \lambda_n$ be the eigenvalues of $T$, each included as many times as its multiplicity.
     Prove that
     \[
-        |\lambda_1|^2 + \cdots + |\lambda_n|^2 \leq \norm{Te_1}^2 + \cdots + \norm{Te_n}^2.
+        |\lambda_1|^2 + \cdots + |\lambda_n|^2 \leq \norm{T e_1}^2 + \cdots + \norm{T e_n}^2.
     \]
 
     \note{See the comment after \exref{7a5}.}
@@ -218,12 +226,15 @@
     By 5.41, 8.31, and 8.25, the diagonal entries $A_{1, 1}, \ldots, A_{n, n}$ are the eigenvalues $\lambda_1, \ldots, \lambda_n$ of $T$ rearranged in some order.
     Observe that $T f_k = \sum_{j \leq k} A_{j, k} f_j$ for each $k$, so
     \[
-        \norm{T f_k}^2 = \sum_{j \leq k} |A_{j, k}|^2 \geq |A_{k, k}|^2
+        \norm{T f_k}^2 = \sum_{j \leq k} |A_{j, k}|^2
+        \geq |A_{k, k}|^2
     \]
     by 6.24.
     By \exref{7a5} applied to both bases $e_1, \ldots, e_n$ and $f_1, \ldots, f_n$, we have
     \[
-        \sum_{m=1}^n \norm{T e_m}^2 = \sum_{m=1}^n \norm{T f_m}^2 \geq \sum_{m=1}^n |A_{m, m}|^2 = \sum_{m=1}^n |\lambda_m|^2. \qedhere
+        \sum_{m=1}^n \norm{T e_m}^2 = \sum_{m=1}^n \norm{T f_m}^2
+        \geq \sum_{m=1}^n |A_{m, m}|^2
+        = \sum_{m=1}^n |\lambda_m|^2. \qedhere
     \]
 \end{sol}
 
@@ -340,7 +351,7 @@
     Let $d = \dim V$.
     By induction, $P^d = P$, so $V = \nul P^d \oplus \range P^d = \nul P \oplus \range P$ by 8.4.
     Choose a basis of $V$ consisting of a basis of $\nul P$ followed by a basis of $\range P$.
-    For any $u \in \range P$, there exists some $w \in V$ such that $Pw = u$.
+    For any $u \in \range P$, there exists some $w \in V$ such that $P w = u$.
     Then $P u = P(P w) = P^2 w = P w = u$, and hence the matrix of $P$ with respect to this basis is diagonal with $m$ zeros followed by $n$ ones.
     By 5.41, the eigenvalues of $P$ are the diagonal entries, and the multiplicity of each eigenvalue is the number of times it appears on the diagonal by 8.31.
     Hence, the characteristic polynomial of $P$ is $z^m (z - 1)^n$.
@@ -373,7 +384,7 @@
     By \exref{8b6}, $a = b$.
     Applying \exref{8a9} to $S$ gives $c = d$.
     We close the proof by showing $b = c$.
-    
+
     \rightineq By 8.1 and 8.2, $G \subseteq \nul S^n \subseteq \nul S^{c+n} = \nul S^c$, so $b \leq c$.
 
     \leftineq By 8.1, $G \subseteq \nul S^b \subseteq \nul S^{b+1} \subseteq G$, so $c \leq b$.
@@ -413,7 +424,8 @@
     Moreover, $\spn(v_{k, 1}, \ldots, v_{k, j}) \subseteq \spn(v_{1, 1}, \ldots, v_{1, n_1}, \ldots, v_{k, 1}, \ldots, v_{k, j})$, so $\MMM(T, \BBB)$ is upper triangular by 5.39(c), where the diagonal entries are precisely the $d_{k, j}$.
     By 5.41, 8.31, and 8.26 applied to $T$ and $T|_{V_k}$ for each $k$, we obtain
     \[
-        q = \prod_{k=1}^m \prod_{j=1}^{n_k} (z - d_{k, j}) = \prod_{k=1}^m p_k. \qedhere
+        q = \prod_{k=1}^m \prod_{j=1}^{n_k} (z - d_{k, j})
+        = \prod_{k=1}^m p_k. \qedhere
     \]
 \end{sol}
 
@@ -443,7 +455,8 @@
         T v_{k, j} = 
         \begin{cases}
             \lambda_k v_{k, j} + v_{k, j-1}, & \text{for } j = 2, \ldots, \ell_k, \\
-            \lambda_k v_{k, j}, & \text{for } j = 1 \text{ and } j = \ell_k + 1, \ldots, m_k.
+            \lambda_k v_{k, j}, & \text{for } j = 1 \text{ and } j
+            = \ell_k + 1, \ldots, m_k.
         \end{cases}
     \]
     Observe that the matrix of $T$ with respect to the standard basis is upper triangular, where $\lambda_k$ appears on the diagonal $m_k$ times for each $k$.
@@ -472,9 +485,9 @@
         \end{pmatrix},
     \]
     where $A_k$ and $B_k$ are square matrices of the same size for each $k = 1, \ldots, m$.
-    Show that $AB$ is a block diagonal matrix of the form
+    Show that $A B$ is a block diagonal matrix of the form
     \[
-        AB = \begin{pmatrix}
+        A B = \begin{pmatrix}
             A_1 B_1 & & 0 \\
             & \ddots & \\
             0 & & A_m B_m
@@ -488,23 +501,24 @@
     Then the $k$th block matrix has indices $i, j$ with $N_k + 1 \leq i, j \leq N_k + n_k$.
     Fix $\ell$ and $s$ with $1 \leq s \leq n_\ell$, and consider the $(N_\ell + s)$th column of $B$.
     The $(N_\ell + s)$th column of $B$ has zeros outside the $\ell$th block and equals the $s$th column of $B_\ell$ within the $\ell$th block.
-    By 3.48 and 3.50, the $(N_\ell + s)$th column of $AB$ is
+    By 3.48 and 3.50, the $(N_\ell + s)$th column of $A B$ is
     \[
         \sum_{t=1}^{n_\ell} (B_\ell)_{t, s} A_{\cdot, N_\ell + t}.
     \]
     Since $A$ is block diagonal, every column $A_{\cdot, N_\ell + t}$ has zeros outside the rows $N_\ell + 1 \leq i \leq N_\ell + n_\ell$, and equals $(A_\ell)_{\cdot, t}$ within those rows.
-    Then the $(N_\ell + s)$th column of $AB$ is zero outside the $\ell$th block and equals
+    Then the $(N_\ell + s)$th column of $A B$ is zero outside the $\ell$th block and equals
     \[
-        \sum_{t=1}^{n_\ell} (B_\ell)_{t, s} (A_\ell)_{\cdot, t} = A_\ell (B_\ell)_{\cdot, s} = (A_\ell B_\ell)_{\cdot, s}
+        \sum_{t=1}^{n_\ell} (B_\ell)_{t, s} (A_\ell)_{\cdot, t} = A_\ell (B_\ell)_{\cdot, s}
+        = (A_\ell B_\ell)_{\cdot, s}
     \]
     by 3.48 and 3.50.
-    Since this holds for any column of any block, we conclude that $AB$ is block diagonal with blocks $A_k B_k$.
+    Since this holds for any column of any block, we conclude that $A B$ is block diagonal with blocks $A_k B_k$.
 \end{sol}
 
 \begin{exercise}{8b23}
     Suppose $\FF = \RR$, $T \in \lin{V}$, and $\lambda \in \CC$.
     \begin{subexercises}
-        \item Show that $u + iv \in G(\lambda, T_{\CC})$ if and only if $u - iv \in G(\bar{\lambda}, T_{\CC})$.
+        \item Show that $u + i v \in G(\lambda, T_{\CC})$ if and only if $u - i v \in G(\bar{\lambda}, T_{\CC})$.
         \item Show that the multiplicity of $\lambda$ as an eigenvalue of $T_{\CC}$ equals the multiplicity of $\bar{\lambda}$ as an eigenvalue of $T_{\CC}$.
         \item Use (b) and the result about the sum of the multiplicities (8.25) to show that if $\dim V$ is an odd number, then $T_{\CC}$ has a real eigenvalue.
         \item Use (c) and the result about real eigenvalues of $T_{\CC}$ (\exref{5a17}) to show that if $\dim V$ is an odd number, then $T$ has an eigenvalue (thus giving an alternative proof of 5.34).
@@ -514,35 +528,40 @@
 \end{exercise}
 
 \begin{sol}
-    Define $C \colon V_{\CC} \to V_{\CC}$ by $C(u + iv) = u - iv$ for $u, v \in V$.
+    Define $C \colon V_{\CC} \to V_{\CC}$ by $C(u + i v) = u - i v$ for $u, v \in V$.
     We claim that $C$ is additive, conjugate linear, satisfies $C^2 = I$, and commutes with $T_{\CC}$.
-    To see additivity, let $u_1 + iv_1, u_2 + iv_2 \in V_{\CC}$. Then
+    To see additivity, let $u_1 + i v_1, u_2 + i v_2 \in V_{\CC}$.
+    Then
     \begin{align*}
-        C((u_1 + iv_1) + (u_2 + iv_2)) &= C((u_1 + u_2) + i(v_1 + v_2)) \\
+        C((u_1 + i v_1) + (u_2 + i v_2)) &= C((u_1 + u_2) + i(v_1 + v_2)) \\
         &= (u_1 + u_2) - i(v_1 + v_2) \\
-        &= (u_1 - iv_1) + (u_2 - iv_2) \\
-        &= C(u_1 + iv_1) + C(u_2 + iv_2).
+        &= (u_1 - i v_1) + (u_2 - i v_2) \\
+        &= C(u_1 + i v_1) + C(u_2 + i v_2).
     \end{align*}
-    To see conjugate linearity, let $\alpha = a + bi \in \CC$ and $u + iv \in V_{\CC}$. Then
+    To see conjugate linearity, let $\alpha = a + b i \in \CC$ and $u + i v \in V_{\CC}$.
+    Then
     \begin{align*}
-        C(\alpha(u + iv)) &= C((a + bi)(u + iv)) \\
-        &= C((au - bv) + i(av + bu)) \\
-        &= (au - bv) - i(av + bu) \\
-        &= (a - bi)(u - iv) \\
-        &= \bar\alpha C(u + iv).
+        C(\alpha(u + i v)) &= C((a + b i)(u + i v)) \\
+        &= C((a u - b v) + i(a v + b u)) \\
+        &= (a u - b v) - i(a v + b u) \\
+        &= (a - b i)(u - i v) \\
+        &= \bar\alpha C(u + i v).
     \end{align*}
-    Moreover, $C^2(u + iv) = C(u - iv) = u + iv$, so $C^2 = I$.
+    Moreover, $C^2(u + i v) = C(u - i v) = u + i v$, so $C^2 = I$.
     Finally,
     \[
-        C T_{\CC}(u + iv) = C(Tu + iTv) = Tu - iTv = T_{\CC}(u - iv) = T_{\CC} C(u + iv),
+        C T_{\CC}(u + i v) = C(T u + i T v)
+        = T u - i T v
+        = T_{\CC}(u - i v)
+        = T_{\CC} C(u + i v),
     \]
     so $C$ commutes with $T_{\CC}$.
     \begin{subexercises}
-        \item Since $C$ commutes with $T_{\CC}$ and $C(\lambda(u + iv)) = \bar{\lambda} C(u + iv)$ for any $u + iv \in V_{\CC}$, we have $C(T_{\CC} - \lambda I) = (T_{\CC} - \bar{\lambda} I) C$.
+        \item Since $C$ commutes with $T_{\CC}$ and $C(\lambda(u + i v)) = \bar{\lambda} C(u + i v)$ for any $u + i v \in V_{\CC}$, we have $C(T_{\CC} - \lambda I) = (T_{\CC} - \bar{\lambda} I) C$.
         Then for any positive integer $k$, it follows by induction that $C(T_{\CC} - \lambda I)^k = (T_{\CC} - \bar{\lambda} I)^k C$.
-        By definition, $u + iv \in G(\lambda, T_{\CC})$ if and only if $(T_{\CC} - \lambda I)^k (u + iv) = 0$ for some positive integer $k$.
-        Moreover, $C^2 = I$ implies that $C$ is injective, and additivity gives $C0 = 0$, so for any positive integer $k$, $(T_{\CC} - \lambda I)^k (u + iv) = 0$ if and only if $(T_{\CC} - \bar{\lambda} I)^k C(u + iv) = 0$.
-        Since $C(u + iv) = u - iv$, we have $(T_{\CC} - \bar{\lambda} I)^k (u - iv) = 0$ for some $k$ if and only if $u - iv \in G(\bar{\lambda}, T_{\CC})$.
+        By definition, $u + i v \in G(\lambda, T_{\CC})$ if and only if $(T_{\CC} - \lambda I)^k (u + i v) = 0$ for some positive integer $k$.
+        Moreover, $C^2 = I$ implies that $C$ is injective, and additivity gives $C0 = 0$, so for any positive integer $k$, $(T_{\CC} - \lambda I)^k (u + i v) = 0$ if and only if $(T_{\CC} - \bar{\lambda} I)^k C(u + i v) = 0$.
+        Since $C(u + i v) = u - i v$, we have $(T_{\CC} - \bar{\lambda} I)^k (u - i v) = 0$ for some $k$ if and only if $u - i v \in G(\bar{\lambda}, T_{\CC})$.
         \item Suppose $v_1, \ldots, v_m$ is a basis of $G(\lambda, T_{\CC})$.
         By part (a), $C v_j \in G(\bar\lambda, T_{\CC})$ for each $j = 1, \ldots, m$.
         We claim that $C v_1, \ldots, C v_m$ is a basis of $G(\bar\lambda, T_{\CC})$.
@@ -552,12 +571,17 @@
         \]
         Applying $C$ to both sides gives
         \[
-            C\left(\sum_{j=1}^m \alpha_j C v_j\right) = \sum_{j=1}^m \bar{\alpha_j} C^2 v_j = \sum_{j=1}^m \bar{\alpha_j} v_j = C0 = 0.
+            C\left(\sum_{j=1}^m \alpha_j C v_j\right) = \sum_{j=1}^m \bar{\alpha_j} C^2 v_j
+            = \sum_{j=1}^m \bar{\alpha_j} v_j
+            = C0
+            = 0.
         \]
         By the linear independence of $v_1, \ldots, v_m$, we must have $\bar{\alpha_1} = \cdots = \bar{\alpha_m} = 0$, hence $\alpha_1 = \cdots = \alpha_m = 0$.
         Moreover, for any $w \in G(\bar\lambda, T_{\CC})$, we have $C w \in G(\lambda, T_{\CC})$ by part (a), so $C w = \sum_{j=1}^m \beta_j v_j$ for some $\beta_j \in \CC$, hence
         \[
-            w = C(C w) = C\left( \sum_{j=1}^m \beta_j v_j \right) = \sum_{j=1}^m \bar{\beta_j} C v_j.
+            w = C(C w)
+            = C\left( \sum_{j=1}^m \beta_j v_j \right)
+            = \sum_{j=1}^m \bar{\beta_j} C v_j.
         \]
         Therefore, $C v_1, \ldots, C v_m$ is a basis of $G(\bar\lambda, T_{\CC})$, whence $\dim G(\bar\lambda, T_{\CC}) = \dim G(\lambda, T_{\CC})$.
         Thus, $\lambda$ is an eigenvalue of $T_{\CC}$ if and only if $\bar\lambda$ is an eigenvalue of $T_{\CC}$.

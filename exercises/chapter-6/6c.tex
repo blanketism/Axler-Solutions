@@ -14,7 +14,8 @@
     For any $u \in \spn(v_1, \ldots, v_m)$, we can write $u = a_1 v_1 + \cdots + a_m v_m$ for some scalars $a_1, \ldots, a_m$.
     Then
     \[
-        \ip{v, u} = \sum_{k=1}^{m} \bar{a_k} \ip{v, v_k} = 0,
+        \ip{v, u} = \sum_{k=1}^{m} \bar{a_k} \ip{v, v_k}
+        = 0,
     \]
     so $v \in (\spn(v_1, \ldots, v_m))^\perp$.
 
@@ -57,11 +58,14 @@
     Applying the Gram--Schmidt procedure to $v_1$ and $v_2$, we first set $f_1 = v_1$ with $\norm{f_1}^2 = 30$.
     Then
     \[
-        f_2 = v_2 - \frac{\ip{v_2, f_1}}{\norm{f_1}^2} f_1 = (-5, 4, 3, 2) - \frac{4}{30}(1, 2, 3, -4) = \frac{1}{15}(-77, 56, 39, 38),
+        f_2 = v_2 - \frac{\ip{v_2, f_1}}{\norm{f_1}^2} f_1
+        = (-5, 4, 3, 2) - \frac{4}{30}(1, 2, 3, -4)
+        = \frac{1}{15}(-77, 56, 39, 38),
     \]
     where
     \[
-        \norm{f_2}^2 = \frac{1}{225}((-77)^2 + 56^2 + 39^2 + 38^2) = \frac{12030}{225}.
+        \norm{f_2}^2 = \frac{1}{225}((-77)^2 + 56^2 + 39^2 + 38^2)
+        = \frac{12030}{225}.
     \]
     Then an orthonormal basis of $U$ is given by
     \[
@@ -77,7 +81,8 @@
     \]
     The first equation yields $x = -2y - 3z + 4w$, and substituting into the second equation gives
     \[
-        -5(-2y - 3z + 4w) + 4y + 3z + 2w = 0 \implies 14y + 18z - 18w = 0 \implies 7y = -9z + 9w.
+        -5(-2y - 3z + 4w) + 4y + 3z + 2w = 0 \implies 14y + 18z - 18w = 0
+        \implies 7y = -9z + 9w.
     \]
     Choosing $z = w = 1$ gives $y = 0$, and then $x = -2(0) - 3(1) + 4(1) = 1$.
     Choosing $z = 0$ and $w = 7$ gives $y = 9$ and then $x = -2(9) - 3(0) + 4(7) = -18 + 28 = 10$.
@@ -85,11 +90,14 @@
     Applying the Gram--Schmidt procedure to $u_1$ and $u_2$, we first set $g_1 = u_1$ with $\norm{g_1}^2 = 3$.
     Then
     \[
-        g_2 = u_2 - \frac{\ip{u_2, g_1}}{\norm{g_1}^2} g_1 = (10, 9, 0, 7) - \frac{17}{3}(1, 0, 1, 1) = \frac{1}{3}(13, 27, -17, 4),
+        g_2 = u_2 - \frac{\ip{u_2, g_1}}{\norm{g_1}^2} g_1
+        = (10, 9, 0, 7) - \frac{17}{3}(1, 0, 1, 1)
+        = \frac{1}{3}(13, 27, -17, 4),
     \]
     where
     \[
-        \norm{g_2}^2 = \frac{1}{9}(13^2 + 27^2 + (-17)^2 + 4^2) = \frac{1203}{9}.
+        \norm{g_2}^2 = \frac{1}{9}(13^2 + 27^2 + (-17)^2 + 4^2)
+        = \frac{1203}{9}.
     \]
     Then an orthonormal basis of $U^\perp$ is given by
     \[
@@ -111,7 +119,9 @@
 \begin{sol}
     Setting $v = e_j$, we have
     \[
-        1 = \norm{e_j}^2 = |\ip{e_j, e_1}|^2 + \cdots + |\ip{e_j, e_n}|^2 = |\ip{e_j, e_j}|^2 + \sum_{k \neq j} |\ip{e_j, e_k}|^2.
+        1 = \norm{e_j}^2
+        = |\ip{e_j, e_1}|^2 + \cdots + |\ip{e_j, e_n}|^2
+        = |\ip{e_j, e_j}|^2 + \sum_{k \neq j} |\ip{e_j, e_k}|^2.
     \]
     Since $\norm{e_j} = 1$, we have $|\ip{e_j, e_j}|^2 = 1$, so
     \[
@@ -126,12 +136,15 @@
     \]
     Then for each $j$:
     \[
-        \ip{u, e_j} = \ip{v, e_j} - \sum_{k=1}^{n} \ip{v, e_k} \ip{e_k, e_j} = \ip{v, e_j} - \ip{v, e_j} = 0
+        \ip{u, e_j} = \ip{v, e_j} - \sum_{k=1}^{n} \ip{v, e_k} \ip{e_k, e_j}
+        = \ip{v, e_j} - \ip{v, e_j}
+        = 0
     \]
     by orthonormality.
     Thus, $u$ is orthogonal to each $e_j$, so by the given condition,
     \[
-        \norm{u}^2 = |\ip{u, e_1}|^2 + \cdots + |\ip{u, e_n}|^2 = 0,
+        \norm{u}^2 = |\ip{u, e_1}|^2 + \cdots + |\ip{u, e_n}|^2
+        = 0,
     \]
     which implies $u = 0$.
     Therefore, $v \in \spn(e_1, \ldots, e_n)$.
@@ -147,7 +160,9 @@
     For every $v \in V$, $v = P_U v + P_{U^\perp} v$ by the definition of orthogonal projection.
     Then
     \[
-        P_{U^\perp} v = v - P_U v = Iv - P_U v = (I - P_U)v.
+        P_{U^\perp} v = v - P_U v
+        = I v - P_U v
+        = (I - P_U)v.
     \]
     Hence, $P_{U^\perp} = I - P_U$.
 \end{sol}
@@ -156,23 +171,27 @@
     Suppose $V$ is finite-dimensional and $T \in \lin{V, W}$.
     Show that
     \[
-        T = TP_{(\nul T)^\perp} = P_{\range T}T.
+        T = T P_{(\nul T)^\perp}
+        = P_{\range T} T.
     \]
 \end{exercise}
 
 \begin{sol}
-    We first show that $T = TP_{(\nul T)^\perp}$.
+    We first show that $T = T P_{(\nul T)^\perp}$.
     For any $v \in V$, write $v = u + w$ for some $u \in \nul T$ and $w \in (\nul T)^\perp$.
     Then
     \[
-        TP_{(\nul T)^\perp} v = TP_{(\nul T)^\perp}(u + w) = TP_{(\nul T)^\perp} u + TP_{(\nul T)^\perp} w = T0 + Tw = Tw.
+        T P_{(\nul T)^\perp} v = T P_{(\nul T)^\perp}(u + w)
+        = T P_{(\nul T)^\perp} u + T P_{(\nul T)^\perp} w
+        = T0 + T w
+        = T w.
     \]
-    Since $u \in \nul T$, we have $Tu = 0$, so $Tv = T(u + w) = Tu + Tw = 0 + Tw = Tw$.
-    Hence, $T = TP_{(\nul T)^\perp}$.
+    Since $u \in \nul T$, we have $T u = 0$, so $T v = T(u + w) = T u + T w = 0 + T w = T w$.
+    Hence, $T = T P_{(\nul T)^\perp}$.
 
-    Next, we show that $T = P_{\range T}T$.
-    For any $v \in V$, we have $Tv \in \range T$, so $P_{\range T}Tv = Tv$.
-    Therefore, $T = P_{\range T}T$.
+    Next, we show that $T = P_{\range T} T$.
+    For any $v \in V$, we have $T v \in \range T$, so $P_{\range T} T v = T v$.
+    Therefore, $T = P_{\range T} T$.
 \end{sol}
 
 \begin{exercise}{6c7}
@@ -200,9 +219,12 @@
 \end{exercise}
 
 \begin{sol}
-    By the Riesz representation theorem, we have $w \in U$. For any $u \in U$, we have
+    By the Riesz representation theorem, we have $w \in U$.
+    For any $u \in U$, we have
     \[
-        \ip{u, v - w} = \ip{u, v} - \ip{u, w} = \phi(u) - \phi(u) = 0.
+        \ip{u, v - w} = \ip{u, v} - \ip{u, w}
+        = \phi(u) - \phi(u)
+        = 0.
     \]
     Hence, $v - w \in U^\perp$, so $w = P_U v$.
 \end{sol}
@@ -219,18 +241,19 @@
     Since every $v \in \nul P$ is orthogonal to every $u \in U$, we have $\nul P \subseteq U^\perp$.
     From the fundamental theorem of linear maps,
     \[
-        \dim \nul P = \dim V - \dim U = \dim U^\perp.
+        \dim \nul P = \dim V - \dim U
+        = \dim U^\perp.
     \]
     Hence, $\nul P = U^\perp$, so $V = U \oplus U^\perp$.
     Then for any $x \in V$, we can write $x = u + w$ for some $u \in U$ and $w \in U^\perp$.
-    Since $u \in \range P$ and $P^2 = P$, we have $Pu = u$.
-    Then $Px = P(u + w) = Pu + Pw = u + 0 = u = P_U x$, so $P = P_U$.
+    Since $u \in \range P$ and $P^2 = P$, we have $P u = u$.
+    Then $P x = P(u + w) = P u + P w = u + 0 = u = P_U x$, so $P = P_U$.
 \end{sol}
 
 \begin{exercise}{6c10}
     Suppose $V$ is finite-dimensional and $P \in \lin{V}$ is such that $P^2 = P$ and
     \[
-        \norm{Pv} \leq \norm{v}
+        \norm{P v} \leq \norm{v}
     \]
     for every $v \in V$.
     Prove that there exists a subspace $U$ of $V$ such that $P = P_U$.
@@ -242,17 +265,19 @@
     Let $w \in \nul P$ and $u \in U$.
     For every $\alpha \in \FF$,
     \[
-        \norm{u} = \norm{P(u + \alpha w)} \leq \norm{u + \alpha w}.
+        \norm{u} = \norm{P(u + \alpha w)}
+        \leq \norm{u + \alpha w}.
     \]
     By \exref{6a6}, $\ip{u, w} = 0$.
     Therefore, $\nul P \subseteq U^\perp$.
     From the fundamental theorem of linear maps,
     \[
-        \dim \nul P = \dim V - \dim U = \dim U^\perp.
+        \dim \nul P = \dim V - \dim U
+        = \dim U^\perp.
     \]
     Hence, $\nul P = U^\perp$, so $V = U \oplus U^\perp$.
     For any $v \in V$, write $v = u + w$ with $u \in U$ and $w \in U^\perp = \nul P$.
-    Then $Pv = Pu + Pw = Pu = u = P_U v$, where $Pu = u$ since $u \in \range P$ and $P^2 = P$.
+    Then $P v = P u + P w = P u = u = P_U v$, where $P u = u$ since $u \in \range P$ and $P^2 = P$.
     Hence, $P = P_U$.
 \end{sol}
 
@@ -265,13 +290,17 @@
 \end{exercise}
 
 \begin{sol}
-    Suppose $U$ is invariant under $T$. For any $v \in V$, we have $P_U v \in U$, so $T P_U v \in U$ by invariance.
+    Suppose $U$ is invariant under $T$.
+    For any $v \in V$, we have $P_U v \in U$, so $T P_U v \in U$ by invariance.
     Since $P_U$ acts as the identity on $U$, it follows that $P_U T P_U v = T P_U v$.
 
     Conversely, suppose $P_U T P_U = T P_U$.
     For any $u \in U$, we have $P_U u = u$, so
     \[
-        Tu = T P_U u = P_U T P_U u \in \range P_U = U,
+        T u = T P_U u
+        = P_U T P_U u
+        \in \range P_U
+        = U,
     \]
     so $U$ is invariant under $T$.
 \end{sol}
@@ -289,20 +318,22 @@
     For any $v \in V$, write $v = u + w$ with $u \in U$ and $w \in U^\perp$.
     Then
     \[
-        P_U T v = P_U(Tu + Tw) = P_U Tu + P_U Tw = Tu + 0 = Tu,
+        P_U T v = P_U(T u + T w)
+        = P_U T u + P_U T w
+        = T u + 0
+        = T u,
     \]
-    since $Tu \in U$ and $Tw \in U^\perp$.
+    since $T u \in U$ and $T w \in U^\perp$.
     On the other hand,
     \[
-        T P_U v = T P_U(u + w) = Tu,
+        T P_U v = T P_U(u + w)
+        = T u,
     \]
     so $P_U T v = T P_U v$ for all $v \in V$, and hence $P_U T = T P_U$.
 
     Conversely, suppose $P_U T = T P_U$.
-    For any $u \in U$, we have $P_U(Tu) = T(P_U u) = Tu$, so $Tu \in U$,
-    and $U$ is invariant under $T$.
-    For any $w \in U^\perp$, we have $P_U(Tw) = T(P_U w) = T(0) = 0$, so $Tw \in U^\perp$,
-    and $U^\perp$ is invariant under $T$.
+    For any $u \in U$, we have $P_U(T u) = T(P_U u) = T u$, so $T u \in U$, and $U$ is invariant under $T$.
+    For any $w \in U^\perp$, we have $P_U(T w) = T(P_U w) = T(0) = 0$, so $T w \in U^\perp$, and $U^\perp$ is invariant under $T$.
 \end{sol}
 
 \begin{exercise}{6c13}
@@ -325,13 +356,13 @@
     To show that $\Phi$ is linear, let $v_1, v_2 \in V$ and $a, b \in \RR$.
     Then for any $u \in V$,
     \begin{align*}
-        \Phi(av_1 + bv_2)(u) &= \phi_{av_1 + bv_2}(u) \\
-        &= \ip{u, av_1 + bv_2} \\
+        \Phi(a v_1 + b v_2)(u) &= \phi_{a v_1 + b v_2}(u) \\
+        &= \ip{u, a v_1 + b v_2} \\
         &= a\ip{u, v_1} + b\ip{u, v_2} \\
         &= a\phi_{v_1}(u) + b\phi_{v_2}(u) \\
         &= a\Phi(v_1)(u) + b\Phi(v_2)(u).
     \end{align*}
-    Since this holds for all $u \in V$, we have $\Phi(av_1 + bv_2) = a\Phi(v_1) + b\Phi(v_2)$, so $\Phi$ is linear.
+    Since this holds for all $u \in V$, we have $\Phi(a v_1 + b v_2) = a\Phi(v_1) + b\Phi(v_2)$, so $\Phi$ is linear.
     Injectivity follows from the fact that if $\Phi(v) = 0$, then $\phi_v(u) = 0$ for all $u \in V$, which implies $\ip{u, v} = 0$ for all $u \in V$.
     In particular, taking $u = v$ gives $\ip{v, v} = 0$, so $v = 0$.
     \item By part (a), $\Phi$ is an injective linear map from $V$ to $V'$.
@@ -350,7 +381,9 @@
     Define $\psi_j \in V'$ by $\psi_j(u) = \ip{u, e_j}$.
     Then for any $k$,
     \[
-        \psi_j(e_k) = \ip{e_k, e_j} = \delta_{jk} = \phi_j(e_k).
+        \psi_j(e_k) = \ip{e_k, e_j}
+        = \delta_{jk}
+        = \phi_j(e_k).
     \]
     Since $\psi_j$ and $\phi_j$ agree on a basis of $V$, they are equal.
     By uniqueness in the Riesz representation theorem, $v_j = e_j$.
@@ -369,19 +402,23 @@
     Applying the Gram--Schmidt procedure to the basis $v_1 = (1, 1, 0, 0)$ and $v_2 = (1, 1, 1, 2)$ of $U$, we first set $f_1 = v_1$ with $\norm{f_1}^2 = 2$.
     Then
     \[
-        f_2 = v_2 - \frac{\ip{v_2, f_1}}{\norm{f_1}^2} f_1 = (1, 1, 1, 2) - \frac{2}{2}(1, 1, 0, 0) = (0, 0, 1, 2),
+        f_2 = v_2 - \frac{\ip{v_2, f_1}}{\norm{f_1}^2} f_1
+        = (1, 1, 1, 2) - \frac{2}{2}(1, 1, 0, 0)
+        = (0, 0, 1, 2),
     \]
     with $\norm{f_2}^2 = 5$.
     Projecting $(1, 2, 3, 4)$ onto $U$ gives
     \[
-        P_U(1, 2, 3, 4) = \frac{\ip{(1, 2, 3, 4), f_1}}{\norm{f_1}^2} f_1 + \frac{\ip{(1, 2, 3, 4), f_2}}{\norm{f_2}^2} f_2 = \frac{3}{2}(1, 1, 0, 0) + \frac{11}{5}(0, 0, 1, 2) = \left(\frac{3}{2}, \frac{3}{2}, \frac{11}{5}, \frac{22}{5}\right). \qedhere
+        P_U(1, 2, 3, 4) = \frac{\ip{(1, 2, 3, 4), f_1}}{\norm{f_1}^2} f_1 + \frac{\ip{(1, 2, 3, 4), f_2}}{\norm{f_2}^2} f_2
+        = \frac{3}{2}(1, 1, 0, 0) + \frac{11}{5}(0, 0, 1, 2)
+        = \left(\frac{3}{2}, \frac{3}{2}, \frac{11}{5}, \frac{22}{5}\right). \qedhere
     \]
 \end{sol}
 
 \begin{exercise}*{6c16}
     Suppose $C[-1, 1]$ is the vector space of continuous real-valued functions on the interval $[-1, 1]$ with inner product given by
     \[
-        \ip{f, g} = \int_{-1}^{1} fg
+        \ip{f, g} = \int_{-1}^{1} f g
     \]
     for all $f, g \in C[-1, 1]$.
     Let $U$ be the subspace of $C[-1, 1]$ defined by
@@ -395,11 +432,12 @@
 \end{exercise}
 
 \begin{solenum}
-    \item Let $g \in U^\perp$, and let $f(x) = x^2g(x)$.
+    \item Let $g \in U^\perp$, and let $f(x) = x^2 g(x)$.
     Then $f$ is continuous on $[-1, 1]$ and $f(0) = 0$, so $f \in U$.
     Hence,
     \[
-        0 = \ip{f, g} = \int_{-1}^{1} x^2 g(x)^2 \dd x.
+        0 = \ip{f, g}
+        = \int_{-1}^{1} x^2 g(x)^2 \dd x.
     \]
     Since $x^2 g(x)^2 \geq 0$ for all $x \in [-1, 1]$, it follows that $x^2 g(x)^2 = 0$ for all $x \in [-1, 1]$.
     Therefore, $g(x) = 0$ for all $x \in [-1, 1] \setminus \set 0$, and by continuity, $g(0) = 0$ as well.
@@ -409,22 +447,26 @@
 \end{solenum}
 
 \begin{exercise}{6c17}
-    Find $p \in \PPP_3(\RR)$ such that $p(0) = 0$, $p'(0) = 0$, and $\int_0^1 |2 + 3x - p(x)|^2\, dx$ is as small as possible.
+    Find $p \in \PPP_3(\RR)$ such that $p(0) = 0$, $p'(0) = 0$, and $\int_0^1 |2 + 3x - p(x)|^2\, d x$ is as small as possible.
 \end{exercise}
 
 \begin{sol}
-    The conditions $p(0) = 0$ and $p'(0) = 0$ imply that $p(x) = ax^2 + bx^3$ for some scalars $a, b \in \RR$.
-    Let $f(x) = 2 + 3x$ and $g(x) = ax^2 + bx^3$.
+    The conditions $p(0) = 0$ and $p'(0) = 0$ imply that $p(x) = a x^2 + b x^3$ for some scalars $a, b \in \RR$.
+    Let $f(x) = 2 + 3x$ and $g(x) = a x^2 + b x^3$.
     To minimize the integral, we project $f$ onto $\spn(x^2, x^3)$ in $C[0, 1]$ to get the resulting system of equations:
     \begin{align*}
-        0 &= \ip{f - g, x^2} = \int_0^1 (2 + 3x - ax^2 - bx^3)x^2 \dd x = \frac{2}{3} + \frac{3}{4} - \frac{a}{5} - \frac{b}{6}, \\
-        0 &= \ip{f - g, x^3} = \int_0^1 (2 + 3x - ax^2 - bx^3)x^3 \dd x = \frac{1}{2} + \frac{3}{5} - \frac{a}{6} - \frac{b}{7}.
+        0 &= \ip{f - g, x^2}
+        = \int_0^1 (2 + 3x - a x^2 - b x^3)x^2 \dd x
+        = \frac{2}{3} + \frac{3}{4} - \frac{a}{5} - \frac{b}{6}, \\
+        0 &= \ip{f - g, x^3}
+        = \int_0^1 (2 + 3x - a x^2 - b x^3)x^3 \dd x
+        = \frac{1}{2} + \frac{3}{5} - \frac{a}{6} - \frac{b}{7}.
     \end{align*}
     Solving this system yields $a = 24$ and $b = -\frac{203}{10}$, so the polynomial $p(x) = 24x^2 - \frac{203}{10}x^3$ minimizes the integral.
 \end{sol}
 
 \begin{exercise}{6c18}
-    Find $p \in \PPP_5(\RR)$ that makes $\int_{-\pi}^{\pi} |\sin x - p(x)|^2\, dx$ as small as possible.
+    Find $p \in \PPP_5(\RR)$ that makes $\int_{-\pi}^{\pi} |\sin x - p(x)|^2\, d x$ as small as possible.
 
     \note{The polynomial 6.65 is an excellent approximation to the answer to this exercise, but here you are asked to find the exact solution, which involves powers of $\pi$.
     A computer that can perform symbolic integration should help.}
@@ -438,11 +480,13 @@
     Calculating the orthogonal basis, we begin with $f_1 = x$ with $\norm{f_1}^2 = \frac{2\pi^3}{3}$.
     Then
     \[
-        f_2 = x^3 - \frac{\ip{x^3, f_1}}{\norm{f_1}^2} f_1 = x^3 - \frac{3\pi^2}{5}x, \quad \norm{f_2}^2 = \frac{8\pi^7}{175}.
+        f_2 = x^3 - \frac{\ip{x^3, f_1}}{\norm{f_1}^2} f_1
+        = x^3 - \frac{3\pi^2}{5}x, \quad \norm{f_2}^2 = \frac{8\pi^7}{175}.
     \]
     Finally,
     \[
-        f_3 = x^5 - \frac{\ip{x^5, f_1}}{\norm{f_1}^2} f_1 - \frac{\ip{x^5, f_2}}{\norm{f_2}^2} f_2 = x^5 - \frac{10\pi^2}{9}x^3 + \frac{5\pi^4}{21}x, \quad \norm{f_3}^2 = \frac{128\pi^{11}}{43659}.
+        f_3 = x^5 - \frac{\ip{x^5, f_1}}{\norm{f_1}^2} f_1 - \frac{\ip{x^5, f_2}}{\norm{f_2}^2} f_2
+        = x^5 - \frac{10\pi^2}{9}x^3 + \frac{5\pi^4}{21}x, \quad \norm{f_3}^2 = \frac{128\pi^{11}}{43659}.
     \]
     Projecting $\sin x$ onto $U = \spn(x, x^3, x^5)$ gives
     \[
@@ -450,9 +494,12 @@
     \]
     where the inner products are computed as follows:
     \begin{align*}
-        \ip{\sin x, f_1} &= \int_{-\pi}^{\pi} x \sin x \dd x = 2\pi, \\
-        \ip{\sin x, f_2} &= \int_{-\pi}^{\pi} \left(x^3 - \frac{3\pi^2}{5}x\right) \sin x \dd x = \frac{4\pi}{5}(\pi^2 - 15), \\
-        \ip{\sin x, f_3} &= \int_{-\pi}^{\pi} \left(x^5 - \frac{10\pi^2}{9}x^3 + \frac{5\pi^4}{21}x\right) \sin x \dd x = \frac{2}{63}(8\pi^5 - 840\pi^3 + 7560\pi).
+        \ip{\sin x, f_1} &= \int_{-\pi}^{\pi} x \sin x \dd x
+        = 2\pi, \\
+        \ip{\sin x, f_2} &= \int_{-\pi}^{\pi} \left(x^3 - \frac{3\pi^2}{5}x\right) \sin x \dd x
+        = \frac{4\pi}{5}(\pi^2 - 15), \\
+        \ip{\sin x, f_3} &= \int_{-\pi}^{\pi} \left(x^5 - \frac{10\pi^2}{9}x^3 + \frac{5\pi^4}{21}x\right) \sin x \dd x
+        = \frac{2}{63}(8\pi^5 - 840\pi^3 + 7560\pi).
     \end{align*}
     The coefficients of $f_1$, $f_2$, and $f_3$ in the projection are then
     \[
@@ -475,17 +522,19 @@
 
 \begin{sol}
     For $u, v \in V$, write $u = u_U + u_{U^\perp}$ and $v = v_U + v_{U^\perp}$ with $u_U, v_U \in U = \range P$ and $u_{U^\perp}, v_{U^\perp} \in U^\perp = \nul P$.
-    Then $Pu = u_U$ and $Pv = v_U$, so
+    Then $P u = u_U$ and $P v = v_U$, so
     \[
-        \ip{Pu, v} = \ip{u_U, v_U + v_{U^\perp}} = \ip{u_U, v_U}
+        \ip{P u, v} = \ip{u_U, v_U + v_{U^\perp}}
+        = \ip{u_U, v_U}
     \]
     since $u_U \in U$ and $v_{U^\perp} \in U^\perp$.
     On the other hand,
     \[
-        \ip{u, Pv} = \ip{u_U + u_{U^\perp}, v_U} = \ip{u_U, v_U}
+        \ip{u, P v} = \ip{u_U + u_{U^\perp}, v_U}
+        = \ip{u_U, v_U}
     \]
     since $u_{U^\perp} \in U^\perp$ and $v_U \in U$.
-    Hence, $\ip{Pu, v} = \ip{u, Pv}$ for all $u, v \in V$, so $P^\dagger = P$.
+    Hence, $\ip{P u, v} = \ip{u, P v}$ for all $u, v \in V$, so $P^\dagger = P$.
 \end{sol}
 
 \begin{exercise}{6c20}
@@ -497,13 +546,18 @@
 \end{exercise}
 
 \begin{sol}
-    Let $P$ be the orthogonal projection of $W$ onto $\range T$ and let $\tilde{T} \colon (\nul T)^\perp \to \range T$ denote the restriction of $T$ to $(\nul T)^\perp$, so that $T^\dagger = \tilde{T}\inv P$. Since $\tilde{T}\inv \colon \range T \to (\nul T)^\perp$ is a bijection, and $P$ maps $W$ onto $\range T$,
+    Let $P$ be the orthogonal projection of $W$ onto $\range T$ and let $\tilde{T} \colon (\nul T)^\perp \to \range T$ denote the restriction of $T$ to $(\nul T)^\perp$, so that $T^\dagger = \tilde{T}\inv P$.
+    Since $\tilde{T}\inv \colon \range T \to (\nul T)^\perp$ is a bijection, and $P$ maps $W$ onto $\range T$,
     \[
-        \nul T^\dagger = \nul(\tilde{T}\inv P) = \nul P = (\range T)^\perp,
+        \nul T^\dagger = \nul(\tilde{T}\inv P)
+        = \nul P
+        = (\range T)^\perp,
     \]
     where the middle equality uses injectivity of $\tilde{T}\inv$, and
     \[
-        \range T^\dagger = \tilde{T}\inv(P(W)) = \tilde{T}\inv(\range T) = (\nul T)^\perp,
+        \range T^\dagger = \tilde{T}\inv(P(W))
+        = \tilde{T}\inv(\range T)
+        = (\nul T)^\perp,
     \]
     where the second equality uses surjectivity of $P$ onto $\range T$.
 \end{sol}
@@ -515,7 +569,7 @@
     \]
     \begin{subexercises}
         \item For $(x, y) \in \FF^2$, find a formula for $T^\dagger(x, y)$.
-        \item Verify that the equation $TT^\dagger = P_{\range T}$ from 6.69(b) holds with the formula for $T^\dagger$ obtained in (a).
+        \item Verify that the equation $T T^\dagger = P_{\range T}$ from 6.69(b) holds with the formula for $T^\dagger$ obtained in (a).
         \item Verify that the equation $T^\dagger T = P_{(\nul T)^\perp}$ from 6.69(c) holds with the formula for $T^\dagger$ obtained in (a).
     \end{subexercises}
 \end{exercise}
@@ -542,17 +596,20 @@
     \]
     \item For $(x, y) \in \FF^2$, we have
     \[
-        TT^\dagger(x, y) = T\left(\frac{13x - 5y}{14}, \frac{3x + y}{14}, \frac{-2x + 4y}{14}\right) = (x, y),
+        T T^\dagger(x, y) = T\left(\frac{13x - 5y}{14}, \frac{3x + y}{14}, \frac{-2x + 4y}{14}\right)
+        = (x, y),
     \]
     as required.
     \item We have $P_{(\nul T)^\perp}$ being the projection onto the plane $a - 3b + 2c = 0$.
     Hence,
     \[
-        P_{(\nul T)^\perp}(a, b, c) = (a, b, c) - \frac{a - 3b + 2c}{14}(1, -3, 2) = \left(\frac{13a + 3b - 2c}{14}, \frac{3a + 5b + 6c}{14}, \frac{-2a + 6b + 10c}{14}\right).
+        P_{(\nul T)^\perp}(a, b, c) = (a, b, c) - \frac{a - 3b + 2c}{14}(1, -3, 2)
+        = \left(\frac{13a + 3b - 2c}{14}, \frac{3a + 5b + 6c}{14}, \frac{-2a + 6b + 10c}{14}\right).
     \]
     For $(a, b, c) \in \FF^3$, we have
     \[
-        T^\dagger T(a, b, c) = T^\dagger(a + b + c, 2b + 3c) = \left(\frac{13a + 3b - 2c}{14}, \frac{3a + 5b + 6c}{14}, \frac{-2a + 6b + 10c}{14}\right),
+        T^\dagger T(a, b, c) = T^\dagger(a + b + c, 2b + 3c)
+        = \left(\frac{13a + 3b - 2c}{14}, \frac{3a + 5b + 6c}{14}, \frac{-2a + 6b + 10c}{14}\right),
     \]
     as required.
 \end{solenum}
@@ -561,27 +618,32 @@
     Suppose $V$ is finite-dimensional and $T \in \lin{V, W}$.
     Prove that
     \[
-        TT^\dagger T = T \quad \text{and} \quad T^\dagger TT^\dagger = T^\dagger.
+        T T^\dagger T = T \quad \text{and} \quad T^\dagger T T^\dagger = T^\dagger.
     \]
+
     \note{Both formulas above clearly hold if $T$ is invertible because in that case we can replace $T^\dagger$ with $T^{-1}$.}
 \end{exercise}
 
 \begin{sol}
     Let $V = \nul T \oplus (\nul T)^\perp$ so that any $v \in V$ can be written as $v = u + w$ with $u \in \nul T$ and $w \in (\nul T)^\perp$.
-    For the first equality, we have $Tv = Tw \in \range T$.
-    Then $T^\dagger Tw = w$ since $T^\dagger$ restricted to $\range T$ is the inverse of $T$ restricted to $(\nul T)^\perp$.
+    For the first equality, we have $T v = T w \in \range T$.
+    Then $T^\dagger T w = w$ since $T^\dagger$ restricted to $\range T$ is the inverse of $T$ restricted to $(\nul T)^\perp$.
     Hence,
     \[
-        TT^\dagger Tv = TT^\dagger Tw = Tw = Tv
+        T T^\dagger T v = T T^\dagger T w
+        = T w
+        = T v
     \]
-    for all $v \in V$, so $TT^\dagger T = T$.
+    for all $v \in V$, so $T T^\dagger T = T$.
 
     For the second equality, let $w \in W$ and write $w = x + y$ with $x \in \range T$ and $y \in (\range T)^\perp$.
     Then $T^\dagger w = T^\dagger x \in (\nul T)^\perp$, so
     \[
-        T^\dagger TT^\dagger w = T^\dagger T(T^\dagger x) = T^\dagger x = T^\dagger w.
+        T^\dagger T T^\dagger w = T^\dagger T(T^\dagger x)
+        = T^\dagger x
+        = T^\dagger w.
     \]
-    Hence, $T^\dagger TT^\dagger = T^\dagger$.
+    Hence, $T^\dagger T T^\dagger = T^\dagger$.
 \end{sol}
 
 \begin{exercise}{6c23}
@@ -590,6 +652,7 @@
     \[
         (T^\dagger)^\dagger = T.
     \]
+
     \note{The equation above is analogous to the equation $(T^{-1})^{-1} = T$ that holds if $T$ is invertible.}
 \end{exercise}
 
@@ -597,11 +660,13 @@
     By \exref{6c20}, $\nul T^\dagger = (\range T)^\perp$ and $\range T^\dagger = (\nul T)^\perp$.
     Applying 6.68 to $T^\dagger$ in place of $T$ and substituting via \exref{6c20}, for $v \in V$,
     \[
-        (T^\dagger)^\dagger v = (T^\dagger|_{(\nul T^\dagger)^\perp})\inv P_{\range T^\dagger}\, v = (T^\dagger|_{\range T})\inv P_{(\nul T)^\perp}\, v.
+        (T^\dagger)^\dagger v = (T^\dagger|_{(\nul T^\dagger)^\perp})\inv P_{\range T^\dagger}\, v
+        = (T^\dagger|_{\range T})\inv P_{(\nul T)^\perp}\, v.
     \]
     By 6.67, $T|_{(\nul T)^\perp}$ is an isomorphism onto $\range T$ whose inverse is $T^\dagger|_{\range T}$, so $(T^\dagger|_{\range T})\inv = T|_{(\nul T)^\perp}$.
     Because $v - P_{(\nul T)^\perp} v \in ((\nul T)^\perp)^\perp = \nul T$, we have $T(v - P_{(\nul T)^\perp} v) = 0$, so
     \[
-        (T^\dagger)^\dagger v = T(P_{(\nul T)^\perp} v) = Tv. \qedhere
+        (T^\dagger)^\dagger v = T(P_{(\nul T)^\perp} v)
+        = T v. \qedhere
     \]
 \end{sol}

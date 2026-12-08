@@ -3,19 +3,20 @@
 \appendixex{3b29}
 
 \begin{coole}
-    Let $p(x) = a_0 + a_1x + \cdots + a_nx^n$ and suppose there exists a polynomial $q(x) = b_0 + b_1x + \cdots + b_mx^m$ satisfying $5q'' + 3q' = p$. 
+    Let $p(x) = a_0 + a_1 x + \cdots + a_n x^n$ and suppose there exists a polynomial $q(x) = b_0 + b_1 x + \cdots + b_m x^m$ satisfying $5q'' + 3q' = p$. 
     If $\deg q = m \geq 2$, we can say $q'$ has degree $m-1$ and $q''$ has degree $m-2$, so $5q'' + 3q'$ has degree $m-1$.
-    To satisfy the given equation, then, we must have $m-1 = n = \deg p$, and we may write $q(x) = b_0 + b_1x + \cdots + b_{n+1}x^{n+1}$.
+    To satisfy the given equation, then, we must have $m-1 = n = \deg p$, and we may write $q(x) = b_0 + b_1 x + \cdots + b_{n+1} x^{n+1}$.
     Before we deal with the general case, we will quickly consider when $n = 0$ (which would force $m < 2$):
 
-    If $p(x) = a_0$, then let $q(x) = b_0 + b_1x$. Because $5q'' + 3q' = p$, we have $5q'' + 3q' = 5(0) + 3b_1 = a_0$, so we set $b_1 = \frac{a_0}{3}$, and we have a polynomial $q$ such that $5q'' + 3q' = p$ for any value of $b_0$.
+    If $p(x) = a_0$, then let $q(x) = b_0 + b_1 x$.
+    Because $5q'' + 3q' = p$, we have $5q'' + 3q' = 5(0) + 3b_1 = a_0$, so we set $b_1 = \frac{a_0}{3}$, and we have a polynomial $q$ such that $5q'' + 3q' = p$ for any value of $b_0$.
     As we will see below, the constant term of $q$ never depends on $p$.
-    
+
     For the remainder of this proof, we take $m = n+1$ and suppose $n \geq 1$.
     We have
     \begin{align*}
-        q'(x) &= b_1 + 2b_2x + \cdots + (n+1)b_{n+1}x^n \\
-        q''(x) &= 2b_2 + 6b_3x + \cdots + n(n+1)b_{n+1}x^{n-1}
+        q'(x) &= b_1 + 2b_2 x + \cdots + (n+1)b_{n+1} x^n \\
+        q''(x) &= 2b_2 + 6b_3 x + \cdots + n(n+1)b_{n+1} x^{n-1}
     \end{align*}
     Equating coefficients of $5q'' + 3q'$ with those of $p$, we obtain the system
     \[
@@ -23,7 +24,7 @@
             a_0 = 3b_1 + 10b_2 \\
             a_1 = 6b_2 + 30b_3 \\
             \vdots \\ 
-            a_{n-1} = 3nb_n + 5n(n+1)b_{n+1} \\
+            a_{n-1} = 3n b_n + 5n(n+1)b_{n+1} \\
             a_n = 3(n+1)b_{n+1}
         \end{cases}.
     \]
@@ -31,14 +32,17 @@
     Finally, we solve for the coefficients of $q$ by back-substitution.
     Noting that
     \[
-    	b_j = \frac{a_{j-1} - 5j(j+1)b_{j+1}}{3j} = \frac{a_{j-1}}{3j} - \frac{5}{3}(j+1)b_{j+1},
+        b_j = \frac{a_{j-1} - 5j(j+1)b_{j+1}}{3j}
+        = \frac{a_{j-1}}{3j} - \frac{5}{3}(j+1)b_{j+1},
     \]
     we have 
     \[
         \begin{cases}
             b_{n+1} = \frac{a_n}{3(n+1)} \\
-            b_n = \frac{a_{n-1}}{3n} - \frac{5}{3}(n+1)b_{n+1} = \frac{a_{n-1}}{3n} - \frac{5}{9}a_n \\
-            b_{n-1} = \frac{a_{n-2}}{3(n-1)} - \frac{5}{3}nb_n = \frac{a_{n-2}}{3(n-1)} - \frac{5}{9}a_{n-1} + \frac{25}{27}na_n \\
+            b_n = \frac{a_{n-1}}{3n} - \frac{5}{3}(n+1)b_{n+1}
+            = \frac{a_{n-1}}{3n} - \frac{5}{9}a_n \\
+            b_{n-1} = \frac{a_{n-2}}{3(n-1)} - \frac{5}{3}n b_n
+            = \frac{a_{n-2}}{3(n-1)} - \frac{5}{9}a_{n-1} + \frac{25}{27}n a_n \\
             \vdots \\
             b_1 = \frac{a_0 - 10b_2}{3}
         \end{cases}
@@ -48,7 +52,7 @@
 \end{coole}
 $^\dagger$ Solving this recurrence is outside the scope of this course, but, specifically, the coefficients of $q$ are 
 \begin{align*}
-    b_j &= \frac{a_{j-1}}{3j} - \frac{5}{9}a_j + \frac{25}{27}(j+1)a_{j+1} - \frac{125}{81}(j+1)(j+2)a_{j+2} + \cdots + (-1)^{n-j+1}\frac{5^{n-j+1}}{3^{n-j+2}}(j+1)(j+2)\cdots na_n \\
+    b_j &= \frac{a_{j-1}}{3j} - \frac{5}{9}a_j + \frac{25}{27}(j+1)a_{j+1} - \frac{125}{81}(j+1)(j+2)a_{j+2} + \cdots + (-1)^{n-j+1}\frac{5^{n-j+1}}{3^{n-j+2}}(j+1)(j+2)\cdots n a_n \\
     &= \frac{1}{3}\left(\frac{a_{j-1}}{j} + \sum_{i=j}^n\left(-\frac{5}{3}\right)^{i-j+1}\frac{i!}{j!}a_{i}\right).
 \end{align*}
 
@@ -66,8 +70,8 @@ Then, we can negate one basis vector to force all off-diagonal entries to be 0 v
     Consider the basis $w_1, \dots, w_n$ of $V$ defined by $w_i = v_j$, $w_j = v_i$ and $w_k = v_k$ otherwise.
     Then 
     \begin{align*}
-        T(w_j - v_i) &= Tw_j - Tv_i \\
-        T(0) &= A_{1,j}w_1 + A_{2,j}w_2 + \cdots + A_{n,j}w_n - (A_{1,i}v_1 + A_{2,i}v_2 + \cdots + A_{n,i}v_n) \\
+        T(w_j - v_i) &= T w_j - T v_i \\
+        T(0) &= A_{1,j} w_1 + A_{2,j} w_2 + \cdots + A_{n,j} w_n - (A_{1,i} v_1 + A_{2,i} v_2 + \cdots + A_{n,i} v_n) \\
         0 &= (A_{j,j} - A_{i,i})v_i + (A_{i,j} - A_{j,i})v_j + \sum_{\substack{k \neq i \\ k \neq j}}(A_{k,j} - A_{k,i})v_k.
     \end{align*}
     By linear independence of $v_1, \dots, v_n$, we have $A_{i,i} = A_{j,j}$, $A_{i,j} = A_{j,i}$ and $A_{k,j} = A_{k,i}$ for all $k \neq i,j$.
@@ -75,7 +79,7 @@ Then, we can negate one basis vector to force all off-diagonal entries to be 0 v
     To finish, consider the basis $u_1, \dots, u_n$ defined by $u_1 = -v_1$ and $u_k = v_k$ otherwise.
     Then 
     \begin{align*}
-        T(v_1 + u_1) &= Tv_1 + Tu_1 \\
+        T(v_1 + u_1) &= T v_1 + T u_1 \\
         T(0) &= \lambda v_1 + \gamma(v_2 + \cdots + v_n) + (\lambda u_1 + \gamma(u_2 + \cdots + u_n)) \\
         0 &= 2\gamma(v_2 + \cdots + v_n).
     \end{align*}
@@ -88,21 +92,21 @@ Then, we can swap $v_1$ with any other basis vector to force all diagonal entrie
 
 \begin{coole}
     Let $j$ be arbitrary and consider the basis $w_1, \dots, w_n$ of $V$ defined by $w_j = -v_j$ and $w_i = v_i$ otherwise.
-	Then
+    Then
     \begin{align*}
-        T(w_j + v_j) &= Tw_j + Tv_j \\
-        T(0) &= A_{1,j}w_1 + A_{2,j}w_2 + \cdots + A_{n,j}w_n + A_{1,j}v_1 + A_{2,j}v_2 + \cdots + A_{n,j}v_n \\
-        0 &= 2\sum_{k \neq j}A_{k,j}v_k.
+        T(w_j + v_j) &= T w_j + T v_j \\
+        T(0) &= A_{1,j} w_1 + A_{2,j} w_2 + \cdots + A_{n,j} w_n + A_{1,j} v_1 + A_{2,j} v_2 + \cdots + A_{n,j} v_n \\
+        0 &= 2\sum_{k \neq j} A_{k,j} v_k.
     \end{align*}
     By linear independence of $v_1, \dots, v_n$, we have $A_{k,j} = 0$ for all $k \neq j$.
-	Since $j$ was arbitrary, we have that all off-diagonal entries of $A$ are 0.
+    Since $j$ was arbitrary, we have that all off-diagonal entries of $A$ are 0.
 
     We turn to one more basis to prove that all diagonal entries of $A$ must be the same.
-	Once again, let $j$ be arbitrary, and this time consider the basis $u_1, \dots, u_n$ defined by $u_1 = v_j$, $u_j = v_1$ and $u_i = v_i$ otherwise.
-	Then
+    Once again, let $j$ be arbitrary, and this time consider the basis $u_1, \dots, u_n$ defined by $u_1 = v_j$, $u_j = v_1$ and $u_i = v_i$ otherwise.
+    Then
     \begin{align*}
-        T(v_1 - u_j) &= Tv_1 - Tu_j \\
-        T(0) &= A_{1,1}v_1 - A_{j,j}u_j \\
+        T(v_1 - u_j) &= T v_1 - T u_j \\
+        T(0) &= A_{1,1} v_1 - A_{j,j} u_j \\
         0 &= (A_{1,1} - A_{j,j})v_1.
     \end{align*}
     As $v_1$ belongs to a basis for $V$, it is nonzero, and thus as $j$ was arbitrary, $A_{1,1} = A_{2,2} = \cdots = A_{n,n} = \lambda$ for some scalar $\lambda$, and we have $A = \lambda I$, i.e., $T$ is a multiple of the identity operator.
@@ -113,47 +117,60 @@ Then, we can swap $v_1$ with any other basis vector to force all diagonal entrie
 \begin{coole}
     We go by the same technique as in \hyperref[apex:3b29]{Appendix 3B29}.
 
-    Let $q(x) = a_0 + a_1x + \cdots + a_nx^n$ and suppose that there exists a polynomial $p(x) = b_0 + b_1x + \cdots + b_mx^m$ satisfying the constraint $q(x) = (x^2 + x)p''(x) + 2xp'(x) + p(3)$. 
-    If $q$ is constant, then let $p = q = a_0$. We have $(x^2 + x)p''(x) + 2xp'(x) + p(3) = (x^2 + x)0 + 2x(0) + a_0 = a_0 = q(x)$.
-    If $q$ is linear, say $q(x) = a_0 + a_1x$, then let $p(x) = b_0 + b_1x$. We want $$q(x) = (x^2 + x)p''(x) + 2xp'(x) + p(3) = (x^2 + x)0 + 2x(b_1) + b_0 + 3b_1 = 2b_1x + 3b_1 + b_0,$$ so letting $b_1 = \frac{a_1}{2}$ and $b_0 = a_0 - \frac{3a_1}{2}$ yields a polynomial $p$ satisfying the given equation.
+    Let $q(x) = a_0 + a_1 x + \cdots + a_n x^n$ and suppose that there exists a polynomial $p(x) = b_0 + b_1 x + \cdots + b_m x^m$ satisfying the constraint $q(x) = (x^2 + x)p''(x) + 2x p'(x) + p(3)$. 
+    If $q$ is constant, then let $p = q = a_0$.
+    We have $(x^2 + x)p''(x) + 2x p'(x) + p(3) = (x^2 + x)0 + 2x(0) + a_0 = a_0 = q(x)$.
+    If $q$ is linear, say $q(x) = a_0 + a_1 x$, then let $p(x) = b_0 + b_1 x$.
+    We want
+    \[
+        q(x) = (x^2 + x)p''(x) + 2x p'(x) + p(3)
+        = (x^2 + x)0 + 2x(b_1) + b_0 + 3b_1
+        = 2b_1 x + 3b_1 + b_0,
+    \]
+    so letting $b_1 = \frac{a_1}{2}$ and $b_0 = a_0 - \frac{3a_1}{2}$ yields a polynomial $p$ satisfying the given equation.
     Otherwise, consider when $n \geq 2$.
-    If $p$ has degree $m \geq 2$, then $p'$ has degree $m-1$ and $p''$ has degree $m-2$, so $(x^2 + x)p'' + 2xp'$ has degree $m$.
-    To satisfy the constraint, we must have $m =n \geq 2$, so we may write $p(x) = b_0 + b_1x + \cdots + b_nx^n$.
+    If $p$ has degree $m \geq 2$, then $p'$ has degree $m-1$ and $p''$ has degree $m-2$, so $(x^2 + x)p'' + 2x p'$ has degree $m$.
+    To satisfy the constraint, we must have $m =n \geq 2$, so we may write $p(x) = b_0 + b_1 x + \cdots + b_n x^n$.
     Evaluating, we obtain
     \begin{align*}
-        p'(x) &= b_1 + 2b_2x + \cdots + nb_nx^{n-1} \implies 2xp'(x) = 2b_1x + 4b_2x^2 + \cdots + 2nb_nx^n\\
-        p''(x) &= 2b_2 + 6b_3x + \cdots + n(n-1)b_nx^{n-2} \implies
+        p'(x) &= b_1 + 2b_2 x + \cdots + n b_n x^{n-1} \implies 2x p'(x) = 2b_1 x + 4b_2 x^2 + \cdots + 2n b_n x^n\\
+        p''(x) &= 2b_2 + 6b_3 x + \cdots + n(n-1)b_n x^{n-2} \implies
         \begin{cases}
-            x^2p''(x) = 2b_2x^2 + 6b_3x^3 + \cdots + n(n-1)b_nx^n \\
-            xp''(x) = 2b_2x + 6b_3x^2 + \cdots + n(n-1)b_nx^{n-1}
+            x^2 p''(x) = 2b_2 x^2 + 6b_3 x^3 + \cdots + n(n-1)b_n x^n \\
+            x p''(x) = 2b_2 x + 6b_3 x^2 + \cdots + n(n-1)b_n x^{n-1}
         \end{cases}.
     \end{align*}
-    Equating coefficients of $(x^2 + x)p'' + 2xp' + p(3)$ with those of $q$, we have that 
+    Equating coefficients of $(x^2 + x)p'' + 2x p' + p(3)$ with those of $q$, we have that 
     \[
         \begin{cases}
-            a_0 = p(3) = b_0 + 3b_1 + 9b_2 + \cdots + 3^nb_n \\
+            a_0 = p(3)
+            = b_0 + 3b_1 + 9b_2 + \cdots + 3^n b_n \\
             a_i = i(i+1)(b_i + b_{i+1}) \qquad\text{for } 1 \leq i \leq n-1 \\
-            a_n = n(n-1)b_n + 2nb_n = n(n+1)b_n
+            a_n = n(n-1)b_n + 2n b_n
+            = n(n+1)b_n
         \end{cases},
     \]
-    with the formula for $a_i$ coming from the fact that the coefficient of $x^i$ in $(x^2 + x)p''(x) + 2xp'(x)$ is
+    with the formula for $a_i$ coming from the fact that the coefficient of $x^i$ in $(x^2 + x)p''(x) + 2x p'(x)$ is
     \[
-    	(i(i-1)b_i + i(i+1)b_{i+1}) + 2ib_i = (i^2-i+2i)b_i + i(i+1)b_{i+1} = i(i+1)(b_i + b_{i+1}).
+        (i(i-1)b_i + i(i+1)b_{i+1}) + 2i b_i = (i^2-i+2i)b_i + i(i+1)b_{i+1}
+        = i(i+1)(b_i + b_{i+1}).
     \]
     As before, we solve for the coefficients of $p$ by back-substitution.
     Noting that for $1 \leq i \leq n$, we have
     \[
-    	b_i = \frac{a_i}{i(i+1)} - b_{i+1},
+        b_i = \frac{a_i}{i(i+1)} - b_{i+1},
     \]
     we obtain the system
     \[
         \begin{cases}
             b_n = \frac{a_n}{n(n+1)} \\
-            b_{n-1} = \frac{a_{n-1}}{n(n-1)} - b_n = \frac{a_{n-1}}{n(n-1)} - \frac{a_n}{n(n+1)} \\
-            b_{n-2} = \frac{a_{n-2}}{(n-1)(n-2)} - b_{n-1} = \frac{a_{n-2}}{(n-1)(n-2)} - \frac{a_{n-1}}{n(n-1)} + \frac{a_n}{n(n+1)} \\
+            b_{n-1} = \frac{a_{n-1}}{n(n-1)} - b_n
+            = \frac{a_{n-1}}{n(n-1)} - \frac{a_n}{n(n+1)} \\
+            b_{n-2} = \frac{a_{n-2}}{(n-1)(n-2)} - b_{n-1}
+            = \frac{a_{n-2}}{(n-1)(n-2)} - \frac{a_{n-1}}{n(n-1)} + \frac{a_n}{n(n+1)} \\
             \vdots \\
             b_1 = \frac{a_1}{2} - b_2 \\
-            b_0 = a_0 - 3b_1 - 9b_2 - \cdots - 3^nb_n
+            b_0 = a_0 - 3b_1 - 9b_2 - \cdots - 3^n b_n
         \end{cases}
     \]
     which has a valid solution$^\dagger$ since no division by $0$ occurs.
@@ -161,9 +178,10 @@ Then, we can swap $v_1$ with any other basis vector to force all diagonal entrie
 
 $^\dagger$ As before, solving this recurrence is outside the scope of this course, but, specifically, the coefficients of $p$ are
 \[
-	b_i = \frac{a_i}{i(i+1)} - \frac{a_{i+1}}{(i+1)(i+2)} + \cdots + (-1)^{n-i}\frac{a_n}{n(n+1)} = \sum_{j=i}^n(-1)^{j-i}\frac{a_j}{j(j+1)}
+    b_i = \frac{a_i}{i(i+1)} - \frac{a_{i+1}}{(i+1)(i+2)} + \cdots + (-1)^{n-i}\frac{a_n}{n(n+1)}
+    = \sum_{j=i}^n(-1)^{j-i}\frac{a_j}{j(j+1)}
 \]
-for $1 \leq i \leq n$ and $b_0 = a_0 - \sum_{j=1}^n3^jb_j$.
+for $1 \leq i \leq n$ and $b_0 = a_0 - \sum_{j=1}^n3^j b_j$.
 
 \appendixex{3e11}
 
@@ -173,18 +191,19 @@ for $1 \leq i \leq n$ and $b_0 = a_0 - \sum_{j=1}^n3^jb_j$.
         \item Since $(0,0,\dots) \in U$, $U$ is nonempty.
         Suppose $x$, $y \in U$ and $c \in \mathbb{F}$.
         Let $S_x$ and $S_y$ be the sets of indices where $x$ and $y$ have nonzero terms, respectively.
-        By definition, $S_x$ and $S_y$ are finite. $cx+y$ can only have nonzero terms at indices in $S_x \cup S_y$.
-        Since the union of two finite sets is finite, $cx+y \in U$, which makes $U$ a subspace of $\mathbb{F}^{\infty}$. 
+        By definition, $S_x$ and $S_y$ are finite.
+        $c x+y$ can only have nonzero terms at indices in $S_x \cup S_y$.
+        Since the union of two finite sets is finite, $c x+y \in U$, which makes $U$ a subspace of $\mathbb{F}^{\infty}$. 
 
         \item Partition $\mathbb{Z}^{+}$ into a countably infinite family of disjoint infinite subsets $A_1$, $A_2$, $\dots$.
-	    For each $n$, define $v_n \in \mathbb{F}^{\infty}$ such that its $j$-th term is $1$ if $j \in A_n$ and $0$ otherwise.
+        For each $n$, define $v_n \in \mathbb{F}^{\infty}$ such that its $j$-th term is $1$ if $j \in A_n$ and $0$ otherwise.
 
         Suppose that $\sum^{m}_{i=1} c_i (v_i+U)=0+U$ for some positive integer $m$ and scalars $c_1$, $\dots$, $c_m \in \mathbb{F}$.
-	    Then, $w=\sum^{m}_{i=1} c_i v_i \in U$.
-	    By construction, for $i \in \{1, \dots, m\}$, the $j$-th term of $w$ is $c_i$ for all $j \in A_i$.
-	    Since $w \in U$, it only has a finite number of nonzero terms.
-	    But each $A_i$ is infinite, so this forces $c_i=0$ for all $i \in \{1, \dots, m\}$.
-	    Hence, $v_1+U$, $v_2+U$, $\dots$ are linearly independent in $\mathbb{F}^{\infty}/U$.
+        Then, $w=\sum^{m}_{i=1} c_i v_i \in U$.
+        By construction, for $i \in \{1, \dots, m\}$, the $j$-th term of $w$ is $c_i$ for all $j \in A_i$.
+        Since $w \in U$, it only has a finite number of nonzero terms.
+        But each $A_i$ is infinite, so this forces $c_i=0$ for all $i \in \{1, \dots, m\}$.
+        Hence, $v_1+U$, $v_2+U$, $\dots$ are linearly independent in $\mathbb{F}^{\infty}/U$.
 
         Because $\mathbb{F}^{\infty}/U$ contains an infinite sequence of linearly independent vectors, it is infinite-dimensional. \qedhere
     \end{subexercises}
@@ -194,7 +213,10 @@ for $1 \leq i \leq n$ and $b_0 = a_0 - \sum_{j=1}^n3^jb_j$.
 
 \begin{csp}
     Because $\phi_1$, $\dots$, $\phi_n$ is the dual basis, $\phi_i (v_j)=\delta_{i,j}$.
-	For each basis vector $v_j$,
-    $$\left(\sum^{n}_{i=1} \psi(v_i) \phi_i \right)(v_j)=\sum^{n}_{i=1} \psi(v_i) \phi_i (v_j)=\psi(v_j).$$
+    For each basis vector $v_j$,
+    \[
+        \left(\sum^{n}_{i=1} \psi(v_i) \phi_i \right)(v_j)=\sum^{n}_{i=1} \psi(v_i) \phi_i (v_j)
+        =\psi(v_j).
+    \]
     Since the two linear functionals agree on a basis of $V$, they are equal on all of $V$.
 \end{csp}

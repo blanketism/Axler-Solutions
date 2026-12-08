@@ -12,7 +12,9 @@
 \begin{sol}
     By the additivity of inner products in both slots, we have
     \[
-        \sum_{j=1}^{m} \sum_{k=1}^{m} \ip{v_j, v_k} = \ip*{\sum_{j=1}^{m} v_j, \sum_{k=1}^{m} v_k} = \norm*{\sum_{j=1}^{m} v_j}^2 \geq 0. \qedhere
+        \sum_{j=1}^{m} \sum_{k=1}^{m} \ip{v_j, v_k} = \ip*{\sum_{j=1}^{m} v_j, \sum_{k=1}^{m} v_k}
+        = \norm*{\sum_{j=1}^{m} v_j}^2
+        \geq 0. \qedhere
     \]
 \end{sol}
 
@@ -20,25 +22,25 @@
     Suppose $S \in \lin{V}$.
     Define $\ip{\cdot, \cdot}_1$ by
     \[
-        \ip{u, v}_1 = \ip{Su, Sv}
+        \ip{u, v}_1 = \ip{S u, S v}
     \]
     for all $u, v \in V$.
     Show that $\ip{\cdot, \cdot}_1$ is an inner product on $V$ if and only if $S$ is injective.
 \end{exercise}
 
 \begin{sol}
-    Define $\ip{u, v}_1 = \ip{Su, Sv}$ for all $u, v \in V$.
+    Define $\ip{u, v}_1 = \ip{S u, S v}$ for all $u, v \in V$.
     From the linearity of $S$ and the properties of the regular inner product $\ip{\cdot, \cdot}$, we see that $\ip{\cdot, \cdot}_1$ satisfies the properties:
     \begin{itemize}
-        \item $\ip{u, v}_1 = \ip{Su, Sv} = \bar{\ip{Sv, Su}} = \bar{\ip{v, u}_1}$ for all $u, v \in V$.
-        \item $\ip{u + w, v}_1 = \ip{S(u + w), Sv} = \ip{Su + Sw, Sv} = \ip{Su, Sv} + \ip{Sw, Sv} = \ip{u, v}_1 + \ip{w, v}_1$ for all $u, v, w \in V$.
-        \item $\ip{\alpha u, v}_1 = \ip{S(\alpha u), Sv} = \ip{\alpha Su, Sv} = \alpha \ip{Su, Sv} = \alpha \ip{u, v}_1$ for all $u, v \in V$ and $\alpha \in \FF$.
-        \item $\ip{u, u}_1 = \ip{Su, Su} = \norm{Su}^2 \geq 0$ for all $u \in V$.
+        \item $\ip{u, v}_1 = \ip{S u, S v} = \bar{\ip{S v, S u}} = \bar{\ip{v, u}_1}$ for all $u, v \in V$.
+        \item $\ip{u + w, v}_1 = \ip{S(u + w), S v} = \ip{S u + S w, S v} = \ip{S u, S v} + \ip{S w, S v} = \ip{u, v}_1 + \ip{w, v}_1$ for all $u, v, w \in V$.
+        \item $\ip{\alpha u, v}_1 = \ip{S(\alpha u), S v} = \ip{\alpha S u, S v} = \alpha \ip{S u, S v} = \alpha \ip{u, v}_1$ for all $u, v \in V$ and $\alpha \in \FF$.
+        \item $\ip{u, u}_1 = \ip{S u, S u} = \norm{S u}^2 \geq 0$ for all $u \in V$.
     \end{itemize}
     The only property that may not hold is definiteness.
 
-    If $S$ is injective, then $\ip{u, u}_1 = 0 \implies \norm{Su}^2 = 0 \implies Su = 0 \implies u = 0$, so definiteness holds.
-    Conversely, if $\ip{\cdot, \cdot}_1$ is an inner product, then definiteness holds, so $Su = 0 \implies \ip{u, u}_1 = 0 \implies u = 0$, so $S$ is injective.
+    If $S$ is injective, then $\ip{u, u}_1 = 0 \implies \norm{S u}^2 = 0 \implies S u = 0 \implies u = 0$, so definiteness holds.
+    Conversely, if $\ip{\cdot, \cdot}_1$ is an inner product, then definiteness holds, so $S u = 0 \implies \ip{u, u}_1 = 0 \implies u = 0$, so $S$ is injective.
 \end{sol}
 
 \begin{exercise}{6a3}
@@ -51,27 +53,31 @@
 \begin{solenum}
     \item It is not linear in the first slot, since
     \[
-        \ip{(1, 0) + (-1, 0), (1, 0)} = \ip{(0, 0), (1, 0)} = |0 \cdot 1| + |0 \cdot 0| = 0,
+        \ip{(1, 0) + (-1, 0), (1, 0)} = \ip{(0, 0), (1, 0)}
+        = |0 \cdot 1| + |0 \cdot 0|
+        = 0,
     \]
     but
     \[
-        \ip{(1, 0), (1, 0)} + \ip{(-1, 0), (1, 0)} = |1 \cdot 1| + |0 \cdot 0| + |-1 \cdot 1| + |0 \cdot 0| = 2.
+        \ip{(1, 0), (1, 0)} + \ip{(-1, 0), (1, 0)} = |1 \cdot 1| + |0 \cdot 0| + |-1 \cdot 1| + |0 \cdot 0|
+        = 2.
     \]
     \item It is not positive definite, since $(0, 1, 0) \neq (0, 0, 0)$ but
     \[
-        \ip{(0, 1, 0), (0, 1, 0)} = 0 \cdot 0 + 0 \cdot 0 = 0. \qedhere
+        \ip{(0, 1, 0), (0, 1, 0)} = 0 \cdot 0 + 0 \cdot 0
+        = 0. \qedhere
     \]
 \end{solenum}
 
 \begin{exercise}{6a4}
-    Suppose $T \in \lin{V}$ is such that $\norm{Tv} \leq \norm{v}$ for every $v \in V$.
+    Suppose $T \in \lin{V}$ is such that $\norm{T v} \leq \norm{v}$ for every $v \in V$.
     Prove that $T - \sqrt{2}I$ is injective.
 \end{exercise}
 
 \begin{sol}
     Suppose $v \in V$ is such that $(T - \sqrt{2}I)v = 0$.
-    Then $Tv = \sqrt{2}v$, so $\norm{Tv} = \sqrt{2}\norm{v}$.
-    But $\norm{Tv} \leq \norm{v}$, so $\sqrt{2}\norm{v} \leq \norm{v}$, which implies $\norm{v} = 0$, so $v = 0$.
+    Then $T v = \sqrt{2}v$, so $\norm{T v} = \sqrt{2}\norm{v}$.
+    But $\norm{T v} \leq \norm{v}$, so $\sqrt{2}\norm{v} \leq \norm{v}$, which implies $\norm{v} = 0$, so $v = 0$.
     Thus, $T - \sqrt{2}I$ is injective.
 \end{sol}
 
@@ -98,41 +104,43 @@
 
 \begin{exercise}{6a6}
     Suppose $u, v \in V$.
-    Prove that $\ip{u, v} = 0 \iff \norm{u} \leq \norm{u + av}$ for all $a \in \FF$.
+    Prove that $\ip{u, v} = 0 \iff \norm{u} \leq \norm{u + a v}$ for all $a \in \FF$.
 \end{exercise}
 
 \begin{sol}
     Suppose $\ip{u, v} = 0$.
-    Then for all $a \in \FF$, we have $\ip{u, av} = 0$.
+    Then for all $a \in \FF$, we have $\ip{u, a v} = 0$.
     By the Pythagorean theorem, we have
     \[
-        \norm{u + av}^2 = \norm{u}^2 + \norm{av}^2 \geq \norm{u}^2,
+        \norm{u + a v}^2 = \norm{u}^2 + \norm{a v}^2
+        \geq \norm{u}^2,
     \]
-    Conversely, suppose that $\norm{u} \leq \norm{u + av}$ for all $a \in \FF$.
+    Conversely, suppose that $\norm{u} \leq \norm{u + a v}$ for all $a \in \FF$.
     If $v = 0$, then $\ip{u, v} = 0$.
     Otherwise, consider $v \neq 0$, and let $a = -\frac{\ip{u, v}}{\norm{v}^2}$.
-    We have $\ip{u + av, v} = 0$, so $\ip{u + av, av} = 0$.
+    We have $\ip{u + a v, v} = 0$, so $\ip{u + a v, a v} = 0$.
     Then by the Pythagorean theorem, we have
     \[
-        \norm{u}^2 = \norm{(u + av) - av}^2 = \norm{u + av}^2 + \norm{av}^2.
+        \norm{u}^2 = \norm{(u + a v) - a v}^2
+        = \norm{u + a v}^2 + \norm{a v}^2.
     \]
-    Note that $\norm{u} \leq \norm{u + av}$ implies $\norm{u}^2 \leq \norm{u + av}^2$.
-    Hence, $\norm{av}^2 \leq 0$, which implies $a = 0$ and $\ip{u, v} = 0$.
+    Note that $\norm{u} \leq \norm{u + a v}$ implies $\norm{u}^2 \leq \norm{u + a v}^2$.
+    Hence, $\norm{a v}^2 \leq 0$, which implies $a = 0$ and $\ip{u, v} = 0$.
 \end{sol}
 
 \begin{exercise}{6a7}
     Suppose $u, v \in V$.
-    Prove that $\norm{au + bv} = \norm{bu + av}$ for all $a, b \in \RR$ if and only if $\norm{u} = \norm{v}$.
+    Prove that $\norm{a u + b v} = \norm{b u + a v}$ for all $a, b \in \RR$ if and only if $\norm{u} = \norm{v}$.
 \end{exercise}
 
 \begin{sol}
     For all $a, b \in \RR$, we have
     \begin{align*}
-        \norm{au + bv}^2 = \norm{bu + av}^2 &\iff \ip{au + bv, au + bv} = \ip{bu + av, bu + av} \\
-        &\iff a^2\norm{u}^2 + 2ab\Re\ip{u, v} + b^2\norm{v}^2 = b^2\norm{u}^2 + 2ab\Re\ip{u, v} + a^2\norm{v}^2 \\
+        \norm{a u + b v}^2 = \norm{b u + a v}^2 &\iff \ip{a u + b v, a u + b v} = \ip{b u + a v, b u + a v} \\
+        &\iff a^2\norm{u}^2 + 2a b\Re\ip{u, v} + b^2\norm{v}^2 = b^2\norm{u}^2 + 2a b\Re\ip{u, v} + a^2\norm{v}^2 \\
         &\iff (a^2 - b^2)(\norm{u}^2 - \norm{v}^2) = 0.
     \end{align*}
-    Since there exist $a, b \in \RR$ such that $a^2 - b^2 \neq 0$, we have $\norm{au + bv} = \norm{bu + av}$ for all $a, b \in \RR$ if and only if $\norm{u}^2 - \norm{v}^2 = 0$, which is equivalent to $\norm{u} = \norm{v}$.
+    Since there exist $a, b \in \RR$ such that $a^2 - b^2 \neq 0$, we have $\norm{a u + b v} = \norm{b u + a v}$ for all $a, b \in \RR$ if and only if $\norm{u}^2 - \norm{v}^2 = 0$, which is equivalent to $\norm{u} = \norm{v}$.
 \end{sol}
 
 \begin{exercise}{6a8}
@@ -145,7 +153,11 @@
     Then $\norm{u}^2 = a^2 + b^2 + c^2 + x^2 + y^2 \leq 1$ and $\norm{v}^2 = 1^2 + 1^2 + 1^2 + 4^2 + 9^2 = 100$.
     By the Cauchy--Schwarz inequality, we have
     \[
-        a + b + c + 4x + 9y = \ip{u, v} \leq |\ip{u, v}| \leq \norm{u}\,\norm{v} \leq \sqrt{100} = 10. \qedhere
+        a + b + c + 4x + 9y = \ip{u, v}
+        \leq |\ip{u, v}|
+        \leq \norm{u}\,\norm{v}
+        \leq \sqrt{100}
+        = 10. \qedhere
     \]
 \end{sol}
 
@@ -157,7 +169,10 @@
 \begin{sol}
     We have
     \[
-        \norm{u - v}^2 = \ip{u - v, u - v} = \ip{u, u} - \ip{u, v} - \ip{v, u} + \ip{v, v} = 1 - 1 - 1 + 1 = 0,
+        \norm{u - v}^2 = \ip{u - v, u - v}
+        = \ip{u, u} - \ip{u, v} - \ip{v, u} + \ip{v, v}
+        = 1 - 1 - 1 + 1
+        = 0,
     \]
     where $\ip{v, u} = \bar{\ip{u, v}} = \bar 1 = 1$.
     Therefore, $\norm{u - v} = 0$, which implies $u - v = 0$, so $u = v$.
@@ -175,12 +190,14 @@
     Consider the vectors $(\norm{u}, \sqrt{1 - \norm{u}^2})$ and $(\norm{v}, \sqrt{1 - \norm{v}^2})$ in $\RR^2$.
     By the Cauchy--Schwarz inequality, we have
     \[
-        \norm{u}\,\norm{v} + \sqrt{1 - \norm{u}^2}\sqrt{1 - \norm{v}^2} \leq \sqrt{\norm{u}^2 + 1 - \norm{u}^2}\sqrt{\norm{v}^2 + 1 - \norm{v}^2} = 1.
+        \norm{u}\,\norm{v} + \sqrt{1 - \norm{u}^2}\sqrt{1 - \norm{v}^2} \leq \sqrt{\norm{u}^2 + 1 - \norm{u}^2}\sqrt{\norm{v}^2 + 1 - \norm{v}^2}
+        = 1.
     \]
     By the Cauchy--Schwarz inequality, we also have $|\ip{u, v}| \leq \norm{u}\,\norm{v}$.
     Therefore,
     \[
-        \sqrt{1 - \norm{u}^2}\sqrt{1 - \norm{v}^2} \leq 1 - \norm{u}\,\norm{v} \leq 1 - |\ip{u, v}|. \qedhere
+        \sqrt{1 - \norm{u}^2}\sqrt{1 - \norm{v}^2} \leq 1 - \norm{u}\,\norm{v}
+        \leq 1 - |\ip{u, v}|. \qedhere
     \]
 \end{sol}
 
@@ -193,7 +210,9 @@
     Then $v = (1, 2) - u = (1 - a, 2 - 3a)$.
     Since $v$ is orthogonal to $(1, 3)$, we have
     \[
-        \ip{v, (1, 3)} = (1 - a) + 3(2 - 3a) = 7 - 10a = 0,
+        \ip{v, (1, 3)} = (1 - a) + 3(2 - 3a)
+        = 7 - 10a
+        = 0,
     \]
     which implies $a = \frac{7}{10}$.
     Therefore, $u = \left(\frac{7}{10}, \frac{21}{10}\right)$ and $v = \left(\frac{3}{10}, -\frac{1}{10}\right)$.
@@ -215,11 +234,14 @@
     \end{align*}
     Note that
     \[
-        \ip{u, v} = \sqrt{a}\cdot\frac{1}{\sqrt{a}} + \sqrt{b}\cdot\frac{1}{\sqrt{b}} + \sqrt{c}\cdot\frac{1}{\sqrt{c}} + \sqrt{d}\cdot\frac{1}{\sqrt{d}} = 4.
+        \ip{u, v} = \sqrt{a}\cdot\frac{1}{\sqrt{a}} + \sqrt{b}\cdot\frac{1}{\sqrt{b}} + \sqrt{c}\cdot\frac{1}{\sqrt{c}} + \sqrt{d}\cdot\frac{1}{\sqrt{d}}
+        = 4.
     \]
     By the Cauchy--Schwarz inequality, we have $|\ip{u, v}| \leq \norm{u}\,\norm{v}$, so
     \[
-        16 = |\ip{u, v}|^2 \leq \norm{u}^2\,\norm{v}^2 = (a + b + c + d)\left(\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}\right).
+        16 = |\ip{u, v}|^2
+        \leq \norm{u}^2\,\norm{v}^2
+        = (a + b + c + d)\left(\frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}\right).
     \]
     \item By the equality condition of the Cauchy--Schwarz inequality, we have equality if and only if $u$ is a scalar multiple of $v$.
     If $u = \alpha v$ for some $\alpha \in \RR$, then
@@ -246,11 +268,15 @@
     Then $\norm{u}^2 = a_1^2 + \cdots + a_n^2$ and $\norm{v}^2 = n$.
     By the Cauchy--Schwarz inequality, we have
     \[
-        |a_1 + \cdots + a_n|^2 = |\ip{u, v}|^2 \leq \norm{u}^2\,\norm{v}^2 = n(a_1^2 + \cdots + a_n^2),
+        |a_1 + \cdots + a_n|^2 = |\ip{u, v}|^2
+        \leq \norm{u}^2\,\norm{v}^2
+        = n(a_1^2 + \cdots + a_n^2),
     \]
     so
     \[
-        \left(\frac{a_1 + \cdots + a_n}{n}\right)^2 = \frac{|a_1 + \cdots + a_n|^2}{n^2} \leq \frac{n(a_1^2 + \cdots + a_n^2)}{n^2} = \frac{a_1^2 + \cdots + a_n^2}{n}. \qedhere
+        \left(\frac{a_1 + \cdots + a_n}{n}\right)^2 = \frac{|a_1 + \cdots + a_n|^2}{n^2}
+        \leq \frac{n(a_1^2 + \cdots + a_n^2)}{n^2}
+        = \frac{a_1^2 + \cdots + a_n^2}{n}. \qedhere
     \]
 \end{sol}
 
@@ -300,7 +326,9 @@
     \]
     On the other hand, we have
     \[
-        \norm{u - v}^2 = \ip{u - v, u - v} = \ip{u, u} - 2\ip{u, v} + \ip{v, v} = \norm{u}^2 + \norm{v}^2 - 2\ip{u, v}.
+        \norm{u - v}^2 = \ip{u - v, u - v}
+        = \ip{u, u} - 2\ip{u, v} + \ip{v, v}
+        = \norm{u}^2 + \norm{v}^2 - 2\ip{u, v}.
     \]
     Therefore,
     \[
@@ -324,7 +352,10 @@
     The Cauchy--Schwarz inequality states that $|\ip{x, y}| \leq \norm{x}\,\norm{y}$ for all $x, y \in \RR^n$.
     Therefore, if $x$ and $y$ are nonzero vectors in $\RR^n$, then
     \[
-        -1 \leq -\frac{|\ip{x, y}|}{\norm{x}\,\norm{y}} \leq \frac{\ip{x, y}}{\norm{x}\,\norm{y}} \leq \frac{|\ip{x, y}|}{\norm{x}\,\norm{y}} \leq 1.
+        -1 \leq -\frac{|\ip{x, y}|}{\norm{x}\,\norm{y}}
+        \leq \frac{\ip{x, y}}{\norm{x}\,\norm{y}}
+        \leq \frac{|\ip{x, y}|}{\norm{x}\,\norm{y}}
+        \leq 1.
     \]
 
     Since the domain of $\arccos$ is $[-1, 1]$, the Cauchy--Schwarz inequality ensures that $\arccos$ is defined for the given expression.
@@ -349,7 +380,9 @@
     \]
     By the Cauchy--Schwarz inequality, we have
     \[
-        \left(\sum_{k=1}^{n} a_k b_k\right)^2 = |\ip{u, v}|^2 \leq \norm{u}^2\,\norm{v}^2 = \left(\sum_{k=1}^{n} k a_k^2\right)\left(\sum_{k=1}^{n} \frac{b_k^2}{k}\right). \qedhere
+        \left(\sum_{k=1}^{n} a_k b_k\right)^2 = |\ip{u, v}|^2
+        \leq \norm{u}^2\,\norm{v}^2
+        = \left(\sum_{k=1}^{n} k a_k^2\right)\left(\sum_{k=1}^{n} \frac{b_k^2}{k}\right). \qedhere
     \]
 \end{sol}
 
@@ -371,18 +404,22 @@
     \]
     Then
     \[
-        \ip{u, v} = \int_1^{\infty} u(x)v(x) \dd x = \int_1^{\infty} f(x) \dd x, \quad \norm{u}^2 = \int_1^{\infty} (x f(x))^2 \dd x, \quad \norm{v}^2 = \int_1^{\infty} \frac{1}{x^2} \dd x = 1.
+        \ip{u, v} = \int_1^{\infty} u(x)v(x) \dd x
+        = \int_1^{\infty} f(x) \dd x, \quad \norm{u}^2 = \int_1^{\infty} (x f(x))^2 \dd x, \quad \norm{v}^2 = \int_1^{\infty} \frac{1}{x^2} \dd x = 1.
     \]
     By the Cauchy--Schwarz inequality, we have
     \[
-        \left(\int_1^{\infty} f\right)^2 = |\ip{u, v}|^2 \leq \norm{u}^2\,\norm{v}^2 = \int_1^{\infty} x^2(f(x))^2 \dd x.
+        \left(\int_1^{\infty} f\right)^2 = |\ip{u, v}|^2
+        \leq \norm{u}^2\,\norm{v}^2
+        = \int_1^{\infty} x^2(f(x))^2 \dd x.
     \]
     \item The equality condition of the Cauchy--Schwarz inequality states that we have equality if and only if $u$ is a scalar multiple of $v$.
     Note that $f(x) \geq 0$ for all $x \in [1, \infty)$, so the scalar multiple must be nonnegative.
     Therefore, we have equality if and only if there exists a nonnegative constant $c$ such that $x f(x) = c/x$ for all $x \in [1, \infty)$, which is equivalent to $f(x) = c/x^2$ for all $x \in [1, \infty)$.
     Moreover, both sides are finite as follows:
     \[
-        \int_1^{\infty} f(x) \dd x = \int_1^{\infty} \frac{c}{x^2} \dd x = c, \quad \int_1^{\infty} x^2(f(x))^2 \dd x = \int_1^{\infty} x^2\left(\frac{c}{x^2}\right)^2 \dd x = c^2. \qedhere
+        \int_1^{\infty} f(x) \dd x = \int_1^{\infty} \frac{c}{x^2} \dd x
+        = c, \quad \int_1^{\infty} x^2(f(x))^2 \dd x = \int_1^{\infty} x^2\left(\frac{c}{x^2}\right)^2 \dd x = c^2. \qedhere
     \]
 \end{solenum}
 
@@ -396,21 +433,23 @@
 \end{exercise}
 
 \begin{sol}
-    Let $u \in V$ be an eigenvector of $T$ corresponding to the eigenvalue $\lambda$, so $Tu = \lambda u$.
+    Let $u \in V$ be an eigenvector of $T$ corresponding to the eigenvalue $\lambda$, so $T u = \lambda u$.
     Let $A = \MMM(T)$ be the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$.
-    From $Tu = \lambda u$, the coordinate vector $x \in \FF^n$ of $u$ with respect to the basis $v_1, \ldots, v_n$ satisfies $Ax = \lambda x$.
+    From $T u = \lambda u$, the coordinate vector $x \in \FF^n$ of $u$ with respect to the basis $v_1, \ldots, v_n$ satisfies $A x = \lambda x$.
     Note that $x \neq 0$ since $u \neq 0$.
 
     Applying the Cauchy--Schwarz inequality to the rows of $A$, we have
     \[
-        |\lambda|^2 \norm{x}^2 = \norm{Ax}^2 = \sum_{j=1}^{n} \left|\sum_{k=1}^{n} A_{j,k} x_k\right|^2 \leq \left(\sum_{j=1}^{n} \sum_{k=1}^{n} |A_{j,k}|^2\right)\norm{x}^2.
+        |\lambda|^2 \norm{x}^2 = \norm{A x}^2
+        = \sum_{j=1}^{n} \left|\sum_{k=1}^{n} A_{j,k} x_k\right|^2
+        \leq \left(\sum_{j=1}^{n} \sum_{k=1}^{n} |A_{j,k}|^2\right)\norm{x}^2.
     \]
     Dividing both sides by $\norm{x}^2$ gives the desired inequality.
 \end{sol}
 
 \begin{exercise}{6a20}
     Prove that if $u, v \in V$, then $\bigl|\, \norm{u} - \norm{v}\, \bigr| \leq \norm{u - v}$.
-    
+
     \hint{The inequality above is called the \term{reverse triangle inequality}.
     For the reverse triangle inequality when $V = \CC$, see \exref{4-2}.}
 \end{exercise}
@@ -418,17 +457,21 @@
 \begin{sol}
     By the triangle inequality, we have
     \[
-        \norm{u} = \norm{(u - v) + v} \leq \norm{u - v} + \norm{v},
+        \norm{u} = \norm{(u - v) + v}
+        \leq \norm{u - v} + \norm{v},
     \]
     which implies $\norm{u} - \norm{v} \leq \norm{u - v}$.
     Similarly, we have
     \[
-        \norm{v} = \norm{(v - u) + u} \leq \norm{v - u} + \norm{u} = \norm{u - v} + \norm{u},
+        \norm{v} = \norm{(v - u) + u}
+        \leq \norm{v - u} + \norm{u}
+        = \norm{u - v} + \norm{u},
     \]
     which implies $\norm{v} - \norm{u} \leq \norm{u - v}$.
     Therefore, we have
     \[
-        -\norm{u - v} \leq \norm{u} - \norm{v} \leq \norm{u - v},
+        -\norm{u - v} \leq \norm{u} - \norm{v}
+        \leq \norm{u - v},
     \]
     which is equivalent to $\bigl|\,\norm{u} - \norm{v}\,\bigr| \leq \norm{u - v}$.
 \end{sol}
@@ -444,7 +487,9 @@
 \begin{sol}
     By the parallelogram equality,
     \[
-        \norm{u + v}^2 + \norm{u - v}^2 = 2\norm{u}^2 + 2\norm{v}^2 = 16 + 36 = 52,
+        \norm{u + v}^2 + \norm{u - v}^2 = 2\norm{u}^2 + 2\norm{v}^2
+        = 16 + 36
+        = 52,
     \]
     so $\norm{v}^2 = 26 - 9 = 17$, which implies $\norm{v} = \sqrt{17}$.
 \end{sol}
@@ -505,7 +550,9 @@
     \]
     Therefore,
     \[
-        \min\set{\norm{u + v_{m+1}},\,\norm{u - v_{m+1}}}^2 \leq \frac{\norm{u + v_{m+1}}^2 + \norm{u - v_{m+1}}^2}{2} \leq \norm{u}^2 + 1 \leq m + 1,
+        \min\set{\norm{u + v_{m+1}},\,\norm{u - v_{m+1}}}^2 \leq \frac{\norm{u + v_{m+1}}^2 + \norm{u - v_{m+1}}^2}{2}
+        \leq \norm{u}^2 + 1
+        \leq m + 1,
     \]
     where the last inequality follows from the induction hypothesis.
     Taking the square root of both sides gives
@@ -514,7 +561,8 @@
     \]
     Therefore, there exists $a_{m+1} \in \set{1, -1}$ such that
     \[
-        \norm{a_1 v_1 + \cdots + a_m v_m + a_{m+1} v_{m+1}} = \norm{u + a_{m+1} v_{m+1}} \leq \sqrt{m + 1}. \qedhere
+        \norm{a_1 v_1 + \cdots + a_m v_m + a_{m+1} v_{m+1}} = \norm{u + a_{m+1} v_{m+1}}
+        \leq \sqrt{m + 1}. \qedhere
     \]
 \end{sol}
 
@@ -526,11 +574,13 @@
     If we define the norm as $\norm{(x, y)} = \max\set{|x|, |y|}$ for all $(x, y) \in \RR^2$, then take $u = (1, 0)$ and $v = (0, 1)$.
     Then
     \[
-        \norm{u + v}^2 + \norm{u - v}^2 = 1 + 1 = 2,
+        \norm{u + v}^2 + \norm{u - v}^2 = 1 + 1
+        = 2,
     \]
     but
     \[
-        2\norm{u}^2 + 2\norm{v}^2 = 2 + 2 = 4,
+        2\norm{u}^2 + 2\norm{v}^2 = 2 + 2
+        = 4,
     \]
     contradicting the parallelogram equality.
 \end{sol}
@@ -559,7 +609,9 @@
     Let $u = (1, 0)$ and $v = (0, 1)$.
     Then
     \[
-        \norm{u + v}^2 + \norm{u - v}^2 = 2^{2/p} + 2^{2/p} = 2\cdot 2^{2/p} = 2^{1 + 2/p},
+        \norm{u + v}^2 + \norm{u - v}^2 = 2^{2/p} + 2^{2/p}
+        = 2\cdot 2^{2/p}
+        = 2^{1 + 2/p},
     \]
     and
     \[
@@ -595,7 +647,7 @@
     Suppose $V$ is a complex inner product space.
     Prove that
     \[
-        \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2 + \norm{u + iv}^2 i - \norm{u - iv}^2 i}{4}
+        \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2 + \norm{u + i v}^2 i - \norm{u - i v}^2 i}{4}
     \]
     for all $u, v \in V$.
 \end{exercise}
@@ -609,20 +661,23 @@
     \end{align*}
     and
     \begin{align*}
-        \norm{u + iv}^2 - \norm{u - iv}^2 &= \ip{u + iv, u + iv} - \ip{u - iv, u - iv} \\
-        &= (\norm{u}^2 + 2\Re\ip{u, iv} + \norm{v}^2) - (\norm{u}^2 - 2\Re\ip{u, iv} + \norm{v}^2) \\
-        &= 4\Re\ip{u, iv}.
+        \norm{u + i v}^2 - \norm{u - i v}^2 &= \ip{u + i v, u + i v} - \ip{u - i v, u - i v} \\
+        &= (\norm{u}^2 + 2\Re\ip{u, i v} + \norm{v}^2) - (\norm{u}^2 - 2\Re\ip{u, i v} + \norm{v}^2) \\
+        &= 4\Re\ip{u, i v}.
     \end{align*}
 
-    Let $\ip{u, v} = a + bi$ for some $a, b \in \RR$.
+    Let $\ip{u, v} = a + b i$ for some $a, b \in \RR$.
     Then
     \[
-        \ip{u, iv} = \bar \imath\ip{u, v} = -i(a + bi) = b - ai,
+        \ip{u, i v} = \bar \imath\ip{u, v}
+        = -i(a + b i)
+        = b - a i,
     \]
-    so $\Re\ip{u, iv} = \Im\ip{u, v}$.
+    so $\Re\ip{u, i v} = \Im\ip{u, v}$.
     Therefore, we have
     \[
-        \norm{u + v}^2 - \norm{u - v}^2 + \norm{u + iv}^2 i - \norm{u - iv}^2 i = 4\Re\ip{u, v} + 4\Im\ip{u, v}i = 4\ip{u, v}.
+        \norm{u + v}^2 - \norm{u - v}^2 + \norm{u + i v}^2 i - \norm{u - i v}^2 i = 4\Re\ip{u, v} + 4\Im\ip{u, v}i
+        = 4\ip{u, v}.
     \]
     Dividing both sides by $4$ gives the desired equality.
 \end{sol}
@@ -651,7 +706,11 @@
     \begin{itemize}
         \item \textbf{Positive-Definiteness}: For any $u \in U$, we have
         \[
-            \ip{u, u} = \frac{\norm{u + u}^2 - \norm{u - u}^2}{4} = \frac{\norm{2u}^2 - 0}{4} = \frac{4\norm{u}^2}{4} = \norm{u}^2 \geq 0,
+            \ip{u, u} = \frac{\norm{u + u}^2 - \norm{u - u}^2}{4}
+            = \frac{\norm{2u}^2 - 0}{4}
+            = \frac{4\norm{u}^2}{4}
+            = \norm{u}^2
+            \geq 0,
         \]
         since $\norm{u} \geq 0$.
         This establishes that $\norm{u} = \ip{u, u}^{1/2}$ for all $u \in U$.
@@ -659,7 +718,9 @@
         \item \textbf{Symmetry}: Note that $\norm{a} = \norm{-a}$ for any $a \in U$.
         For any $u, v \in U$, we have
         \[
-            \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2}{4} = \frac{\norm{v + u}^2 - \norm{v - u}^2}{4} = \ip{v, u}.
+            \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2}{4}
+            = \frac{\norm{v + u}^2 - \norm{v - u}^2}{4}
+            = \ip{v, u}.
         \]
         \item \textbf{Additivity in the First Slot}: Let $x, y, z \in U$.
         Applying the parallelogram equality to the pairs $(x + z, y)$ and $(x - z, y)$ gives
@@ -683,13 +744,19 @@
         \]
         so that
         \[
-            \ip{u + v, w} = \ip{2x, w} = 2\ip{x, w} = \ip{x + y, w} + \ip{x - y, w} = \ip{u, w} + \ip{v, w}.
+            \ip{u + v, w} = \ip{2x, w}
+            = 2\ip{x, w}
+            = \ip{x + y, w} + \ip{x - y, w}
+            = \ip{u, w} + \ip{v, w}.
         \]
         \item \textbf{Homogeneity in the First Slot}: Let $u, v \in U$ and $\alpha \in \RR$.
         We show that $\ip{\alpha u, v} = \alpha \ip{u, v}$ for all $\alpha \in \RR$.
         If $\alpha = 0$, then
         \[
-            \ip{0, v} = \frac{\norm{0 + v}^2 - \norm{0 - v}^2}{4} = \frac{\norm{v}^2 - \norm{v}^2}{4} = 0 = 0\ip{u, v}.
+            \ip{0, v} = \frac{\norm{0 + v}^2 - \norm{0 - v}^2}{4}
+            = \frac{\norm{v}^2 - \norm{v}^2}{4}
+            = 0
+            = 0\ip{u, v}.
         \]
         We first consider when $\alpha$ is a positive integer.
         We proceed by induction on $\alpha$.
@@ -697,33 +764,46 @@
         Now suppose the statement holds for some positive integer $\alpha$.
         Then
         \[
-            \ip{(\alpha + 1)u, v} = \ip{\alpha u + u, v} = \ip{\alpha u, v} + \ip{u, v} = \alpha\ip{u, v} + \ip{u, v} = (\alpha + 1)\ip{u, v}.
+            \ip{(\alpha + 1)u, v} = \ip{\alpha u + u, v}
+            = \ip{\alpha u, v} + \ip{u, v}
+            = \alpha\ip{u, v} + \ip{u, v}
+            = (\alpha + 1)\ip{u, v}.
         \]
         Therefore, the statement holds for all positive integers $\alpha$.
         Next, we consider when $\alpha$ is a negative integer.
         By direct computation, we have for $\alpha = -1$ that
         \[
-            \ip{-u, v} = \frac{\norm{-u + v}^2 - \norm{-u - v}^2}{4} = \frac{\norm{v - u}^2 - \norm{-(u + v)}^2}{4} = \frac{\norm{v - u}^2 - \norm{u + v}^2}{4} = -\ip{u, v}.
+            \ip{-u, v} = \frac{\norm{-u + v}^2 - \norm{-u - v}^2}{4}
+            = \frac{\norm{v - u}^2 - \norm{-(u + v)}^2}{4}
+            = \frac{\norm{v - u}^2 - \norm{u + v}^2}{4}
+            = -\ip{u, v}.
         \]
         We may now consider $\alpha = -\beta$ for some positive integer $\beta$.
         Then
         \[
-            \ip{\alpha u, v} = \ip{-\beta u, v} = \ip{-(\beta u), v} = -\ip{\beta u, v} = -\beta\ip{u, v} = \alpha\ip{u, v}.
+            \ip{\alpha u, v} = \ip{-\beta u, v}
+            = \ip{-(\beta u), v}
+            = -\ip{\beta u, v}
+            = -\beta\ip{u, v}
+            = \alpha\ip{u, v}.
         \]
 
         We now consider when $\alpha$ is a rational number.
         Let $\alpha = p/q$ for some integers $p$ and $q$ with $q > 0$.
         Then
         \[
-            q\ip{\alpha u, v} = \ip{q(\alpha u), v} = \ip{p u, v} = p\ip{u, v},
+            q\ip{\alpha u, v} = \ip{q(\alpha u), v}
+            = \ip{p u, v}
+            = p\ip{u, v},
         \]
         so $\ip{\alpha u, v} = \alpha\ip{u, v}$.
-        
+
         Finally, we consider when $\alpha$ is an arbitrary real number.
         By the density of the rational numbers in the real numbers, there exists a sequence $(\alpha_n)_{n=1}^{\infty}$ of rational numbers such that $\alpha_n \to \alpha$ as $n \to \infty$.
         By the reverse triangle inequality, we have
         \[
-            \bigl|\,\norm{\alpha_n u + v} - \norm{\alpha u + v}\,\bigr| \leq \norm{(\alpha_n - \alpha)u} = |\alpha_n - \alpha|\,\norm{u},
+            \bigl|\,\norm{\alpha_n u + v} - \norm{\alpha u + v}\,\bigr| \leq \norm{(\alpha_n - \alpha)u}
+            = |\alpha_n - \alpha|\,\norm{u},
         \]
         where $|\alpha_n - \alpha| \to 0$ as $n \to \infty$, so $\norm{\alpha_n u + v} \to \norm{\alpha u + v}$ as $n \to \infty$.
         Similarly, we have $\norm{\alpha_n u - v} \to \norm{\alpha u - v}$ as $n \to \infty$.
@@ -733,7 +813,7 @@
     Now suppose $\FF = \CC$.
     Define
     \[
-        \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2}{4} + \frac{\norm{u + iv}^2 - \norm{u - iv}^2}{4}i
+        \ip{u, v} = \frac{\norm{u + v}^2 - \norm{u - v}^2}{4} + \frac{\norm{u + i v}^2 - \norm{u - i v}^2}{4}i
     \]
     for all $u, v \in U$.
     We again check that $\ip{\cdot, \cdot}$ is an inner product on $U$.
@@ -741,26 +821,30 @@
         \item \textbf{Positive-Definiteness}: For any $u \in U$, $\Re\ip{u, u}$ follows from the real case.
         Considering $\Im\ip{u, u}$, we have that
         \begin{align*}
-            \norm{u + iu}^2 &= \norm{(1 + i)u}^2 = |1 + i|^2 \norm{u}^2 = 2\norm{u}^2, \\
-            \norm{u - iu}^2 &= \norm{(1 - i)u}^2 = |1 - i|^2 \norm{u}^2 = 2\norm{u}^2,
+            \norm{u + i u}^2 &= \norm{(1 + i)u}^2
+            = |1 + i|^2 \norm{u}^2
+            = 2\norm{u}^2, \\
+            \norm{u - i u}^2 &= \norm{(1 - i)u}^2
+            = |1 - i|^2 \norm{u}^2
+            = 2\norm{u}^2,
         \end{align*}
         so $\Im\ip{u, u} = 0$.
         Therefore, $\ip{u, u} = \Re\ip{u, u} + \Im\ip{u, u}i = \Re\ip{u, u} \geq 0$.
         This again establishes that $\norm{u} = \ip{u, u}^{1/2}$ for all $u \in U$.
         Moreover, $\ip{u, u} = 0$ if and only if $\Re\ip{u, u} = 0$, which is equivalent to $u = 0$.
         \item \textbf{Conjugate Symmetry}: For any $u, v \in U$, $\Re\ip{u, v}$ follows from the real case.
-        Moreover, note that $\norm{u + iv} = \norm{i(v - iu)} = |i|\,\norm{v - iu} = \norm{v - iu}$.
-        Similarly, $\norm{u - iv} = \norm{-i(v + iu)} = |-i|\,\norm{v + iu} = \norm{v + iu}$.
+        Moreover, note that $\norm{u + i v} = \norm{i(v - i u)} = |i|\,\norm{v - i u} = \norm{v - i u}$.
+        Similarly, $\norm{u - i v} = \norm{-i(v + i u)} = |-i|\,\norm{v + i u} = \norm{v + i u}$.
         Thus, for $\Im\ip{u, v}$, we have
         \begin{align*}
-            \Im\ip{u, v} &= \frac{\norm{u + iv}^2 - \norm{u - iv}^2}{4} \\
-            &= \frac{\norm{v - iu}^2 - \norm{v + iu}^2}{4} \\
+            \Im\ip{u, v} &= \frac{\norm{u + i v}^2 - \norm{u - i v}^2}{4} \\
+            &= \frac{\norm{v - i u}^2 - \norm{v + i u}^2}{4} \\
             &= -\Im\ip{v, u}.
         \end{align*}
         Therefore, $\ip{u, v} = \Re\ip{u, v} + \Im\ip{u, v}i = \Re\ip{v, u} - \Im\ip{v, u}i = \bar{\ip{v, u}}$.
         \item \textbf{Additivity in the First Slot}: Let $u, v, w \in U$.
         Then $\Re\ip{u + v, w}$ follows from the real case.
-        For $\Im\ip{u + v, w}$, the real-case additivity identity applied with $w$ replaced by $iw$ gives
+        For $\Im\ip{u + v, w}$, the real-case additivity identity applied with $w$ replaced by $i w$ gives
         \[
             \Im\ip{u + v, w} = \Im\ip{u, w} + \Im\ip{v, w}.
         \]
@@ -775,18 +859,22 @@
         We first consider $\alpha = i$.
         Then
         \begin{align*}
-            \ip{iu, v} &= \frac{\norm{iu + v}^2 - \norm{iu - v}^2}{4} + \frac{\norm{iu + iv}^2 - \norm{iu - iv}^2}{4}i \\
-            &= \frac{\norm{v - iu}^2 - \norm{v + iu}^2}{4} + \frac{\norm{i(u + v)}^2 - \norm{i(u - v)}^2}{4}i \\
-            &= -\Im\ip{v, u} + \Re\ip{u, v}i = i\ip{u, v}.
+            \ip{i u, v} &= \frac{\norm{i u + v}^2 - \norm{i u - v}^2}{4} + \frac{\norm{i u + i v}^2 - \norm{i u - i v}^2}{4}i \\
+            &= \frac{\norm{v - i u}^2 - \norm{v + i u}^2}{4} + \frac{\norm{i(u + v)}^2 - \norm{i(u - v)}^2}{4}i \\
+            &= -\Im\ip{v, u} + \Re\ip{u, v}i
+            = i\ip{u, v}.
         \end{align*}
-        Now let $\alpha = a + bi$ for some $a, b \in \RR$.
+        Now let $\alpha = a + b i$ for some $a, b \in \RR$.
         From the real case, we have
         \[
-            \ip{au, v} = a\ip{u, v} \quad \text{and} \quad \ip{ibu, v} = b\ip{iu, v} = bi\ip{u, v}.
+            \ip{a u, v} = a\ip{u, v} \quad \text{and} \quad \ip{i b u, v} = b\ip{i u, v} = b i\ip{u, v}.
         \]
         Therefore,
         \[
-            \ip{\alpha u, v} = \ip{au + ibu, v} = \ip{au, v} + \ip{ibu, v} = a\ip{u, v} + bi\ip{u, v} = \alpha\ip{u, v}. \qedhere
+            \ip{\alpha u, v} = \ip{a u + i b u, v}
+            = \ip{a u, v} + \ip{i b u, v}
+            = a\ip{u, v} + b i\ip{u, v}
+            = \alpha\ip{u, v}. \qedhere
         \]
     \end{itemize}
 \end{sol}
@@ -798,7 +886,7 @@
         \ip{(u_1, \ldots, u_m), (v_1, \ldots, v_m)} = \ip{u_1, v_1} + \cdots + \ip{u_m, v_m}
     \]
     defines an inner product on $V_1 \times \cdots \times V_m$.
-    
+
     \note{In the expression above on the right, for each $k = 1, \ldots, m$, the inner product $\ip{u_k, v_k}$ denotes the inner product on $V_k$.
     Each of the spaces $V_1, \ldots, V_m$ may have a different inner product, even though the same notation is used here.}
 \end{exercise}
@@ -810,7 +898,8 @@
     For positive-definiteness, let $(u_1, \ldots, u_m) \in V_1 \times \cdots \times V_m$.
     Then
     \[
-        \ip{(u_1, \ldots, u_m), (u_1, \ldots, u_m)} = \ip{u_1, u_1}_1 + \cdots + \ip{u_m, u_m}_m \geq 0.
+        \ip{(u_1, \ldots, u_m), (u_1, \ldots, u_m)} = \ip{u_1, u_1}_1 + \cdots + \ip{u_m, u_m}_m
+        \geq 0.
     \]
     Moreover, $\ip{(u_1, \ldots, u_m), (u_1, \ldots, u_m)} = 0$ if and only if $\ip{u_k, u_k}_k = 0$ for each $k = 1, \ldots, m$, which is equivalent to $u_k = 0$ for each $k = 1, \ldots, m$, so $(u_1, \ldots, u_m) = 0$.
 \end{sol}
@@ -819,13 +908,13 @@
     Suppose $V$ is a real inner product space.
     For $u, v, w, x \in V$, define
     \[
-        \ip{u + iv, w + ix}_{\CC} = \ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i.
+        \ip{u + i v, w + i x}_{\CC} = \ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i.
     \]
     \begin{subexercises}
         \item Show that $\ip{\cdot, \cdot}_{\CC}$ makes $V_{\CC}$ into a complex inner product space.
         \item Show that if $u, v \in V$, then
         \[
-            \ip{u, v}_{\CC} = \ip{u, v} \quad \text{and} \quad \norm{u + iv}_{\CC}^2 = \norm{u}^2 + \norm{v}^2.
+            \ip{u, v}_{\CC} = \ip{u, v} \quad \text{and} \quad \norm{u + i v}_{\CC}^2 = \norm{u}^2 + \norm{v}^2.
         \]
     \end{subexercises}
     \hint{See \exref{1b8} for the definition of the complexification $V_{\CC}$.}
@@ -834,56 +923,65 @@
 \begin{solenum}
     \item We first check that $\ip{\cdot, \cdot}_{\CC}$ is an inner product on $V_{\CC}$.
     \begin{itemize}
-        \item \textbf{Positive-Definiteness}: For any $u + iv \in V_{\CC}$, we have
+        \item \textbf{Positive-Definiteness}: For any $u + i v \in V_{\CC}$, we have
         \[
-            \ip{u + iv, u + iv}_{\CC} = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i = \norm{u}^2 + \norm{v}^2 \geq 0,
+            \ip{u + i v, u + i v}_{\CC} = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i
+            = \norm{u}^2 + \norm{v}^2
+            \geq 0,
         \]
         since $\norm{u}, \norm{v} \geq 0$.
-        Moreover, $\ip{u + iv, u + iv}_{\CC} = 0$ if and only if $\norm{u}^2 + \norm{v}^2 = 0$, which is equivalent to $u = v = 0$, so $u + iv = 0$.
-        \item \textbf{Conjugate Symmetry}: For any $u + iv, w + ix \in V_{\CC}$, we have
+        Moreover, $\ip{u + i v, u + i v}_{\CC} = 0$ if and only if $\norm{u}^2 + \norm{v}^2 = 0$, which is equivalent to $u = v = 0$, so $u + i v = 0$.
+        \item \textbf{Conjugate Symmetry}: For any $u + i v, w + i x \in V_{\CC}$, we have
         \begin{align*}
-            \ip{w + ix, u + iv}_{\CC} &= \ip{w, u} + \ip{x, v} + (\ip{x, u} - \ip{w, v})i \\
+            \ip{w + i x, u + i v}_{\CC} &= \ip{w, u} + \ip{x, v} + (\ip{x, u} - \ip{w, v})i \\
             &= \bar{\ip{u, w}} + \bar{\ip{v, x}} + (\bar{\ip{u, x}} - \bar{\ip{v, w}})i \\
-            &= \bar{\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i} = \bar{\ip{u + iv, w + ix}_{\CC}}.
+            &= \bar{\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i}
+            = \bar{\ip{u + i v, w + i x}_{\CC}}.
         \end{align*}
-        \item \textbf{Additivity in the First Slot}: Let $u + iv, w + ix, y + iz \in V_{\CC}$.
+        \item \textbf{Additivity in the First Slot}: Let $u + i v, w + i x, y + i z \in V_{\CC}$.
         Then
         \begin{align*}
-            \ip{(u + iv) + (y + iz), w + ix}_{\CC} &= \ip{(u + y) + i(v + z), w + ix}_{\CC} \\
+            \ip{(u + i v) + (y + i z), w + i x}_{\CC} &= \ip{(u + y) + i(v + z), w + i x}_{\CC} \\
             &= \ip{u + y, w} + \ip{v + z, x} + (\ip{v + z, w} - \ip{u + y, x})i
         \end{align*}
         Expanding the inner products gives
         \begin{align*}
             &\phantom{==} (\ip{u, w} + \ip{y, w}) + (\ip{v, x} + \ip{z, x}) + ((\ip{v, w} + \ip{z, w}) - (\ip{u, x} + \ip{y, x}))i \\
             &= (\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) + (\ip{y, w} + \ip{z, x} + (\ip{z, w} - \ip{y, x})i) \\
-            &= \ip{u + iv, w + ix}_{\CC} + \ip{y + iz, w + ix}_{\CC}.
+            &= \ip{u + i v, w + i x}_{\CC} + \ip{y + i z, w + i x}_{\CC}.
         \end{align*}
-        \item \textbf{Homogeneity in the First Slot}: Let $u + iv, w + ix \in V_{\CC}$ and $\lambda \in \RR$.
+        \item \textbf{Homogeneity in the First Slot}: Let $u + i v, w + i x \in V_{\CC}$ and $\lambda \in \RR$.
         Then
         \begin{align*}
-            \ip{\lambda(u + iv), w + ix}_{\CC} &= \ip{(\lambda u) + i(\lambda v), w + ix}_{\CC} \\
+            \ip{\lambda(u + i v), w + i x}_{\CC} &= \ip{(\lambda u) + i(\lambda v), w + i x}_{\CC} \\
             &= \ip{\lambda u, w} + \ip{\lambda v, x} + (\ip{\lambda v, w} - \ip{\lambda u, x})i \\
             &= \lambda\ip{u, w} + \lambda\ip{v, x} + (\lambda\ip{v, w} - \lambda\ip{u, x})i \\
-            &= \lambda(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) = \lambda\ip{u + iv, w + ix}_{\CC}.
+            &= \lambda(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i)
+            = \lambda\ip{u + i v, w + i x}_{\CC}.
         \end{align*}
-        Moreover, note that $i(u + iv) = -v + iu$.
+        Moreover, note that $i(u + i v) = -v + i u$.
         Then
         \begin{align*}
-            \ip{i(u + iv), w + ix}_{\CC} &= \ip{-v + iu, w + ix}_{\CC} \\
+            \ip{i(u + i v), w + i x}_{\CC} &= \ip{-v + i u, w + i x}_{\CC} \\
             &= \ip{-v, w} + \ip{u, x} + (\ip{u, w} - \ip{-v, x})i \\
             &= -\ip{v, w} + \ip{u, x} + (\ip{u, w} + \ip{v, x})i \\
-            &= i(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i) = i\ip{u + iv, w + ix}_{\CC}.
+            &= i(\ip{u, w} + \ip{v, x} + (\ip{v, w} - \ip{u, x})i)
+            = i\ip{u + i v, w + i x}_{\CC}.
         \end{align*}
-        Hence, homogeneity in the first slot holds for all $\alpha \in \CC$ by using additivity in the first slot and the fact that $\alpha = a + bi$ for some $a, b \in \RR$.
+        Hence, homogeneity in the first slot holds for all $\alpha \in \CC$ by using additivity in the first slot and the fact that $\alpha = a + b i$ for some $a, b \in \RR$.
     \end{itemize}
     Hence, $\ip{\cdot, \cdot}_{\CC}$ is an inner product on $V_{\CC}$, so $V_{\CC}$ is a complex inner product space.
     \item We have
     \[
-        \ip{u, v}_{\CC} = \ip{u + i0, v + i0}_{\CC} = \ip{u, v} + \ip{0, 0} + (\ip{0, v} - \ip{u, 0})i = \ip{u, v},
+        \ip{u, v}_{\CC} = \ip{u + i0, v + i0}_{\CC}
+        = \ip{u, v} + \ip{0, 0} + (\ip{0, v} - \ip{u, 0})i
+        = \ip{u, v},
     \]
     and
     \[
-        \norm{u + iv}_{\CC}^2 = \ip{u + iv, u + iv}_{\CC} = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i = \norm{u}^2 + \norm{v}^2. \qedhere
+        \norm{u + i v}_{\CC}^2 = \ip{u + i v, u + i v}_{\CC}
+        = \ip{u, u} + \ip{v, v} + (\ip{v, u} - \ip{u, v})i
+        = \norm{u}^2 + \norm{v}^2. \qedhere
     \]
 \end{solenum}
 
@@ -899,11 +997,13 @@
     Set $a = w - u$ and $b = w - v$.
     Then the left-hand side is
     \[
-        \norm{w - \tfrac{1}{2}(u + v)}^2 = \norm{\tfrac{1}{2}(a + b)}^2 = \frac{1}{4}\norm{a + b}^2.
+        \norm{w - \tfrac{1}{2}(u + v)}^2 = \norm{\tfrac{1}{2}(a + b)}^2
+        = \frac{1}{4}\norm{a + b}^2.
     \]
     Moreover, the right-hand side is
     \[
-        \frac{\norm{w - u}^2 + \norm{w - v}^2}{2} - \frac{\norm{u - v}^2}{4} = \frac{\norm{a}^2 + \norm{b}^2}{2} - \frac{\norm{a - b}^2}{4} = \frac{2\norm{a}^2 + 2\norm{b}^2 - \norm{a - b}^2}{4}.
+        \frac{\norm{w - u}^2 + \norm{w - v}^2}{2} - \frac{\norm{u - v}^2}{4} = \frac{\norm{a}^2 + \norm{b}^2}{2} - \frac{\norm{a - b}^2}{4}
+        = \frac{2\norm{a}^2 + 2\norm{b}^2 - \norm{a - b}^2}{4}.
     \]
     From the parallelogram equality, we have
     \[
@@ -929,11 +1029,13 @@
     By the property of $E$, we have $\frac{1}{2}(u + v) \in E$.
     By \exref{6a31}, we have
     \[
-        \norm{w - \tfrac{1}{2}(u + v)}^2 = \frac{\norm{w - u}^2 + \norm{w - v}^2}{2} - \frac{\norm{u - v}^2}{4} = \norm{w - u}^2 - \frac{\norm{u - v}^2}{4}.
+        \norm{w - \tfrac{1}{2}(u + v)}^2 = \frac{\norm{w - u}^2 + \norm{w - v}^2}{2} - \frac{\norm{u - v}^2}{4}
+        = \norm{w - u}^2 - \frac{\norm{u - v}^2}{4}.
     \]
     Since $\frac{1}{2}(u + v) \in E$, we have
     \[
-        \norm{w - u}^2 \leq \norm{w - \tfrac{1}{2}(u + v)}^2 = \norm{w - u}^2 - \frac{\norm{u - v}^2}{4},
+        \norm{w - u}^2 \leq \norm{w - \tfrac{1}{2}(u + v)}^2
+        = \norm{w - u}^2 - \frac{\norm{u - v}^2}{4},
     \]
     so $\norm{u - v}^2 = 0$, which implies that $u = v$.
 \end{sol}
@@ -953,13 +1055,16 @@
 \begin{solenum}
     \item We have
     \[
-        \ip{f(t), g(t)}' = \left(\sum_{k=1}^n f_k(t)g_k(t)\right)' = \sum_{k=1}^n \bigl(f_k'(t)g_k(t) + f_k(t)g_k'(t)\bigr) = \ip{f'(t), g(t)} + \ip{f(t), g'(t)}.
+        \ip{f(t), g(t)}' = \left(\sum_{k=1}^n f_k(t)g_k(t)\right)'
+        = \sum_{k=1}^n \bigl(f_k'(t)g_k(t) + f_k(t)g_k'(t)\bigr)
+        = \ip{f'(t), g(t)} + \ip{f(t), g'(t)}.
     \]
     \item Suppose $\norm{f(t)} = c$ for every $t \in \RR$.
     Then $\ip{f(t), f(t)} = c^2$ for every $t \in \RR$.
     Differentiating both sides with respect to $t$, we get
     \[
-        \ip{f'(t), f(t)} + \ip{f(t), f'(t)} = 2\ip{f'(t), f(t)} = 0,
+        \ip{f'(t), f(t)} + \ip{f(t), f'(t)} = 2\ip{f'(t), f(t)}
+        = 0,
     \]
     so $\ip{f'(t), f(t)} = 0$ for every $t \in \RR$.
     \item Geometrically, the result in (b) says that the tangent vector to a curve lying on a sphere in $\RR^n$ centered at the origin is orthogonal to the position vector of the point on the curve.
@@ -987,12 +1092,13 @@
 \end{exercise}
 
 \begin{sol}
-    Consider $\triangle ABC$ with $\norm{C - A} = a$, $\norm{C - B} = b$, and $\norm{B - A} = c$.
-    Let $M$ be the midpoint of $\bar{AB}$, so $M = \frac{1}{2}(A + B)$.
+    Consider $\triangle A B C$ with $\norm{C - A} = a$, $\norm{C - B} = b$, and $\norm{B - A} = c$.
+    Let $M$ be the midpoint of $\bar{A B}$, so $M = \frac{1}{2}(A + B)$.
     Then $d = \norm{C - M}$.
     By \exref{6a31}, we have
     \[
-        \norm{C - M}^2 = \frac{\norm{C - A}^2 + \norm{C - B}^2}{2} - \frac{\norm{A - B}^2}{4} = \frac{a^2 + b^2}{2} - \frac{c^2}{4}.
+        \norm{C - M}^2 = \frac{\norm{C - A}^2 + \norm{C - B}^2}{2} - \frac{\norm{A - B}^2}{4}
+        = \frac{a^2 + b^2}{2} - \frac{c^2}{4}.
     \]
     Rearranging terms gives $a^2 + b^2 = \frac{1}{2}c^2 + 2d^2$.
 \end{sol}
@@ -1015,34 +1121,36 @@
     \hint{A reasonable guess is that the desired harmonic polynomial $p$ is of the form $q + (1 - \norm{x}^2)r$ for some polynomial $r$.
     Prove that there is a polynomial $r$ on $\RR^n$ such that $q + (1 - \norm{x}^2)r$ is harmonic by defining an operator $T$ on a suitable vector space by
     \[
-        Tr = \Delta((1 - \norm{x}^2)r)
+        T r = \Delta((1 - \norm{x}^2)r)
     \]
     and then showing that $T$ is injective and hence surjective.}
 \end{exercise}
 
 \begin{sol}
-    Consider $T \in \lin{\PPP_m(\RR^n)}$ defined by $Tr = \Delta((1 - \norm{x}^2)r)$, where $\deg q = m$.
+    Consider $T \in \lin{\PPP_m(\RR^n)}$ defined by $T r = \Delta((1 - \norm{x}^2)r)$, where $\deg q = m$.
     Note that $T$ is well-defined, since multiplication by $1 - \norm{x}^2$ increases the degree of a polynomial by $2$, and $\Delta$ decreases the degree by at most $2$.
     Moreover, linearity of $T$ follows from both linearity of $\Delta$ and linearity of multiplication by $1 - \norm{x}^2$.
 
     We show that $T$ is injective.
-    Suppose $Tr = 0$ for some $r \in \PPP_m(\RR^n)$.
+    Suppose $T r = 0$ for some $r \in \PPP_m(\RR^n)$.
     Then $\Delta((1 - \norm{x}^2)r) = 0$, so $(1 - \norm{x}^2)r$ is harmonic.
     Since $(1 - \norm{x}^2)r(x) = 0$ for all $x \in \RR^n$ with $\norm{x} = 1$, we have $(1 - \norm{x}^2)r = 0$ by the fact about harmonic functions given in the exercise.
-    
+
     Now fix $y \in \RR^n$.
-    Evaluating at $x = ty$ for $t \in \RR$, we have $(1 - t^2\norm{y}^2)r(ty) = 0$ for all $t \in \RR$.
-    If $y = 0$, then $r(ty) = r(0) = 0$ for all $t \in \RR$.
+    Evaluating at $x = t y$ for $t \in \RR$, we have $(1 - t^2\norm{y}^2)r(t y) = 0$ for all $t \in \RR$.
+    If $y = 0$, then $r(t y) = r(0) = 0$ for all $t \in \RR$.
     Otherwise, assume $y \neq 0$.
     Since $1 - t^2\norm{y}^2$ is a polynomial in $t$ of degree at most $2$, it has at most two roots.
-    Therefore, $r(ty) = 0$ for all $t \in \RR$ except for at most two values of $t$.
-    Since $r(ty)$ is a polynomial in $t$, it must be identically zero, so $r(ty) = 0$ for all $t \in \RR$.
+    Therefore, $r(t y) = 0$ for all $t \in \RR$ except for at most two values of $t$.
+    Since $r(t y)$ is a polynomial in $t$, it must be identically zero, so $r(t y) = 0$ for all $t \in \RR$.
     Since $y \in \RR^n$ was arbitrary, we have $r = 0$, so $T$ is injective.
     Moreover, finite-dimensionality of $\PPP_m(\RR^n)$ implies that $T$ is surjective.
-    Therefore, there exists $r \in \PPP_m(\RR^n)$ such that $Tr = \Delta((1 - \norm{x}^2)r) = -\Delta q$.
+    Therefore, there exists $r \in \PPP_m(\RR^n)$ such that $T r = \Delta((1 - \norm{x}^2)r) = -\Delta q$.
     We then have
     \[
-        \Delta(q + (1 - \norm{x}^2)r) = \Delta q + \Delta((1 - \norm{x}^2)r) = \Delta q - \Delta q = 0,
+        \Delta(q + (1 - \norm{x}^2)r) = \Delta q + \Delta((1 - \norm{x}^2)r)
+        = \Delta q - \Delta q
+        = 0,
     \]
     so $p = q + (1 - \norm{x}^2)r$ is harmonic.
 \end{sol}

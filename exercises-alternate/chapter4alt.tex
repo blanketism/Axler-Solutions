@@ -6,10 +6,10 @@ This solution comes from a calculus perspective, using the intermediate value th
 
 \begin{proof}[blanketism]
     Let $p(x)$ be a polynomial of odd degree with real coefficients.
-	As $x \to \infty$, $p(x) \to \infty$ or $p(x) \to -\infty$ depending on the leading coefficient.
-	Similarly, as $x \to -\infty$, $p(x) \to -\infty$ or $p(x) \to \infty$.
-	By the intermediate value theorem, since $p(x)$ is continuous and takes on both positive and negative values, there must exist some $x \in \RR$ such that $p(x) = 0$.
-	Therefore, $p$ has a real zero.
+    As $x \to \infty$, $p(x) \to \infty$ or $p(x) \to -\infty$ depending on the leading coefficient.
+    Similarly, as $x \to -\infty$, $p(x) \to -\infty$ or $p(x) \to \infty$.
+    By the intermediate value theorem, since $p(x)$ is continuous and takes on both positive and negative values, there must exist some $x \in \RR$ such that $p(x) = 0$.
+    Therefore, $p$ has a real zero.
 \end{proof}
 
 \appendixex{4-11}
@@ -18,20 +18,21 @@ This solution examines the roots of the polynomial $p$ and how they contribute t
 
 \begin{proof}[blanketism]
     If $p = 0$, then $q = 0$ is a polynomial with real coefficients.
-	Otherwise, let $n = \deg p$.
-	Then we may write
+    Otherwise, let $n = \deg p$.
+    Then we may write
     \[
-    	p(z) = \alpha(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_n),
+        p(z) = \alpha(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_n),
     \]
     where $\alpha \in \CC$ and $\lambda_1, \lambda_2, \ldots, \lambda_n \in \CC$ are the roots of $p$.
-	Then
+    Then
     \[
-    	q(z) = p(z) \bar{p(\bar{z})} = \alpha(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_n) \cdot \bar{\alpha} (z - \bar{\lambda_1}) (z - \bar{\lambda_2}) \cdots (z - \bar{\lambda_n}).
+        q(z) = p(z) \bar{p(\bar{z})}
+        = \alpha(z - \lambda_1)(z - \lambda_2) \cdots (z - \lambda_n) \cdot \bar{\alpha} (z - \bar{\lambda_1}) (z - \bar{\lambda_2}) \cdots (z - \bar{\lambda_n}).
     \]
     Note that the product contains the term $\alpha\bar\alpha = |\alpha|^2 \in \RR$, as well as the pairs
     \[
-    	(z - \lambda_i)(z - \bar{\lambda_i}) = z^2 - 2\Re(\lambda_i) z + |\lambda_i|^2.
+        (z - \lambda_i)(z - \bar{\lambda_i}) = z^2 - 2\Re(\lambda_i) z + |\lambda_i|^2.
     \]
     Each such pair contributes a quadratic polynomial with real coefficients.
-	Since the product of polynomials with real coefficients also has real coefficients, it follows that $q(z)$ is a polynomial with real coefficients.
+    Since the product of polynomials with real coefficients also has real coefficients, it follows that $q(z)$ is a polynomial with real coefficients.
 \end{proof}

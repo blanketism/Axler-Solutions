@@ -32,7 +32,7 @@
     Suppose $T \in \lin{V, W}$ and $s > 0$.
     Prove that $s$ is a singular value of $T$ if and only if there exist nonzero vectors $v \in V$ and $w \in W$ such that
     \[
-        Tv = sw \quad \text{and} \quad T^\ast w = sv.
+        T v = s w \quad \text{and} \quad T^\ast w = s v.
     \]
 
     \note{The vectors $v, w$ satisfying both equations above are called a \term{Schmidt pair}.
@@ -43,15 +43,18 @@
     \rightimp Suppose $s$ is a singular value of $T$.
     Since $s$ is a square root of an eigenvalue of $T^\ast T$, $s^2$ is an eigenvalue of $T^\ast T$.
     Let $v \in V$ be nonzero such that $T^\ast T v = s^2 v$. 
-    Let $w = \frac{1}{s} Tv$. 
-    It follows that $Tv = sw$, and  
+    Let $w = \frac{1}{s} T v$. 
+    It follows that $T v = s w$, and  
     \[
-        T^\ast w = T^\ast \left(\frac{1}{s} Tv\right) = \frac{1}{s} T^\ast T v = \frac{1}{s} s^2 v = sv.
+        T^\ast w = T^\ast \left(\frac{1}{s} T v\right)
+        = \frac{1}{s} T^\ast T v
+        = \frac{1}{s} s^2 v
+        = s v.
     \]
-    Since $sv \neq 0$, we have $w \neq 0$.
+    Since $s v \neq 0$, we have $w \neq 0$.
 
-    \leftimp Suppose there exist nonzero vectors $v \in V$ and $w \in W$ such that $Tv = sw$ and $T^\ast w = sv$.
-    Observe that $T^\ast Tv = s T^\ast w = s^2 v$.
+    \leftimp Suppose there exist nonzero vectors $v \in V$ and $w \in W$ such that $T v = s w$ and $T^\ast w = s v$.
+    Observe that $T^\ast T v = s T^\ast w = s^2 v$.
     Then $s^2$ is an eigenvalue of $T^\ast T$.
     Since $s > 0$, $\sqrt{s^2} = s$ is a singular value of $T$.
 \end{soliff}
@@ -86,13 +89,14 @@
     Suppose that $T \in \lin{V, W}$, $s_1$ is the largest singular value of $T$, and $s_n$ is the smallest singular value of $T$.
     Prove that
     \[
-        \set{\norm{Tv} : v \in V \text{ and } \norm{v} = 1} = [s_n, s_1].
+        \set{\norm{T v} : v \in V \text{ and } \norm{v} = 1}
+        = [s_n, s_1].
     \]
 \end{exercise}
 
 \begin{sol}
     Let $n = \dim V$.
-    Let $\SSS = \set{\norm{Tv} : v \in V \text{ and } \norm{v} = 1}$.
+    Let $\SSS = \set{\norm{T v} : v \in V \text{ and } \norm{v} = 1}$.
     Since $T$ has a largest and a smallest singular value, $V \neq \set 0$, so $n \geq 1$.
     Since $T^\ast T$ is positive by 7.64(a), 7.38(c) gives an orthonormal basis $e_1, \ldots, e_n$ of $V$ consisting of eigenvectors of $T^\ast T$, say $T^\ast T e_k = \mu_k e_k$ for each $k = 1, \ldots, n$.
     After reordering, \autoref{lem:2} shows that $\mu_k = s_k^2$ for each $k = 1, \ldots, n$.
@@ -102,9 +106,11 @@
     By 6.30(a) and 6.30(b), $v = \sum_{k=1}^n c_k e_k$ and $\sum_{k=1}^n |c_k|^2 = \norm{v}^2 = 1$.
     We then have
     \[
-        \norm{Tv}^2 = \ip{T^\ast Tv, v} = \ip*{\sum_{k=1}^n c_k s_k^2 e_k, \sum_{j=1}^n c_j e_j} = \sum_{k=1}^n s_k^2 |c_k|^2.
+        \norm{T v}^2 = \ip{T^\ast T v, v}
+        = \ip*{\sum_{k=1}^n c_k s_k^2 e_k, \sum_{j=1}^n c_j e_j}
+        = \sum_{k=1}^n s_k^2 |c_k|^2.
     \]
-    Therefore, $\norm{Tv}^2$ is a weighted average of $s_1^2, \ldots, s_n^2$ with weights $|c_k|^2$, so $s_n^2 \leq \norm{Tv}^2 \leq s_1^2$, and taking square roots gives $s_n \leq \norm{Tv} \leq s_1$.
+    Therefore, $\norm{T v}^2$ is a weighted average of $s_1^2, \ldots, s_n^2$ with weights $|c_k|^2$, so $s_n^2 \leq \norm{T v}^2 \leq s_1^2$, and taking square roots gives $s_n \leq \norm{T v} \leq s_1$.
     Hence, $\SSS \subseteq [s_n, s_1]$.
 
     \leftset Let $s \in [s_n, s_1]$.
@@ -119,9 +125,10 @@
     Additionally, $\ip{v, e_1} = \sqrt{\theta}$, $\ip{v, e_n} = \sqrt{1 - \theta}$, and $\ip{v, e_k} = 0$ for $1 < k < n$.
     Thus,
     \[
-        \norm{Tv}^2 = s_1^2 \theta + s_n^2 (1 - \theta) = s^2.
+        \norm{T v}^2 = s_1^2 \theta + s_n^2 (1 - \theta)
+        = s^2.
     \]
-    Hence, $\norm{Tv} = s$, so $s \in \SSS$.
+    Hence, $\norm{T v} = s$, so $s \in \SSS$.
     Therefore, $[s_n, s_1] \subseteq \SSS$.
     Combining with the previous inclusion gives $\SSS = [s_n, s_1]$.
 \end{sol}
@@ -154,7 +161,7 @@
 \end{sol}
 
 \begin{exercise}{7e6}
-    Find the singular values of the differentiation operator $D \in \lin{\PPP_2(\RR)}$ defined by $Dp = p'$, where the inner product on $\PPP_2(\RR)$ is as in Example 6.34.
+    Find the singular values of the differentiation operator $D \in \lin{\PPP_2(\RR)}$ defined by $D p = p'$, where the inner product on $\PPP_2(\RR)$ is as in Example 6.34.
 \end{exercise}
 
 \begin{sol}
@@ -197,7 +204,7 @@
 \end{exercise}
 
 \begin{sol}
-    If $T$ is self-adjoint, then $T^\ast T = T^2 = TT^\ast$, so $T$ is normal.
+    If $T$ is self-adjoint, then $T^\ast T = T^2 = T T^\ast$, so $T$ is normal.
     Hence, $T$ is normal in either case.
     If $\FF = \RR$, then $T$ is self-adjoint, so the real spectral theorem applies.
     If $\FF = \CC$ and $T$ is normal, then the complex spectral theorem applies.
@@ -209,7 +216,9 @@
     Thus, we may reorder the basis so that $\mu_k = \lambda_k$ for $k = 1, \ldots, n$.
     By 7.21(e), $T^\ast e_k = \bar{\lambda_k} e_k$ for $k = 1, \ldots, n$, so
     \[
-        T^\ast T e_k = \lambda_k T^\ast e_k = \lambda_k \bar{\lambda_k} e_k = |\lambda_k|^2 e_k.
+        T^\ast T e_k = \lambda_k T^\ast e_k
+        = \lambda_k \bar{\lambda_k} e_k
+        = |\lambda_k|^2 e_k.
     \]
     By \autoref{lem:2}, the singular values of $T$ are $|\lambda_1|, \ldots, |\lambda_n|$, sorted into decreasing order.
 \end{sol}
@@ -218,7 +227,7 @@
     Suppose $T \in \lin{V, W}$.
     Suppose $s_1 \geq s_2 \geq \cdots \geq s_m > 0$ and $e_1, \ldots, e_m$ is an orthonormal list in $V$ and $f_1, \ldots, f_m$ is an orthonormal list in $W$ such that
     \[
-        Tv = s_1 \ip{v, e_1} f_1 + \cdots + s_m \ip{v, e_m} f_m
+        T v = s_1 \ip{v, e_1} f_1 + \cdots + s_m \ip{v, e_m} f_m
     \]
     for every $v \in V$.
     \begin{subexercises}
@@ -228,7 +237,7 @@
         \item Prove that if $k \in \set{1, \ldots, m}$, then $e_k$ is an eigenvector of $T^\ast T$ with corresponding eigenvalue $s_k^2$.
         \item Prove that
         \[
-            TT^\ast w = s_1^2 \ip{w, f_1} f_1 + \cdots + s_m^2 \ip{w, f_m} f_m
+            T T^\ast w = s_1^2 \ip{w, f_1} f_1 + \cdots + s_m^2 \ip{w, f_m} f_m
         \]
         for all $w \in W$.
     \end{subexercises}
@@ -240,7 +249,8 @@
     Following the calculations in Example 7.3, $S_k^\ast w = \ip{w, f_k} e_k$ for $k = 1, \ldots, m$ and $w \in W$.
     Since $s_k \in \RR$, by 7.5(a) and (b), we have
     \[
-        T^\ast w = \sum_{k=1}^m s_k S_k^\ast w = \sum_{k=1}^m s_k \ip{w, f_k} e_k.
+        T^\ast w = \sum_{k=1}^m s_k S_k^\ast w
+        = \sum_{k=1}^m s_k \ip{w, f_k} e_k.
     \]
     Since $e_1, \ldots, e_m$ and $f_1, \ldots, f_m$ are orthonormal lists, we have $T e_k = s_k f_k$ and $T^\ast f_k = s_k e_k$ for $k = 1, \ldots, m$.
     Hence, $T^\ast T e_k = T^\ast(s_k f_k) = s_k^2 e_k$ for $k = 1, \ldots, m$.
@@ -260,7 +270,9 @@
         Hence, $e_k$ is indeed an eigenvector of $T^\ast T$ corresponding to the eigenvalue $s_k^2$.
         \item For any $w \in W$, we have
         \[
-            T T^\ast w = \sum_{k=1}^m s_k \ip{w, f_k} T e_k = \sum_{k=1}^m s_k \ip{w, f_k} s_k f_k = \sum_{k=1}^m s_k^2 \ip{w, f_k} f_k. \qedhere
+            T T^\ast w = \sum_{k=1}^m s_k \ip{w, f_k} T e_k
+            = \sum_{k=1}^m s_k \ip{w, f_k} s_k f_k
+            = \sum_{k=1}^m s_k^2 \ip{w, f_k} f_k. \qedhere
         \]
     \end{subexercises}
 \end{sol}
@@ -326,10 +338,10 @@
     Suppose that $T \in \lin{V, W}$ and $v_1, \ldots, v_n$ is an orthonormal basis of $V$.
     Let $s_1, \ldots, s_n$ denote the singular values of $T$.
     \begin{subexercises}
-        \item Prove that $\norm{Tv_1}^2 + \cdots + \norm{Tv_n}^2 = s_1^2 + \cdots + s_n^2$.
+        \item Prove that $\norm{T v_1}^2 + \cdots + \norm{T v_n}^2 = s_1^2 + \cdots + s_n^2$.
         \item Prove that if $W = V$ and $T$ is a positive operator, then
         \[
-            \ip{Tv_1, v_1} + \cdots + \ip{Tv_n, v_n} = s_1 + \cdots + s_n.
+            \ip{T v_1, v_1} + \cdots + \ip{T v_n, v_n} = s_1 + \cdots + s_n.
         \]
     \end{subexercises}
 
@@ -344,7 +356,9 @@
     Moreover, $s_k = 0$ for $k > m$, since $T$ has exactly $n$ singular values.
     Therefore,
     \[
-        \sum_{k=1}^n \norm{T e_k}^2 = \sum_{k=1}^m \norm{s_k f_k}^2 = \sum_{k=1}^m s_k^2 = \sum_{k=1}^n s_k^2.
+        \sum_{k=1}^n \norm{T e_k}^2 = \sum_{k=1}^m \norm{s_k f_k}^2
+        = \sum_{k=1}^m s_k^2
+        = \sum_{k=1}^n s_k^2.
     \]
     By \exref{7a5}, the left-hand side is the same for any orthonormal basis of $V$.
     Therefore, the equality holds for the given orthonormal basis $v_1, \ldots, v_n$ as well.
@@ -356,7 +370,10 @@
     Since $R^\ast R = T$, the singular values of $R$ are, by definition, $\sqrt{s_1}, \ldots, \sqrt{s_n}$.
     Hence,
     \[
-        \sum_{k=1}^n \ip{Tv_k, v_k} = \sum_{k=1}^n \ip{R^\ast R v_k, v_k} = \sum_{k=1}^n \ip{R v_k, R v_k} = \sum_{k=1}^n \norm{R v_k}^2 = \sum_{k=1}^n s_k. \qedhere
+        \sum_{k=1}^n \ip{T v_k, v_k} = \sum_{k=1}^n \ip{R^\ast R v_k, v_k}
+        = \sum_{k=1}^n \ip{R v_k, R v_k}
+        = \sum_{k=1}^n \norm{R v_k}^2
+        = \sum_{k=1}^n s_k. \qedhere
     \]
 \end{solenum}
 
@@ -374,7 +391,10 @@
     However, $T^2(z, w) = T(5w, 0) = (0, 0)$, so $T^2 = 0$ and its singular values are $0$ and $0$, not $25$ and $0$.
     \item Using 7.5(c), (d), and normality of $T$,
     \[
-        (T^2)^\ast T^2 = T^\ast(T^\ast T)T = T^\ast (TT^\ast) T = (T^\ast T)^2 = (T^\ast T)^\ast (T^\ast T).
+        (T^2)^\ast T^2 = T^\ast(T^\ast T)T
+        = T^\ast (T T^\ast) T
+        = (T^\ast T)^2
+        = (T^\ast T)^\ast (T^\ast T).
     \]
     By definition, $T^2$ and $T^\ast T$ have the same singular values.
     Since $T^\ast T$ is a positive operator by 7.64(a), its eigenvalues are nonnegative by 7.38(b).
@@ -395,7 +415,7 @@
     Since $E(0, T_1^\ast T_1) = V$, $0$ is the only eigenvalue of $T_1^\ast T_1$, and $\dim E(0, T_1^\ast T_1) = n$.
     Therefore, the singular values of $T_1$ are all $0$, which are the same as the singular values of $T_2$.
     Hence, we may assume $m > 0$ for the remainder of the proof.
-    
+
     \rightimp Suppose $T_1$ and $T_2$ have the same singular values.
     By the singular value decomposition, there exist orthonormal lists $e_1, \ldots, e_m$, $f_1, \ldots, f_m$, $e_1', \ldots, e_m'$, and $f_1', \ldots, f_m'$ in $V$ such that
     \[
@@ -408,7 +428,10 @@
     By 7.53(d), $S_1$ and $S_2$ are unitary.
     Moreover, for $i = 1, \ldots, m$, we have
     \[
-        S_1 T_2 S_2 e_i = S_1 T_2 e_i' = S_1 (s_i f_i') = s_i f_i = T_1 e_i,
+        S_1 T_2 S_2 e_i = S_1 T_2 e_i'
+        = S_1 (s_i f_i')
+        = s_i f_i
+        = T_1 e_i,
     \]
     and $S_1 T_2 S_2 e_i = T_1 e_i$ for $i > m$ as well, since both sides are $0$.
     Since $S_1 T_2 S_2$ and $T_1$ agree on the basis $e_1, \ldots, e_n$, we have $S_1 T_2 S_2 = T_1$ by the linear map lemma.
@@ -416,7 +439,9 @@
     \leftimp Suppose there exist unitary operators $S_1, S_2 \in \lin{V}$ such that $T_1 = S_1 T_2 S_2$.
     By 7.5(d) and 7.53(b), we have
     \[
-        T_1^\ast T_1 = (S_1 T_2 S_2)^\ast (S_1 T_2 S_2) = S_2^\ast T_2^\ast S_1^\ast S_1 T_2 S_2 = S_2^\ast T_2^\ast T_2 S_2.
+        T_1^\ast T_1 = (S_1 T_2 S_2)^\ast (S_1 T_2 S_2)
+        = S_2^\ast T_2^\ast S_1^\ast S_1 T_2 S_2
+        = S_2^\ast T_2^\ast T_2 S_2.
     \]
     Moreover, 7.53(c) shows that $S_2^\ast = S_2\inv$.
     Therefore, $T_1^\ast T_1 v = \lambda v$ if and only if $T_2^\ast T_2 (S_2 v) = \lambda (S_2 v)$ for all $\lambda \in \FF$ and $v \in V$.
@@ -429,17 +454,20 @@
 \begin{exercise}{7e14}
     Suppose $T \in \lin{V, W}$.
     Let $s_n$ denote the smallest singular value of $T$.
-    Prove that $s_n \norm{v} \leq \norm{Tv}$ for every $v \in V$.
+    Prove that $s_n \norm{v} \leq \norm{T v}$ for every $v \in V$.
 \end{exercise}
 
 \begin{sol}
-    If $v = 0$, the inequality $s_n \norm{v} \leq \norm{Tv}$ holds trivially.
+    If $v = 0$, the inequality $s_n \norm{v} \leq \norm{T v}$ holds trivially.
     Now assume $v \neq 0$.
     Let $u = \frac{v}{\norm{v}}$, where $\norm{u} = 1$ by construction.
-    By \exref{7e4}, $\norm{Tu} \geq s_n$.
+    By \exref{7e4}, $\norm{T u} \geq s_n$.
     Then
     \[
-        \norm{Tv} = \norm{T(\norm{v} u)} = \norm{v}\,\norm{Tu} \geq \norm{v} s_n = s_n \norm{v}. \qedhere
+        \norm{T v} = \norm{T(\norm{v} u)}
+        = \norm{v}\,\norm{T u}
+        \geq \norm{v} s_n
+        = s_n \norm{v}. \qedhere
     \]
 \end{sol}
 
@@ -449,11 +477,11 @@
 \end{exercise}
 
 \begin{sol}
-    Let $\lambda$ be an eigenvalue of $T$ with corresponding eigenvector $v \neq 0$, so $Tv = \lambda v$.
+    Let $\lambda$ be an eigenvalue of $T$ with corresponding eigenvector $v \neq 0$, so $T v = \lambda v$.
     Let $u = \frac{v}{\norm{v}}$, so $\norm{u} = 1$.
-    Then $Tu = \frac{1}{\norm{v}} Tv = \frac{1}{\norm{v}} \lambda v = \lambda u$.
-    Hence, $\norm{Tu} = |\lambda|$.
-    By \exref{7e4}, $s_n \leq \norm{Tu} \leq s_1$.
+    Then $T u = \frac{1}{\norm{v}} T v = \frac{1}{\norm{v}} \lambda v = \lambda u$.
+    Hence, $\norm{T u} = |\lambda|$.
+    By \exref{7e4}, $s_n \leq \norm{T u} \leq s_1$.
     Therefore, $s_1 \geq |\lambda| \geq s_n$.
 \end{sol}
 
@@ -484,7 +512,8 @@
     for all $v \in V$.
     Since each $s_i \in \RR$, for all $w \in W$ and $v \in V$,
     \[
-        \ip{T^\dagger w, v} = \sum_{i=1}^m \frac{1}{s_i} \ip{w, f_i} \ip{e_i, v} = \ip*{w, \sum_{i=1}^m \frac{1}{s_i} \ip{v, e_i} f_i}.
+        \ip{T^\dagger w, v} = \sum_{i=1}^m \frac{1}{s_i} \ip{w, f_i} \ip{e_i, v}
+        = \ip*{w, \sum_{i=1}^m \frac{1}{s_i} \ip{v, e_i} f_i}.
     \]
     By the definition of the adjoint, this shows that
     \[

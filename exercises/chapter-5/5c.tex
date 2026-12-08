@@ -37,7 +37,7 @@
     Suppose $A$ and $B$ are upper-triangular matrices of the same size, with $\alpha_1, \ldots, \alpha_n$ on the diagonal of $A$ and $\beta_1, \ldots, \beta_n$ on the diagonal of $B$.
     \begin{subexercises}
         \item Show that $A + B$ is an upper-triangular matrix with $\alpha_1 + \beta_1, \ldots, \alpha_n + \beta_n$ on the diagonal.
-        \item Show that $AB$ is an upper-triangular matrix with $\alpha_1\beta_1, \ldots, \alpha_n\beta_n$ on the diagonal.
+        \item Show that $A B$ is an upper-triangular matrix with $\alpha_1\beta_1, \ldots, \alpha_n\beta_n$ on the diagonal.
     \end{subexercises}
     \note{The results in this exercise are used in the proof of 5.81.}
 \end{exercise}
@@ -46,30 +46,38 @@
     \item Let $C = A + B$.
     Since $A$ and $B$ are upper-triangular, for any entry $c_{ij}$ of $C$ where $i > j$, we have
     \[
-        c_{ij} = a_{ij} + b_{ij} = 0 + 0 = 0,
+        c_{ij} = a_{ij} + b_{ij}
+        = 0 + 0
+        = 0,
     \]
     which shows that $C$ is upper-triangular.
     The diagonal entries of $C$ are given by
     \[
-        c_{ii} = a_{ii} + b_{ii} = \alpha_i + \beta_i,
+        c_{ii} = a_{ii} + b_{ii}
+        = \alpha_i + \beta_i,
     \]
     for $i = 1, \ldots, n$.
-    \item Let $D = AB$. 
+    \item Let $D = A B$. 
     Since $A$ and $B$ are upper-triangular, for any entry $d_{ij}$ of $D$ where $i > j$, we have the following sum for the $(i,j)$-th entry of $D$:
     \[
-        d_{ij} = \sum_{k=1}^n a_{ik}b_{kj}.
+        d_{ij} = \sum_{k=1}^n a_{ik} b_{kj}.
     \]
-    Consider $a_{ik}$ when $k < i$. Since $A$ is upper-triangular, $a_{ik} = 0$.
-    Now consider $b_{kj}$ when $k > j$. Since $B$ is upper-triangular, $b_{kj} = 0$.
+    Consider $a_{ik}$ when $k < i$.
+    Since $A$ is upper-triangular, $a_{ik} = 0$.
+    Now consider $b_{kj}$ when $k > j$.
+    Since $B$ is upper-triangular, $b_{kj} = 0$.
     Therefore, for $i > j$, all terms in the sum are zero, and we have $d_{ij} = 0$ for $i > j$, showing that $D$ is upper-triangular.
 
     To see that the diagonal entries of $D$ are $\alpha_1\beta_1, \ldots, \alpha_n\beta_n$, we compute the diagonal entries:
     \[
-        d_{ii} = \sum_{k=1}^n a_{ik}b_{ki},
+        d_{ii} = \sum_{k=1}^n a_{ik} b_{ki},
     \]
-    for the $i$-th diagonal entry. Since $A$ and $B$ are upper-triangular, then $k < i$ implies $a_{ik} = 0$ and $k > i$ implies $b_{ki} = 0$. Therefore, the only nonzero term in the sum occurs when $k = i$, giving
+    for the $i$-th diagonal entry.
+    Since $A$ and $B$ are upper-triangular, then $k < i$ implies $a_{ik} = 0$ and $k > i$ implies $b_{ki} = 0$.
+    Therefore, the only nonzero term in the sum occurs when $k = i$, giving
     \[
-        d_{ii} = a_{ii}b_{ii} = \alpha_i\beta_i,
+        d_{ii} = a_{ii} b_{ii}
+        = \alpha_i\beta_i,
     \]
     for $i = 1, \ldots, n$.
 \end{solenum}
@@ -87,10 +95,12 @@
     Let $V_k=\spn(v_1, \dots, v_k)$ for each $k \in \{1, \dots, n\}$.
     Because $\MMM(T,(v_1,\dots,v_n))$ is upper-triangular, $T(V_k) \subseteq V_k$ for every $k$; thus each $V_k$ is invariant under $T$.
     Since $T$ is invertible, its restriction to the (finite-dimensional) $V_k$ is injective, hence surjective onto $V_k$.
-    Therefore, $T(V_k)=V_k$. Applying $T\inv$ yields $V_k=T\inv (V_k)$, meaning each $V_k$ is also invariant under $T\inv$. So, $\MMM(T\inv, (v_1, \dots, v_n))$ is upper-triangular. 
+    Therefore, $T(V_k)=V_k$.
+    Applying $T\inv$ yields $V_k=T\inv (V_k)$, meaning each $V_k$ is also invariant under $T\inv$.
+    So, $\MMM(T\inv, (v_1, \dots, v_n))$ is upper-triangular. 
 
     Let $\mu_1$, $\dots$, $\mu_n$ be the diagonal entries of $\MMM(T\inv, (v_1, \dots, v_n))$.
-    Since $TT\inv=I$ is upper-triangular, we have from \exref{5c2} (b) that $\lambda_k \mu_k=1$ for each $k$, giving $\mu_k=\frac{1}{\lambda_k}$.
+    Since $T T\inv=I$ is upper-triangular, we have from \exref{5c2} (b) that $\lambda_k \mu_k=1$ for each $k$, giving $\mu_k=\frac{1}{\lambda_k}$.
 \end{sol}
 
 \begin{exercise}{5c4}
@@ -146,7 +156,8 @@
     Let $v_1$, $\dots$, $v_n$ be such a basis.
     Then, for each $k \in \{1, \dots, n\}$,
     \[
-        Tv_j \in \spn(v_1, \dots, v_j) \subseteq \spn(v_1, \dots, v_k)
+        T v_j \in \spn(v_1, \dots, v_j)
+        \subseteq \spn(v_1, \dots, v_k)
     \]
     for all $j \leq k$.
     Hence, $\spn(v_1, \dots, v_k)$ is a $k$-dimensional subspace that is invariant under $T$.
@@ -163,11 +174,11 @@
 \begin{solenum}
     \item If $v = 0$, then $p(T)v = 0$ for any polynomial $p$, so we can take $p_v(x) = 1$.
     Otherwise, suppose $v \neq 0$.
-    Consider the list $v, Tv, T^2v, \ldots, T^{\dim V}v$.
+    Consider the list $v, T v, T^2 v, \ldots, T^{\dim V} v$.
     Since $V$ is finite-dimensional, this list is linearly dependent.
     Then there exist scalars $a_0, \ldots, a_m$ not all zero such that
     \[
-        a_0v + a_1Tv + \cdots + a_mT^mv = 0.
+        a_0 v + a_1 T v + \cdots + a_m T^m v = 0.
     \]
     Here, $m$ denotes the smallest integer such that there exist scalars $a_0, \ldots, a_m$ not all zero satisfying the above equation.
     Since $m$ is minimal, we have $a_m \neq 0$.
@@ -182,20 +193,24 @@
     Then $m_T(T) = 0$, so $m_T(T)v = 0$.
     By the division algorithm for polynomials, there exist unique polynomials $q_0$ and $r$ such that
     \[
-        m_T = p_vq_0 + r,
+        m_T = p_v q_0 + r,
     \]
     where $r = 0$ or $\deg r < \deg p_v$.
     Then
     \[
-        0 = m_T(T)v = (p_vq_0 + r)(T)v = p_v(T)q_0(T)v + r(T)v = q_0(T)p_v(T)v + r(T)v = r(T)v,
+        0 = m_T(T)v
+        = (p_v q_0 + r)(T)v
+        = p_v(T)q_0(T)v + r(T)v
+        = q_0(T)p_v(T)v + r(T)v
+        = r(T)v,
     \]
     since $p_v(T)v = 0$.
     If $r \neq 0$, then $r$ is a polynomial of smaller degree than $p_v$ such that $r(T)v = 0$, which contradicts the minimality of $p_v$.
-    Therefore, $r = 0$, and we have $m_T = p_vq_0$, which shows that $m_T$ is a polynomial multiple of $p_v$.
+    Therefore, $r = 0$, and we have $m_T = p_v q_0$, which shows that $m_T$ is a polynomial multiple of $p_v$.
 \end{solenum}
 
 \begin{exercise}{5c8}
-    Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and there exists a nonzero vector $v \in V$ such that $T^2v + 2Tv = -2v$.
+    Suppose $V$ is finite-dimensional, $T \in \lin{V}$, and there exists a nonzero vector $v \in V$ such that $T^2 v + 2T v = -2v$.
     \begin{subexercises}
         \item Prove that if $\FF = \RR$, then there does not exist a basis of $V$ with respect to which $T$ has an upper-triangular matrix.
         \item Prove that if $\FF = \CC$ and $A$ is an upper-triangular matrix that equals the matrix of $T$ with respect to some basis of $V$, then $-1 + i$ or $-1 - i$ appears on the diagonal of $A$.
@@ -217,13 +232,13 @@
 
 \begin{exercise}{5c9}
     Suppose $B$ is a square matrix with complex entries.
-    Prove that there exists an invertible square matrix $A$ with complex entries such that $A\inv BA$ is an upper-triangular matrix.
+    Prove that there exists an invertible square matrix $A$ with complex entries such that $A\inv B A$ is an upper-triangular matrix.
 \end{exercise}
 
 \begin{sol}
     Since $B$ represents a linear operator on a finite-dimensional complex vector space, let $T$ be the linear operator corresponding to $B$, i.e., $B = \MMM(T, (e_1, \ldots, e_n))$, where $(e_1, \ldots, e_n)$ is the standard basis of $\CC^n$.
     Since $T$ has an upper-triangular matrix with respect to some basis of the vector space, let $A$ be the change of basis matrix from the new basis to the standard basis.
-    Then $A\inv BA$ is the matrix representation of $T$ with respect to this new basis, which is upper-triangular.
+    Then $A\inv B A$ is the matrix representation of $T$ with respect to this new basis, which is upper-triangular.
 \end{sol}
 
 \begin{exercise}{5c10}
@@ -232,7 +247,7 @@
     \begin{subexercises}
         \item The matrix of $T$ with respect to $v_1, \ldots, v_n$ is lower triangular.
         \item $\spn(v_k, \ldots, v_n)$ is invariant under $T$ for each $k = 1, \ldots, n$.
-        \item $Tv_k \in \spn(v_k, \ldots, v_n)$ for each $k = 1, \ldots, n$.
+        \item $T v_k \in \spn(v_k, \ldots, v_n)$ for each $k = 1, \ldots, n$.
     \end{subexercises}
     \note{A square matrix is called \textbf{lower triangular} if all entries above the diagonal are $0$.}
 \end{exercise}
@@ -242,17 +257,17 @@
     Fix some $k \in \set{1, \ldots, n}$.
     For $j \in \set{1, \ldots, n}$, 
     \[
-        Tv_j \in \spn(v_j, \ldots, v_n)
+        T v_j \in \spn(v_j, \ldots, v_n)
     \]
     because the matrix is lower triangular.
     If $j \geq k$, then $\spn(v_j, \ldots, v_n) \subseteq \spn(v_k, \ldots, v_n)$.
-    Therefore, $Tv_j \in \spn(v_k, \ldots, v_n)$ for all $j \geq k$, which shows that $\spn(v_k, \ldots, v_n)$ is invariant under $T$.
+    Therefore, $T v_j \in \spn(v_k, \ldots, v_n)$ for all $j \geq k$, which shows that $\spn(v_k, \ldots, v_n)$ is invariant under $T$.
     \item Suppose $\spn(v_k, \ldots, v_n)$ is invariant under $T$ for each $k = 1, \ldots, n$.
-    Then for each $k$, we have $Tv_k \in \spn(v_k, \ldots, v_n)$, which shows that $Tv_k$ can be expressed as a linear combination of $v_k, \ldots, v_n$.
-    \item Suppose $Tv_k \in \spn(v_k, \ldots, v_n)$ for each $k = 1, \ldots, n$.
+    Then for each $k$, we have $T v_k \in \spn(v_k, \ldots, v_n)$, which shows that $T v_k$ can be expressed as a linear combination of $v_k, \ldots, v_n$.
+    \item Suppose $T v_k \in \spn(v_k, \ldots, v_n)$ for each $k = 1, \ldots, n$.
     Then
     \[
-        Tv_k = \sum_{j = k}^n A_{j, k}v_j
+        T v_k = \sum_{j = k}^n A_{j, k} v_j
     \]
     for some scalars $A_{j, k}$.
     Then $A_{i, k} = 0$ for all $i < k$, which shows that the matrix of $T$ with respect to $v_1, \ldots, v_n$ is lower triangular.
@@ -299,7 +314,7 @@
     Then the list $u_1, \ldots, u_m, v_1, \ldots, v_n$ is a basis of $V$.
     Since $T|_U$ has an upper-triangular matrix with respect to the basis $u_1, \ldots, u_m$, we have
     \[
-        Tu_j = \sum_{k=1}^j A_{k,j}u_k
+        T u_j = \sum_{k=1}^j A_{k,j} u_k
     \]
     for some scalars $A_{k,j}$ and for each $j = 1, \ldots, m$.
     Since $T/U$ has an upper-triangular matrix with respect to the basis $v_1 + U, \ldots, v_n + U$, we have
@@ -309,15 +324,15 @@
     for some scalars $B_{k,j}$ and for each $j = 1, \ldots, n$.
     This implies that
     \[
-        Tv_j - \sum_{k=1}^j B_{k,j}v_k \in U,
+        T v_j - \sum_{k=1}^j B_{k,j} v_k \in U,
     \]
     so there exist scalars $C_{l,j}$ such that
     \[
-        Tv_j - \sum_{k=1}^j B_{k,j}v_k = \sum_{l=1}^m C_{l,j}u_l.
+        T v_j - \sum_{k=1}^j B_{k,j} v_k = \sum_{l=1}^m C_{l,j} u_l.
     \]
     Therefore,
     \[
-        Tv_j = \sum_{l=1}^m C_{l,j}u_l + \sum_{k=1}^j B_{k,j}v_k,
+        T v_j = \sum_{l=1}^m C_{l,j} u_l + \sum_{k=1}^j B_{k,j} v_k,
     \]
     which shows that the matrix of $T$ with respect to the basis $u_1, \ldots, u_m, v_1, \ldots, v_n$ is upper-triangular.
 \end{sol}
@@ -326,7 +341,8 @@
     Suppose $V$ is finite-dimensional and $T \in \lin{V}$.
     Prove that $T$ has an upper-triangular matrix with respect to some basis of $V$ if and only if the dual operator $T'$ has an upper-triangular matrix with respect to some basis of the dual space $V'$.
 
-    \remark{This can be argued by noting that $\MMM(T\trans) = \MMM(T)\trans$, so the matrix of $T'$ with respect to the dual basis is lower-triangular. Then the reversed dual basis gives an upper-triangular matrix for $T'$.}
+    \remark{This can be argued by noting that $\MMM(T\trans) = \MMM(T)\trans$, so the matrix of $T'$ with respect to the dual basis is lower-triangular.
+    Then the reversed dual basis gives an upper-triangular matrix for $T'$.}
 \end{exercise}
 
 \begin{sol}

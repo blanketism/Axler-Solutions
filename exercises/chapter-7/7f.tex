@@ -40,7 +40,7 @@
     Suppose $T \in \lin{V, W}$ and $v \in V$.
     Prove that
     \[
-        \norm{Tv} = \norm{T}\,\norm{v} \iff T^\ast Tv = \norm{T}^2 v.
+        \norm{T v} = \norm{T}\,\norm{v} \iff T^\ast T v = \norm{T}^2 v.
     \]
 \end{exercise}
 
@@ -51,21 +51,23 @@
     Hence, $S$ is self-adjoint.
     For every $u \in V$, 7.88(c) gives
     \[
-        \ip{Su, u} = \ip{(\norm{T}^2 I - T^\ast T)u, u} = \norm{T}^2 \norm{u}^2 - \norm{Tu}^2 \geq 0.
+        \ip{S u, u} = \ip{(\norm{T}^2 I - T^\ast T)u, u}
+        = \norm{T}^2 \norm{u}^2 - \norm{T u}^2
+        \geq 0.
     \]
     Hence, $S$ is a positive operator.
-    By hypothesis, $\ip{Sv, v} = \ip{(\norm{T}^2 I - T^\ast T)v, v} = \norm{T}^2 \norm{v}^2 - \norm{Tv}^2 = 0$.
-    Since $S$ is positive, $\ip{Sv, v} = 0$ implies $Sv = 0$ by 7.43.
-    Therefore, $(\norm{T}^2 I - T^\ast T)v = 0$, which gives $T^\ast Tv = \norm{T}^2 v$.
+    By hypothesis, $\ip{S v, v} = \ip{(\norm{T}^2 I - T^\ast T)v, v} = \norm{T}^2 \norm{v}^2 - \norm{T v}^2 = 0$.
+    Since $S$ is positive, $\ip{S v, v} = 0$ implies $S v = 0$ by 7.43.
+    Therefore, $(\norm{T}^2 I - T^\ast T)v = 0$, which gives $T^\ast T v = \norm{T}^2 v$.
 
-    \leftimp Suppose $T^\ast Tv = \norm{T}^2 v$.
-    Then $\norm{Tv}^2 = \ip{Tv, Tv} = \ip{T^\ast Tv, v} = \norm{T}^2 \ip{v, v} = \norm{T}^2 \norm{v}^2$.
-    Taking square roots gives $\norm{Tv} = \norm{T}\,\norm{v}$.
+    \leftimp Suppose $T^\ast T v = \norm{T}^2 v$.
+    Then $\norm{T v}^2 = \ip{T v, T v} = \ip{T^\ast T v, v} = \norm{T}^2 \ip{v, v} = \norm{T}^2 \norm{v}^2$.
+    Taking square roots gives $\norm{T v} = \norm{T}\,\norm{v}$.
 \end{soliff}
 
 \begin{exercise}{7f4}
-    Suppose $T \in \lin{V, W}$, $v \in V$, and $\norm{Tv} = \norm{T}\,\norm{v}$.
-    Prove that if $u \in V$ and $\ip{u, v} = 0$, then $\ip{Tu, Tv} = 0$.
+    Suppose $T \in \lin{V, W}$, $v \in V$, and $\norm{T v} = \norm{T}\,\norm{v}$.
+    Prove that if $u \in V$ and $\ip{u, v} = 0$, then $\ip{T u, T v} = 0$.
 \end{exercise}
 
 \begin{sol}
@@ -73,7 +75,10 @@
     By \exref{7f3}, $T^\ast T v = \norm{T}^2 v$.
     By the definition of the adjoint, the previous line, and 6.6(e), since $\norm{T}^2 \in \RR$, we have
     \[
-        \ip{T u, T v} = \ip{u, T^\ast T v} = \ip{u, \norm{T}^2 v} = \norm{T}^2 \ip{u, v} = 0. \qedhere
+        \ip{T u, T v} = \ip{u, T^\ast T v}
+        = \ip{u, \norm{T}^2 v}
+        = \norm{T}^2 \ip{u, v}
+        = 0. \qedhere
     \]
 \end{sol}
 
@@ -81,7 +86,7 @@
     Suppose $U$ is a finite-dimensional inner product space, $T \in \lin{V, U}$, and $S \in \lin{U, W}$.
     Prove that
     \[
-        \norm{ST} \leq \norm{S}\,\norm{T}.
+        \norm{S T} \leq \norm{S}\,\norm{T}.
     \]
 \end{exercise}
 
@@ -89,14 +94,15 @@
     By 7.87(a), $\norm{S} \geq 0$.
     By 7.88(c) applied to $S$ and $T$, for every $v \in V$, we have
     \[
-        \norm{ST v} \leq \norm{S}\,\norm{T v} \leq \norm{S}\,\norm{T}\,\norm{v}.
+        \norm{S T v} \leq \norm{S}\,\norm{T v}
+        \leq \norm{S}\,\norm{T}\,\norm{v}.
     \]
-    By 7.88(c), $\norm{ST}$ is the smallest number $c$ such that $\norm{ST v} \leq c \norm{v}$ for all $v \in V$.
-    Hence, $\norm{ST} \leq \norm{S}\,\norm{T}$.
+    By 7.88(c), $\norm{S T}$ is the smallest number $c$ such that $\norm{S T v} \leq c \norm{v}$ for all $v \in V$.
+    Hence, $\norm{S T} \leq \norm{S}\,\norm{T}$.
 \end{sol}
 
 \begin{exercise}{7f6}
-    Prove or give a counterexample: If $S, T \in \lin{V}$, then $\norm{ST} = \norm{TS}$.
+    Prove or give a counterexample: If $S, T \in \lin{V}$, then $\norm{S T} = \norm{T S}$.
 \end{exercise}
 
 \begin{sol}
@@ -109,11 +115,11 @@
     \]
     for all $v \in V$.
     By 6.6(a), $S, T \in \lin{V}$.
-    Then $ST v = \ip{v, e_1} S e_2 = \ip{v, e_1} \ip{e_2, e_1} e_1 = 0$ for all $v \in V$.
-    On the other hand, $TS v = \ip{v, e_1} T e_1 = \ip{v, e_1} e_2 = T v$ for all $v \in V$.
-    Therefore, $ST = 0$ and $TS = T$.
+    Then $S T v = \ip{v, e_1} S e_2 = \ip{v, e_1} \ip{e_2, e_1} e_1 = 0$ for all $v \in V$.
+    On the other hand, $T S v = \ip{v, e_1} T e_1 = \ip{v, e_1} e_2 = T v$ for all $v \in V$.
+    Therefore, $S T = 0$ and $T S = T$.
     Moreover, $T \neq 0$ because $T e_1 = e_2 \neq 0$.
-    By 7.87(a) and (b), we have $\norm{ST} = 0 < \norm{TS} = \norm{T}$.
+    By 7.87(a) and (b), we have $\norm{S T} = 0 < \norm{T S} = \norm{T}$.
 \end{sol}
 
 \begin{exercise}{7f7}
@@ -130,7 +136,9 @@
         \item \textbf{Symmetry}: Since $T - S = (-1)(S - T)$, 7.87(c) implies $\norm{T - S} = \norm{(-1)(S - T)} = \norm{S - T}$, so $d(S, T) = d(T, S)$.
         \item \textbf{Triangle inequality}: For any $R \in \lin{V, W}$, $S - R = (S - T) + (T - R)$, so by 7.87(d),
         \[
-            d(S, R) = \norm{S - R} \leq \norm{S - T} + \norm{T - R} = d(S, T) + d(T, R).
+            d(S, R) = \norm{S - R}
+            \leq \norm{S - T} + \norm{T - R}
+            = d(S, T) + d(T, R).
         \]
     \end{itemize}
     Therefore, $(\lin{V, W}, d)$ is a metric space.
@@ -148,7 +156,7 @@
 
 \begin{solenum}
     \item By 3.65, it suffices to show that $T$ is injective.
-    Let $v \in V$ be such that $Tv = 0$.
+    Let $v \in V$ be such that $T v = 0$.
     Then $(I - T) v = v$.
     By 7.88(c), $\norm{I - T}\,\norm{v} \geq \norm{(I - T)v} = \norm{v}$.
     If $v \neq 0$, then dividing both sides by $\norm{v}$ gives $\norm{I - T} \geq 1$, which contradicts the assumption that $\norm{I - T} < 1$.
@@ -191,14 +199,16 @@
     Since $\dim \spn(u) = 1$ and $\dim V > 1$, we have $\dim U = \dim V - 1 \geq 1$ by 6.51.
     Consider the operator $S \in \lin{V}$ defined by $S = T + \frac{\ep}{2} P_U$.
     Note that for every $w \in U$, $\ip{w, u} = 0$, so $u \in U^\perp$ and hence $P_U u = 0$ by 6.57(c).
-    Then $Su = 0$, so $S$ is not injective, and hence not invertible by 3.65.
+    Then $S u = 0$, so $S$ is not injective, and hence not invertible by 3.65.
     By 6.57(h), $\norm{P_U v} \leq \norm{v}$ for all $v \in V$, which yields $\norm{P_U} \leq 1$ by 7.88(c).
     Since $\dim U \geq 1$, there exists a unit vector $x \in U$.
     By 6.57(b), $P_U x = x$, so $\norm{P_U} \geq \norm{P_U x} = \norm{x} = 1$ by 7.88(b).
     Thus, $\norm{P_U} = 1$.
     Finally, by 7.87(c),
     \[
-        \norm{T - S} = \norm*{-\frac{\ep}{2} P_U} = \frac{\ep}{2} \norm{P_U} = \frac{\ep}{2},
+        \norm{T - S} = \norm*{-\frac{\ep}{2} P_U}
+        = \frac{\ep}{2} \norm{P_U}
+        = \frac{\ep}{2},
     \]
     so $0 < \norm{T - S} < \ep$.
 \end{sol}
@@ -221,14 +231,18 @@
     Note that this construction is possible since $[0, \frac{\ep}{2})$ contains infinitely many real numbers, and only $k-1$ values are excluded for each $k \geq 2$.
     By the linear map lemma, we may construct an operator $D \in \lin{V}$ by $D e_k = \delta_k e_k$.
     Then $\MMM(D, (e_1, \ldots, e_n))$ is diagonal with diagonal entries $\delta_1, \ldots, \delta_n$, which are its eigenvalues by 5.41.
-    
+
     Let $S = T + D$.
     By 3.35, $\MMM(S, (e_1, \ldots, e_n))$ is upper triangular with diagonal entries $\lambda_1 + \delta_1, \ldots, \lambda_n + \delta_n$, which are distinct by construction.
     Since these are $n$ distinct eigenvalues by 5.41, $S$ is diagonalizable by 5.58.
     By the complex spectral theorem, $D$ is normal since it has a diagonal matrix with respect to the orthonormal basis $e_1, \ldots, e_n$.
     By \exref{7f2}, and since $\delta_k \geq 0$ for all $k$,
     \[
-        \norm{T - S} = \norm{D} = \max_{1 \leq k \leq n} \abs{\delta_k} = \max_{1 \leq k \leq n} \delta_k = \frac{\ep}{2} < \ep.
+        \norm{T - S} = \norm{D}
+        = \max_{1 \leq k \leq n} \abs{\delta_k}
+        = \max_{1 \leq k \leq n} \delta_k
+        = \frac{\ep}{2}
+        < \ep.
     \]
     Then $0 < \norm{T - S} = \frac{\ep}{2} < \ep$.
 \end{sol}
@@ -251,7 +265,10 @@
     Since $\mu \geq 0$, we have $\mu = \sqrt{\mu^2}$, and $\mu^2$ is an eigenvalue of $T$ since $v \neq 0$.
     Therefore, the eigenvalues of $\sqrt{T}$ are precisely the square roots of the eigenvalues of $T$, so
     \[
-        \norm*{\sqrt{T}} = \max_\mu \mu = \max_\lambda \sqrt{\lambda} = \sqrt{\max_\lambda \lambda} = \sqrt{\norm{T}},
+        \norm*{\sqrt{T}} = \max_\mu \mu
+        = \max_\lambda \sqrt{\lambda}
+        = \sqrt{\max_\lambda \lambda}
+        = \sqrt{\norm{T}},
     \]
     where the third equality follows from the fact that $\lambda \mapsto \sqrt{\lambda}$ is an increasing function on $[0, \infty)$.
 \end{sol}
@@ -260,7 +277,8 @@
     Suppose $S, T \in \lin{V}$ are positive operators.
     Show that
     \[
-        \norm{S - T} \leq \max\set{\norm{S}, \norm{T}} \leq \norm{S + T}.
+        \norm{S - T} \leq \max\set{\norm{S}, \norm{T}}
+        \leq \norm{S + T}.
     \]
 \end{exercise}
 
@@ -269,7 +287,8 @@
     Now assume $V \neq \set 0$.
     Since $S$ and $T$ are positive, the Cauchy--Schwarz inequality and 7.88(c) give
     \[
-        0 \leq \ip{Sv, v} \leq \norm{S}, \quad 0 \leq \ip{Tv, v} \leq \norm{T}
+        0 \leq \ip{S v, v}
+        \leq \norm{S}, \quad 0 \leq \ip{T v, v} \leq \norm{T}
     \]
     for every unit vector $v \in V$.
     By 7.38(b), $S$ and $T$ are self-adjoint, so $S - T$ is also self-adjoint by 7.5(a) and (b).
@@ -277,17 +296,22 @@
     Let $u \in V$ be a unit eigenvector corresponding to $\lambda$, so $(S - T)u = \lambda u$.
     Then
     \[
-        \lambda = \lambda\norm{u}^2 = \ip{(S - T)u, u} = \ip{Su, u} - \ip{Tu, u} \in [ -\norm{T}, \norm{S} ].
+        \lambda = \lambda\norm{u}^2
+        = \ip{(S - T)u, u}
+        = \ip{S u, u} - \ip{T u, u}
+        \in [ -\norm{T}, \norm{S} ].
     \]
     Thus, $\abs{\lambda} = \norm{S - T} \leq \max\set{\norm{S}, \norm{T}}$.
 
     By \exref{7f2} again, there exists an eigenvalue $\mu$ of $S$ such that $\norm{S} = \abs{\mu}$.
     By 7.38(b), $\mu \geq 0$, so $\norm{S} = \abs{\mu} = \mu$.
-    Let $w \in V$ be a unit eigenvector corresponding to $\mu$, so $Sw = \mu w$.
-    Then $\ip{Sw, w} = \mu\norm{w}^2 = \mu = \norm{S}$.
+    Let $w \in V$ be a unit eigenvector corresponding to $\mu$, so $S w = \mu w$.
+    Then $\ip{S w, w} = \mu\norm{w}^2 = \mu = \norm{S}$.
     Consequently, 
     \[
-        \norm{S} \leq \norm{S} + \ip{Tw, w} = \ip{(S + T)w, w} \leq \norm{S + T},
+        \norm{S} \leq \norm{S} + \ip{T w, w}
+        = \ip{(S + T)w, w}
+        \leq \norm{S + T},
     \]
     where the last inequality follows from the Cauchy--Schwarz inequality and 7.88(c).
     By symmetry, we also have $\norm{T} \leq \norm{S + T}$.
@@ -303,7 +327,9 @@
     Suppose $\dim U > \dim W$.
     By 6.51, 2.43, and 2.37,
     \[
-        \dim(U \cap W^\perp) = \dim U + \dim W^\perp - \dim(U + W^\perp) \geq \dim U - \dim W > 0.
+        \dim(U \cap W^\perp) = \dim U + \dim W^\perp - \dim(U + W^\perp)
+        \geq \dim U - \dim W
+        > 0.
     \]
     Let $u \in U \cap W^\perp$ be a unit vector.
     Then $(P_U - P_W)u = P_U u - P_W u = u - 0 = u$ by 6.57(b) and (c).
@@ -340,14 +366,16 @@
     \[
         R\inv(z_1, z_2, z_3) = \left(\frac{z_1}{2}, \frac{z_2}{3}, z_3\right).
     \]
-    Define $S \in \lin{\FF^3}$ by $S = TR\inv$.
+    Define $S \in \lin{\FF^3}$ by $S = T R\inv$.
     Then
     \[
-        S(z_1, z_2, z_3) = T(R^{-1}(z_1, z_2, z_3)) = T\left(\frac{z_1}{2}, \frac{z_2}{3}, z_3\right) = (z_3, z_1, z_2).
+        S(z_1, z_2, z_3) = T(R^{-1}(z_1, z_2, z_3))
+        = T\left(\frac{z_1}{2}, \frac{z_2}{3}, z_3\right)
+        = (z_3, z_1, z_2).
     \]
     Observe that $S e_1 = e_2$, $S e_2 = e_3$, and $S e_3 = e_1$.
     Since $e_2, e_3, e_1$ is an orthonormal basis of $\FF^3$, $S$ is unitary by 7.53(d).
-    Because $S = TR\inv$, we have $T = SR = S\sqrt{T^\ast T}$.
+    Because $S = T R\inv$, we have $T = S R = S\sqrt{T^\ast T}$.
 \end{sol}
 
 \begin{exercise}{7f16}
@@ -362,23 +390,32 @@
     Then each $\lambda_k$ is an eigenvalue of $S$ because $e_k \neq 0$, and since $S$ is invertible, $\lambda_k > 0$ for all $k = 1, \ldots, n$ by 5.7.
     Let
     \[
-        \delta = \min_{1 \leq k \leq n} \lambda_k > 0.
+        \delta = \min_{1 \leq k \leq n} \lambda_k
+        > 0.
     \]
     Observe that for any $v \in V$ and $k = 1, \ldots, n$, we have
     \[
-        \ip{Sv, e_k} = \ip{v, S e_k} = \bar{\lambda_k} \ip{v, e_k} = \lambda_k \ip{v, e_k},
+        \ip{S v, e_k} = \ip{v, S e_k}
+        = \bar{\lambda_k} \ip{v, e_k}
+        = \lambda_k \ip{v, e_k},
     \]
     since $S$ is self-adjoint and $\lambda_k \in \RR$ for all $k$.
     By 6.30(b) and (c),
     \[
-        \ip{Sv, v} = \sum_{k=1}^n \ip{S v, e_k} \bar{\ip{v, e_k}} = \sum_{k=1}^n \lambda_k \abs{\ip{v, e_k}}^2 \geq \delta \sum_{k=1}^n \abs{\ip{v, e_k}}^2 = \delta \norm{v}^2.
+        \ip{S v, v} = \sum_{k=1}^n \ip{S v, e_k} \bar{\ip{v, e_k}}
+        = \sum_{k=1}^n \lambda_k \abs{\ip{v, e_k}}^2
+        \geq \delta \sum_{k=1}^n \abs{\ip{v, e_k}}^2
+        = \delta \norm{v}^2.
     \]
     Let $T \in \lin{V}$ be self-adjoint with $\norm{S - T} < \delta$.
     By the Cauchy--Schwarz inequality and 7.88(c),
     \[
-        \ip{Tv, v} = \ip{Sv, v} - \ip{(S - T)v, v} \geq \ip{Sv, v} - \norm{S - T}\,\norm{v}^2 \geq (\delta - \norm{S - T}) \norm{v}^2 \geq 0.
+        \ip{T v, v} = \ip{S v, v} - \ip{(S - T)v, v}
+        \geq \ip{S v, v} - \norm{S - T}\,\norm{v}^2
+        \geq (\delta - \norm{S - T}) \norm{v}^2
+        \geq 0.
     \]
-    Since $T$ is self-adjoint and $\ip{Tv, v} \geq 0$ for all $v \in V$, it follows that $T$ is positive.
+    Since $T$ is self-adjoint and $\ip{T v, v} \geq 0$ for all $v \in V$, it follows that $T$ is positive.
 \end{sol}
 
 \begin{exercise}{7f17}
@@ -392,7 +429,8 @@
     Observe that $\norm{\alpha} = \sqrt{\ip{\alpha, \alpha}} = \sqrt{\alpha \bar{\alpha}} = \abs{\alpha}$ for all $\alpha \in \FF$.
     For any $v \in V$, the Cauchy--Schwarz inequality gives
     \[
-        \abs{\phi_u(v)} = \abs{\ip{v, u}} \leq \norm{v}\,\norm{u}.
+        \abs{\phi_u(v)} = \abs{\ip{v, u}}
+        \leq \norm{v}\,\norm{u}.
     \]
     By 7.88(c), $\norm{\phi_u} \leq \norm{u}$.
 
@@ -400,7 +438,11 @@
     For $u \neq 0$, consider $w = \frac{u}{\norm{u}}$.
     Since $\norm{w} = 1$, 7.88(b) gives $\norm{\phi_u} \geq \abs{\phi_u(w)}$, so
     \[
-        \norm{\phi_u} \geq \abs{\phi_u(w)} = \abs{\ip{w, u}} = \abs*{\ip*{\frac{u}{\norm{u}}, u}} = \frac{\norm{u}^2}{\norm{u}} = \norm{u}.
+        \norm{\phi_u} \geq \abs{\phi_u(w)}
+        = \abs{\ip{w, u}}
+        = \abs*{\ip*{\frac{u}{\norm{u}}, u}}
+        = \frac{\norm{u}^2}{\norm{u}}
+        = \norm{u}.
     \]
     Hence, $\norm{\phi_u} = \norm{u}$.
 \end{sol}
@@ -408,8 +450,8 @@
 \begin{exercise}{7f18}
     Suppose $e_1, \ldots, e_n$ is an orthonormal basis of $V$ and $T \in \lin{V, W}$.
     \begin{subexercises}
-        \item Prove that $\max\set{\norm{Te_1}, \ldots, \norm{Te_n}} \leq \norm{T} \leq (\norm{Te_1}^2 + \cdots + \norm{Te_n}^2)^{1/2}$.
-        \item Prove that $\norm{T} = (\norm{Te_1}^2 + \cdots + \norm{Te_n}^2)^{1/2}$ if and only if $\dim \range T \leq 1$.
+        \item Prove that $\max\set{\norm{T e_1}, \ldots, \norm{T e_n}} \leq \norm{T} \leq (\norm{T e_1}^2 + \cdots + \norm{T e_n}^2)^{1/2}$.
+        \item Prove that $\norm{T} = (\norm{T e_1}^2 + \cdots + \norm{T e_n}^2)^{1/2}$ if and only if $\dim \range T \leq 1$.
     \end{subexercises}
 
     \note{Here $e_1, \ldots, e_n$ is an arbitrary orthonormal basis of $V$, not necessarily connected with a singular value decomposition of $T$.
@@ -419,10 +461,12 @@
 \begin{sol}
     Let $s_1 \geq \cdots \geq s_n$ be the singular values of $T$.
     \begin{subexercises}
-        \item Observe that $\max\set{\norm{Te_1}, \ldots, \norm{Te_n}} \leq \norm{T}$ by 7.88(b) applied to each $e_k$.
+        \item Observe that $\max\set{\norm{T e_1}, \ldots, \norm{T e_n}} \leq \norm{T}$ by 7.88(b) applied to each $e_k$.
         By \exref{7e11}(a) and 7.88(a),
         \[
-            \sum_{k=1}^n \norm{Te_k}^2 = \sum_{k=1}^n s_k^2 \geq s_1^2 = \norm{T}^2.
+            \sum_{k=1}^n \norm{T e_k}^2 = \sum_{k=1}^n s_k^2
+            \geq s_1^2
+            = \norm{T}^2.
         \]
         Taking square roots gives the desired inequality.
         \item
@@ -455,10 +499,15 @@
 \end{exercise}
 
 \begin{soliff}
-    \rightineq By 7.88(b), there exists $v \in V$ with $\norm{v} = 1$ such that $\norm{Tv} = \norm{T}$.
+    \rightineq By 7.88(b), there exists $v \in V$ with $\norm{v} = 1$ such that $\norm{T v} = \norm{T}$.
     By the definition of the adjoint, the Cauchy--Schwarz inequality, and 7.88(c), we have
     \[
-        \norm{T}^2 = \norm{Tv}^2 = \ip{T v, T v} = \ip{v, T^\ast T v} \leq \norm{v}\,\norm{T^\ast T v} \leq \norm{T^\ast T}\,\norm{v}^2 = \norm{T^\ast T}.
+        \norm{T}^2 = \norm{T v}^2
+        = \ip{T v, T v}
+        = \ip{v, T^\ast T v}
+        \leq \norm{v}\,\norm{T^\ast T v}
+        \leq \norm{T^\ast T}\,\norm{v}^2
+        = \norm{T^\ast T}.
     \]
     \leftineq By \exref{7f5} and 7.91, $\norm{T^\ast T} \leq \norm{T^\ast}\,\norm{T} = \norm{T}^2$.
 \end{soliff}
@@ -476,7 +525,12 @@
     Since $T$ is normal, $S$ commutes with $T$, and hence with $T^{k-1}$.
     By 7.5(d) applied to $T$ and $T^{k-1}$ and the induction hypothesis, we have
     \[
-        (T^k)^\ast T^k = (TT^{k-1})^\ast T^k = (T^{k-1})^\ast (T^\ast T) T^{k-1} = (T^{k-1})^\ast S T^{k-1} = (T^{k-1})^\ast T^{k-1} S = S^{k-1} S = S^k,
+        (T^k)^\ast T^k = (T T^{k-1})^\ast T^k
+        = (T^{k-1})^\ast (T^\ast T) T^{k-1}
+        = (T^{k-1})^\ast S T^{k-1}
+        = (T^{k-1})^\ast T^{k-1} S
+        = S^{k-1} S
+        = S^k,
     \]
     so $(T^k)^\ast T^k = S^k$ for all positive integers $k$.
 
@@ -484,7 +538,9 @@
     By 3.43, $\MMM(S^k)$ is also diagonal with entries $\lambda_1^k, \ldots, \lambda_n^k$ with respect to the same orthonormal basis of $V$, which are exactly the eigenvalues of $S^k$ by 5.41, so $S^k$ is positive by 7.38(c).
     By \exref{7f2} applied to $S^k$ and $S$, the nonnegativity of the eigenvalues of $S^k$, and the fact that $x \mapsto x^k$ is increasing on $[0, \infty)$, we have
     \[
-        \norm{S^k} = \max_{1 \leq j \leq n} \lambda_j^k = \left(\max_{1 \leq j \leq n} \lambda_j\right)^k = \norm{S}^k.
+        \norm{S^k} = \max_{1 \leq j \leq n} \lambda_j^k
+        = \left(\max_{1 \leq j \leq n} \lambda_j\right)^k
+        = \norm{S}^k.
     \]
     The above computation and \exref{7f19} applied to $T^k$ and $T$ then give $\norm{T^k}^2 = \norm{S}^k = \norm{T}^{2k}$, and taking the nonnegative square roots of both sides yields $\norm{T^k} = \norm{T}^k$.
 \end{sol}
@@ -494,7 +550,8 @@
     Prove that the norm on $\lin{V, W}$ does not come from an inner product.
     In other words, prove that there does not exist an inner product on $\lin{V, W}$ such that
     \[
-        \max\set{\norm{Tv} : v \in V \text{ and } \norm{v} \leq 1} = \sqrt{\ip{T, T}}
+        \max\set{\norm{T v} : v \in V \text{ and } \norm{v} \leq 1}
+        = \sqrt{\ip{T, T}}
     \]
     for all $T \in \lin{V, W}$.
 \end{exercise}
@@ -505,30 +562,35 @@
     Since $\dim V > 1$ and $\dim W > 1$, we may take the orthonormal lists $e_1, e_2$ in $V$ and $f_1, f_2$ in $W$.
     Consider the maps $S$ and $R$ defined by
     \[
-        Sv = \ip{v, e_1} f_1, \quad Rv = \ip{v, e_2} f_2.
+        S v = \ip{v, e_1} f_1, \quad R v = \ip{v, e_2} f_2.
     \]
     Note that $S, R \in \lin{V, W}$ by 6.6(a).
     By the Cauchy--Schwarz inequality,
     \[
-        \norm{Sv} = \abs{\ip{v, e_1}}\,\norm{f_1} \leq \norm{v} \leq 1
+        \norm{S v} = \abs{\ip{v, e_1}}\,\norm{f_1}
+        \leq \norm{v}
+        \leq 1
     \]
     for $\norm{v} \leq 1$.
     Since $\norm{S e_1} = \norm{f_1} = 1$, we have $\norm{S} = 1$.
     Similarly, $\norm{R} = 1$, using $e_2$ and $f_2$.
     By 6.24 and Bessel's inequality, we have for any $v \in V$ that
     \[
-        \norm{(S \pm R)v}^2 = \abs{\ip{v, e_1}}^2 + \abs{\ip{v, e_2}}^2 \leq \norm{v}^2.
+        \norm{(S \pm R)v}^2 = \abs{\ip{v, e_1}}^2 + \abs{\ip{v, e_2}}^2
+        \leq \norm{v}^2.
     \]
     It follows that $\norm{(S \pm R)v} \leq \norm{v} \leq 1$ for all $v \in V$ with $\norm{v} \leq 1$, so $\norm{S \pm R} \leq 1$.
     Because $(S \pm R) e_1 = f_1$, it follows that $\norm{S + R} \geq 1$ and $\norm{S - R} \geq 1$.
     Hence, $\norm{S + R} = \norm{S - R} = 1$.
     Consequently,
     \[
-        \norm{S + R}^2 + \norm{S - R}^2 = 1^2 + 1^2 = 2
+        \norm{S + R}^2 + \norm{S - R}^2 = 1^2 + 1^2
+        = 2
     \]
     but
     \[
-        2 \norm{S}^2 + 2 \norm{R}^2 = 2 \cdot 1^2 + 2 \cdot 1^2 = 4.
+        2 \norm{S}^2 + 2 \norm{R}^2 = 2 \cdot 1^2 + 2 \cdot 1^2
+        = 4.
     \]
     The parallelogram equality requires that $\norm{S + R}^2 + \norm{S - R}^2 = 2 \norm{S}^2 + 2 \norm{R}^2$, which is not the case here.
     Therefore, the norm on $\lin{V, W}$ does not come from an inner product.
@@ -539,7 +601,8 @@
     Let $n = \dim V$ and let $s_1 \geq \cdots \geq s_n$ denote the singular values of $T$.
     Prove that if $1 \leq k \leq n$, then
     \[
-        \min\set{\norm{T|_U} : U \text{ is a subspace of } V \text{ with } \dim U = k} = s_{n-k+1}.
+        \min\set{\norm{T|_U} : U \text{ is a subspace of } V \text{ with } \dim U = k}
+        = s_{n-k+1}.
     \]
 \end{exercise}
 
@@ -547,21 +610,24 @@
     Let $m$ be the number of positive singular values of $T$, so $s_{m+1} = \cdots = s_n = 0$.
     By the singular value decomposition, there exist orthonormal lists $e_1, \ldots, e_m$ in $V$ and $f_1, \ldots, f_m$ in $W$ such that
     \[
-        Tv = \sum_{j=1}^{m} s_j \ip{v, e_j} f_j
+        T v = \sum_{j=1}^{m} s_j \ip{v, e_j} f_j
     \]
     for all $v \in V$.
     Extend $e_1, \ldots, e_m$ to an orthonormal basis $e_1, \ldots, e_n$ of $V$ by 6.35 if $m = 0$, or by 6.36 if $m > 0$.
     By 6.24,
     \[
-        \norm{Tv}^2 = \sum_{j=1}^{m} s_j^2 \abs{\ip{v, e_j}}^2 + \sum_{j=m+1}^{n} 0 \cdot \abs{\ip{v, e_j}}^2 = \sum_{j=1}^{n} s_j^2 \abs{\ip{v, e_j}}^2.
+        \norm{T v}^2 = \sum_{j=1}^{m} s_j^2 \abs{\ip{v, e_j}}^2 + \sum_{j=m+1}^{n} 0 \cdot \abs{\ip{v, e_j}}^2
+        = \sum_{j=1}^{n} s_j^2 \abs{\ip{v, e_j}}^2.
     \]
-    
+
     \rightineq Consider the subspace $X = \spn(e_{n-k+1}, \ldots, e_n)$ of $V$.
     By 6.25, $\dim X = k$.
     For every $x \in X$ and $j \leq n-k$, we have $\ip{x, e_j} = 0$ by the orthonormality of $e_1, \ldots, e_n$.
     By the above calculation,
     \[
-        \norm{Tx}^2 = \sum_{j=n-k+1}^{n} s_j^2 \abs{\ip{x, e_j}}^2 \leq s_{n-k+1}^2 \sum_{j=n-k+1}^{n} \abs{\ip{x, e_j}}^2 = s_{n-k+1}^2 \norm{x}^2,
+        \norm{T x}^2 = \sum_{j=n-k+1}^{n} s_j^2 \abs{\ip{x, e_j}}^2
+        \leq s_{n-k+1}^2 \sum_{j=n-k+1}^{n} \abs{\ip{x, e_j}}^2
+        = s_{n-k+1}^2 \norm{x}^2,
     \]
     where the last equality follows from 6.30(b).
     By 7.88(c), $\norm{T|_X} \leq s_{n-k+1}$.
@@ -571,17 +637,21 @@
     By 2.37, $\dim(U + Y) \leq n$.
     By 2.43,
     \[
-        \dim(U \cap Y) = \dim U + \dim Y - \dim(U + Y) \geq k + (n-k+1) - n = 1.
+        \dim(U \cap Y) = \dim U + \dim Y - \dim(U + Y)
+        \geq k + (n-k+1) - n
+        = 1.
     \]
     Let $u \in U \cap Y$ be nonzero.
     For all $j > n-k+1$, we have $\ip{u, e_j} = 0$ by the orthonormality of $e_1, \ldots, e_n$.
     By the above calculation,
     \[
-        \norm{Tu}^2 = \sum_{j=1}^{n-k+1} s_j^2 \abs{\ip{u, e_j}}^2 \geq s_{n-k+1}^2 \sum_{j=1}^{n-k+1} \abs{\ip{u, e_j}}^2 = s_{n-k+1}^2 \norm{u}^2,
+        \norm{T u}^2 = \sum_{j=1}^{n-k+1} s_j^2 \abs{\ip{u, e_j}}^2
+        \geq s_{n-k+1}^2 \sum_{j=1}^{n-k+1} \abs{\ip{u, e_j}}^2
+        = s_{n-k+1}^2 \norm{u}^2,
     \]
     where the last equality follows from 6.30(b).
-    Taking square roots yields $\norm{Tu} \geq s_{n-k+1} \norm{u}$.
-    By 7.88(c), $\norm{T|_U}\,\norm{u} \geq \norm{Tu} \geq s_{n-k+1} \norm{u}$, so $\norm{T|_U} \geq s_{n-k+1}$ by dividing both sides by $\norm{u} > 0$ since $u \neq 0$.
+    Taking square roots yields $\norm{T u} \geq s_{n-k+1} \norm{u}$.
+    By 7.88(c), $\norm{T|_U}\,\norm{u} \geq \norm{T u} \geq s_{n-k+1} \norm{u}$, so $\norm{T|_U} \geq s_{n-k+1}$ by dividing both sides by $\norm{u} > 0$ since $u \neq 0$.
     Since every $U$ with $\dim U = k$ satisfies $\norm{T|_U} \geq s_{n-k+1}$, and we have found an $X$ with $\dim X = k$ such that $\norm{T|_X} \leq s_{n-k+1}$, the minimum exists and is attained at $X$, and therefore equals $s_{n-k+1}$.
 \end{sol}
 
@@ -590,7 +660,7 @@
     Show that $T$ is uniformly continuous with respect to the metrics on $V$ and $W$ that arise from the norms on those spaces (see \exref{6b23}).
 
     \remark{For reference, the metrics on $V$ and $W$ that arise from the norms are $d_V(v_1, v_2) = \norm{v_1 - v_2}$ and $d_W(w_1, w_2) = \norm{w_1 - w_2}$.
-    With these metrics, uniform continuity of $T$ means that for every $\ep > 0$, there exists a $\delta > 0$ such that for all $v_1, v_2 \in V$, if $\norm{v_1 - v_2} < \delta$, then $\norm{Tv_1 - Tv_2} < \ep$.}
+    With these metrics, uniform continuity of $T$ means that for every $\ep > 0$, there exists a $\delta > 0$ such that for all $v_1, v_2 \in V$, if $\norm{v_1 - v_2} < \delta$, then $\norm{T v_1 - T v_2} < \ep$.}
 \end{exercise}
 
 \begin{sol}
@@ -603,7 +673,11 @@
     Suppose $v_1, v_2 \in V$ such that $\norm{v_1 - v_2} < \delta$.
     By 7.88(c),
     \[
-        \norm{Tv_1 - Tv_2} = \norm{T(v_1 - v_2)} \leq \norm{T}\,\norm{v_1 - v_2} \leq \norm{T} \delta = \norm{T} \frac{\ep}{\norm{T} + 1} < \ep.
+        \norm{T v_1 - T v_2} = \norm{T(v_1 - v_2)}
+        \leq \norm{T}\,\norm{v_1 - v_2}
+        \leq \norm{T} \delta
+        = \norm{T} \frac{\ep}{\norm{T} + 1}
+        < \ep.
     \]
     Hence, $T$ is uniformly continuous.
 \end{sol}
@@ -625,7 +699,11 @@
     By 7.87(c), $\norm{S\inv} = \norm{T\inv} \norm{T} = 1$.
     Then for every $v \in V$, we have by 7.88(c) that
     \[
-        \norm{v} = \norm{S\inv S v} \leq \norm{S\inv}\,\norm{S v} = \norm{S v} \leq \norm{S}\,\norm{v} = \norm{v},
+        \norm{v} = \norm{S\inv S v}
+        \leq \norm{S\inv}\,\norm{S v}
+        = \norm{S v}
+        \leq \norm{S}\,\norm{v}
+        = \norm{v},
     \]
     so $\norm{S v} = \norm{v}$.
     Therefore, $S$ is an invertible isometry, so $S$ is unitary.
@@ -638,7 +716,7 @@
 
 \begin{exercise}{7f25}
     Fix $u, x \in V$ with $u \neq 0$.
-    Define $T \in \lin{V}$ by $Tv = \ip{v, u}x$ for every $v \in V$.
+    Define $T \in \lin{V}$ by $T v = \ip{v, u}x$ for every $v \in V$.
     Prove that
     \[
         \sqrt{T^\ast T}\, v = \frac{\norm{x}}{\norm{u}} \ip{v, u} u
@@ -647,29 +725,39 @@
 \end{exercise}
 
 \begin{sol}
-    Observe that $\ip{Tv, w} = \ip{\ip{v, u}x, w} = \ip{v, u} \ip{x, w}$ for all $v, w \in V$.
+    Observe that $\ip{T v, w} = \ip{\ip{v, u}x, w} = \ip{v, u} \ip{x, w}$ for all $v, w \in V$.
     Then $\ip{v, u} \ip{x, w} = \ip{v, \bar{\ip{x, w}} u} = \ip{v, \ip{w, x} u}$ for all $v, w \in V$, so $T^\ast w = \ip{w, x} u$ for all $w \in V$.
     Therefore,
     \[
-        T^\ast T v = T^\ast (\ip{v, u} x) = \ip{v, u} T^\ast x = \ip{v, u} \ip{x, x} u = \norm{x}^2 \ip{v, u} u
+        T^\ast T v = T^\ast (\ip{v, u} x)
+        = \ip{v, u} T^\ast x
+        = \ip{v, u} \ip{x, x} u
+        = \norm{x}^2 \ip{v, u} u
     \]
     for all $v \in V$.
-    Define $R \in \lin{V}$ by $Rv = \frac{\norm{x}}{\norm{u}} \ip{v, u} u$ for all $v \in V$.
-    Since $\frac{\norm{x}}{\norm{u}} \geq 0$, $\ip{Rv, w} = \frac{\norm{x}}{\norm{u}} \ip{v, u} \ip{u, w} = \ip{v, Rw}$ for all $v, w \in V$, so $R$ is self-adjoint.
+    Define $R \in \lin{V}$ by $R v = \frac{\norm{x}}{\norm{u}} \ip{v, u} u$ for all $v \in V$.
+    Since $\frac{\norm{x}}{\norm{u}} \geq 0$, $\ip{R v, w} = \frac{\norm{x}}{\norm{u}} \ip{v, u} \ip{u, w} = \ip{v, R w}$ for all $v, w \in V$, so $R$ is self-adjoint.
     Moreover,
     \[
-        \ip{Rv, v} = \frac{\norm{x}}{\norm{u}} \ip{v, u} \ip{u, v} = \frac{\norm{x}}{\norm{u}} |\ip{v, u}|^2 \geq 0,
+        \ip{R v, v} = \frac{\norm{x}}{\norm{u}} \ip{v, u} \ip{u, v}
+        = \frac{\norm{x}}{\norm{u}} |\ip{v, u}|^2
+        \geq 0,
     \]
     so $R$ is positive.
     Finally,
     \[
-        R^2 v = R\left(\frac{\norm{x}}{\norm{u}} \ip{v, u} u\right) = \frac{\norm{x}}{\norm{u}} \ip*{\frac{\norm{x}}{\norm{u}} \ip{v, u} u, u} u = \frac{\norm{x}^2}{\norm{u}^2} \ip{v, u} \ip{u, u} u = \norm{x}^2 \ip{v, u} u = T^\ast T v
+        R^2 v = R\left(\frac{\norm{x}}{\norm{u}} \ip{v, u} u\right)
+        = \frac{\norm{x}}{\norm{u}} \ip*{\frac{\norm{x}}{\norm{u}} \ip{v, u} u, u} u
+        = \frac{\norm{x}^2}{\norm{u}^2} \ip{v, u} \ip{u, u} u
+        = \norm{x}^2 \ip{v, u} u
+        = T^\ast T v
     \]
     for all $v \in V$.
     Then $R$ is a positive square root of $T^\ast T$, so $R = \sqrt{T^\ast T}$ by 7.39.
     Hence,
     \[
-        \sqrt{T^\ast T}\,v = Rv = \frac{\norm{x}}{\norm{u}} \ip{v, u} u
+        \sqrt{T^\ast T}\,v = R v
+        = \frac{\norm{x}}{\norm{u}} \ip{v, u} u
     \]
     for all $v \in V$.
 \end{sol}
@@ -683,7 +771,8 @@
     Since $\sqrt{T^\ast T}$ is positive, it is self-adjoint.
     Then for any $v \in V$, we have
     \[
-        \norm*{\sqrt{T^\ast T}\,v}^2 = \ip{T^\ast T v, v} = \norm{Tv}^2.
+        \norm*{\sqrt{T^\ast T}\,v}^2 = \ip{T^\ast T v, v}
+        = \norm{T v}^2.
     \]
     Hence, $\nul \sqrt{T^\ast T} = \nul T$.
     By the polar decomposition of $T$, the existence of such $S$ is guaranteed.
@@ -702,7 +791,8 @@
     Because $R e_1, \ldots, R e_n$ is an orthonormal basis of $V$, $R$ is unitary by 7.53(d).
     Moreover, self-adjointness of $\sqrt{T^\ast T}$ gives
     \[
-        \range \sqrt{T^\ast T} = (\nul \sqrt{T^\ast T})^\perp = (\nul T)^\perp
+        \range \sqrt{T^\ast T} = (\nul \sqrt{T^\ast T})^\perp
+        = (\nul T)^\perp
     \]
     by 7.6(b).
     Now, if $u \in (\nul T)^\perp$, then $\ip{u, e_j} = 0$ for $j \leq m$.
@@ -711,26 +801,27 @@
         u = \sum_{j=m+1}^{n} \ip{u, e_j} e_j,
     \]
     so $R u = u$.
-    Consequently, $R \sqrt{T^\ast T} = \sqrt{T^\ast T}$, so $SR \sqrt{T^\ast T} = S \sqrt{T^\ast T} = T$.
+    Consequently, $R \sqrt{T^\ast T} = \sqrt{T^\ast T}$, so $S R \sqrt{T^\ast T} = S \sqrt{T^\ast T} = T$.
     By 7.5(d) and 7.53(b),
     \[
-        (SR)^\ast (SR) = R^\ast S^\ast SR = I, \quad (SR)(SR)^\ast = SR R^\ast S^\ast = I.
+        (S R)^\ast (S R) = R^\ast S^\ast S R
+        = I, \quad (S R)(S R)^\ast = S R R^\ast S^\ast = I.
     \]
-    Hence, $SR$ is unitary.
-    Lastly, injectivity of $S$ shows that $S e_1 \neq 0$, so $SR e_1 = - Se_1 \neq S e_1$.
-    Therefore, $S$ and $SR$ are distinct unitary operators such that $T = S\sqrt{T^\ast T} = SR\sqrt{T^\ast T}$, and $S$ is not unique.
+    Hence, $S R$ is unitary.
+    Lastly, injectivity of $S$ shows that $S e_1 \neq 0$, so $S R e_1 = - S e_1 \neq S e_1$.
+    Therefore, $S$ and $S R$ are distinct unitary operators such that $T = S\sqrt{T^\ast T} = S R\sqrt{T^\ast T}$, and $S$ is not unique.
 \end{sol}
 
 \begin{exercise}{7f27}
     Suppose $T \in \lin{V}$ and $s_1, \ldots, s_n$ are the singular values of $T$.
     Let $e_1, \ldots, e_n$ and $f_1, \ldots, f_n$ be orthonormal bases of $V$ such that
     \[
-        Tv = s_1 \ip{v, e_1} f_1 + \cdots + s_n \ip{v, e_n} f_n
+        T v = s_1 \ip{v, e_1} f_1 + \cdots + s_n \ip{v, e_n} f_n
     \]
     for all $v \in V$.
     Define $S \in \lin{V}$ by
     \[
-        Sv = \ip{v, e_1} f_1 + \cdots + \ip{v, e_n} f_n.
+        S v = \ip{v, e_1} f_1 + \cdots + \ip{v, e_n} f_n.
     \]
     \begin{subexercises}
         \item Show that $S$ is unitary and $\norm{T - S} = \max\set{|s_1 - 1|, \ldots, |s_n - 1|}$.
@@ -753,7 +844,9 @@
     \]
     By 6.24 and 6.30(b),
     \[
-        \norm{(T - S)v}^2 = \sum_{j=1}^{n} |s_j - 1|^2 |\ip{v, e_j}|^2 \leq M^2 \sum_{j=1}^{n} |\ip{v, e_j}|^2 = M^2 \norm{v}^2
+        \norm{(T - S)v}^2 = \sum_{j=1}^{n} |s_j - 1|^2 |\ip{v, e_j}|^2
+        \leq M^2 \sum_{j=1}^{n} |\ip{v, e_j}|^2
+        = M^2 \norm{v}^2
     \]
     for all $v \in V$.
     Taking square roots and applying 7.88(c) gives $\norm{T - S} \leq M$.
@@ -765,24 +858,27 @@
     Moreover, since $T e_j = s_j f_j$ and $s_j \geq 0$ for all $j$, we have $\norm{T e_j} = s_j$.
     Because $\norm{e_j} = 1$, 7.88(b) and the reverse triangle inequality give
     \[
-        \norm{T - E} \geq \norm{(T - E) e_j} \geq \bigl| \norm{T e_j} - \norm{E e_j} \bigr| = |s_j - 1|.
+        \norm{T - E} \geq \norm{(T - E) e_j}
+        \geq \bigl| \norm{T e_j} - \norm{E e_j} \bigr|
+        = |s_j - 1|.
     \]
     Since this holds for all $j$, taking the maximum over $j$ gives
     \[
-        \norm{T - E} \geq \max_{1 \leq j \leq n} |s_j - 1| = \norm{T - S}. \qedhere
+        \norm{T - E} \geq \max_{1 \leq j \leq n} |s_j - 1|
+        = \norm{T - S}. \qedhere
     \]
 \end{solenum}
 
 \begin{exercise}{7f28}
     Suppose $T \in \lin{V}$.
-    Prove that there exists a unitary operator $S \in \lin{V}$ such that $T = \sqrt{TT^\ast}\, S$.
+    Prove that there exists a unitary operator $S \in \lin{V}$ such that $T = \sqrt{T T^\ast}\, S$.
 \end{exercise}
 
 \begin{sol}
     By the polar decomposition of $T^\ast$, there exists a unitary operator $U \in \lin{V}$ such that $T^\ast = U\sqrt{(T^\ast)^\ast T^\ast}$.
-    By 7.5(c), $(T^\ast)^\ast = T$, so $T^\ast = U\sqrt{TT^\ast}$.
-    Since $\sqrt{TT^\ast}$ is positive, it is self-adjoint, so $\sqrt{TT^\ast} = (\sqrt{TT^\ast})^\ast$.
-    By 7.5(c), (d), and taking adjoints, $T = (U \sqrt{TT^\ast})^\ast = \sqrt{TT^\ast}\, U^\ast$.
+    By 7.5(c), $(T^\ast)^\ast = T$, so $T^\ast = U\sqrt{T T^\ast}$.
+    Since $\sqrt{T T^\ast}$ is positive, it is self-adjoint, so $\sqrt{T T^\ast} = (\sqrt{T T^\ast})^\ast$.
+    By 7.5(c), (d), and taking adjoints, $T = (U \sqrt{T T^\ast})^\ast = \sqrt{T T^\ast}\, U^\ast$.
     By 7.53(f), $U^\ast$ is unitary since $U$ is unitary.
     Setting $S = U^\ast$ gives the desired result.
 \end{sol}
@@ -790,7 +886,7 @@
 \begin{exercise}{7f29}
     Suppose $T \in \lin{V}$.
     \begin{subexercises}
-        \item Use the polar decomposition to show that there exists a unitary operator $S \in \lin{V}$ such that $TT^\ast = ST^\ast TS^\ast$.
+        \item Use the polar decomposition to show that there exists a unitary operator $S \in \lin{V}$ such that $T T^\ast = S T^\ast T S^\ast$.
         \item Show how (a) implies that $T$ and $T^\ast$ have the same singular values.
     \end{subexercises}
 \end{exercise}
@@ -801,22 +897,26 @@
     Since $\sqrt{T^\ast T}$ is positive, it is self-adjoint, so $(\sqrt{T^\ast T})^\ast = \sqrt{T^\ast T}$, and hence $T^\ast = \sqrt{T^\ast T}\, S^\ast$.
     By the definition of the square root,
     \[
-        TT^\ast = S\sqrt{T^\ast T} \left(\sqrt{T^\ast T}\, S^\ast\right) = S T^\ast T S^\ast.
+        T T^\ast = S\sqrt{T^\ast T} \left(\sqrt{T^\ast T}\, S^\ast\right)
+        = S T^\ast T S^\ast.
     \]
     \item Since $T^\ast T$ is positive, 7.38(c) gives an orthonormal basis $e_1, \ldots, e_n$ of $V$ and nonnegative numbers $\mu_1, \ldots, \mu_n$ such that $T^\ast T e_k = \mu_k e_k$ for each $k$.
     By 7.53(b), $S^\ast S = I$ since $S$ is unitary.
     Therefore,
     \[
-        TT^\ast (S e_k) = S T^\ast T S^\ast (S e_k) = S T^\ast T e_k = S (\mu_k e_k) = \mu_k (S e_k).
+        T T^\ast (S e_k) = S T^\ast T S^\ast (S e_k)
+        = S T^\ast T e_k
+        = S (\mu_k e_k)
+        = \mu_k (S e_k).
     \]
     Since $S$ is invertible, $S e_1, \ldots, S e_n$ is also a basis of $V$.
     By \autoref{lem:2} applied to $T$ with the basis $e_1, \ldots, e_n$, the singular values of $T$ are $\sqrt{\mu_1}, \ldots, \sqrt{\mu_n}$ sorted into decreasing order.
-    By 7.5(c), $(T^\ast)^\ast T^\ast = TT^\ast$, so $(T^\ast)^\ast T^\ast (S e_k) = TT^\ast (S e_k) = \mu_k (S e_k)$ for each $k$.
+    By 7.5(c), $(T^\ast)^\ast T^\ast = T T^\ast$, so $(T^\ast)^\ast T^\ast (S e_k) = T T^\ast (S e_k) = \mu_k (S e_k)$ for each $k$.
     By \autoref{lem:2} applied to $T^\ast$ with the basis $S e_1, \ldots, S e_n$, the singular values of $T^\ast$ are $\sqrt{\mu_1}, \ldots, \sqrt{\mu_n}$ sorted into decreasing order, which are the same as those of $T$.
 \end{solenum}
 
 \begin{exercise}{7f30}
-    Suppose $T \in \lin{V}$, $S \in \lin{V}$ is a unitary operator, and $R \in \lin{V}$ is a positive operator such that $T = SR$.
+    Suppose $T \in \lin{V}$, $S \in \lin{V}$ is a unitary operator, and $R \in \lin{V}$ is a positive operator such that $T = S R$.
     Prove that $R = \sqrt{T^\ast T}$.
 
     \note{This exercise shows that if we write $T$ as the product of a unitary operator and a positive operator (as in the polar decomposition 7.93), then the positive operator equals $\sqrt{T^\ast T}$.}
@@ -824,7 +924,7 @@
 
 \begin{sol}
     Since $R$ is positive, it is self-adjoint.
-    By 7.5(d) and 7.53(b), $T^\ast T = RS^\ast SR = R^2$.
+    By 7.5(d) and 7.53(b), $T^\ast T = R S^\ast S R = R^2$.
     Then $R$ is a positive square root of $T^\ast T$, so $R = \sqrt{T^\ast T}$ by 7.39.
 \end{sol}
 
@@ -837,7 +937,9 @@
     By the complex spectral theorem, there exists an orthonormal basis $e_1, \ldots, e_n$ of $V$ consisting of eigenvectors of $T$, and scalars $\lambda_1, \ldots, \lambda_n$ such that $T e_k = \lambda_k e_k$ for each $k$.
     By 7.21(e),
     \[
-        T^\ast T e_k = \lambda_k T^\ast e_k = \lambda_k \bar{\lambda_k} e_k = |\lambda_k|^2 e_k.
+        T^\ast T e_k = \lambda_k T^\ast e_k
+        = \lambda_k \bar{\lambda_k} e_k
+        = |\lambda_k|^2 e_k.
     \]
     By the linear map lemma, there exists $R \in \lin{V}$ such that $R e_k = |\lambda_k| e_k$ for each $k$.
     Then $\MMM(R, (e_1, \ldots, e_n))$ is diagonal with entries $|\lambda_1|, \ldots, |\lambda_n|$, so $R$ is positive by 7.38(c) and (a).
@@ -876,13 +978,15 @@
     for all $v \in V$.
     Moreover, for any $u \in \nul T$,
     \[
-        T u = \sum_{k=1}^m s_k \ip{u, e_k} f_k = 0.
+        T u = \sum_{k=1}^m s_k \ip{u, e_k} f_k
+        = 0.
     \]
     Since $f_1, \ldots, f_m$ is linearly independent by 6.25 and $s_k > 0$ for all $k$, $\ip{u, e_k} = 0$ for all $k = 1, \ldots, m$, so $e_k \in (\nul T)^\perp$ for all $k$.
     By 6.51 and the fundamental theorem of linear maps, $\dim(\nul T)^\perp = \dim \range T = m$, so $e_1, \ldots, e_m$ form an orthonormal basis of $(\nul T)^\perp$ by 6.28.
     By 7.96 in $(\nul T)^\perp$,
     \[
-        E = E\left(\frac{e_1}{s_1}, \ldots, \frac{e_m}{s_m}\right) = \set*{v \in (\nul T)^\perp : \sum_{k=1}^m s_k^2 |\ip{v, e_k}|^2 < 1}.
+        E = E\left(\frac{e_1}{s_1}, \ldots, \frac{e_m}{s_m}\right)
+        = \set*{v \in (\nul T)^\perp : \sum_{k=1}^m s_k^2 |\ip{v, e_k}|^2 < 1}.
     \]
     By 6.24, $\norm{T v}^2 = \sum_{k=1}^m s_k^2 |\ip{v, e_k}|^2$ for all $v \in V$, so
     \[

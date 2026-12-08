@@ -6,50 +6,56 @@
 
 \begin{sol}
     Let $v \in V$.
-	By the definition of additive inverse, we have
+    By the definition of additive inverse, we have
     \[
-    	v + (-v) = 0 = -(-v) + (-v),
+        v + (-v) = 0
+        = -(-v) + (-v),
     \]
     so both $v$ and $-(-v)$ are additive inverses of $-v$.
     By the uniqueness of additive inverses, we conclude that $-(-v) = v$.
 \end{sol}
 
 \begin{exercise}{1b2}
-    Suppose $a \in \FF, v \in V$, and $av = 0$.
-	Prove that $a = 0$ or $v = 0$.
+    Suppose $a \in \FF, v \in V$, and $a v = 0$.
+    Prove that $a = 0$ or $v = 0$.
 \end{exercise}
 
 \begin{sol}
     If $a = 0$, then we are done.
-	Suppose $a \neq 0$.
-	Then
+    Suppose $a \neq 0$.
+    Then
     \[
-    	v = 1v = \frac1a(av) = \frac1a \cdot 0 = 0. \qedhere
+        v = 1v
+        = \frac1a(a v)
+        = \frac1a \cdot 0
+        = 0. \qedhere
     \]
 \end{sol}
 
 \begin{exercise}{1b3}
     Suppose $v, w \in V$.
-	Explain why there exists a unique $x \in V$ such that $v + 3x = w$.
+    Explain why there exists a unique $x \in V$ such that $v + 3x = w$.
 \end{exercise}
 
 \begin{sol}
     Let $x = \frac{1}{3}(w - v)$.
     Then
     \[
-        v + 3\left(\frac{1}{3}(w - v)\right) = v + (w - v) = w.
+        v + 3\left(\frac{1}{3}(w - v)\right) = v + (w - v)
+        = w.
     \]
     If $y \in V$ is such that $v + 3y = w$, then
     \[
-        v + 3y = w = v + 3x \implies 3y = 3x \implies y = x.
+        v + 3y = w = v + 3x \implies 3y = 3x
+        \implies y = x.
     \]
     Therefore, $x$ is the unique element of $V$ such that $v + 3x = w$.
 \end{sol}
 
 \begin{exercise}{1b4}
     The empty set is not a vector space.
-	The empty set fails to satisfy only one of the requirements listed in the definition of a vector space.
-	Which one?
+    The empty set fails to satisfy only one of the requirements listed in the definition of a vector space.
+    Which one?
 \end{exercise}
 
 \begin{sol}
@@ -59,7 +65,8 @@
 \begin{exercise}{1b5}
     Show that in the definition of a vector space, the additive inverse condition can be replaced with the condition that
     \[
-    	0v = 0 \text{ for all } v \in V.
+        0v = 0 \text{ for all } v
+        \in V.
     \]
     Here, the $0$ on the left side is the number $0$, and the $0$ on the right side is the additive identity in $V$.
 
@@ -77,15 +84,18 @@
     Let $v \in V$.
     Then
     \[
-        v + (-1)v = 1v + (-1)v = (1 + (-1))v = 0v = 0.
+        v + (-1)v = 1v + (-1)v
+        = (1 + (-1))v
+        = 0v
+        = 0.
     \]
     Hence, $(-1)v$ is the additive inverse of $v$.
 \end{sol}
 
 \begin{exercise}{1b6}
     Let $\infty$ and $-\infty$ denote two distinct objects, neither of which is in $\RR$.
-	Define an addition and scalar multiplication on $\RR \cup \set{\infty, -\infty}$ as you could guess from the notation.
-	Specifically, the sum and product of two real numbers is as usual, and for $t \in \RR$, define
+    Define an addition and scalar multiplication on $\RR \cup \set{\infty, -\infty}$ as you could guess from the notation.
+    Specifically, the sum and product of two real numbers is as usual, and for $t \in \RR$, define
     \[
         t\infty = 
         \begin{cases}
@@ -102,34 +112,43 @@
     \]
     and
     \begin{align*}
-        t + \infty & = \infty + t = \infty + \infty = \infty, \\
-        t + (-\infty) & = (-\infty) + t = (-\infty) + (-\infty) = -\infty, \\
-        \infty + (-\infty) & = (-\infty) + \infty = 0.
+        t + \infty &= \infty + t
+        = \infty + \infty
+        = \infty, \\
+        t + (-\infty) &= (-\infty) + t
+        = (-\infty) + (-\infty)
+        = -\infty, \\
+        \infty + (-\infty) &= (-\infty) + \infty
+        = 0.
     \end{align*}
     With these operations of addition and scalar multiplication, is $\RR \cup \set{\infty, -\infty}$ a vector space over $\RR$?
-	Explain.
+    Explain.
 \end{exercise}
 
 \begin{sol}
     No, $\RR \cup \set{\infty, -\infty}$ is not a vector space over $\RR$ as it does not satisfy the associative property of addition.
-	Let $t \in \RR \setminus \set 0$.
-	Then
+    Let $t \in \RR \setminus \set 0$.
+    Then
     \[
-    	(t + \infty) + (-\infty) = \infty + (-\infty) = 0 \neq t = t + 0 = t + (\infty + (-\infty)). \qedhere
+        (t + \infty) + (-\infty) = \infty + (-\infty)
+        = 0
+        \neq t
+        = t + 0
+        = t + (\infty + (-\infty)). \qedhere
     \]
 \end{sol}
 
 \begin{exercise}{1b7}
     Suppose $S$ is a nonempty set.
-	Let $V^S$ denote the set of functions from $S$ to $V$.
-	Define a natural addition and scalar multiplication on $V^S$, and show that $V^S$ is a vector space with these definitions.
+    Let $V^S$ denote the set of functions from $S$ to $V$.
+    Define a natural addition and scalar multiplication on $V^S$, and show that $V^S$ is a vector space with these definitions.
 \end{exercise}
 
 \begin{sol}
     Let $f, g \in V^S$ and let $a \in \FF$.
     Define addition and scalar multiplication on $V^S$ by
     \[
-        (f + g)(x) = f(x) + g(x), \quad (af)(x) = a(f(x)),
+        (f + g)(x) = f(x) + g(x), \quad (a f)(x) = a(f(x)),
     \]
     for all $x \in S$.
     We now verify the vector space axioms for $V^S$, where the following calculations repeatedly use the commutativity, associativity, and distributive properties of addition and scalar multiplication in $V$ and $\FF$.
@@ -137,26 +156,35 @@
     \property{Commutativity} Let $f, g \in V^S$.
     Then for all $x \in S$,
     \[
-        (f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x),
+        (f + g)(x) = f(x) + g(x)
+        = g(x) + f(x)
+        = (g + f)(x),
     \]
     so $f + g = g + f$.
 
     \property{Associativity} Let $f, g, h \in V^S$ and let $a, b \in \FF$.
     Then for all $x \in S$,
     \[
-        ((f + g) + h)(x) = (f + g)(x) + h(x) = (f(x) + g(x)) + h(x) = f(x) + (g(x) + h(x)) = (f + (g + h))(x),
+        ((f + g) + h)(x) = (f + g)(x) + h(x)
+        = (f(x) + g(x)) + h(x)
+        = f(x) + (g(x) + h(x))
+        = (f + (g + h))(x),
     \]
     so $(f + g) + h = f + (g + h)$.
     Moreover,
     \[
-        ((ab)f)(x) = (ab)f(x) = a(bf(x)) = a((bf)(x)) = (a(bf))(x),
+        ((a b)f)(x) = (a b)f(x)
+        = a(b f(x))
+        = a((b f)(x))
+        = (a(b f))(x),
     \]
-    so $(ab)f = a(bf)$.
+    so $(a b)f = a(b f)$.
 
     \property{Additive identity} Let $0 \in V$ be the additive identity in $V$, and define the zero function $0 \in V^S$ by $0(x) = 0$ for all $x \in S$.
     Then for all $f \in V^S$ and all $x \in S$,
     \[
-        (f + 0)(x) = f(x) + 0 = f(x),
+        (f + 0)(x) = f(x) + 0
+        = f(x),
     \]
     so $f + 0 = f$.
 
@@ -164,29 +192,37 @@
     Define $-f \in V^S$ by $(-f)(x) = -f(x)$ for all $x \in S$.
     Then for all $x \in S$,
     \[
-        (f + (-f))(x) = f(x) + (-f(x)) = 0 = 0(x),
+        (f + (-f))(x) = f(x) + (-f(x))
+        = 0
+        = 0(x),
     \]
     so $f + (-f) = 0$.
 
     \property{Multiplicative identity} Let $1 \in \FF$ be the multiplicative identity in $\FF$.
     Then for all $f \in V^S$ and all $x \in S$,
     \[
-        (1f)(x) = 1 \cdot f(x) = f(x),
+        (1f)(x) = 1 \cdot f(x)
+        = f(x),
     \]
     so $1f = f$.
 
     \property{Distributive properties} Let $a, b \in \FF$ and $f, g \in V^S$.
     Then for all $x \in S$,
     \[
-        (a(f + g))(x) = a((f + g)(x)) = a(f(x) + g(x)) = af(x) + ag(x) = (af + ag)(x),
+        (a(f + g))(x) = a((f + g)(x))
+        = a(f(x) + g(x))
+        = a f(x) + a g(x)
+        = (a f + a g)(x),
     \]
-    so $a(f + g) = af + ag$.
+    so $a(f + g) = a f + a g$.
 
     Also,
     \[
-        ((a + b)f)(x) = (a + b)f(x) = af(x) + bf(x) = (af + bf)(x),
+        ((a + b)f)(x) = (a + b)f(x)
+        = a f(x) + b f(x)
+        = (a f + b f)(x),
     \]
-    so $(a + b)f = af + bf$.
+    so $(a + b)f = a f + b f$.
     Therefore, $V^S$ is a vector space.
 \end{sol}
 
@@ -194,15 +230,15 @@
     Suppose $V$ is a real vector space.
     \begin{itemize}
         \item The \term{complexification} of $V$, denoted by $V_{\CC}$, equals $V \times V$.
-	    An element of $V_{\CC}$ is an ordered pair $(u, v)$, where $u, v \in V$, but we write this as $u + iv$.
+        An element of $V_{\CC}$ is an ordered pair $(u, v)$, where $u, v \in V$, but we write this as $u + i v$.
         \item Addition on $V_{\CC}$ is defined by
         \[
-        	(u_1 + iv_1) + (u_2 + iv_2) = (u_1 + u_2) + i(v_1 + v_2)
+            (u_1 + i v_1) + (u_2 + i v_2) = (u_1 + u_2) + i(v_1 + v_2)
         \]
         for all $u_1, u_2, v_1, v_2 \in V$.
         \item Complex scalar multiplication on $V_{\CC}$ is defined by
         \[
-        	(a + ib)(u + iv) = (au - bv) + i(av + bu)
+            (a + i b)(u + i v) = (a u - b v) + i(a v + b u)
         \]
         for all $a, b \in \RR$ and $u, v \in V$.
     \end{itemize}
@@ -215,63 +251,68 @@
 \begin{sol}
     We prove that $V_{\CC}$ is a complex vector space by verifying the vector space axioms.
 
-    \property{Commutativity} Let $u_1 + iv_1, u_2 + iv_2 \in V_{\CC}$.
+    \property{Commutativity} Let $u_1 + i v_1, u_2 + i v_2 \in V_{\CC}$.
     Then
     \[
-        (u_1 + iv_1) + (u_2 + iv_2) = (u_1 + u_2) + i(v_1 + v_2) = (u_2 + u_1) + i(v_2 + v_1) = (u_2 + iv_2) + (u_1 + iv_1).
+        (u_1 + i v_1) + (u_2 + i v_2) = (u_1 + u_2) + i(v_1 + v_2)
+        = (u_2 + u_1) + i(v_2 + v_1)
+        = (u_2 + i v_2) + (u_1 + i v_1).
     \]
-    \property{Associativity} Let $u_1 + iv_1, u_2 + iv_2, u_3 + iv_3 \in V_{\CC}$ and let $a + ib, c + id \in \CC$.
+    \property{Associativity} Let $u_1 + i v_1, u_2 + i v_2, u_3 + i v_3 \in V_{\CC}$ and let $a + i b, c + i d \in \CC$.
     Then
     \begin{align*}
-        ((u_1 + iv_1) + (u_2 + iv_2)) + (u_3 + iv_3) &= ((u_1 + u_2) + i(v_1 + v_2)) + (u_3 + iv_3) \\
+        ((u_1 + i v_1) + (u_2 + i v_2)) + (u_3 + i v_3) &= ((u_1 + u_2) + i(v_1 + v_2)) + (u_3 + i v_3) \\
         &= ((u_1 + u_2) + u_3) + i((v_1 + v_2) + v_3) \\
         &= (u_1 + (u_2 + u_3)) + i(v_1 + (v_2 + v_3)) \\
-        &= (u_1 + iv_1) + ((u_2 + u_3) + i(v_2 + v_3)) \\
-        &= (u_1 + iv_1) + ((u_2 + iv_2) + (u_3 + iv_3)).
+        &= (u_1 + i v_1) + ((u_2 + u_3) + i(v_2 + v_3)) \\
+        &= (u_1 + i v_1) + ((u_2 + i v_2) + (u_3 + i v_3)).
     \end{align*}
     Moreover,
     \begin{align*}
-        ((a + ib)(c + id))(u_1 + iv_1) &= ((ac - bd) + i(ad + bc))(u_1 + iv_1) \\
-        &= ((ac - bd)u_1 - (ad + bc)v_1) + i((ad + bc)u_1 + (ac - bd)v_1) \\
-        &= (a(cu_1 - dv_1) - b(cv_1 + du_1)) + i(a(cv_1 + du_1) + b(cu_1 - dv_1)) \\
-        &= (a + ib)((c + id)(u_1 + iv_1)).
+        ((a + i b)(c + i d))(u_1 + i v_1) &= ((a c - b d) + i(a d + b c))(u_1 + i v_1) \\
+        &= ((a c - b d)u_1 - (a d + b c)v_1) + i((a d + b c)u_1 + (a c - b d)v_1) \\
+        &= (a(c u_1 - d v_1) - b(c v_1 + d u_1)) + i(a(c v_1 + d u_1) + b(c u_1 - d v_1)) \\
+        &= (a + i b)((c + i d)(u_1 + i v_1)).
     \end{align*}
     \property{Additive identity} Let $0 \in V$ be the additive identity in $V$.
-    Then for any $u + iv \in V_{\CC}$,
+    Then for any $u + i v \in V_{\CC}$,
     \[
-        (0 + i0) + (u + iv) = (0 + u) + i(0 + v) = u + iv,
+        (0 + i0) + (u + i v) = (0 + u) + i(0 + v)
+        = u + i v,
     \]
     so $0 + i0$ is the additive identity in $V_{\CC}$.
-    
-    \property{Additive inverse} Let $u + iv \in V_{\CC}$.
+
+    \property{Additive inverse} Let $u + i v \in V_{\CC}$.
     Since $V$ is a vector space, both $u$ and $v$ have additive inverses $-u, -v \in V$, respectively.
     Then
     \[
-        (u + iv) + ((-u) + i(-v)) = (u + (-u)) + i(v + (-v)) = 0 + i0,
+        (u + i v) + ((-u) + i(-v)) = (u + (-u)) + i(v + (-v))
+        = 0 + i0,
     \]
-    so $(-u) + i(-v)$ is the additive inverse of $u + iv$ in $V_{\CC}$.
+    so $(-u) + i(-v)$ is the additive inverse of $u + i v$ in $V_{\CC}$.
 
     \property{Multiplicative identity} Write $1 = 1 + i0 \in \CC$.
-    Then for any $u + iv \in V_{\CC}$,
+    Then for any $u + i v \in V_{\CC}$,
     \[
-        (1 + i0)(u + iv) = (1 \cdot u - 0 \cdot v) + i(1 \cdot v + 0 \cdot u) = u + iv.
+        (1 + i0)(u + i v) = (1 \cdot u - 0 \cdot v) + i(1 \cdot v + 0 \cdot u)
+        = u + i v.
     \]
-    \property{Distributive properties} Let $u_1 + iv_1, u_2 + iv_2 \in V_{\CC}$ and let $a + ib, c + id \in \CC$.
+    \property{Distributive properties} Let $u_1 + i v_1, u_2 + i v_2 \in V_{\CC}$ and let $a + i b, c + i d \in \CC$.
     Then
     \begin{align*}
-        (a + ib)((u_1 + iv_1) + (u_2 + iv_2)) &= (a + ib)((u_1 + u_2) + i(v_1 + v_2)) \\
+        (a + i b)((u_1 + i v_1) + (u_2 + i v_2)) &= (a + i b)((u_1 + u_2) + i(v_1 + v_2)) \\
         &= (a(u_1 + u_2) - b(v_1 + v_2)) + i(a(v_1 + v_2) + b(u_1 + u_2)) \\
-        &= (au_1 - bv_1 + au_2 - bv_2) + i(av_1 + bu_1 + av_2 + bu_2) \\
-        &= (au_1 - bv_1 + i(av_1 + bu_1)) + (au_2 - bv_2 + i(av_2 + bu_2)) \\
-        &= (a + ib)(u_1 + iv_1) + (a + ib)(u_2 + iv_2).
+        &= (a u_1 - b v_1 + a u_2 - b v_2) + i(a v_1 + b u_1 + a v_2 + b u_2) \\
+        &= (a u_1 - b v_1 + i(a v_1 + b u_1)) + (a u_2 - b v_2 + i(a v_2 + b u_2)) \\
+        &= (a + i b)(u_1 + i v_1) + (a + i b)(u_2 + i v_2).
     \end{align*}
     Moreover,
     \begin{align*}
-        ((a + ib) + (c + id))(u_1 + iv_1) &= ((a + c) + i(b + d))(u_1 + iv_1) \\
+        ((a + i b) + (c + i d))(u_1 + i v_1) &= ((a + c) + i(b + d))(u_1 + i v_1) \\
         &= ((a + c)u_1 - (b + d)v_1) + i((a + c)v_1 + (b + d)u_1) \\
-        &= (au_1 - bv_1 + cu_1 - dv_1) + i(av_1 + bu_1 + cv_1 + du_1) \\
-        &= (au_1 - bv_1 + i(av_1 + bu_1)) + (cu_1 - dv_1 + i(cv_1 + du_1)) \\
-        &= (a + ib)(u_1 + iv_1) + (c + id)(u_1 + iv_1).
+        &= (a u_1 - b v_1 + c u_1 - d v_1) + i(a v_1 + b u_1 + c v_1 + d u_1) \\
+        &= (a u_1 - b v_1 + i(a v_1 + b u_1)) + (c u_1 - d v_1 + i(c v_1 + d u_1)) \\
+        &= (a + i b)(u_1 + i v_1) + (c + i d)(u_1 + i v_1).
     \end{align*}
     Therefore, $V_{\CC}$ is a complex vector space.
 \end{sol}
