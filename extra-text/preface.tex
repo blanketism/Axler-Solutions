@@ -15,11 +15,32 @@ The learning that occurs through grappling with exercises and developing proofs 
 
 Each exercise is presented verbatim, along with any author hints or notes.
 Differently colored exercises, as seen below, indicate selected exercises that I found interesting, challenging, or foundational.
-Exercises marked with \textcolor{basecolor}{$+$} have alternate solutions in the appendix that offer different methods or additional insights.
+Exercises marked with \textcolor{specialcolor}{$dagger$} have alternate solutions in the appendix that offer different methods or additional insights.
+For convenience, exercises with an appendix entry copy their exercise statements verbatim from the main text.
 
-\begin{exercise}*![Example Title]{01}
+\begin{exercise}{01}
+  Here is an example exercise.
+  Exercises are referenced like \exref{02}.
+  User-defined terms show up as \term{term}.
+
+  \hint{Hints given by the author.}
+
+  \note{Note given by the author.}
+
+  \remark{Personal remark detailing insights or observations about the exercise.}
+\end{exercise}
+
+\begin{exercise}*![Example Title]{02}
   Here is an example special exercise denoted with an appendix solution.
 \end{exercise}
+
+\appendixex{02}
+
+Additionally, some sections introduce new lemmas that are not explicitly stated in the main text but are useful for understanding the material or solving exercises.
+
+\begin{lemma}{0}
+  Example lemma.
+\end{lemma}
 
 Despite my best efforts to ensure the accuracy of the solutions presented in this manual, I cannot guarantee that they are free from errors.
 Use the following channels to provide any corrections, suggestions, or feedback regarding this solutions manual:
