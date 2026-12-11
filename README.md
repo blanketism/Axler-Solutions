@@ -1,6 +1,6 @@
 # Sheldon Axler's _Linear Algebra Done Right_ Unofficial Solutions Manual
 
-[📄 Latest Build](https://blanketism.github.io/Axler-Solutions/axler-ladr-exercises.pdf)
+[📄 Latest Build](https://blanketism.github.io/Axler-Solutions/axler-ladr-solutions.pdf)
 
 An unofficial, community-driven LaTeX solutions manual for Sheldon Axler's _Linear Algebra Done Right_, Fourth Edition.
 
@@ -28,7 +28,7 @@ This material is to be used responsibly:
 - `exercises/`: solution files, organized by chapter and section.
 - `exercises-alternate/`: alternate solutions to exercises, including those provided by community contributors.
 - `extra-text/`: contains `preface.tex`, the introduction to the manual.
-- `axler-ladr-exercises.tex`: main `.tex` file to be compiled.
+- `axler-ladr-solutions.tex`: main `.tex` file to be compiled.
 
 ## Building
 
