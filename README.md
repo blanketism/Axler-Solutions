@@ -37,15 +37,7 @@ To build the project locally, you will need the `.cls` and `.sty` files from [ba
 
 ## Contributing
 
-Corrections, suggestions, and improvements are more than welcome.
-The main channels of communication are [Discord](https://discord.gg/qecQk37vfm), [Reddit](https://www.reddit.com/user/ansv9a8fdh3/), and GitHub [issues](https://github.com/blanketism/Axler-Solutions/issues) and [pull requests](https://github.com/blanketism/Axler-Solutions/pulls).
-If you are going through GitHub:
-
-- For issues, title the issue with the relevant exercise number.
-  In the body, describe the incorrect argument, and include a corrected one if you have it.
-- For pull requests, rewrite the incorrect solution in the relevant `.tex` file, and I will update it to use my macros.
-
-Thank you to those who offer their time and resources for further development of the manual.
+See [CONTRIBUTING.md](https://github.com/blanketism/Guide-Manuals/blob/main/CONTRIBUTING.md) for guidelines on how to contribute to this project.
 
 ## License, Attribution and Disclaimer
 
