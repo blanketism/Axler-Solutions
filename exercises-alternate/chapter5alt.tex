@@ -4,48 +4,48 @@
 
 This solution is more elegant than the one provided in the main text, as it avoids the explicit construction of subspaces and instead relies on the intersection of all $k$-dimensional invariant subspaces containing a given vector.
 
-\begin{csp}
+\begin{altproof}{Civil Service Pigeon}
   Let $v \in V$ be nonzero.
-  For any $u \notin \operatorname{span}(v)$, we can extend $v$, $u$ to a basis and construct a $k$-dimensional subspace that contains $v$ but not $u$ since $k \in \{1, \dots, \dim V-1\}$.
-  So, the intersection of all $k$-dimensional subspaces containing $v$ is precisely $\operatorname{span}(v)$.
+  For any $u \notin \spn(v)$, we can extend $v$, $u$ to a basis and construct a $k$-dimensional subspace that contains $v$ but not $u$ since $k \in \set{1, \dots, \dim V-1}$.
+  So, the intersection of all $k$-dimensional subspaces containing $v$ is precisely $\spn(v)$.
 
-  The intersection of invariant subspaces is invariant, so $\operatorname{span}(v)$ is invariant.
+  The intersection of invariant subspaces is invariant, so $\spn(v)$ is invariant.
   This means that every nonzero vector is an eigenvector of $T$, meaning that $T$ is a scalar multiple of the identity by \exref{5a26}.
-\end{csp}
+\end{altproof}
 
 \appendixex{5a42}
 
 The solution is meant to generalize to any diagonal operator, showing that the invariant subspaces are precisely the spans of subsets of the standard basis vectors.
 The original solution is meant to show the student the mechanism by which invariant subspaces of a diagonal operator can be determined using the standard basis vectors.
 
-\begin{csp}
-  Let $e_1$, $\dots$, $e_n$ be the standard basis of $\mathbb{F}^n$.
+\begin{altproof}{Civil Service Pigeon}
+  Let $e_1$, $\dots$, $e_n$ be the standard basis of $\FF^n$.
   \begin{subexercises}
-    \item For each $k \in \{1, \dots, n\}$, we have $T e_k=k e_k$.
+    \item For each $k \in \set{1, \dots, n}$, we have $T e_k=k e_k$.
     Hence, the eigenvalues of $T$ are $1$, $2$, $\dots$, $n$ and the eigenvectors corresponding to $k$ are the nonzero scalar multiples of $e_k$.
-    Note that this list of eigenvalues (and eigenvectors) is exhaustive because $\dim \left(\mathbb{F}^n \right)=n$.
-    \item Let $U \subseteq \mathbb{F}^n$ be an invariant subspace under $T$.
-    Take any $u=\sum^{n}_{i=1} \alpha_i e_i \in U$ and suppose $\alpha_k \neq 0$ for some $k$.
-    By Lagrange interpolation, there exists a polynomial $p$ such that $p(i)=\delta_{i,k}$ for all $i \in \{1, \dots, n\}$.
+    Note that this list of eigenvalues (and eigenvectors) is exhaustive because $\dim \left(\FF^n \right)=n$.
+    \item Let $U \subseteq \FF^n$ be an invariant subspace under $T$.
+    Take any $u=\sum_{i=1}^n \alpha_i e_i \in U$ and suppose $\alpha_k \neq 0$ for some $k$.
+    By Lagrange interpolation, there exists a polynomial $p$ such that $p(i)=\delta_{i,k}$ for all $i \in \set{1, \dots, n}$.
     Since $U$ is invariant under $T$, it is also invariant under $p(T)$, and so
     \[
-      p(T)u=\sum^{n}_{i=1} \alpha_i p(T) e_i=\sum^{n}_{i=1} \alpha_i p(i) e_i=\alpha_k e_k \in U \implies e_k \in U.
+      p(T)u=\sum_{i=1}^n \alpha_i p(T) e_i=\sum_{i=1}^n \alpha_i p(i) e_i=\alpha_k e_k \in U \implies e_k \in U.
     \]
     Repeating this argument for every index with a nonzero coefficient in some element of $U$ shows that $U$ contains each of the basis vectors $e_1$, $\dots$, $e_n$.
-    Hence, $U=\operatorname{span} \{e_i: i \in S\}$ for some $S \subseteq \{1, \dots, n\}$.
+    Hence, $U=\spn \set{e_i: i \in S}$ for some $S \subseteq \set{1, \dots, n}$.
 
     Conversely, any such span is invariant because $T e_i=i e_i$ belongs to that span.
     There are $2^n$ such subspaces, and they exhaust all invariant subspaces of $T$. \qedhere
   \end{subexercises}
-\end{csp}
+\end{altproof}
 
 \appendixex{5a43}
 
 This solution uses the commutativity of operators in $\set{p(T) : p \in \PPP(\FF)}$ to show that not all operators in $\lin{V}$ can be expressed as a polynomial in $T$.
 
-\begin{me}
+\begin{altproof}{blanket}
   Let $v_1, \ldots, v_n$ be a basis for $V$, with $n = \dim V$.
-  Consider the operators $T_1, T_2 \in \lin V$ defined by
+  Consider the operators $T_1, T_2 \in \lin{V}$ defined by
   \[
     T_1 v_1 = v_2, \quad T_1 v_i = 0~\text{for}~i = 2, \ldots, n,
   \]
@@ -63,42 +63,42 @@ This solution uses the commutativity of operators in $\set{p(T) : p \in \PPP(\FF
   Since $p(T)q(T) = q(T)p(T)$, it follows that all operators in $S$ commute.
   However, if $T_1 = r(T)$ and $T_2 = s(T)$ for some polynomials $r, s \in \PPP$, then $T_1$ and $T_2$ would commute, which is a contradiction.
   Hence, $T_1$ and $T_2$ cannot both be in $S$, so $S \neq \lin{V}$.
-\end{me}
+\end{altproof}
 
 \appendixex{5b29}
 
 This solution uses upper-triangular matrices, which have not appeared in 5B yet, but they provide a convenient way to identify invariant subspaces of dimension two.
 
-\begin{csp}
-  If $\mathbb{F}=\mathbb{C}$, the result is immediate: every operator on a finite-dimensional complex vector space has an upper-triangular matrix with respect to some basis $v_1$, $\dots$, $v_n$.
-  Then $\operatorname{span}(v_1,v_2)$ is a $2$-dimensional invariant subspace.
-  Hence, we restrict to $\mathbb{F}=\mathbb{R}$ from now on.
+\begin{altproof}{Civil Service Pigeon}
+  If $\FF=\CC$, the result is immediate: every operator on a finite-dimensional complex vector space has an upper-triangular matrix with respect to some basis $v_1$, $\dots$, $v_n$.
+  Then $\spn(v_1,v_2)$ is a $2$-dimensional invariant subspace.
+  Hence, we restrict to $\FF=\RR$ from now on.
 
-  Assume $\dim V \geq 2$ and let $T \in \mathcal{L}(V)$ have minimal polynomial $p$.
-  Over $\mathbb{R}$, $p$ factors into linear and irreducible quadratic factors.
+  Assume $\dim V \geq 2$ and let $T \in \lin{V}$ have minimal polynomial $p$.
+  Over $\RR$, $p$ factors into linear and irreducible quadratic factors.
 
-  \textbf{Case 1}: $p$ has an irreducible quadratic factor.
+  \property{Case 1} $p$ has an irreducible quadratic factor.
   Write $p(z)=(z^2+a z+b)m(z)$.
   Pick $v \in V$ such that $x=m(T)v \neq 0$; then $(T^2+a T+b I)x=0$.
-  Set $U=\operatorname{span}(x,T x)$.
+  Set $U=\spn(x,T x)$.
   Clearly, $T$ maps $U$ to itself since $T(T x)=-b x-a T x \in U$.
   If $x$ and $T x$ were linearly dependent, $x$ would be an eigenvector and its eigenvalue would be a real root of $z^2+a z+b$, contradicting irreducibility.
   Hence $\dim U=2$.
 
-  \textbf{Case 2}: $p$ splits completely into linear factors.
-  Then $T$ is upper-triangularizable over $\mathbb{R}$.
+  \property{Case 2} $p$ splits completely into linear factors.
+  Then $T$ is upper-triangularizable over $\RR$.
   Let $v_1$, $\dots$, $v_n$ be a basis with respect to which the matrix of $T$ is upper-triangular.
-  Then, $T v_1 \in \operatorname{span}(v_1)$ and $T v_2 \in \operatorname{span}(v_1, v_2)$.
-  Therefore $\operatorname{span}(v_1,v_2)$ is a $2$-dimensional invariant subspace.
+  Then, $T v_1 \in \spn(v_1)$ and $T v_2 \in \spn(v_1, v_2)$.
+  Therefore $\spn(v_1,v_2)$ is a $2$-dimensional invariant subspace.
 
-  These two cases cover all possibilities over $\mathbb{R}$, and so combining with trivial complex case finishes the proof.
-\end{csp}
+  These two cases cover all possibilities over $\RR$, and so combining with trivial complex case finishes the proof.
+\end{altproof}
 
 \appendixex{5c3}
 
 This solution attempts for a direct computation of the entries of $T\inv$.
 
-\begin{me}
+\begin{altproof}{blanket}
   Let $A$ be the matrix of $T$ with respect to the basis $v_1, \ldots, v_n$. 
   Since $T$ is invertible, $A$ is also invertible.
   Let $A = (a_{ij})$ be the upper-triangular matrix with $\lambda_1, \ldots, \lambda_n$ on the diagonal, and let $B = (b_{ij})$ be the matrix of $T\inv$ with respect to the same basis.
@@ -116,7 +116,7 @@ This solution attempts for a direct computation of the entries of $T\inv$.
   \]
   For $j < n-1$, we have $b_{n,j} = 0$ and $\delta_{n-1,j} = 0$, so $b_{n-1,j} = 0$.
   For $j = n-1$, we have $b_{n,n-1} = 0$ and $\delta_{n-1,n-1} = 1$, so $b_{n-1,n-1} = a_{n-1,n-1}\inv = \lambda_{n-1}\inv$.
-  Assume inductively that for some $k \in \{1, \ldots, n-1\}$, we have $b_{ij} = 0$ for all $i > j$ and $b_{ii} = \lambda_i\inv$ for all $i \geq k+1$.
+  Assume inductively that for some $k \in \set{1, \ldots, n-1}$, we have $b_{ij} = 0$ for all $i > j$ and $b_{ii} = \lambda_i\inv$ for all $i \geq k+1$.
   Now, consider the $k$-th row.
   We have
   \[
@@ -125,4 +125,4 @@ This solution attempts for a direct computation of the entries of $T\inv$.
   For $j < k$, we have $b_{ij} = 0$ for all $i > j \geq k$, so the left-hand side reduces to $a_{kk} b_{kj} = 0$, hence $b_{kj} = 0$.
   For $j = k$, we have $b_{ij} = 0$ for all $i > k$, so the left-hand side reduces to $a_{kk} b_{kk} = 1$, hence $b_{kk} = a_{kk}\inv = \lambda_k\inv$.
   By induction, we conclude that $B$ is upper-triangular with $\lambda_1\inv, \ldots, \lambda_n\inv$ on the diagonal.
-\end{me}
+\end{altproof}

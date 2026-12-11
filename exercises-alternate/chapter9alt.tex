@@ -4,59 +4,59 @@
 
 This proof uses the Riesz representation theorem to each functional $u \mapsto \beta(u, v)$ separately and describes, in detail, where the assumption $\FF = \RR$ is used.
 
-\begin{csp}
+\begin{altproof}{Civil Service Pigeon}
   For each $v \in V$, the map $u \mapsto \beta(u,v)$ is a linear functional on $V$.
-  By the Riesz representation theorem, there exists a unique vector $T v \in V$ such that $\beta(u,v)=\langle u, T v \rangle$ for all $u \in V$.
+  By the Riesz representation theorem, there exists a unique vector $T v \in V$ such that $\beta(u,v)=\ip{u, T v}$ for all $u \in V$.
   This defines a map $T \colon V \to V$.
 
-  For any $v,w \in V$ and $\lambda, \mu \in \mathbb{R}$ and $u \in V$, we have
+  For any $v,w \in V$ and $\lambda, \mu \in \RR$ and $u \in V$, we have
   \[
-    \left \langle u, T(\lambda v+\mu w) \right \rangle=\beta(u,\lambda v+\mu w)
+    \ip*{u, T(\lambda v+\mu w)}=\beta(u,\lambda v+\mu w)
     =\lambda \beta(u,v)+\mu \beta(u,w)
-    =\left \langle u, \lambda T v+\mu T w \right \rangle.
+    =\ip*{u, \lambda T v+\mu T w}.
   \]
-  Since this holds for all $u \in V$, it follows that $T(\lambda v+\mu w)=\lambda T v+\mu T w$, so $T \in \mathcal{L}(V)$.
+  Since this holds for all $u \in V$, it follows that $T(\lambda v+\mu w)=\lambda T v+\mu T w$, so $T \in \lin{V}$.
 
-  To prove uniqueness, if $S \in \mathcal{L}(V)$ also satisfies $\beta(u,v)=\langle u, S v \rangle$ for all $u,v \in V$, then $\langle u, T v-S v \rangle=0$ for all $u \in V$, which implies $T v=S v$ for all $v \in V$ by choosing $u=T v-S v$.
+  To prove uniqueness, if $S \in \lin{V}$ also satisfies $\beta(u,v)=\ip{u, S v}$ for all $u,v \in V$, then $\ip{u, T v-S v}=0$ for all $u \in V$, which implies $T v=S v$ for all $v \in V$ by choosing $u=T v-S v$.
   Hence, $T=S$.
-\end{csp}
+\end{altproof}
 
 \appendixex{9b1}
 
-\begin{csp}
+\begin{altproof}{Civil Service Pigeon}
   Proceed by induction on $m$.
-  For $m=1$, $V^{(1)}=V'$ and $\dim V^{(1)}=\dim V$.
-  Assume the claim holds for $m-1$, so $\dim V^{(m-1)}=(\dim V)^{m-1}$.
-  There is a natural vector space isomorphism between $V^{(m)}$ and $\mathcal{L}\left(V,V^{(m-1)} \right)$ given by mapping each $\beta \in V^{(m)}$ to the linear map $v \mapsto \beta(v,\dots)$.
+  For $m=1$, $V\mlnset{1}=V'$ and $\dim V\mlnset{1}=\dim V$.
+  Assume the claim holds for $m-1$, so $\dim V\mlnset{m-1}=(\dim V)^{m-1}$.
+  There is a natural vector space isomorphism between $V\mlnset{m}$ and $\lin{V,V\mlnset{m-1}}$ given by mapping each $\beta \in V\mlnset{m}$ to the linear map $v \mapsto \beta(v,\dots)$.
   Consequently,
   \[
-    \dim V^{(m)}=(\dim V)(\dim V^{(m-1)})
+    \dim V\mlnset{m}=(\dim V)(\dim V\mlnset{m-1})
     =(\dim V)(\dim V)^{m-1}
     =(\dim V)^m,
   \]
   completing the induction.
-\end{csp}
+\end{altproof}
 
 \appendixex{9d3}
 
 The proof below uses at dual basis functionals rather than relying on expanding in a basis.
 
-\begin{csp}
-  Since $v_1, \dots, v_m$ is linearly independent, there exist linear functionals $\varphi_1, \dots, \varphi_m \in V'$ such that $\varphi_j(v_k) = \delta_{j,k}$.
-  For any $j \in \{1, \dots, m\}$ and any arbitrary $\tau \in W'$, 
+\begin{altproof}{Civil Service Pigeon}
+  Since $v_1, \dots, v_m$ is linearly independent, there exist linear functionals $\phi_1, \dots, \phi_m \in V'$ such that $\phi_j(v_k) = \delta_{j,k}$.
+  For any $j \in \set{1, \dots, m}$ and any arbitrary $\tau \in W'$, 
   \[
-    0 = \left(\sum_{k=1}^m v_k \otimes w_k\right)(\varphi_j, \tau)
-    = \sum_{k=1}^m \varphi_j(v_k)\tau(w_k)
+    0 = \left(\sum_{k=1}^m v_k \otimes w_k\right)(\phi_j, \tau)
+    = \sum_{k=1}^m \phi_j(v_k)\tau(w_k)
     = \tau(w_j).
   \]
   Since $\tau(w_j) = 0$ for all $\tau \in W'$, $w_j = 0$ for each $j$.
-\end{csp}
+\end{altproof}
 
 \appendixex{9d4}
 
 Similar to \hyperref[apex:9d3]{Appendix 9D3}.
 
-\begin{csp}
+\begin{altproof}{Civil Service Pigeon}
   Since $\dim V > 1$ and $\dim W > 1$, choose linearly independent $v_1, v_2 \in V$ and linearly independent $w_1, w_2 \in W$.
   For the sake of contradiction, suppose that $v_1 \otimes w_1 + v_2 \otimes w_2 = v \otimes w$ for some $v \in V$ and $w \in W$.
   Choose linear functionals $\varphi, \phi \in V'$ such that $\varphi(v_1) = 1, \varphi(v_2) = 0$ and $\phi(v_1) = 0, \phi(v_2) = 1$. 
@@ -68,15 +68,15 @@ Similar to \hyperref[apex:9d3]{Appendix 9D3}.
 
   Hence, $w_1$ and $w_2$ are both scalar multiples of $w$, contradicting linear independence.
   Thus, the set is not a subspace of $V \otimes W$.
-\end{csp}
+\end{altproof}
 
 \appendixex{9d7}
 
 This proof gives tensors as linear maps from $V'$ to $W$, then compares ranks.
 
-\begin{csp}
+\begin{altproof}{Civil Service Pigeon}
   Since $\dim V > 2$ and $\dim W > 2$, choose linearly independent vectors $e_1, e_2, e_3 \in V$ and $f_1, f_2, f_3 \in W$.
-  Under the natural isomorphism between $V \otimes W$ and $\mathcal{L}(V', W)$, $v \otimes w$ corresponds to a linear map of rank at most $1$, implying any element of the form $v_1 \otimes w_1 + v_2 \otimes w_2$ corresponds to a map of rank at most $2$.
+  Under the natural isomorphism between $V \otimes W$ and $\lin{V', W}$, $v \otimes w$ corresponds to a linear map of rank at most $1$, implying any element of the form $v_1 \otimes w_1 + v_2 \otimes w_2$ corresponds to a map of rank at most $2$.
   However, ${u = e_1 \otimes f_1 + e_2 \otimes f_2 + e_3 \otimes f_3 \in V \otimes W}$ corresponds to a linear map of rank $3$.
   Therefore, $u$ cannot be written as the sum of two pure tensors, proving the set is not all of $V \otimes W$.
-\end{csp}
+\end{altproof}

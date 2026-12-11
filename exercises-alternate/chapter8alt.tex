@@ -2,31 +2,31 @@
 
 \appendixex{8a20}
 
-\begin{csp}
+\begin{altproof}{Civil Service Pigeon}
   If $T \neq 0$, let $k \geq 2$ be the smallest integer such that $T^k=0$.
   Then there exists $v \in V$ with $T^{k-1} v \neq 0$.
-  Then $T(T^{k-1} v)=T^k v=0$, meaning $T^{k-1} v \in \operatorname{null} T$.
-  Since $T$ is normal, $\operatorname{null} T=\operatorname{null} T^{\ast}$, so $T^{\ast}(T^{k-1} v)=0$.
+  Then $T(T^{k-1} v)=T^k v=0$, meaning $T^{k-1} v \in \nul T$.
+  Since $T$ is normal, $\nul T=\nul T^\ast$, so $T^\ast(T^{k-1} v)=0$.
   Thus
   \[
-    \norm{T^{k-1} v}^2=\langle T^{k-1} v, T^{k-1} v \rangle=\langle T^{k-2} v, T^{\ast} T^{k-1} v \rangle=0 \implies T^{k-1} v=0,
+    \norm{T^{k-1} v}^2=\ip{T^{k-1} v, T^{k-1} v}=\ip{T^{k-2} v, T^\ast T^{k-1} v}=0 \implies T^{k-1} v=0,
   \]
   contradicting the choice of $k$.
   Therefore, $T=0$.
-\end{csp}
+\end{altproof}
 
 \appendixex{8b20}
 
-\begin{csp}
-  For each eigenvalue $\lambda \in \mathbb{C}$, since $V=\bigoplus \limits^{m}_{k=1} V_k$ with each $V_k$ invariant under $T$, we have $G(\lambda,T)=\bigoplus \limits^{m}_{k=1} G\left(\lambda, T \vert_{V_k} \right)$.
+\begin{altproof}{Civil Service Pigeon}
+  For each eigenvalue $\lambda \in \CC$, since $V=\bigoplus \limits_{k=1}^m V_k$ with each $V_k$ invariant under $T$, we have $G(\lambda,T)=\bigoplus \limits_{k=1}^m G\left(\lambda, T|_{V_k} \right)$.
   This implies 
   \[
-    \dim G(\lambda,T)=\sum^{m}_{k=1} \dim G\left(\lambda, T \vert_{V_k} \right).
+    \dim G(\lambda,T)=\sum_{k=1}^m \dim G\left(\lambda, T|_{V_k} \right).
   \]
   The characteristic polynomial of $T$ is
   \[
-    \prod_{\lambda} (z-\lambda)^{\dim G(\lambda,T)}=\prod_{\lambda} (z-\lambda)^{\sum \limits^{m}_{k=1} \dim G\left(\lambda, T \vert_{V_k} \right)}
-    =\prod^{m}_{k=1} \prod_{\lambda} (z-\lambda)^{\dim G\left(\lambda, T \vert_{V_k} \right)}
+    \prod_{\lambda} (z-\lambda)^{\dim G(\lambda,T)}=\prod_{\lambda} (z-\lambda)^{\sum \limits_{k=1}^m \dim G\left(\lambda, T|_{V_k} \right)}
+    =\prod_{k=1}^m \prod_{\lambda} (z-\lambda)^{\dim G\left(\lambda, T|_{V_k} \right)}
     =p_1 \cdots p_m.
   \]
-\end{csp}
+\end{altproof}
